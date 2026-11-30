@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head>
+    <meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><title>Whisker Blades</title>
+<style>html,body{margin:0;height:100%;background:#2b1a0e;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#c{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block;touch-action:none;outline:none}
+#l{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff4cf;font:700 22px system-ui,sans-serif;gap:14px}
+#b{width:60vw;max-width:320px;height:14px;border-radius:7px;background:#5a2e0c;overflow:hidden}#f{height:100%;width:0;background:#ffd23f}</style></head>
+<body><canvas id="c" tabindex="-1"></canvas><div id="l"><div>Whisker Blades</div><div id="b"><div id="f"></div></div></div>
+<script src="Build/WebGL.loader.js"></script>
+<script>
+var c=document.getElementById('c');
+function fit(){var d=Math.min(window.devicePixelRatio||1,2);c.width=Math.round(c.clientWidth*d);c.height=Math.round(c.clientHeight*d);}
+fit();window.addEventListener('resize',fit);
+['touchstart','touchmove','gesturestart'].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault();},{passive:false});});
+createUnityInstance(c,{dataUrl:'Build/WebGL.data.unityweb',frameworkUrl:'Build/WebGL.framework.js.unityweb',codeUrl:'Build/WebGL.wasm.unityweb',companyName:'Darby',productName:'Whisker Blades',productVersion:'0.4.0',devicePixelRatio:Math.min(window.devicePixelRatio||1,2)},
+ function(p){document.getElementById('f').style.width=(p*100)+'%';}).then(function(u){document.getElementById('l').remove();window.wb=u;}).catch(function(e){document.getElementById('l').textContent='Could not start: '+e;});
+</script></body></html>
