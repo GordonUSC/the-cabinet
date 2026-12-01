@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darby Council · 2026-12-01 · Pedagogy</title>
+<meta name="description" content="Tuesday council card. Pedagogy lens. The single opening question for CTIN 463 Spring 2027 day one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --board: #1f2a24;
+    --board-deep: #15201b;
+    --chalk: #f3efe4;
+    --chalk-dim: #c7c2b3;
+    --chalk-yellow: #f2d26a;
+    --chalk-rose: #e89aa8;
+    --chalk-blue: #8ab8c9;
+    --wood: #6b4a2b;
+    --wood-light: #8a6338;
+    --trim: #c7a16a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    min-height: 100%;
+    background:
+      radial-gradient(circle at 50% 30%, rgba(255,255,255,0.03), transparent 60%),
+      linear-gradient(180deg, #2a1810 0%, #1a0f08 100%);
+    font-family: 'Inter', system-ui, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 14px;
+    color: var(--chalk);
+  }
+  .room {
+    width: 100%;
+    max-width: 560px;
+  }
+  .chalkboard {
+    background: var(--board);
+    background-image:
+      radial-gradient(ellipse at 25% 20%, rgba(255,255,255,0.045), transparent 55%),
+      radial-gradient(ellipse at 75% 80%, rgba(255,255,255,0.03), transparent 50%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+    border: 10px solid var(--wood);
+    border-radius: 6px;
+    padding: 28px 28px 32px;
+    position: relative;
+    box-shadow:
+      inset 0 0 0 1px var(--wood-light),
+      inset 0 0 40px rgba(0,0,0,0.5),
+      0 18px 50px rgba(0,0,0,0.6);
+    overflow: hidden;
+  }
+  .chalkboard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        92deg,
+        transparent 0 180px,
+        rgba(255,255,255,0.015) 180px 181px
+      );
+    pointer-events: none;
+  }
+  .frame-brass {
+    position: absolute;
+    top: -2px; left: -2px; right: -2px; bottom: -2px;
+    border: 1px solid var(--trim);
+    opacity: 0.45;
+    pointer-events: none;
+    border-radius: 2px;
+  }
+  .lens-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--chalk-dim);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .lens-line .sep { color: var(--trim); margin: 0 10px; }
+  .date-corner { color: var(--chalk-yellow); }
+
+  h1.title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 1.12;
+    color: var(--chalk);
+    margin-bottom: 4px;
+  }
+  h1.title em {
+    font-style: italic;
+    color: var(--chalk-yellow);
+  }
+  .subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: 21px;
+    line-height: 1.3;
+    color: var(--chalk-rose);
+    margin-bottom: 20px;
+    transform: rotate(-0.8deg);
+  }
+
+  .divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--chalk-dim), transparent);
+    margin: 18px 0 22px;
+    opacity: 0.35;
+  }
+
+  .setup {
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--chalk);
+    margin-bottom: 8px;
+  }
+  .setup b { color: var(--chalk-yellow); font-weight: 600; }
+  .setup i { color: var(--chalk-blue); font-style: italic; }
+
+  .stakes {
+    font-family: 'Caveat', cursive;
+    font-size: 19px;
+    line-height: 1.35;
+    color: var(--chalk-rose);
+    margin: 14px 0 22px;
+    transform: rotate(-0.4deg);
+  }
+
+  .questions {
+    margin: 10px 0 6px;
+  }
+  .q {
+    border-left: 2px solid var(--chalk-dim);
+    padding: 12px 16px 14px 18px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .q.a { border-left-color: var(--chalk-yellow); }
+  .q.b { border-left-color: var(--chalk-rose); }
+  .q.c { border-left-color: var(--chalk-blue); }
+
+  .q .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--chalk-dim);
+    margin-bottom: 6px;
+  }
+  .q.a .tag { color: var(--chalk-yellow); }
+  .q.b .tag { color: var(--chalk-rose); }
+  .q.c .tag { color: var(--chalk-blue); }
+
+  .q .ask {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.3;
+    color: var(--chalk);
+    margin-bottom: 10px;
+  }
+
+  .q .why {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--chalk-dim);
+  }
+  .q .why b { color: var(--chalk); font-weight: 500; }
+
+  .react {
+    margin-top: 22px;
+    padding: 14px 16px 16px;
+    background: var(--board-deep);
+    border: 1px dashed var(--chalk-dim);
+    border-radius: 3px;
+  }
+  .react .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--chalk-yellow);
+    margin-bottom: 8px;
+  }
+  .react .prompt {
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    line-height: 1.35;
+    color: var(--chalk);
+  }
+  .react .prompt .A { color: var(--chalk-yellow); font-weight: 700; }
+  .react .prompt .B { color: var(--chalk-rose); font-weight: 700; }
+  .react .prompt .C { color: var(--chalk-blue); font-weight: 700; }
+
+  .meta-footer {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--chalk-dim);
+  }
+  .meta-footer .right { color: var(--trim); }
+
+  .shelf {
+    height: 14px;
+    background:
+      linear-gradient(180deg, var(--wood-light) 0%, var(--wood) 55%, #4a311d 100%);
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.45);
+  }
+  .chalk-rail {
+    height: 7px;
+    background:
+      linear-gradient(90deg,
+        rgba(243,239,228,0.9) 0 36px,
+        var(--wood-light) 36px 55px,
+        rgba(232,154,168,0.85) 55px 80px,
+        var(--wood-light) 80px 100px,
+        rgba(138,184,201,0.8) 100px 128px,
+        var(--wood-light) 128px 100%);
+    margin: 0 20px;
+    border-radius: 0 0 3px 3px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  @media (max-width: 480px) {
+    .chalkboard { padding: 22px 20px 26px; border-width: 8px; }
+    h1.title { font-size: 25px; }
+    .subtitle { font-size: 18px; }
+    .q .ask { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="room" role="article" aria-label="Darby Council card, 2026-12-01, pedagogy lens">
+  <div class="chalkboard">
+    <div class="frame-brass" aria-hidden="true"></div>
+    <div class="lens-line">
+      <span>Darby Council · Tue · Pedagogy Lens</span>
+      <span class="date-corner">12 · 01 · 26</span>
+    </div>
+
+    <h1 class="title">The single <em>opening question</em> for CTIN 463 Spring 2027.</h1>
+    <div class="subtitle">Jan 11 is 6 weeks out. First-night question decides the cognitive stance of the whole semester.</div>
+
+    <hr class="divider">
+
+    <p class="setup">
+      Spring 463 is <b>Nintendo Switch 2</b>, one platform seven crafts. Jeremy Crawford (Daggerheart) is already locked for Wed Jan 20. That means the Jan 11 first-night question lands BEFORE any guest, before any assignment, before any syllabus walk. It sets the <i>cognitive stance</i>.
+    </p>
+    <p class="setup">
+      You taught me: you learn by reacting, not starting. Students do too. The right opening question is one they cannot look up, cannot pre-answer, and will keep thinking about on the drive home.
+    </p>
+
+    <div class="stakes">
+      Three candidates below. Each one tilts the room a different way. Pick the tilt first; wording second.
+    </div>
+
+    <div class="questions">
+      <div class="q a">
+        <div class="tag">Option A · The player posture</div>
+        <div class="ask">"What is the smallest thing on your Switch 2 that a team of adults decided on purpose?"</div>
+        <div class="why">
+          Tilts the room toward <b>authored intent at every scale</b>. The dock click. A pixel of button lag. A font kerning on a system menu. Trains the whole semester's eye: nothing is accidental, someone shipped it. Links to Ted's independent-games remit next week.
+        </div>
+      </div>
+      <div class="q b">
+        <div class="tag">Option B · The craft posture</div>
+        <div class="ask">"Name a craft on this platform you cannot name yet."</div>
+        <div class="why">
+          Tilts the room toward <b>the gaps in their own map</b>. Most students can name art, code, design. Few can name localization, certification, platform partner management, legal, audio mastering, accessibility. Opens a 15-week vocabulary project. Loops back to the April memo: one game, every craft.
+        </div>
+      </div>
+      <div class="q c">
+        <div class="tag">Option C · The industry posture</div>
+        <div class="ask">"Why did Nintendo decide you were a market?"</div>
+        <div class="why">
+          Tilts the room toward <b>being a target, not a buyer</b>. Switch 2 was product-managed at them before they bought it. This question makes the platform a decision made ABOUT them, not FOR them. Risky, pointed, 15-week legs. Does the most ethical work of the three.
+        </div>
+      </div>
+    </div>
+
+    <div class="react">
+      <div class="label">React for Darby, nothing goes anywhere yet:</div>
+      <div class="prompt">
+        <span class="A">A</span> = authored intent · <span class="B">B</span> = craft vocabulary · <span class="C">C</span> = cognitive-target stance. Or a fourth you want to write back. If one lands, I will draft the Jan 11 opening five minutes with the question already woven in.
+      </div>
+    </div>
+
+    <div class="meta-footer">
+      <span>Lens 09 of 10 · Pedagogy</span>
+      <span class="right">draft only · nothing sent</span>
+    </div>
+  </div>
+  <div class="chalk-rail" aria-hidden="true"></div>
+  <div class="shelf" aria-hidden="true"></div>
+</div>
+</body>
+</html>
