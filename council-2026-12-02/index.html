@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darby Council · 2026-12-02 · Tools</title>
+<meta name="description" content="Wednesday council card. Tools lens. One small script that pre-reads every guest-night.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3ede0;
+    --paper-tint: #ebe3d1;
+    --ink: #1a1a1a;
+    --ink-soft: #4a4a4a;
+    --ink-faint: #7a7368;
+    --rule: #cfc5ad;
+    --accent: #b8381e;
+    --accent-cool: #3a6b8c;
+    --accent-moss: #6a7a47;
+    --highlight: #f0d87a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    min-height: 100%;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(0,0,0,0.04), transparent 50%),
+      linear-gradient(180deg, #e8dfc8 0%, #ddd1b4 100%);
+    font-family: 'Inter', system-ui, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 14px;
+    color: var(--ink);
+  }
+  .sheet {
+    width: 100%;
+    max-width: 580px;
+    background: var(--paper);
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.05 0 0 0 0.035 0'/></filter><rect width='160' height='160' filter='url(%23f)'/></svg>");
+    padding: 36px 36px 30px;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 2px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.5) inset,
+      0 22px 44px rgba(0,0,0,0.18),
+      0 2px 6px rgba(0,0,0,0.08);
+    position: relative;
+  }
+  .sheet::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg,
+      var(--accent) 0 72px,
+      var(--rule) 72px 96px,
+      var(--accent-cool) 96px 168px,
+      var(--rule) 168px 192px,
+      var(--accent-moss) 192px 264px,
+      transparent 264px 100%);
+    opacity: 0.85;
+  }
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 20px;
+  }
+  .masthead .date { color: var(--accent); }
+
+  h1.title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 34px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  h1.title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .deck {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    margin-bottom: 22px;
+  }
+
+  .body p {
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .body p b { font-weight: 600; color: var(--ink); }
+  .body code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    background: var(--paper-tint);
+    padding: 1px 6px;
+    border-radius: 2px;
+    color: var(--accent-cool);
+  }
+
+  .tool-block {
+    margin: 22px 0 20px;
+    padding: 18px 20px 20px;
+    background: #fdf9ee;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent-cool);
+    border-radius: 2px;
+    position: relative;
+  }
+  .tool-block .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--accent-cool);
+    margin-bottom: 10px;
+  }
+  .tool-block .cmd {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--paper-tint);
+    padding: 10px 12px;
+    border-radius: 2px;
+    margin: 6px 0 12px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .tool-block .cmd .prompt { color: var(--accent); }
+  .tool-block .output {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    padding: 10px 12px;
+    background: #fff9e8;
+    border: 1px dashed var(--rule);
+    border-radius: 2px;
+  }
+  .tool-block .output .k { color: var(--accent); font-weight: 500; }
+  .tool-block .output .v { color: var(--ink); }
+  .tool-block .output .dim { color: var(--ink-faint); }
+
+  .three-up {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin: 16px 0 6px;
+  }
+  .cell {
+    padding: 12px 12px 14px;
+    border-top: 2px solid var(--rule);
+    background: transparent;
+  }
+  .cell.a { border-top-color: var(--accent); }
+  .cell.b { border-top-color: var(--accent-cool); }
+  .cell.c { border-top-color: var(--accent-moss); }
+  .cell .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 6px;
+  }
+  .cell.a .tag { color: var(--accent); }
+  .cell.b .tag { color: var(--accent-cool); }
+  .cell.c .tag { color: var(--accent-moss); }
+  .cell .ask {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 15.5px;
+    line-height: 1.25;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .cell .why {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .react {
+    margin-top: 20px;
+    padding: 14px 16px 16px;
+    background: var(--paper-tint);
+    border-radius: 2px;
+    border: 1px solid var(--rule);
+  }
+  .react .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .react .prompt {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .react .prompt .A { color: var(--accent); font-weight: 600; font-style: normal; }
+  .react .prompt .B { color: var(--accent-cool); font-weight: 600; font-style: normal; }
+  .react .prompt .C { color: var(--accent-moss); font-weight: 600; font-style: normal; }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .footer .right { color: var(--accent); }
+
+  @media (max-width: 520px) {
+    .sheet { padding: 28px 22px 24px; }
+    h1.title { font-size: 26px; }
+    .deck { font-size: 15px; }
+    .three-up { grid-template-columns: 1fr; }
+    .tool-block .cmd { font-size: 11.5px; }
+    .tool-block .output { font-size: 10.5px; }
+  }
+</style>
+</head>
+<body>
+<article class="sheet" role="article" aria-label="Darby Council card, 2026-12-02, tools lens">
+  <header class="masthead">
+    <span>Darby Council · Wed · Tools Lens</span>
+    <span class="date">12 · 02 · 26</span>
+  </header>
+
+  <h1 class="title">One small script that <em>pre-reads</em> every guest-night.</h1>
+  <div class="deck">Jan 20 (Jeremy Crawford, Daggerheart) is the first booked Spring 2027 session. Six weeks out. Here is the tool that would make every guest-night 15 minutes less work and one notch sharper.</div>
+
+  <div class="body">
+    <p>You already have about 200 tools in <code>~/bin</code>. The one missing: a single command that takes a date on the ggpcharity calendar, reads the event, and returns a one-page prep brief. What the guest just shipped, what is in the news for them this week, three warm-opener lines, one craft-angle question that only this guest can answer.</p>
+    <p>Not a rolling automation. On-demand. You type it the morning of the class. It prints to the terminal and saves a dated file next to the semester folder.</p>
+  </div>
+
+  <div class="tool-block" aria-label="example command and output">
+    <div class="label">Proposed · ~/bin/guestprep.sh</div>
+    <div class="cmd"><span class="prompt">$</span> guestprep.sh 2027-01-20</div>
+    <div class="output">
+      <span class="k">guest</span>     <span class="v">Jeremy Crawford · Game Director, Darrington Press</span><br>
+      <span class="k">arrival</span>   <span class="v">Wed Jan 20, 7:00 PM PT · 2hr 45min slot</span><br>
+      <span class="k">shipped</span>   <span class="v">Daggerheart Core Set (July 2025) · Age of Umbra (Q1 2026)</span><br>
+      <span class="dim">news (last 14 days)</span><br>
+      <span class="v">  ·  Daggerheart first-anniversary stream on Dec 10</span><br>
+      <span class="v">  ·  Critical Role Campaign 4 shifting to Daggerheart mid-arc</span><br>
+      <span class="dim">warm openers (three, you pick one)</span><br>
+      <span class="v">  1. Thank you + the lunch 9/8 at The Witch's Cottage</span><br>
+      <span class="v">  2. Name the room: 18 students, one platform, every craft</span><br>
+      <span class="v">  3. The honest question: what does a Game Director DO on Monday?</span><br>
+      <span class="dim">craft-angle q (switch 2 context)</span><br>
+      <span class="v">  "A tabletop system has to be played by human referees.</span><br>
+      <span class="v">   What decisions did you make BECAUSE of that, that a video</span><br>
+      <span class="v">   game designer on Switch 2 would never have to make?"</span><br>
+      <span class="dim">saved → work/ctin463-spring-2027-switch2/prep-2027-01-20.md</span>
+    </div>
+  </div>
+
+  <div class="body">
+    <p>Pick the shape. Each version is small (a Python file, one afternoon). Each one earns its keep across 15 guest nights per semester.</p>
+  </div>
+
+  <div class="three-up">
+    <div class="cell a">
+      <div class="tag">Option A · Date in</div>
+      <div class="ask">By calendar date.</div>
+      <div class="why">You type the date. It reads ggpcharity, finds the guest, pulls the brief. Simple, no memory of who you've booked.</div>
+    </div>
+    <div class="cell b">
+      <div class="tag">Option B · Name in</div>
+      <div class="ask">By guest name.</div>
+      <div class="why">You type <code>guestprep crawford</code>. Looks across semesters. Good for repeat guests (Alan, Ted, Lazlow).</div>
+    </div>
+    <div class="cell c">
+      <div class="tag">Option C · Slot in</div>
+      <div class="ask">By class slot.</div>
+      <div class="why">You type <code>guestprep 463 w02</code>. Same output, framed as the week's slot. Reads whichever guest is booked.</div>
+    </div>
+  </div>
+
+  <div class="react">
+    <div class="label">React for Darby, nothing gets built yet:</div>
+    <div class="prompt">
+      <span class="A">A</span> = by date · <span class="B">B</span> = by name · <span class="C">C</span> = by slot. Or write back "all three" and I will stack them (same core, three entry points). If you land on one, I will build it today and run it on Jan 20 as the test.
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>Lens 10 of 10 · Tools</span>
+    <span class="right">draft only · nothing built</span>
+  </footer>
+</article>
+</body>
+</html>
