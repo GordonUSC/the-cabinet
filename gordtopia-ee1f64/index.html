@@ -548,10 +548,20 @@ img[src*="portal3d"] { filter: grayscale(1) contrast(1.4) sepia(.5) }
 html:root[data-theme="dark"] .mob { mix-blend-mode: screen; filter: invert(1) hue-rotate(180deg) }
 .atlas .grat line { stroke-width: inherit; stroke-dasharray: none; opacity: .55 }
 .sbar { min-width: 0 } .sbar i { max-width: 100% } .mbot { min-width: 0 } .mbot > * { min-width: 0 }
+/* the old pixel sprites are recut as woodblock stamps: ink outline, paper body, dark cells carved in ink */
+.spr, .mini, .oreico { filter: url(#woodcut) }
+/* the loop cards lose their mono capitals and pastel ink: small caps, loop colors darkened toward the ink */
+.ln, .io span, .move span, .th, .pl, .tj, th { font-family: var(--f-sc) !important; text-transform: none !important; letter-spacing: .01em !important; font-weight: 400 !important }
+.ln, .move span, .pl { color: color-mix(in srgb, var(--c, var(--verm)) 45%, var(--ink)) !important }
+.loop { border-top-color: color-mix(in srgb, var(--c) 45%, var(--ink)); border-top-width: 4px }
+.lnum b, .fl { color: color-mix(in srgb, var(--c) 45%, var(--ink)) }
+.move { background: var(--page); border-left: 3px solid color-mix(in srgb, var(--c) 45%, var(--ink)) }
+.plan li { border-left-color: color-mix(in srgb, var(--c) 45%, var(--ink)) }
 
 </style>
 
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="woodcut" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox" x="-15%" y="-15%" width="130%" height="130%"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.2 -2.4 -0.4 0 1.9" result="lum"/><feComponentTransfer in="lum" result="darkmask"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feComposite in="darkmask" in2="SourceAlpha" operator="in" result="dark"/><feComponentTransfer in="SourceGraphic" result="poster"><feFuncR type="discrete" tableValues="0.35 0.72 0.97"/><feFuncG type="discrete" tableValues="0.3 0.66 0.94"/><feFuncB type="discrete" tableValues="0.25 0.55 0.86"/></feComponentTransfer><feFlood flood-color="#1c1610" result="ink"/><feMorphology in="SourceAlpha" operator="dilate" radius="0.05" result="fat"/><feComposite in="ink" in2="fat" operator="in" result="outline"/><feComposite in="ink" in2="dark" operator="in" result="cut"/><feMerge><feMergeNode in="outline"/><feMergeNode in="poster"/><feMergeNode in="cut"/></feMerge></filter></svg>
 <header class="cover g" id="top" aria-labelledby="h1">
   <div class="w">
     <div class="cart">
@@ -1439,6 +1449,8 @@ if (window.gsap && window.ScrollTrigger && !RM) {
   const box = () => { const r = svg.getBoundingClientRect(); return [Math.max(1, r.width), Math.max(1, r.height)] };
   function fit(v) { const [bw, bh] = box(), a = bw / bh; let [x0, z0, x1, z1] = v, w = x1 - x0, h = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
     if (w / h < a) w = h * a; else h = w / a; return [cx - w / 2, cz - h / 2, w, h] }
+  // on a wide screen the capital gets a closer frame so it fills the plate
+  const viewBox = key => { if (key !== "home") return R.views[key]; const [bw, bh] = box(); return bw / bh > 1.2 ? [259 - 330, 2466 - 230, 259 + 330, 2466 + 230] : R.views.home };
   function upp() { const [bw, bh] = box(); return Math.max(vb[2] / bw, vb[3] / bh) }
   function apply() {
     svg.setAttribute("viewBox", vb.map(v => v.toFixed(1)).join(" "));
@@ -1482,7 +1494,7 @@ if (window.gsap && window.ScrollTrigger && !RM) {
   }
   const ARRIVE = { walk: ["walk", "west", "verm"], east: ["sep01", "sep04", "sep05"] };   // arriving at a plate charts it
   function view(key) { cur = key; qa(".vbtn").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === key));
-    svg.style.aspectRatio = key === "home" ? "" : "16 / 9"; goTo(fit(R.views[key]), TITLES[key]);
+    svg.style.aspectRatio = key === "home" ? "" : "16 / 9"; goTo(fit(viewBox(key)), TITLES[key]);
     const fresh = (ARRIVE[key] || []).filter(g => !charted.has(g));
     if (fresh.length) setTimeout(() => { fresh.forEach(g => charted.add(g)); paintFog(); relabel();
       showCard(`<h3>Charted: ${fresh.map(g => gname[g]).join(", ")}</h3><p>${charted.size} of ${R.groups.length} expeditions charted. Tap a place to read it.</p>`) }, RMo ? 0 : 750) }
@@ -1591,8 +1603,8 @@ if (window.gsap && window.ScrollTrigger && !RM) {
   }
 
   /* ---- start: home view, ink in ---- */
-  vb = fit(R.views.home); apply(); relabel(); paintFog(); find(false); pin.style.display = "none"; ink();
-  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (cur && q(`.vbtn[data-v="${cur}"][aria-pressed="true"]`)) { vb = fit(R.views[cur]); apply(); relabel() } }, 200) });
+  vb = fit(viewBox("home")); apply(); relabel(); paintFog(); find(false); pin.style.display = "none"; ink();
+  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (cur && q(`.vbtn[data-v="${cur}"][aria-pressed="true"]`)) { vb = fit(viewBox(cur)); apply(); relabel() } }, 200) });
 })();
 
 </script>
