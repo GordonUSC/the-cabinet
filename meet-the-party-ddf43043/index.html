@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- STYLE: the locked gate of the Meet the Party world, night-sky purple with a pixel-type title and one amber key field | WHY: the scholars' page holds their names and words, so the door asks for the Discord passphrase before anything renders | ALT: a plain white login form -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Meet the Party: GGP + CYSTEM Scholars 2026-27</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 20%,#3a2468,#140c2a 60%,#08050f);color:#f3ecff;font:400 17px/1.5 system-ui,-apple-system,sans-serif;padding:24px}
+.gate{width:100%;max-width:420px;background:#1b1236e6;border:2px solid #f7c95c;box-shadow:6px 6px 0 #f7c95c44;padding:28px 24px}
+h1{font:800 34px/1.05 ui-monospace,Menlo,monospace;color:#f7c95c;letter-spacing:.02em;margin-bottom:10px;text-shadow:0 0 18px #f7c95c55}
+p{color:#d6cbef;margin-bottom:18px}
+label{display:block;font-weight:700;margin-bottom:6px}
+input{width:100%;font:500 18px ui-monospace,Menlo,monospace;padding:12px;border:2px solid #8f7bd1;background:#0e0820;color:#fff;border-radius:0}
+input:focus{outline:3px solid #f7c95c;outline-offset:2px}
+button{margin-top:14px;width:100%;min-height:48px;font:800 18px system-ui;background:#f7c95c;color:#140c2a;border:0;cursor:pointer}
+.err{color:#ffb4b4;min-height:1.5em;margin-top:10px}
+noscript p{color:#ffd9a0}
+</style></head><body>
+<form class="gate" id="f" autocomplete="off">
+<h1>Meet the Party</h1>
+<p>GGP + CYSTEM Scholars 2026-27. Enter the passphrase from the scholars Discord to come in.</p>
+<noscript><p>This page needs JavaScript turned on to unlock.</p></noscript>
+<label for="pw">Passphrase</label>
+<input id="pw" type="password" autocapitalize="none" spellcheck="false" required>
+<button type="submit">Enter</button>
+<p class="err" id="err" role="alert"></p>
+</form>
+<script>
+(function(){
+var f=document.getElementById('f'),pw=document.getElementById('pw'),err=document.getElementById('err');
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+f.addEventListener('submit',async function(ev){
+ ev.preventDefault();err.textContent='Unlocking...';
+ try{
+  var e=await (await fetch('payload.json',{cache:'no-store'})).json();
+  var c=window.crypto.subtle;
+  var base=await c.importKey('raw',new TextEncoder().encode(pw.value.trim().toLowerCase()),'PBKDF2',false,['deriveKey']);
+  var key=await c.deriveKey({name:'PBKDF2',salt:b64(e.salt),iterations:e.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  var pt=await c.decrypt({name:'AES-GCM',iv:b64(e.iv)},key,b64(e.ct));
+  var html=new TextDecoder().decode(pt);
+  document.open();document.write(html);document.close();
+ }catch(x){err.textContent='That passphrase did not work. Check the scholars Discord and try again.'}
+});
+})();
+</script></body></html>
