@@ -1,0 +1,543 @@
+<!doctype html>
+<!-- STYLE: gouache postcard field guide, fog palette of dusty rose, sage, cream and deep bay teal, with painted plates, a serif voice and passport-style stamps | WHY: a hand-painted welcome to a foggy new city reads as a gift made with care, not a pitch or a dashboard; postcards and stamps suit someone who is exploring and collecting places | ALT: a thrift-store scrapbook of taped tickets and swatches -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Georgia's San Francisco field guide</title>
+<style>
+@font-face{font-family:Erode;src:url(fonts/Erode-Variable.woff2) format("woff2");font-weight:300 700}
+@font-face{font-family:General;src:url(fonts/GeneralSans-Variable.woff2) format("woff2");font-weight:200 700}
+@font-face{font-family:Hand;src:url(fonts/ArchitectsDaughter.woff2) format("woff2")}
+:root{--fog:#EFE6DA;--paper:#F7F1E8;--rose:#C9877F;--rosedeep:#A85F58;--sage:#8FA88C;--sagedeep:#5E7A5C;--bay:#1E4A4F;--ink:#2B2A28}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fog);color:var(--ink);font:400 17px/1.55 General,system-ui,sans-serif;
+background-image:radial-gradient(rgba(30,74,79,.05) 1px,transparent 1.4px);background-size:7px 7px}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--bay)}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header.hero{position:relative;min-height:88vh;display:grid;align-items:end;color:var(--paper);overflow:hidden}
+header.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+header.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,74,79,0) 35%,rgba(30,74,79,.82) 100%)}
+.hero-text{text-shadow:0 1px 12px rgba(20,50,54,.55)}
+.hero-text{position:relative;z-index:2;padding:0 18px 44px;max-width:980px;margin:0 auto;width:100%}
+.eyebrow{font:400 18px Hand,cursive;color:#F3D9CF;letter-spacing:.02em}
+h1{font:600 clamp(44px,9vw,96px)/.95 Erode,Georgia,serif;letter-spacing:-.02em;margin:.15em 0 .25em}
+h1 em{font-style:italic;font-weight:400;color:#F3D9CF}
+.lede{max-width:560px;font-size:18px;opacity:.95}
+.listen{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:600 15px General,sans-serif;border:2px solid var(--paper);background:transparent;color:var(--paper);padding:10px 18px;border-radius:999px;cursor:pointer}
+.btn.solid{background:var(--paper);color:var(--bay)}
+.btn:focus-visible,.stamp:focus-visible,nav a:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.listen audio{display:none}
+.nojs-audio{display:block;margin-top:12px}
+.js .nojs-audio{display:none}
+.credit{font-size:13px;opacity:.75;margin-top:10px}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(247,241,232,.94);backdrop-filter:blur(6px);border-bottom:1px solid rgba(30,74,79,.15)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--bay);font:600 15px General;padding:7px 12px;border-radius:999px}
+nav.toc a span{font:400 12px General;opacity:.6;margin-right:6px}
+nav.toc a:hover{background:rgba(201,135,127,.18)}
+.passport{margin:38px auto 8px;display:flex;align-items:center;gap:14px;font:400 17px Hand,cursive;color:var(--sagedeep)}
+.passport b{font:700 28px Erode,serif;color:var(--rosedeep)}
+.passport[hidden]{display:none}
+.tier{font:600 13px General;letter-spacing:.12em;text-transform:uppercase;color:var(--sagedeep);margin:18px 0 8px;display:flex;align-items:center;gap:10px}
+.tier::after{content:"";flex:1;border-top:1px dashed rgba(94,122,92,.5)}
+.featured{background:var(--paper);padding:20px 22px;border:2px solid var(--rose);box-shadow:0 18px 40px -24px rgba(168,95,88,.55)}
+.featured h4{font:600 28px/1.15 Erode,serif;color:var(--bay)}
+.featured>p{margin-top:6px}
+.prep{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin:14px 0 4px}
+.prep h5{font:600 13px General;letter-spacing:.1em;text-transform:uppercase;color:var(--sagedeep);margin-bottom:6px}
+.prep ul,.prep ol{margin-left:18px;display:grid;gap:7px;font-size:15.5px}
+@media (max-width:760px){.prep{grid-template-columns:1fr}}
+.sub{font:600 13px General;letter-spacing:.12em;text-transform:uppercase;color:var(--rosedeep);margin:30px 0 12px}
+.strengths{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.strengths li{background:var(--paper);padding:14px 16px;border-top:3px solid var(--rose)}
+.strengths h5{font:600 18px/1.2 Erode,serif;color:var(--bay);margin-bottom:4px}
+.strengths p{font-size:15px}
+.lane{margin-top:18px}
+.lane-h{font:600 24px/1.2 Erode,serif;color:var(--bay)}
+.lane-d{margin:4px 0 10px;max-width:560px}
+.job{border-left-color:var(--rosedeep)}
+.badge{font:600 12px General;letter-spacing:.06em;text-transform:uppercase;background:var(--sage);color:#fff;padding:3px 8px;border-radius:999px}
+.steps{margin-left:22px;display:grid;gap:10px}
+.steps li::marker{font:700 18px Erode,serif;color:var(--rosedeep)}
+.saturday{background:var(--paper);padding:26px 24px;margin:10px 0 8px;box-shadow:0 18px 40px -26px rgba(30,74,79,.6);border-top:6px double var(--rose)}
+.saturday h3{font-size:clamp(30px,4.5vw,44px)}
+.saturday ol{margin:10px 0 12px 22px;display:grid;gap:8px}
+.saturday li::marker{font:700 18px Erode,serif;color:var(--rosedeep)}
+.saturday a{font-weight:600}
+.saturday li span{display:block;font:400 15px Hand,cursive;color:var(--sagedeep)}
+.chapter{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;padding:64px 0;border-bottom:1px dashed rgba(30,74,79,.25)}
+.chapter:nth-of-type(even) .plate{order:2}
+.plate{position:sticky;top:70px;align-self:start;background:var(--paper);padding:12px 12px 40px;box-shadow:0 1px 0 rgba(0,0,0,.05),0 18px 40px -22px rgba(30,74,79,.55);transform:rotate(-1.2deg)}
+.chapter:nth-of-type(even) .plate{transform:rotate(1.1deg)}
+.num{font:600 13px General;letter-spacing:.12em;text-transform:uppercase;color:var(--rosedeep)}
+h3{font:600 clamp(40px,6vw,64px)/1 Erode,serif;color:var(--bay);margin:.1em 0 .25em}
+.intro{font-size:18px;max-width:520px;margin-bottom:22px}
+.cards{list-style:none;display:grid;gap:12px}
+.card{background:var(--paper);padding:16px 18px;border-left:4px solid var(--sage);box-shadow:0 10px 24px -20px rgba(30,74,79,.6)}
+#dance .card{border-left-color:var(--rose)} #veg .card{border-left-color:var(--sagedeep)} #film .card{border-left-color:var(--bay)} #cats .card{border-left-color:#D3A35C}
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.card h4{font:600 21px/1.2 Erode,serif;color:var(--bay)}
+.hood{font:400 15px Hand,cursive;color:var(--sagedeep)}
+.why{margin-top:4px}
+.detail{margin-top:6px;font-size:14.5px;color:#5b5752}
+.card-foot{margin-top:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:15px}
+.card-foot a{font-weight:600}
+.flag{font-size:13px;color:#8a6d3b}
+.stamp{margin-left:auto;font:400 15px Hand,cursive;color:var(--rosedeep);background:none;border:2px dashed var(--rose);border-radius:6px;padding:3px 10px;cursor:pointer;transition:transform .2s}
+.stamp[aria-pressed="true"]{border-style:solid;background:var(--rose);color:var(--paper);transform:rotate(-4deg)}
+.desk{margin-top:28px;display:grid;grid-template-columns:160px 1fr;gap:18px;align-items:start;background:rgba(143,168,140,.16);padding:16px}
+.desk h4{font:600 22px Erode,serif;color:var(--bay);margin-bottom:6px}
+.desk p+p{margin-top:8px}
+.soft{font-size:15px;color:#5b5752}
+.wink{padding:64px 0 24px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px;align-items:center}
+.wink h3{font-size:clamp(34px,5vw,52px)}
+.wink p{max-width:520px}
+.wink p+p{margin-top:10px}
+.wink .plate{position:static;transform:rotate(1.4deg)}
+footer{padding:40px 0 70px;font-size:14px;color:#5b5752}
+footer p+p{margin-top:6px}
+@media (max-width:760px){
+  .chapter,.wink{grid-template-columns:1fr;gap:22px;padding:44px 0}
+  .chapter:nth-of-type(even) .plate{order:0}
+  .plate{position:static;max-width:78%;margin:0 auto}
+  .desk{grid-template-columns:1fr} .desk img{max-width:60%}
+  header.hero{min-height:82vh}
+  header.hero::after{background:linear-gradient(180deg,rgba(30,74,79,.05) 10%,rgba(30,74,79,.78) 42%,rgba(30,74,79,.92) 100%)}
+  .passport{gap:10px;align-items:baseline}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} .stamp{transition:none}}
+</style></head>
+<body>
+<header class="hero">
+  <img src="art/hero.jpg" alt="A painted San Francisco street of Victorian houses in golden fog, with an orange cat on a bay window sill" width="1400" height="788">
+  <div class="hero-text">
+    <p class="eyebrow">a little field guide, made with care</p>
+    <h1>Georgia's<br><em>San Francisco</em></h1>
+    <p class="lede">Places to dance, racks to dig through, vegetarian plates, cats to visit, the city's film houses, and a map for your next career step, whenever you want one. Each chapter starts with places close by, then a few worth the trip. No order and nothing to finish. Keep what you like.</p>
+    <div class="listen">
+      <button class="btn solid" type="button" id="play" hidden>Play the welcome (32 sec)</button>
+      <button class="btn" type="button" id="fog" hidden aria-pressed="false">Fog sounds: off</button>
+      <audio id="welcome" src="audio/welcome.mp3" preload="none"></audio>
+      <audio id="amb" src="audio/fog_ambience.mp3" preload="none" loop></audio>
+    </div>
+    <audio class="nojs-audio" controls preload="none" src="audio/welcome.mp3"></audio>
+    <p class="credit">Narrated welcome is an AI voice. Paintings are original illustrations made for this guide.</p>
+  </div>
+</header>
+<nav class="toc" aria-label="Chapters"><div class="wrap"><a href="#dance"><span>01</span>Move</a><a href="#thrift"><span>02</span>Dig</a><a href="#veg"><span>03</span>Eat</a><a href="#cats"><span>04</span>Purr</a><a href="#film"><span>05</span>Reel</a><a href="#work"><span>06</span>Work</a><a href="#wink"><span>07</span>A wink</a></div></nav>
+<main class="wrap">
+  <p class="passport" id="passport" hidden><b id="stampcount">0</b><span>of 37 places stamped. Tap "Been here" when you visit one.</span></p>
+  <section class="saturday" aria-labelledby="sat-h">
+    <p class="num">A foggy Saturday, if you want one</p>
+    <h3 id="sat-h">North Beach to the water</h3>
+    <ol>
+      <li><a href="https://sfrecpark.org/902/Washington-Square" rel="noopener" target="_blank">Start in Washington Square</a> <span>Filbert and Stockton</span></li>
+      <li><a href="#thrift">Dig through Missing Audrey Vintage</a> <span>1767 Stockton St at Greenwich</span></li>
+      <li><a href="#film">Browse City Lights</a> <span>open daily 10 to 10</span></li>
+      <li><a href="https://www.nps.gov/safr/planyourvisit/things2do.htm" rel="noopener" target="_blank">Walk west to Aquatic Park Cove</a> <span>beach, swimmers and the old maritime murals</span></li>
+      <li><a href="https://www.nps.gov/goga/planyourvisit/fort-mason.htm" rel="noopener" target="_blank">Cross the Fort Mason Great Meadow</a> <span>bay views down to the Marina</span></li>
+      <li><a href="#veg">Dinner at Greens</a> <span>Fort Mason, dinner Tuesday to Sunday</span></li>
+    </ol>
+    <p class="soft">A long, easy walk along the water. Check each place's site for the day's hours, and book Greens ahead.</p>
+  </section>
+  
+<section class="chapter" id="dance" data-key="dance">
+  <figure class="plate"><img src="art/dance.jpg" alt="A painted modern dancer mid-leap in a sunlit studio" loading="lazy" width="700" height="875"></figure>
+  <div class="chapter-body">
+    <p class="num">01 / Studios and stages</p>
+    <h3>Move</h3>
+    <p class="intro">Drop-in classes to keep a dancer&#x27;s body in practice, and the stages where San Francisco&#x27;s modern dance happens.</p>
+    <p class="tier">Close by</p><ul class="cards"><li class="card" data-id="n_dance01">
+  <div class="card-top"><h4>Fort Mason Center for Arts and Culture</h4><span class="hood">Fort Mason</span></div>
+  <p class="why">A waterfront arts campus in a national park where you can catch performances, free art shows and events with Golden Gate Bridge views.</p>
+  <p class="detail">Over 1.5 million annual visitors attend events, exhibitions and performances; Fort Mason Art shows are free and open to all.</p>
+  <div class="card-foot"><a href="https://fortmason.org/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="n_dance02">
+  <div class="card-top"><h4>Cowell Theater at Fort Mason</h4><span class="hood">Fort Mason</span></div>
+  <p class="why">An intimate 437-seat waterfront theater built for dance, film and performance.</p>
+  <p class="detail">North end of Pier 2; 437 seats; sprung wood floor with Harlequin dance floor available.</p>
+  <div class="card-foot"><a href="https://fortmason.org/venues/cowell-theater/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="n_dance03">
+  <div class="card-top"><h4>Mission City Swing (Russian Center)</h4><span class="hood">Fillmore</span></div>
+  <p class="why">A nonprofit West Coast Swing class plus social dance every Wednesday night, all levels welcome.</p>
+  <p class="detail">Wednesday classes and social 7pm to 12am at the Russian Center, 2460 Sutter St.</p>
+  <div class="card-foot"><a href="https://www.missioncityswing.com/location/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li></ul><p class="tier">Worth the trip</p><ul class="cards"><li class="card" data-id="dance01">
+  <div class="card-top"><h4>ODC Dance Commons</h4><span class="hood">Mission</span></div>
+  <p class="why">A big open-class hub for modern and contemporary technique, all levels, every day of the year.</p>
+  <p class="detail">351 Shotwell St. About 200 classes a week.</p>
+  <div class="card-foot"><a href="https://odc.dance/classes" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="dance02">
+  <div class="card-top"><h4>LINES Dance Center (Alonzo King LINES Ballet)</h4><span class="hood">SoMa</span></div>
+  <p class="why">Advanced and professional open classes alongside a major contemporary ballet company.</p>
+  <p class="detail">26 Seventh St, 5th floor. Open classes Monday to Friday; closed Dec 24 to Jan 1.</p>
+  <div class="card-foot"><a href="https://linesballet.org/lines-dance-center/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="dance03">
+  <div class="card-top"><h4>Dance Mission Theater</h4><span class="hood">Mission</span></div>
+  <p class="why">A grassroots Mission studio and theater with adult classes and workshops.</p>
+  <p class="detail">3316 24th St.</p>
+  <div class="card-foot"><a href="https://dancemissiontheater.org/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="dance04">
+  <div class="card-top"><h4>Rhythm &amp; Motion Dance Program</h4><span class="hood">Mission</span></div>
+  <p class="why">Upbeat drop-in dance workouts at ODC: an easy, social way to move.</p>
+  <p class="detail">Classes at ODC Dance Commons, 351 Shotwell St, plus online and outdoor options.</p>
+  <div class="card-foot"><a href="https://www.rhythmandmotion.com/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="dance05">
+  <div class="card-top"><h4>ODC Theater</h4><span class="hood">Mission</span></div>
+  <p class="why">Where to see contemporary dance and new work, steps from the ODC studios.</p>
+  <p class="detail">3153 17th St. Box office opens an hour before showtime.</p>
+  <div class="card-foot"><a href="https://odc.dance/theater" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="dance06">
+  <div class="card-top"><h4>Yerba Buena Center for the Arts (YBCA)</h4><span class="hood">SoMa</span></div>
+  <p class="why">Downtown home for contemporary art, performance and film.</p>
+  <p class="detail">701 Mission St. Open Wed 11 to 8, Thu to Sun 11 to 5.</p>
+  <div class="card-foot"><a href="https://ybca.org/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="dance07">
+  <div class="card-top"><h4>Joe Goode Performance Group</h4><span class="hood">Mission</span></div>
+  <p class="why">Dance and theater woven together into one form, from a company in its 40th year, plus workshops for anyone.</p>
+  <p class="detail">The Joe Goode Annex is at 401 Alabama St. Workshops, plus Saturday morning movement classes on Zoom.</p>
+  <div class="card-foot"><a href="https://joegoode.org/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li></ul>
+  </div>
+</section>
+<section class="chapter" id="thrift" data-key="thrift">
+  <figure class="plate"><img src="art/thrift.jpg" alt="A painted thrift store rack with cardigans, records and a ceramic cat" loading="lazy" width="700" height="875"></figure>
+  <div class="chapter-body">
+    <p class="num">02 / Thrift and vintage</p>
+    <h3>Dig</h3>
+    <p class="intro">Racks worth an afternoon. Some of them give back to the city while you shop.</p>
+    <p class="tier">Close by</p><ul class="cards"><li class="card" data-id="n_thrift02">
+  <div class="card-top"><h4>Missing Audrey Vintage</h4><span class="hood">North Beach</span></div>
+  <p class="why">A small hand-curated vintage shop with pieces from the early 1900s to 1990.</p>
+  <p class="detail">1767 Stockton St at Greenwich, North Beach; over 1000 hand-curated pieces from the early 1900s to 1990.</p>
+  <div class="card-foot"><a href="https://www.missingaudreyvintage.com/about" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="n_thrift01">
+  <div class="card-top"><h4>Crossroads Trading (Fillmore St)</h4><span class="hood">Fillmore</span></div>
+  <p class="why">The original Crossroads buy/sell/trade resale shop, on a boutique stretch of Fillmore.</p>
+  <p class="detail">1901 Fillmore St; Mon to Sat 11am to 8pm, Sun 11am to 7pm; first Crossroads opened here in 1991.</p>
+  <div class="card-foot"><a href="https://crossroadstrading.com/pages/san-francisco-fillmore" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li></ul><p class="tier">Worth the trip</p><ul class="cards"><li class="card" data-id="thrift01">
+  <div class="card-top"><h4>Community Thrift Store</h4><span class="hood">Mission</span></div>
+  <p class="why">A nonprofit thrift on Valencia that funds Bay Area charities. Deep racks and housewares.</p>
+  <p class="detail">623 Valencia St. Open 10 to 7, every day.</p>
+  <div class="card-foot"><a href="https://www.communitythriftsf.org/contact-us/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="thrift02">
+  <div class="card-top"><h4>Goodwill SF Haight</h4><span class="hood">Haight-Ashbury</span></div>
+  <p class="why">A charity thrift right on Haight, open late.</p>
+  <p class="detail">1700 Haight St. Open daily 9 to 9.</p>
+  <div class="card-foot"><a href="https://sfgoodwill.org/location/sf-haight/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="thrift03">
+  <div class="card-top"><h4>Buffalo Exchange Haight St</h4><span class="hood">Haight-Ashbury</span></div>
+  <p class="why">Buy, sell and trade: an easy way to rotate a closet.</p>
+  <p class="detail">1555 Haight St. Mon to Sat 11 to 8, Sun 11 to 7.</p>
+  <div class="card-foot"><a href="https://buffaloexchange.com/location/haight-street-san-francisco/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="thrift04">
+  <div class="card-top"><h4>Relic Vintage</h4><span class="hood">Haight-Ashbury</span></div>
+  <p class="why">A classic Haight vintage shop.</p>
+  <p class="detail">1475 Haight St at Ashbury. Open daily 11 to 7.</p>
+  <div class="card-foot"><a href="https://www.relicvintagesf.com/visit_us" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="thrift05">
+  <div class="card-top"><h4>Valencia Street Vintage</h4><span class="hood">Mission</span></div>
+  <p class="why">Hand-picked clothing from the 1900s to the late 1990s, plus designer consignment.</p>
+  <p class="detail">714 Valencia St at 18th, near 16th St BART.</p>
+  <div class="card-foot"><a href="https://www.valenciavintagesf.com/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="thrift06">
+  <div class="card-top"><h4>Pikitos</h4><span class="hood">Mission</span></div>
+  <p class="why">A tiny, cheap vintage and thrift shop: denim and one-of-a-kinds.</p>
+  <p class="detail">2336 Mission St. Weekdays 10 to 7, weekends shorter.</p>
+  <div class="card-foot"><a href="https://pikitossf.com/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li></ul>
+  </div>
+</section>
+<section class="chapter" id="veg" data-key="veg">
+  <figure class="plate"><img src="art/veg.jpg" alt="A painted overhead table of vegetables, dumplings and grain bowls" loading="lazy" width="700" height="875"></figure>
+  <div class="chapter-body">
+    <p class="num">03 / Vegetarian plates</p>
+    <h3>Eat</h3>
+    <p class="intro">Places where vegetarian is the whole point, not a side menu.</p>
+    <p class="tier">Close by</p><ul class="cards"><li class="card" data-id="veg03">
+  <div class="card-top"><h4>Wildseed</h4><span class="hood">Cow Hollow</span></div>
+  <p class="why">A fully plant-based restaurant on Union Street.</p>
+  <p class="detail">2000 Union St. Lunch and dinner daily.</p>
+  <div class="card-foot"><a href="https://www.wildseedsf.com/location/wildseed/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="veg01">
+  <div class="card-top"><h4>Greens Restaurant</h4><span class="hood">Marina (Fort Mason)</span></div>
+  <p class="why">A landmark vegetarian restaurant since 1979, with Golden Gate views.</p>
+  <p class="detail">Fort Mason Center, 2 Marina Blvd. Dinner Tuesday to Sunday.</p>
+  <div class="card-foot"><a href="https://www.greensrestaurant.com/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li></ul><p class="tier">Worth the trip</p><ul class="cards"><li class="card" data-id="veg02">
+  <div class="card-top"><h4>Shizen</h4><span class="hood">Mission</span></div>
+  <p class="why">A fully vegan sushi bar and izakaya.</p>
+  <p class="detail">370 14th St. Reserve ahead for the dining room.</p>
+  <div class="card-foot"><a href="https://www.shizensf.com/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="veg04">
+  <div class="card-top"><h4>Cha-Ya</h4><span class="hood">Mission</span></div>
+  <p class="why">All vegetarian and vegan Japanese, on Valencia.</p>
+  <p class="detail">762 Valencia St. Dinner nightly, lunch on weekends.</p>
+  <div class="card-foot"><a href="https://www.chayasf.com/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="veg05">
+  <div class="card-top"><h4>Rad Radish</h4><span class="hood">Hayes Valley</span></div>
+  <p class="why">Plant-based and quick, across from SFJAZZ. Handy before a show.</p>
+  <p class="detail">301 Hayes St at Franklin. Open daily.</p>
+  <div class="card-foot"><a href="https://www.eatradradish.com/FAQS/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="veg06">
+  <div class="card-top"><h4>Judahlicious</h4><span class="hood">Outer Sunset</span></div>
+  <p class="why">A raw and vegan cafe and juice bar near Ocean Beach.</p>
+  <p class="detail">3906 Judah St. Open daily 9 to 5.</p>
+  <div class="card-foot"><a href="https://judahlicious.com/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li></ul>
+  </div>
+</section>
+<section class="chapter" id="cats" data-key="cats">
+  <figure class="plate"><img src="art/cats.jpg" alt="Two painted cats asleep in a sunny window" loading="lazy" width="700" height="875"></figure>
+  <div class="chapter-body">
+    <p class="num">04 / Cats, near and adoptable</p>
+    <h3>Purr</h3>
+    <p class="intro">For visiting, volunteering, fostering, or just a cat on your lap after a long week.</p>
+    <p class="tier">Worth the trip</p><ul class="cards"><li class="card" data-id="cats01">
+  <div class="card-top"><h4>KitTea Cat Lounge &amp; Rescue</h4><span class="hood">Mission</span></div>
+  <p class="why">A nonprofit cat lounge with adoptable rescues, plus events like Purrlates and Mewvie Nights.</p>
+  <p class="detail">1266 Valencia St. Over 500 adoptions so far.</p>
+  <div class="card-foot"><a href="https://kitteasf.org/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="cats02">
+  <div class="card-top"><h4>Give Me Shelter Cat Rescue</h4><span class="hood">Citywide (adoption events at Lakeshore Plaza)</span></div>
+  <p class="why">A volunteer-run rescue that always needs foster homes: cats around, no forever commitment.</p>
+  <p class="detail">Adoption events and foster info at Petco, 1591 Sloat Blvd.</p>
+  <div class="card-foot"><a href="https://www.givemesheltersf.org/howtohelp.php" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="cats03">
+  <div class="card-top"><h4>SF SPCA adoptions and volunteering</h4><span class="hood">Mission (main campus)</span></div>
+  <p class="why">The city&#x27;s big adoption center, with cat volunteering and fostering.</p>
+  <p class="detail">Check their site for hours and programs.</p>
+  <div class="card-foot"><a href="https://www.sfspca.org/adoptions/" rel="noopener" target="_blank">Visit their site</a><span class="flag">their site may ask you to confirm you are human</span>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="cats04">
+  <div class="card-top"><h4>San Francisco Animal Care and Control foster program</h4><span class="hood">SoMa</span></div>
+  <p class="why">The city shelter, with a kitten foster program.</p>
+  <p class="detail">Check their site for current foster needs.</p>
+  <div class="card-foot"><a href="https://www.sfanimalcare.org/volunteer/foster/" rel="noopener" target="_blank">Visit their site</a><span class="flag">their site may ask you to confirm you are human</span>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li></ul>
+  </div>
+</section>
+<section class="chapter" id="film" data-key="film">
+  <figure class="plate"><img src="art/film.jpg" alt="A painted old movie palace glowing in the fog" loading="lazy" width="700" height="875"></figure>
+  <div class="chapter-body">
+    <p class="num">05 / Film houses and arts groups</p>
+    <h3>Reel</h3>
+    <p class="intro">The screens and arts groups that make this a film and dance city. Places to watch, join or simply know about.</p>
+    <p class="tier">Close by</p><ul class="cards"><li class="card" data-id="n_film03">
+  <div class="card-top"><h4>City Lights Booksellers and Publishers</h4><span class="hood">North Beach</span></div>
+  <p class="why">The landmark Beat-era bookstore and publisher, a North Beach culture stop since 1953.</p>
+  <p class="detail">Open daily 10am to 10pm; closed Dec 25.</p>
+  <div class="card-foot"><a href="https://citylights.com/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="film01">
+  <div class="card-top"><h4>SFFILM</h4><span class="hood">Presidio (events citywide)</span></div>
+  <p class="why">The people behind the San Francisco International Film Festival. Members and volunteers are welcome.</p>
+  <p class="detail">The 70th festival runs April 22 to May 2, 2027.</p>
+  <div class="card-foot"><a href="https://sffilm.org/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="n_film01">
+  <div class="card-top"><h4>Vogue Theater (CinemaSFbay)</h4><span class="hood">Presidio Heights</span></div>
+  <p class="why">A 1912 neighborhood single-screen cinema run by a nonprofit, with a newly restored neon marquee.</p>
+  <p class="detail">3290 Sacramento St; December holiday screenings listed, e.g. Miracle on 34th Street Dec 18 and 19.</p>
+  <div class="card-foot"><a href="https://www.voguemovies.com/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="n_film02">
+  <div class="card-top"><h4>Presidio Theatre</h4><span class="hood">Presidio</span></div>
+  <p class="why">A restored historic theater with film nights plus dance, music and comedy.</p>
+  <p class="detail">Lists a film screening, Gregg Allman: The Music Of My Soul, Mar 18, 2027, and dance shows such as Flamenco Vivo Carlota Santana, Mar 26 to 27, 2027.</p>
+  <div class="card-foot"><a href="https://www.presidiotheatre.org/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li></ul><p class="tier">Worth the trip</p><ul class="cards"><li class="card" data-id="film02">
+  <div class="card-top"><h4>Roxie Theater</h4><span class="hood">Mission</span></div>
+  <p class="why">A nonprofit arthouse cinema on 16th Street.</p>
+  <p class="detail">3125 16th St, in the Mission.</p>
+  <div class="card-foot"><a href="https://roxie.com/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="film03">
+  <div class="card-top"><h4>CinemaSF Balboa Theatre</h4><span class="hood">Outer Richmond</span></div>
+  <p class="why">A historic neighborhood movie house, run by a nonprofit that keeps three old theaters alive.</p>
+  <p class="detail">3630 Balboa St. One annual pass covers the 4-Star, the Balboa and the Vogue.</p>
+  <div class="card-foot"><a href="https://cinemasfbay.org/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="film04">
+  <div class="card-top"><h4>Castro Theatre</h4><span class="hood">Castro</span></div>
+  <p class="why">The city&#x27;s grand movie palace, after a major rehabilitation.</p>
+  <p class="detail">429 Castro St.</p>
+  <div class="card-foot"><a href="https://thecastro.com/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="film05">
+  <div class="card-top"><h4>Frameline</h4><span class="hood">Citywide (screenings at the Roxie and others)</span></div>
+  <p class="why">The LGBTQ+ film festival, with its own distribution arm too.</p>
+  <p class="detail">Celebrating 50 years, with screenings at the Roxie and elsewhere.</p>
+  <div class="card-foot"><a href="https://www.frameline.org/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li><li class="card" data-id="film06">
+  <div class="card-top"><h4>Dancers&#x27; Group</h4><span class="hood">Citywide</span></div>
+  <p class="why">The Bay Area&#x27;s dance service organization: jobs, auditions, grants and fiscal sponsorship, all in one place.</p>
+  <p class="detail">Where dance and arts administration meet.</p>
+  <div class="card-foot"><a href="https://dancersgroup.org/" rel="noopener" target="_blank">Visit their site</a>
+  <button class="stamp" type="button" aria-pressed="false" hidden>Been here</button></div>
+</li></ul>
+  </div>
+</section>
+  
+<section class="chapter work" id="work" data-key="work">
+  <figure class="plate"><img src="art/desk.jpg" alt="A painted home desk with a ledger, a laptop, tea and film canisters by a foggy window" width="700" height="875"></figure>
+  <div class="chapter-body">
+    <p class="num">06 / If and when you want a next step</p>
+    <h3>Work</h3>
+    <p class="intro">You already have a good job you can do from here. This chapter is just for if and when you want to look around: what you bring, where it is valued in the Bay Area, and real openings checked on each employer's own site.</p>
+    <h4 class="sub">What you bring</h4>
+    <ul class="strengths"><li><h5>Royalties and licensing math</h5><p>Quarterly royalty statements built from license terms, for a whole licensed film catalog.</p></li><li><h5>Full-cycle accounts payable</h5><p>The go-to contact for AP, with monthly reconciliations and year-end 1099 support.</p></li><li><h5>Vendor ops and global payments</h5><p>Vendor onboarding and records, plus high-volume vendor and royalty payments, international wires included.</p></li><li><h5>Rolling out new systems</h5><p>Helped bring Ramp in and taught colleagues to use it.</p></li><li><h5>Contracts and people</h5><p>Leasing taught you tenant agreements, contract management and calm customer service.</p></li><li><h5>An artist&#x27;s eye</h5><p>A BFA in Dance and an Arts Management minor: you understand the work the money is for.</p></li></ul>
+    <h4 class="sub">One to look at first</h4>
+    <div class="featured">
+      <p class="tier">A strong fit right now</p>
+      <h4>Staff Accountant, Notion</h4>
+      <p class="why"><b>Notion</b> &middot; San Francisco, hybrid (in the office Monday, Tuesday and Thursday)</p>
+      <p>Corporate Accounting: monthly and quarterly close, journal entries, AP and cash reconciliations, and tracking international statutory audits as the company grows into new countries.</p>
+      <div class="prep">
+        <div><h5>How to prep</h5><ul>
+          <li><b>Lead with your close work.</b> Being the main AP contact with monthly reconciliations is the center of this role. Have one clean story about a reconciliation you untangled.</li>
+          <li><b>International is your edge.</b> Paying vendors and royalties by international wire maps straight onto "global reconciliation work."</li>
+          <li><b>Royalty statements are accrual thinking.</b> You turn license terms into what is owed each quarter. Brush up on U.S. GAAP accruals and journal entries, and, if you're curious, revenue recognition (ASC 606), so you can make that bridge out loud.</li>
+          <li><b>The Ramp rollout is a process story.</b> They want someone who makes recurring work easier and better documented. You brought in a tool and trained people on it.</li>
+          <li><b>Be honest about systems.</b> They list NetSuite or a similar ERP as a plus, not a must. If it's new to you, point to how quickly you learned and taught Ramp.</li>
+        </ul></div>
+        <div><h5>Three questions for an informational chat</h5><ol>
+          <li>What does a strong first close look like for someone new to the team?</li>
+          <li>How is global reconciliation and statutory audit work split as Notion opens in new countries?</li>
+          <li>Which systems carry the close today, and how do new people get up to speed on them?</li>
+        </ol></div>
+      </div>
+      <div class="card-foot"><a href="https://jobs.ashbyhq.com/notion/54e710df-914d-4d41-a611-0dea4d0356ea" rel="noopener" target="_blank">See the posting</a><span class="soft">Notion also lists a Payroll Analyst, Americas role in San Francisco, <a href="https://jobs.ashbyhq.com/notion/92de7ece-b7d9-4b2a-b9cb-b978cc690a46" rel="noopener" target="_blank">here</a>.</span></div>
+    </div>
+    <h4 class="sub">Three paths, and real openings</h4>
+    <div class="lane"><h4 class="lane-h">Finance and accounting at Bay Area tech</h4><p class="lane-d">Tech companies here hire accountants and finance-ops people who can run AP, payments and reconciliations cleanly. Spend-management firms like Ramp especially value people who have rolled their tools out.</p>
+    <ul class="cards"><li class="card job">
+  <div class="card-top"><h4>Procurement Product Activation Manager</h4><span class="badge">Hybrid</span></div>
+  <p class="why"><b>Ramp</b> &middot; San Francisco or remote, US</p>
+  <p class="detail">Help procurement customers get up and running on Ramp. No minimum years listed.</p>
+  <div class="card-foot"><a href="https://jobs.ashbyhq.com/ramp/f0e3a8bb-5f86-4ce1-b345-80d8912f9ddc" rel="noopener" target="_blank">See the posting</a></div>
+</li><li class="card job">
+  <div class="card-top"><h4>Customer Activation Manager, Enterprise Bill Pay and Procurement</h4><span class="badge">Hybrid</span></div>
+  <p class="why"><b>Ramp</b> &middot; San Francisco or remote, US</p>
+  <p class="detail">Implementation for AP and procurement products. Asks for 5+ years, so it&#x27;s a reach, but your AP work and Ramp rollout match it closely.</p>
+  <div class="card-foot"><a href="https://jobs.ashbyhq.com/ramp/ab74a687-4545-47c9-870d-bfd7e7cde576" rel="noopener" target="_blank">See the posting</a></div>
+</li><li class="card job">
+  <div class="card-top"><h4>Accountant, Lease &amp; Fleet</h4><span class="badge">Hybrid</span></div>
+  <p class="why"><b>Lyft</b> &middot; San Francisco</p>
+  <p class="detail">Lease and fleet accounting, where your leasing years count. Asks for 2+ years. $72,000 to $90,000.</p>
+  <div class="card-foot"><a href="https://job-boards.greenhouse.io/lyft/jobs/8927794002" rel="noopener" target="_blank">See the posting</a></div>
+</li><li class="card job">
+  <div class="card-top"><h4>International Payroll Analyst</h4><span class="badge">Remote</span></div>
+  <p class="why"><b>Reddit</b> &middot; Remote, US</p>
+  <p class="detail">Payroll operations across countries. Asks for 3 to 5 years of payroll. $105,400 to $147,500.</p>
+  <div class="card-foot"><a href="https://job-boards.greenhouse.io/reddit/jobs/8192369" rel="noopener" target="_blank">See the posting</a></div>
+</li><li class="card job">
+  <div class="card-top"><h4>Senior Accountant</h4><span class="badge">Hybrid</span></div>
+  <p class="why"><b>Faire</b> &middot; San Francisco</p>
+  <p class="detail">Accounting with ACH and wire payments for business customers. Asks for 5+ years, so it&#x27;s a reach. $108,000 to $148,500. In the office 3 days a week.</p>
+  <div class="card-foot"><a href="https://job-boards.greenhouse.io/faire/jobs/8951978002" rel="noopener" target="_blank">See the posting</a></div>
+</li><li class="card job">
+  <div class="card-top"><h4>Customer Success Manager, Mid-Market</h4><span class="badge">Hybrid</span></div>
+  <p class="why"><b>Ramp</b> &middot; San Francisco</p>
+  <p class="detail">Helping finance teams succeed on Ramp after launch. Asks for 5+ years, so it&#x27;s a reach.</p>
+  <div class="card-foot"><a href="https://jobs.ashbyhq.com/ramp/498d0fa0-d6e2-4755-9004-736dcae47d81" rel="noopener" target="_blank">See the posting</a></div>
+</li></ul></div><div class="lane"><h4 class="lane-h">Film, music and media royalties</h4><p class="lane-d">Studios, distributors, streamers, music publishers and game companies all need people who can turn license terms into correct statements and payments. That is your exact daily work.</p>
+    <ul class="cards"><li class="card job">
+  <div class="card-top"><h4>Sr. Analyst, Financial</h4><span class="badge">Remote</span></div>
+  <p class="why"><b>Warner Music Group</b> &middot; Remote, US</p>
+  <p class="detail">Prepare participation and profit-share statements. Asks for 3 to 5 years in participations, royalties or audit. $70,000 to $75,000.</p>
+  <div class="card-foot"><a href="https://wmg.wd1.myworkdayjobs.com/WMGUS/job/USA---Remote/Sr-Analyst--Financial_R-028489-1" rel="noopener" target="_blank">See the posting</a></div>
+</li></ul></div><div class="lane"><h4 class="lane-h">Arts nonprofits, on the money side</h4><p class="lane-d">Dance companies, film festivals, museums and presenters run on finance and operations people who also love the art. Your dance degree and arts management minor are a real edge here.</p>
+    <ul class="cards"><li class="card job">
+  <div class="card-top"><h4>Accountant</h4><span class="badge">Hybrid</span></div>
+  <p class="why"><b>California Academy of Sciences</b> &middot; San Francisco, Golden Gate Park</p>
+  <p class="detail">Accounting for the science museum. Asks for 2+ years. $39.53 to $42.78 an hour, onsite at least 2 days a week.</p>
+  <div class="card-foot"><a href="https://job-boards.greenhouse.io/californiaacademyofsciences/jobs/5457509008" rel="noopener" target="_blank">See the posting</a></div>
+</li><li class="card job">
+  <div class="card-top"><h4>Accountant</h4></div>
+  <p class="why"><b>Oakland Museum of California</b> &middot; Oakland</p>
+  <p class="detail">Vendors, contracts, credit cards and AP for the museum. Asks for 2+ years. $36.25 an hour, onsite.</p>
+  <div class="card-foot"><a href="https://careers-museumca.icims.com/jobs/1515/accountant/job" rel="noopener" target="_blank">See the posting</a></div>
+</li><li class="card job">
+  <div class="card-top"><h4>Finance Manager (part-time)</h4><span class="badge">Hybrid</span></div>
+  <p class="why"><b>BAYCAT</b> &middot; San Francisco</p>
+  <p class="detail">A part-time role (20 to 24 hours a week) running AP, AR, close and payroll for a youth media-arts nonprofit. Asks for 5 to 7+ years. $43.27 to $45.67 an hour.</p>
+  <div class="card-foot"><a href="https://www.baycat.org/nowhiring/finance-manager" rel="noopener" target="_blank">See the posting</a></div>
+</li></ul></div>
+    <p class="soft">12 openings, each checked live on the employer's own careers page on December 2, 2026. Postings close quickly, so treat this as a starting map.</p>
+    <h4 class="sub">Small next steps, whenever you like</h4>
+    <ol class="steps">
+      <li><b>Let Bay Area recruiters find you.</b> If and when you are ready, switching your LinkedIn location to the San Francisco Bay Area puts you in local searches. Totally optional.</li>
+      <li><b>Words recruiters search for.</b> Royalty accounting, royalty statements, rights and licensing, participations, accounts payable, vendor management, reconciliations, 1099, international wires, Ramp.</li>
+      <li><b>Three groups worth knowing.</b> <a href="https://sffilm.org/" rel="noopener" target="_blank">SFFILM</a> for members and volunteers, <a href="https://www.dancersgroup.org/" rel="noopener" target="_blank">Dancers' Group</a> for its jobs board and arts-admin network, and <a href="https://www.theatrebayarea.org/" rel="noopener" target="_blank">Theatre Bay Area</a> for its jobs listings and professional development.</li>
+      <li><b>Rooms to be in.</b> <a href="https://bavc.org/" rel="noopener" target="_blank">BAVC Media</a> events for the Bay Area's media makers, and <a href="https://www.calawyersforthearts.org/" rel="noopener" target="_blank">California Lawyers for the Arts</a> events and workshops, where contracts, rights and licensing for artists are the topic.</li>
+      <li><b>Know the funders.</b> The <a href="https://www.sfartscommission.org/" rel="noopener" target="_blank">San Francisco Arts Commission</a> runs the city's arts grantmaking, which shapes what local arts nonprofits can hire for.</li>
+    </ol>
+  </div>
+</section>
+  <section class="wink" id="wink">
+    <div>
+      <p class="num">07 / One last thing</p>
+      <h3>For the Pepe fan</h3>
+      <p>Every good city needs a patron saint of confidence, okay. When the fog rolls in and the week is long, the Muppets are one click away.</p>
+      <p><a href="https://muppets.disney.com/" rel="noopener" target="_blank">The Muppets, official site</a></p>
+    </div>
+    <figure class="plate"><img src="art/fog.jpg" alt="A painted Golden Gate Bridge rising out of sunset fog, a small cat watching from the hill" loading="lazy" width="1400" height="788"></figure>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Every place here was checked on its own website on December 2, 2026. Hours and classes change, so look before you go.</p>
+  <p>v3. Made privately for Georgia. Not a public page.</p>
+</footer>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var w=document.getElementById('welcome'),a=document.getElementById('amb'),p=document.getElementById('play'),f=document.getElementById('fog');
+  p.hidden=false;f.hidden=false;a.volume=.35;
+  p.addEventListener('click',function(){ if(w.paused){w.play();p.textContent='Pause the welcome';}else{w.pause();p.textContent='Play the welcome (32 sec)';} });
+  w.addEventListener('ended',function(){p.textContent='Play the welcome again';});
+  f.addEventListener('click',function(){ var on=a.paused; if(on)a.play();else a.pause(); f.setAttribute('aria-pressed',on);f.textContent='Fog sounds: '+(on?'on':'off'); });
+  var KEY='georgia-sf-stamps',s={};
+  try{s=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var pass=document.getElementById('passport'),cnt=document.getElementById('stampcount');pass.hidden=false;
+  function upd(){cnt.textContent=Object.keys(s).filter(function(k){return s[k]}).length}
+  document.querySelectorAll('.card').forEach(function(c){
+    var b=c.querySelector('.stamp'),id=c.dataset.id;if(!b)return;b.hidden=false;
+    if(s[id])b.setAttribute('aria-pressed','true');
+    b.addEventListener('click',function(){s[id]=!s[id];b.setAttribute('aria-pressed',s[id]?'true':'false');b.textContent=s[id]?'Stamped':'Been here';try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}upd();});
+    if(s[id])b.textContent='Stamped';
+  });upd();
+})();
+</script>
+</body></html>
