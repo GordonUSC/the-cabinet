@@ -45,7 +45,7 @@ header.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;pad
 .body{position:relative;padding:16px 16px 14px;background:url(assets/brass.webp) center/300px;border-radius:14px;box-shadow:0 2px 0 #0004,inset 0 2px 0 #fff6,inset 0 -4px 0 #0003,0 14px 22px -10px #0006;z-index:1}
 .body::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--light);mix-blend-mode:color;opacity:.55;pointer-events:none}
 .wheels{display:flex;gap:8px;position:relative}
-.wheel{display:flex;flex-direction:column;align-items:center;gap:4px}
+.wheel{display:flex;flex-direction:column;align-items:center;gap:4px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:ns-resize}
 .step{appearance:none;border:0;background:#111;color:var(--cream);width:52px;height:34px;font:900 14px "Archivo",sans-serif;cursor:pointer;display:grid;place-items:center}
 .step:active{background:var(--red)}
 .win{width:52px;height:86px;background:#111;overflow:hidden;position:relative;touch-action:none;cursor:ns-resize;box-shadow:inset 0 10px 12px -6px #000,inset 0 -10px 12px -6px #000}
@@ -220,23 +220,46 @@ html.js .nojs{display:none}
       var w=document.createElement('div'); w.className='wheel';
       w.innerHTML='<button class="step" type="button" aria-label="Wheel '+(i+1)+' up">&#9650;</button><div class="win" tabindex="0" role="spinbutton" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-label="Wheel '+(i+1)+'"><div class="strip">'+[9,0,1,2,3,4,5,6,7,8,9,0].map(function(x){return '<span>'+x+'</span>'}).join('')+'</div></div><button class="step" type="button" aria-label="Wheel '+(i+1)+' down">&#9660;</button>';
       wrap.appendChild(w);
-      var strip=$('.strip',w), win=$('.win',w), pos=1;
+      var strip=$('.strip',w), win=$('.win',w), pos=1, wrapT=null;
       function place(anim){ strip.style.transition=anim?'':'none'; strip.style.transform='translateY('+(19-pos*48)+'px)'; }
       function set(v,dir){ v=(v+10)%10; var old=vals[i]; vals[i]=v; win.setAttribute('aria-valuenow',v);
+        if(wrapT){ clearTimeout(wrapT); wrapT=null; pos=old+1; place(false); void strip.offsetWidth; }
         if(dir===1&&old===9){pos=11;} else if(dir===-1&&old===0){pos=0;} else pos=v+1;
-        place(true); if(pos===11||pos===0){ setTimeout(function(){pos=v+1;place(false);},170); }
+        place(true); if(pos===11||pos===0){ wrapT=setTimeout(function(){ wrapT=null; pos=vals[i]+1; place(false); },170); }
         update(); }
       wheels[i]={set:set,get:function(){return vals[i]}};
       place(false);
       var btns=$$('.step',w);
-      btns[0].addEventListener('click',function(){ bump(1); });
-      btns[1].addEventListener('click',function(){ bump(-1); });
+      /* taps on the arrows arrive through pointerup below; click only serves the keyboard (detail 0) */
+      btns[0].addEventListener('click',function(e){ if(!e.detail) bump(1); });
+      btns[1].addEventListener('click',function(e){ if(!e.detail) bump(-1); });
       function bump(d){ set(vals[i]+d,d); sfx('tick',.9,.9+vals[i]*.04); }
       win.addEventListener('keydown',function(e){ if(e.key==='ArrowUp'){bump(1);e.preventDefault()} if(e.key==='ArrowDown'){bump(-1);e.preventDefault()} if(/^[0-9]$/.test(e.key)){ set(+e.key,0); sfx('tick',.9); } });
-      var y0=null,acc=0;
-      win.addEventListener('pointerdown',function(e){ y0=e.clientY; acc=0; win.setPointerCapture(e.pointerId); });
-      win.addEventListener('pointermove',function(e){ if(y0===null)return; acc+=y0-e.clientY; y0=e.clientY; while(acc>26){bump(1);acc-=26} while(acc<-26){bump(-1);acc+=26} });
-      win.addEventListener('pointerup',function(e){ if(y0!==null&&Math.abs(acc)<4&&e.pointerType!=='mouse'){} y0=null; });
+      /* swipe or drag anywhere on the wheel, flick to coast, press and hold an arrow to repeat */
+      var STEPPX=22, g=null, holdT=null, flingT=null;
+      function stopHold(){ clearTimeout(holdT); holdT=null; }
+      function stopFling(){ clearTimeout(flingT); flingT=null; }
+      w.addEventListener('pointerdown',function(e){ if(e.button>0)return; stopFling(); stopHold();
+        var arrow=e.target.closest&&e.target.closest('.step'), dir=arrow?(arrow===btns[0]?1:-1):0;
+        g={id:e.pointerId,y0:e.clientY,y:e.clientY,acc:0,dir:dir,drag:false,held:false,trail:[[performance.now(),e.clientY]]};
+        try{w.setPointerCapture(e.pointerId)}catch(x){}
+        if(dir){ var rate=95; holdT=setTimeout(function rep(){ if(!g)return; g.held=true; bump(dir); rate=Math.max(55,rate-6); holdT=setTimeout(rep,rate); },360); }
+        if(e.pointerType!=='mouse'||dir) e.preventDefault(); });
+      w.addEventListener('pointermove',function(e){ if(!g||e.pointerId!==g.id)return;
+        var dy=g.y-e.clientY; g.y=e.clientY; g.trail.push([performance.now(),e.clientY]); if(g.trail.length>6)g.trail.shift();
+        if(!g.drag&&Math.abs(g.y0-e.clientY)>8){ g.drag=true; stopHold(); dy=g.y0-e.clientY; }
+        if(!g.drag)return; g.acc+=dy;
+        while(g.acc>=STEPPX){bump(1);g.acc-=STEPPX} while(g.acc<=-STEPPX){bump(-1);g.acc+=STEPPX} });
+      function end(e,cancel){ if(!g||e.pointerId!==g.id)return; var G=g; g=null; stopHold();
+        if(cancel)return;
+        if(!G.drag){ if(G.dir&&!G.held) bump(G.dir); return; }
+        var t=G.trail, a0=t[0], a1=t[t.length-1], dt=a1[0]-a0[0], v=dt>0?(a0[1]-a1[1])/dt:0; /* px per ms, up is positive */
+        if(Math.abs(v)>.45&&performance.now()-a1[0]<140){ var n=Math.min(12,Math.round(Math.abs(v)*5)), d=v>0?1:-1, k=0;
+          (function coast(){ if(k++>=n){flingT=null;return} bump(d); flingT=setTimeout(coast,40+k*k*3); })(); } }
+      w.addEventListener('pointerup',function(e){ end(e,false); });
+      w.addEventListener('pointercancel',function(e){ end(e,true); });
+      w.addEventListener('lostpointercapture',function(e){ if(g&&e.pointerId===g.id) end(e,false); });
+      w.addEventListener('contextmenu',function(e){ e.preventDefault(); });
       win.addEventListener('wheel',function(e){ e.preventDefault(); bump(e.deltaY<0?1:-1); },{passive:false});
     })(i); }
     var ro=$('.readout',lockEl), after=$('.after',lockEl);

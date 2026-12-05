@@ -86,6 +86,32 @@ html.js .nojs{display:none}
   .card{padding:calc(min(100vw - 24px,956px) * .13) 34px 34px}
   .pads{grid-template-columns:repeat(2,1fr)}
 }
+@media (max-width:859px){
+  /* phone while cooking: stations and dish above, the groove rides along in a strip at the bottom */
+  .cooking .card{transform:none}
+  .cooking .pad{min-height:0;padding:4px 4px 6px}
+  .cooking .pad img{width:auto;height:min(92px,12svh);max-width:88%}
+  .cooking .drawer .front{gap:2px;overflow:hidden}
+  .cooking .drawer .front img{width:auto;height:auto;max-height:50px;max-width:70%}
+  .cooking .drawer .front small{font-size:12px;line-height:1.1}
+  .cooking .drawer .front img{max-height:44px}
+  .cooking .drawer .front .use{font-size:13px;padding:1px 10px;white-space:nowrap}
+  .cooking .drawer .front .keyturn{width:26px!important;max-width:26px!important}
+  .cooking .dish{margin-top:2px}
+  .cooking .dish img{width:min(34%,150px);width:clamp(96px,calc(100svh - 600px),230px)}
+  .cooking .dish .steam{transform:scale(.6);transform-origin:50% 100%}
+  .cooking .desk{position:fixed;left:8px;right:8px;bottom:0;z-index:20;background:var(--card);border-radius:16px 18px 0 0;box-shadow:0 -6px 22px rgba(20,30,60,.38);padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
+  .cooking .grid{padding:2px 2px 0;background:transparent}
+  .cooking .grid h2{font-size:19px;line-height:1.1;margin:0 2px}
+  .cooking .row,.cooking .steps{grid-template-columns:50px repeat(8,1fr);gap:3px}
+  .cooking .row{padding:2px 0}
+  .cooking .row .nm{font-size:13px}
+  .cooking .dotc{max-width:30px}
+  .cooking .steps{margin-top:1px;font-size:11px}
+  .cooking .ctrls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:6px}
+  .cooking .btn{font-size:13px;line-height:1.05;padding:4px 3px;min-height:40px}
+  .cooking .status{font-size:13px;line-height:1.3;margin:5px 2px 0;min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
 @media (prefers-reduced-motion:reduce){.pad img,.dish img,.drawer .front,.served{transition:none}.pad.hit::after,.dish .steam i,.plated .next{animation:none}}
 </style>
 </head>
@@ -124,7 +150,7 @@ html.js .nojs{display:none}
         </div>
       </div>
 
-      <div>
+      <div class="desk">
         <div class="grid" id="grid" role="group" aria-label="Your eight-step rhythm">
           <h2>Your groove</h2>
         </div>
@@ -169,7 +195,12 @@ html.js .nojs{display:none}
   var NAMES=['chop','sizzle','stir','spice'];
   function load(n){return fetch('assets/'+n+'.mp3').then(function(r){return r.arrayBuffer()}).then(function(b){return new Promise(function(res,rej){ctx.decodeAudioData(b,res,rej)})}).then(function(x){bufs[n]=x}).catch(function(){})}
   function ensure(){ if(ctx||!AC) return Promise.resolve(); ctx=new AC(); master=ctx.createGain(); master.gain.value=muted?0:1; master.connect(ctx.destination); if(ctx.state==='suspended')ctx.resume(); return Promise.all(['theme','chop','sizzle','stir','spice','drawer'].map(load)); }
-  function play(n,when,vol){ if(!ctx||!bufs[n])return; var s=ctx.createBufferSource(); s.buffer=bufs[n]; var g=ctx.createGain(); g.gain.value=vol||1; s.connect(g); g.connect(master); s.start(when||0); }
+  var sizzleIn=null;
+  function sizzleChain(){ if(sizzleIn) return sizzleIn; var hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=160; hp.Q.value=.6;
+    var hs=ctx.createBiquadFilter(); hs.type='highshelf'; hs.frequency.value=6000; hs.gain.value=-8;
+    var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=11000; lp.Q.value=.5;
+    var mk=ctx.createGain(); mk.gain.value=1.4; hp.connect(hs); hs.connect(lp); lp.connect(mk); mk.connect(master); return sizzleIn=hp; }
+  function play(n,when,vol){ if(!ctx||!bufs[n])return; var s=ctx.createBufferSource(); s.buffer=bufs[n]; var g=ctx.createGain(); g.gain.value=vol||1; s.connect(g); g.connect(n==='sizzle'?sizzleChain():master); s.start(when||0); }
   var themeSrc=null, themeGain=null;
   $('#mute').addEventListener('click',function(){ muted=!muted; this.setAttribute('aria-pressed',muted); this.textContent=muted?'Sound off':'Sound on'; if(master)master.gain.setTargetAtTime(muted?0:1,ctx.currentTime,.05); });
   function now(){ return ctx?ctx.currentTime:performance.now()/1000; }
@@ -194,10 +225,14 @@ html.js .nojs{display:none}
   function schedule(){ while(nextTime<now()+0.12){ var s=nextStep%8; for(var r=0;r<4;r++){ if(pat[r][s]) play(NAMES[r],nextTime,.95); } (function(s,t){ setTimeout(function(){ beat(s); },Math.max(0,(t-now())*1000)); })(s,nextTime); nextStep++; nextTime+=STEP; } }
   var lastBeat=-1;
   function beat(s){ stepLabels.forEach(function(l,i){l.classList.toggle('now',i===s)}); for(var r=0;r<4;r++){ cells[r][s].classList.add('beat'); (function(el){ setTimeout(function(){el.classList.remove('beat')},110); })(cells[r][s]); if(pat[r][s]) flash(r); } lastBeat=s; }
+  var phone=window.matchMedia?window.matchMedia('(max-width:859px)'):{matches:false};
+  function cookMode(on){ app.classList.toggle('cooking',on); var desk=$('.desk');
+    if(on&&phone.matches){ document.body.style.paddingBottom=(desk.offsetHeight+12)+'px'; var y=$('.pads').getBoundingClientRect().top+window.pageYOffset-8; try{window.scrollTo({top:y,behavior:'smooth'})}catch(e){window.scrollTo(0,y)} }
+    else { document.body.style.paddingBottom=''; if(!on&&phone.matches){ var pl=$('#plate'); if(pl.scrollIntoView) pl.scrollIntoView({block:'center'}); } } }
   function startLoop(){ ensure().then(function(){ if(playing)return; playing=true; var TS=now()+0.08; T0=TS+0.033; nextStep=0; nextTime=T0; /* theme beats measured at 0.033s phase */
       if(ctx&&bufs.theme){ themeSrc=ctx.createBufferSource(); themeSrc.buffer=bufs.theme; themeSrc.loop=true; themeGain=ctx.createGain(); themeGain.gain.value=.55; themeSrc.connect(themeGain); themeGain.connect(master); themeSrc.start(TS); }
-      timer=setInterval(schedule,25); schedule(); $('#play').textContent='Stop the stove'; say('The stove is on. Tap a station on the beat, or tap the dots.'); }); }
-  function stopLoop(){ playing=false; clearInterval(timer); if(themeSrc){ try{themeSrc.stop()}catch(e){} themeSrc=null; } $('#play').textContent='Start cooking'; stepLabels.forEach(function(l){l.classList.remove('now')}); }
+      timer=setInterval(schedule,25); schedule(); $('#play').textContent='Stop the stove'; cookMode(true); say('The stove is on. Tap a station on the beat, or tap the dots.'); }); }
+  function stopLoop(){ playing=false; clearInterval(timer); if(themeSrc){ try{themeSrc.stop()}catch(e){} themeSrc=null; } $('#play').textContent='Start cooking'; cookMode(false); stepLabels.forEach(function(l){l.classList.remove('now')}); }
   $('#play').addEventListener('click',function(){ playing?stopLoop():startLoop(); });
 
   /* pads: play now + record quantized */
