@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pick your throw.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crt-bg: #0a1626;
+    --crt-deep: #061020;
+    --panel: #121e35;
+    --panel-light: #1c2b4a;
+    --accent-red: #ff3b4a;
+    --accent-cyan: #40d7ff;
+    --accent-yellow: #ffd84a;
+    --accent-pink: #ff6ec7;
+    --accent-green: #7fff6c;
+    --ink: #e8f0ff;
+    --ink-soft: #92a6c8;
+    --stroke: #2a3b5e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: radial-gradient(ellipse at center, #10213f 0%, #050a16 70%);
+    color: var(--ink);
+    font-family: "VT323", "Courier New", monospace;
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+    line-height: 1.3;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(0deg,
+      rgba(255,255,255,0.04) 0 1px,
+      transparent 1px 3px);
+    pointer-events: none;
+    z-index: 5;
+    mix-blend-mode: overlay;
+  }
+  body::after {
+    content: "";
+    position: fixed; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.5) 100%);
+    pointer-events: none;
+    z-index: 6;
+  }
+  .cart {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--panel);
+    border: 4px solid var(--accent-cyan);
+    border-radius: 2px;
+    padding: 20px 20px 24px;
+    position: relative;
+    box-shadow:
+      0 0 0 2px var(--crt-deep),
+      0 0 0 4px var(--accent-cyan),
+      0 0 40px rgba(64, 215, 255, 0.35),
+      0 20px 60px rgba(0,0,0,0.6);
+  }
+  .barcode {
+    position: absolute;
+    top: -14px; right: 20px;
+    background: var(--crt-deep);
+    padding: 2px 8px;
+    font-family: "Press Start 2P", monospace;
+    font-size: 8px;
+    color: var(--accent-yellow);
+    letter-spacing: 1px;
+    border: 1px solid var(--accent-cyan);
+  }
+  .screen-label {
+    font-family: "Press Start 2P", monospace;
+    font-size: 9px;
+    color: var(--accent-pink);
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 0 6px rgba(255, 110, 199, 0.5);
+  }
+  h1 {
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(16px, 4vw, 22px);
+    color: var(--accent-yellow);
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 8px;
+    text-shadow: 3px 3px 0 var(--accent-red), 0 0 12px rgba(255, 216, 74, 0.4);
+  }
+  .deck {
+    font-family: "VT323", monospace;
+    font-size: 20px;
+    color: var(--ink-soft);
+    text-align: center;
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+  }
+  .throws {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .throw {
+    background: var(--panel-light);
+    border: 2px solid var(--stroke);
+    padding: 16px 10px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 120ms ease;
+    position: relative;
+    outline: none;
+    font-family: inherit;
+    color: var(--ink);
+  }
+  .throw:focus, .throw:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--crt-deep);
+  }
+  .throw.selected {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--accent-red);
+  }
+  .throw.gunner { border-color: var(--accent-red); }
+  .throw.gunner.selected { background: linear-gradient(180deg, #2a1420 0%, var(--panel-light) 100%); }
+  .throw.gunner .glyph { color: var(--accent-red); }
+  .throw.lob { border-color: var(--accent-cyan); }
+  .throw.lob.selected { background: linear-gradient(180deg, #0a2838 0%, var(--panel-light) 100%); }
+  .throw.lob .glyph { color: var(--accent-cyan); }
+  .throw.sidewinder { border-color: var(--accent-green); }
+  .throw.sidewinder.selected { background: linear-gradient(180deg, #0a2814 0%, var(--panel-light) 100%); }
+  .throw.sidewinder .glyph { color: var(--accent-green); }
+  .glyph {
+    font-family: "Press Start 2P", monospace;
+    font-size: 18px;
+    margin-bottom: 8px;
+    display: block;
+    text-shadow: 0 0 8px currentColor;
+  }
+  .name {
+    font-family: "Press Start 2P", monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .stat {
+    font-family: "VT323", monospace;
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.15;
+  }
+  .readout {
+    background: var(--crt-deep);
+    border: 2px solid var(--stroke);
+    padding: 16px 18px;
+    margin-bottom: 24px;
+    min-height: 92px;
+    font-family: "VT323", monospace;
+    font-size: 20px;
+    color: var(--accent-green);
+    line-height: 1.35;
+    position: relative;
+  }
+  .readout::before {
+    content: "> ";
+    color: var(--accent-cyan);
+  }
+  .readout .cursor {
+    display: inline-block;
+    width: 10px; height: 18px;
+    background: var(--accent-green);
+    animation: blink 1s steps(1) infinite;
+    vertical-align: text-bottom;
+    margin-left: 3px;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .readout.empty { color: var(--ink-soft); font-style: italic; }
+  .quote {
+    font-family: "VT323", monospace;
+    font-size: 16px;
+    color: var(--ink-soft);
+    text-align: center;
+    line-height: 1.45;
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-top: 1px dashed var(--stroke);
+  }
+  .quote em {
+    color: var(--accent-yellow);
+    font-style: normal;
+  }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid var(--stroke);
+    font-family: "Press Start 2P", monospace;
+    font-size: 7px;
+    color: var(--ink-soft);
+    letter-spacing: 1.5px;
+  }
+  @media (max-width: 480px) {
+    .cart { padding: 16px 14px 20px; border-width: 3px; }
+    .throws { gap: 6px; }
+    .throw { padding: 12px 6px 10px; }
+    .glyph { font-size: 15px; }
+    .name { font-size: 8px; letter-spacing: 0.8px; }
+    .stat { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<main class="cart">
+  <div class="barcode">SAT · 12.05.26</div>
+  <div class="screen-label">◆ DARBY COUNCIL · CREATIVE · 03/10 ◆</div>
+
+  <h1>PICK YOUR<br>THROW.</h1>
+  <p class="deck">Three dodgeball throws. One tap each. Thirty seconds of play on your phone.</p>
+
+  <div class="throws" role="tablist">
+
+    <button class="throw gunner" data-id="gunner" role="tab">
+      <span class="glyph">▸▸▸</span>
+      <div class="name">GUNNER</div>
+      <div class="stat">SPEED 9<br>ARC 1<br>MERCY 0</div>
+    </button>
+
+    <button class="throw lob" data-id="lob" role="tab">
+      <span class="glyph">◠◠◠</span>
+      <div class="name">LOB</div>
+      <div class="stat">SPEED 3<br>ARC 9<br>MERCY 7</div>
+    </button>
+
+    <button class="throw sidewinder" data-id="sidewinder" role="tab">
+      <span class="glyph">↝↝↝</span>
+      <div class="name">SIDEWINDER</div>
+      <div class="stat">SPEED 6<br>ARC 4<br>MERCY 3</div>
+    </button>
+
+  </div>
+
+  <div class="readout empty" id="readout">Tap a throw.<span class="cursor"></span></div>
+
+  <div class="quote">
+    From your own 2017 post, <em>"I LOVE dodgeball but never get to play, we're all too busy."</em><br>
+    Saturday is for the throw. No scoreboard.
+  </div>
+
+  <div class="footer">
+    <span>DARBY</span>
+    <span>12·05·26</span>
+  </div>
+</main>
+
+<script>
+  const lines = {
+    gunner: "GUNNER selected. Dead sprint, release at the mid-court line, the whole gym hears the seam of the ball. You win the point. Nobody is mad.",
+    lob: "LOB selected. The slowest ball in the rotation. It hangs. Everybody watches it. Somebody is gonna catch it, and that's the fun.",
+    sidewinder: "SIDEWINDER selected. Left foot plants, right arm swings wide, the ball bends behind the pivot player. You laugh before you throw."
+  };
+  const readout = document.getElementById('readout');
+  document.querySelectorAll('.throw').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.throw').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      readout.classList.remove('empty');
+      const id = btn.dataset.id;
+      readout.innerHTML = lines[id] + '<span class="cursor"></span>';
+    });
+  });
+</script>
+</body>
+</html>
