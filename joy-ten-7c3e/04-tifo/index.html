@@ -1,0 +1,319 @@
+<!doctype html>
+<!-- STYLE: Flat stadium screenprint poster (1970s modernist sports poster, Anton block type, four inks) | WHY: a tifo IS a poster made of people, so the page should feel like a printed match-day poster you can hold up | ALT: photoreal night-stadium broadcast graphics (rejected: cold, and it would look like a TV package, not a crowd) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e1d44">
+<title>Tifo</title>
+<meta name="description" content="Build a giant stadium card display square by square while the crowd chants in your rhythm.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{
+  --navy:#0e1d44; --navy2:#0a1533; --red:#e23a2c; --cobalt:#2d57c8; --white:#f4ede0; --grass:#3f8f3a; --ink:#0b0f1c;
+  --light:#ffb547; /* replaced by his LIGHT spark color */
+  --stageW:min(100vw, 560px, calc((100svh - 8px) * 0.5655));
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--navy2);color:var(--white)}
+body{font-family:'Barlow Condensed',system-ui,sans-serif;font-weight:500;min-height:100svh;overflow-x:hidden;
+  background:
+   radial-gradient(120% 60% at 50% 0%, #17306e 0%, transparent 60%),
+   repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 2px, transparent 2px 9px), var(--navy2)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.18;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.9'/></svg>")}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:.88}
+a{color:var(--white)}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--light);outline-offset:3px}
+
+/* ===== layout ===== */
+.wrap{display:grid;grid-template-columns:1fr;justify-items:center}
+@media (min-width:980px){ .wrap{grid-template-columns:1fr auto 1fr;align-items:start} .side{display:block!important} }
+.side{display:none;padding:56px 32px;position:sticky;top:0}
+.side .big{font-size:clamp(90px,11vw,190px);color:var(--red);writing-mode:vertical-rl;transform:rotate(180deg);opacity:.95}
+.side.r .big{color:var(--cobalt);transform:none}
+.side p{max-width:26ch;font-size:20px;line-height:1.25;margin-top:20px;color:#c9cfe3}
+
+.stage{position:relative;width:var(--stageW);aspect-ratio:1520/2688;background:url(assets/stadium.jpg) center/100% 100% no-repeat;overflow:hidden;
+  box-shadow:0 0 0 2px #0006, 0 30px 80px #000a;isolation:isolate}
+.stage .credit{position:absolute;right:6px;bottom:4px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#fff9;z-index:4}
+
+/* the empty rectangle in the art: x 11.2..88.8%, y 48.4..67.0% */
+.board{position:absolute;left:11.2%;top:48.4%;width:77.6%;height:18.6%;display:grid;grid-template-columns:repeat(16,1fr);grid-template-rows:repeat(7,1fr);gap:1.5px;perspective:600px;z-index:2}
+.card{position:relative;transform-style:preserve-3d;transition:transform .42s cubic-bezier(.3,1.6,.5,1)}
+.card i,.card b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:1px}
+.card i{background:#13265a;box-shadow:inset 0 0 0 1px #0b1638}
+.card b{transform:rotateX(180deg);background:var(--c,#fff)}
+.card.up{transform:rotateX(180deg)}
+.card.pulse b{animation:pulse .5s ease-out}
+@keyframes pulse{0%{filter:brightness(1.7) saturate(1.2);transform:rotateX(180deg) translateY(10%)}100%{filter:none;transform:rotateX(180deg)}}
+
+/* overlays on the stage */
+.over{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6% 6% 0}
+.sky{margin-top:2%;}
+.plate{background:rgba(10,21,51,.86);padding:3% 4% 3.5%;box-shadow:5px 5px 0 var(--red);max-width:94%}
+.ticket{width:var(--stageW);display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--white);color:var(--ink);border-top:6px dashed var(--navy2);position:relative}
+.ticket .tk{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:15px;line-height:1.05;letter-spacing:.04em;min-width:86px}
+.ticket .tk small{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:.18em;color:var(--red)}
+.ticket .sparks{margin:0;justify-content:flex-start}
+.ticket .sparks{gap:3px;flex-wrap:nowrap}
+.ticket .sparks .s{width:20px;height:27px;flex:none;font-size:10px;border-color:#0b0f1c44;color:#0b0f1c55}
+.js .ticket{display:flex}
+html:not(.js) .ticket{display:none}
+.kicker{font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:clamp(12px,3.2vw,15px);background:var(--red);color:var(--white);padding:4px 10px 3px;display:inline-block}
+.title{font-size:clamp(84px,30vw,170px);color:var(--white);text-shadow:4px 4px 0 var(--red),8px 8px 0 var(--cobalt);margin-top:3%}
+.lede{font-size:clamp(17px,4.6vw,22px);line-height:1.15;max-width:22ch;margin:10px auto 0;color:var(--white);text-shadow:0 2px 0 #0008}
+.inboard{position:absolute;left:11.2%;top:48.4%;width:77.6%;height:18.6%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;z-index:4;text-align:center;padding:2%}
+.btn{background:var(--red);color:var(--white);border:0;font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(20px,6vw,30px);padding:.28em .8em .22em;box-shadow:4px 4px 0 var(--white),8px 8px 0 var(--cobalt);transition:transform .1s}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--white),4px 4px 0 var(--cobalt)}
+.btn.ghost{background:transparent;color:var(--white);box-shadow:none;border:3px solid var(--white);font-size:clamp(16px,4.4vw,22px)}
+
+.choices{display:flex;gap:3%;width:100%;justify-content:center}
+.choice{flex:1;max-width:31%;background:var(--white);color:var(--ink);border:0;padding:4% 3% 3%;box-shadow:3px 3px 0 var(--red);display:flex;flex-direction:column;align-items:center;gap:6%}
+.choice canvas{width:100%;aspect-ratio:16/7;image-rendering:pixelated;display:block}
+.choice span{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(13px,3.8vw,18px);letter-spacing:.05em}
+.choice:active{transform:translate(2px,2px)}
+
+/* beat strip */
+.beat{display:flex;gap:6px;justify-content:center;margin-top:3%}
+.beat span{width:clamp(22px,7vw,34px);aspect-ratio:1;border:3px solid var(--white);display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:clamp(9px,2.6vw,12px);color:var(--navy);transition:transform .08s}
+.beat span.on{background:var(--white)}
+.beat span.now{transform:scale(1.22);border-color:var(--light)}
+.beat span.on.now{background:var(--light)}
+.hint{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(13px,3.6vw,16px);margin-top:2.5%;text-shadow:0 2px 0 #000a}
+.call{position:absolute;left:0;right:0;top:36%;text-align:center;font-family:Anton,Impact,sans-serif;font-size:clamp(40px,13vw,74px);color:var(--light);text-shadow:3px 3px 0 var(--red);opacity:0;transform:scale(.6);pointer-events:none;z-index:5}
+.call.go{animation:call .7s ease-out}
+@keyframes call{0%{opacity:0;transform:scale(.5) rotate(-6deg)}20%{opacity:1;transform:scale(1.08) rotate(-3deg)}100%{opacity:0;transform:scale(1) rotate(-3deg) translateY(-30%)}}
+.tapzone{position:absolute;inset:30% 0 0 0;z-index:3;background:transparent;border:0}
+.meter{font-family:Anton,Impact,sans-serif;font-size:clamp(18px,5vw,24px);letter-spacing:.04em;margin-top:2%}
+
+/* end card below the stage */
+.below{width:var(--stageW);padding:22px 18px 40px;text-align:center}
+.below h2{font-size:clamp(34px,10vw,52px);color:var(--white)}
+.below h2 em{font-style:normal;color:var(--red)}
+.below p{font-size:19px;line-height:1.3;color:#d9dcea;max-width:32ch;margin:12px auto 0}
+.next{display:inline-block;margin-top:22px;text-decoration:none}
+.small{font-size:15px;color:#aab3d1;margin-top:14px}
+.small a{color:var(--light)}
+
+/* spark bar: little flip cards */
+.sparks{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin:16px auto 0}
+.sparks .s{width:30px;height:38px;border:2px solid #ffffff55;display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:12px;color:#ffffff55}
+.sparks .s.got{border-color:transparent;background:var(--sc);color:var(--ink);box-shadow:2px 2px 0 #000}
+.sparks .s.new{animation:newspark 1s ease-out 2}
+@keyframes newspark{50%{transform:translateY(-8px) rotate(-6deg)}}
+.sparklabel{font-weight:700;letter-spacing:.2em;font-size:12px;text-transform:uppercase;color:#aab3d1;margin-top:18px}
+
+.mute{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:12px;z-index:60;background:var(--white);color:var(--ink);border:0;font-family:Anton,Impact,sans-serif;font-size:14px;letter-spacing:.06em;padding:8px 10px 6px;box-shadow:3px 3px 0 var(--red);text-transform:uppercase}
+.how{max-width:var(--stageW);padding:0 18px 30px;font-size:18px;line-height:1.35;color:#c9cfe3}
+.how h2{font-size:28px;color:var(--white);margin:18px 0 6px}
+
+/* JS on: screens */
+.js .screen{display:none}
+.js .screen.active{display:flex}
+.js .how{display:none}
+.js .below{display:none}
+.js .below.active{display:block}
+.no-js-only{display:block}
+html:not(.js) .screen:not(#s-intro){display:none}
+.js .no-js-only{display:none}
+@media (prefers-reduced-motion:reduce){ .card{transition-duration:.01s} .call.go{animation-duration:.01s} .sparks .s.new{animation:none} }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="grain" aria-hidden="true"></div>
+<button class="mute" id="mute" aria-pressed="false" hidden>Sound on</button>
+
+<div class="wrap">
+  <aside class="side" aria-hidden="true"><div class="big">Tifo</div></aside>
+
+  <main>
+    <div class="stage" id="stage">
+      <div class="board" id="board" aria-hidden="true"></div>
+
+      <!-- 1: intro -->
+      <section class="over screen active" id="s-intro" aria-label="Welcome">
+        <div class="sky">
+          <span class="kicker">Joy Ten · No. 04</span>
+          <h1 class="title">Tifo</h1>
+          <p class="lede">Section 112 is yours tonight. Raise the cards. The whole end sings in your rhythm.</p>
+        </div>
+      </section>
+      <div class="inboard screen active" id="s-intro-b">
+        <button class="btn" id="go">Take your seat</button>
+      </div>
+
+      <!-- 2: choose the design -->
+      <section class="over screen" id="s-pick" aria-label="Pick your display">
+        <div class="sky plate">
+          <span class="kicker">Pick the display</span>
+          <h2 class="big" style="font-size:clamp(46px,15vw,84px);margin-top:4%">What do<br>we raise?</h2>
+        </div>
+      </section>
+      <div class="inboard screen" id="s-pick-b">
+        <div class="choices" id="choices"></div>
+      </div>
+
+      <!-- 3: build -->
+      <section class="over screen" id="s-build" aria-label="Raise the cards">
+        <div class="sky plate">
+          <span class="kicker" id="rhythmKicker">Your rhythm leads the chant</span>
+          <div class="beat" id="beat" aria-hidden="true"></div>
+          <p class="hint" id="hint">Tap the stand on a HEY</p>
+          <p class="meter" id="meter">0 / 16 columns</p>
+        </div>
+      </section>
+      <button class="tapzone screen" id="tap" aria-label="Raise the next column of cards"></button>
+      <div class="call" id="call" aria-hidden="true">HEY!</div>
+
+      <!-- 4: reveal -->
+      <section class="over screen" id="s-done" aria-label="The display is up">
+        <div class="sky plate">
+          <span class="kicker">Full time on the build</span>
+          <h2 class="big" id="doneTitle" style="font-size:clamp(44px,14vw,80px);margin-top:4%;text-shadow:4px 4px 0 var(--red)">It's up!</h2>
+        </div>
+      </section>
+      <span class="credit">Art: Higgsfield · Sound: ElevenLabs</span>
+    </div>
+    <div class="ticket" aria-label="Your ticket and sparks so far"><div class="tk"><small>Admit one</small>Sec 112<br>Row D</div><div class="sparks" id="ticketSparks"></div></div>
+
+    <section class="below" id="end" aria-label="Your spark">
+      <h2>You earned <em>Crowd</em></h2>
+      <p id="endLine">A whole end of the stadium, holding up what you chose, in the time you set. That is what a room you build sounds like.</p>
+      <div class="sparklabel">Your sparks</div>
+      <div class="sparks" id="sparks"></div>
+      <p class="small" id="missing"></p>
+      <a class="btn next" href="../05-bloom/">Next: Bass Bloom</a>
+      <p class="small"><button class="btn ghost" id="again" style="margin-top:10px">Raise another</button></p>
+    </section>
+
+    <section class="how" aria-label="About this piece">
+      <h2>What happens here</h2>
+      <p>A tifo is the giant picture a whole stand makes by holding up colored cards at once. Here, the empty block in the middle of the end is yours: 112 cards, sixteen columns.</p>
+      <p>Pick what the stand raises: a sunrise in your own sky color, the word JOY, or a star. Then tap the stand when the crowd shouts HEY. The shouts follow the 8-step rhythm you tapped in Mise en Place, so the chant is literally yours. Land on a HEY and two columns flip at once.</p>
+      <p>When the last card goes up the anthem kicks in, the stand ripples in your rhythm, and you earn the CROWD spark. Next up is Bass Bloom, where that crowd shows up for the drop.</p>
+      <p class="no-js-only">This piece needs JavaScript and a tap to start sound. With it off, this poster and this note are the whole show.</p>
+      <p><a class="btn next" href="../05-bloom/">Next: Bass Bloom</a></p>
+    </section>
+  </main>
+
+  <aside class="side r" aria-hidden="true"><div class="big">Sec 112</div><p>Every card is one person. The picture only exists because everyone held theirs up together.</p></aside>
+</div>
+
+<script>
+(()=>{
+const SK='joyten.sparks', ORDER=['light','key','rhythm','crowd','sound','craft','belonging','spotlight','legacy','encore'];
+const NUM={light:'01',key:'02',rhythm:'03',crowd:'04',sound:'05',craft:'06',belonging:'07',spotlight:'08',legacy:'09',encore:'10'};
+const $=s=>document.querySelector(s);
+function readSparks(){try{const v=JSON.parse(localStorage.getItem(SK)||'{}');return v&&typeof v==='object'?v:{}}catch(e){return{}}}
+function findSpark(s,id){ if(s[id])return s[id]; if(s[NUM[id]])return s[NUM[id]]; for(const k in s){const n=((s[k]&&s[k].name)||k)+''; if(n.toLowerCase()===id)return s[k];} return null}
+function award(id,obj){const s=readSparks(); s[id]=Object.assign({earnedAt:new Date().toISOString()},obj); try{localStorage.setItem(SK,JSON.stringify(s))}catch(e){}}
+const isHex=c=>typeof c==='string'&&/^#?[0-9a-f]{3,8}$/i.test(c.trim())||(typeof c==='string'&&/^(rgb|hsl|oklch)/i.test(c));
+
+/* ---- earlier sparks ---- */
+const sparks=readSparks();
+const rhythmSp=findSpark(sparks,'rhythm'), lightSp=findSpark(sparks,'light');
+let RHY=[1,0,1,0,1,1,0,1];
+if(rhythmSp){let d=rhythmSp.data; if(d&&!Array.isArray(d))d=d.steps||d.rhythm||(typeof d.pattern==="string"?[...d.pattern].map(c=>c==="x"?1:0):d.pattern); if(Array.isArray(d)&&d.length===8&&d.some(Boolean))RHY=d.map(x=>x?1:0);}
+let LIGHT='#ffb547';
+if(lightSp){const c=(lightSp.data&&(lightSp.data.hex||lightSp.data.color||lightSp.data.sky))||lightSp.color; if(isHex(c))LIGHT=c.trim().startsWith('#')||/^(rgb|hsl|oklch)/i.test(c.trim())?c.trim():'#'+c.trim();}
+document.documentElement.style.setProperty('--light',LIGHT);
+const missing=[]; if(!rhythmSp)missing.push('<a href="../03-mise/">play 03 Mise en Place first</a> to make the chant your rhythm');
+if(!lightSp)missing.push('<a href="../01-sunrise/">play 01 Sunrise Switchboard</a> to put your sky in the sunrise');
+if(!rhythmSp)$('#rhythmKicker').textContent='A starter rhythm leads the chant';
+
+/* ---- designs: 16x7 ---- */
+const C={n:'#13265a',r:'#e23a2c',b:'#2d57c8',w:'#f4ede0',L:LIGHT,g:'#3f8f3a',k:'#0b0f1c'};
+function sunrise(){const g=[];for(let y=0;y<7;y++){let row='';for(let x=0;x<16;x++){const dx=x-7.5,dy=y-6.3,d=Math.hypot(dx,dy*1.08);let ch;
+  if(y===6&&d>=4.6)ch='n'; else if(d<4.2)ch='L'; else if(d<5.1)ch='w'; else {const a=Math.atan2(-dy,dx);ch=(Math.floor(a/(Math.PI/7))%2)?'r':'b';}
+  row+=ch}g.push(row)}return g}
+function joy2(){ // hand-tuned 3 letters, 4 wide
+ const J=['.www','..w.','..w.','w.w.','.ww.'],O=['.ww.','w..w','w..w','w..w','.ww.'],Y=['w..w','w..w','.ww.','..w.','..w.'];
+ const g=[];g.push('bbbbbbbbbbbbbbbb');for(let r=0;r<5;r++){g.push('r'+J[r].replace(/\./g,'r')+'r'+O[r].replace(/\./g,'r')+'r'+Y[r].replace(/\./g,'r')+'r')}g.push('bbbbbbbbbbbbbbbb');return g.map(s=>s.replace(/w/g,'w'))}
+function star(){const pts=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,R=i%2?1.45:3.6;pts.push([7.5+R*Math.cos(a)*1.0,3.2+R*Math.sin(a)*.98])}
+ const inside=(x,y)=>{let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[xi,yi]=pts[i],[xj,yj]=pts[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c};
+ const g=[];for(let y=0;y<7;y++){let row='';for(let x=0;x<16;x++){row+=inside(x,y)?'L':((x+y)%2?'b':'n')}g.push(row)}return g}
+const DESIGNS=[{id:'sunrise',name:'Sunrise',grid:sunrise(),line:'A sunrise in your own sky color, held up by thousands of hands.'},
+               {id:'joy',name:'Joy',grid:joy2(),line:'Three letters, sixteen columns, one whole end of the stadium saying it out loud.'},
+               {id:'star',name:'Star',grid:star(),line:'A star the size of a stand, lit in your color.'}];
+
+/* ---- board ---- */
+const board=$('#board'), cards=[];
+for(let y=0;y<7;y++)for(let x=0;x<16;x++){const d=document.createElement('div');d.className='card';d.innerHTML='<i></i><b></b>';board.appendChild(d);cards.push(d)}
+const colCards=x=>cards.filter((_,i)=>i%16===x);
+let design=null;
+function paint(dz){design=dz;cards.forEach((c,i)=>{const y=Math.floor(i/16),x=i%16;c.style.setProperty('--c',C[dz.grid[y][x]]||C.n)})}
+
+/* previews */
+DESIGNS.forEach(dz=>{const b=document.createElement('button');b.className='choice';b.innerHTML='<canvas width="16" height="7"></canvas><span>'+dz.name+'</span>';
+ const cx=b.querySelector('canvas').getContext('2d');dz.grid.forEach((row,y)=>[...row].forEach((ch,x)=>{cx.fillStyle=C[ch]||C.n;cx.fillRect(x,y,1,1)}));
+ b.onclick=()=>startBuild(dz);$('#choices').appendChild(b)});
+
+/* ---- audio ---- */
+let ac=null,master=null,buf={},muted=false,themeSrc=null,themeStart=0;
+const STEP=60/112/2, LOOP=34.2857;
+async function load(n){try{const r=await fetch('assets/'+n+'.mp3');buf[n]=await ac.decodeAudioData(await r.arrayBuffer())}catch(e){console.warn('audio',n,e)}}
+function initAudio(){if(ac)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=new AC();master=ac.createGain();master.connect(ac.destination);
+ ['hey','flip','roar','theme'].forEach(load);$('#mute').hidden=false}
+function play(n,t=0,g=1,rate=1){if(!ac||!buf[n])return;const s=ac.createBufferSource();s.buffer=buf[n];s.playbackRate.value=rate;const gn=ac.createGain();gn.gain.value=g;s.connect(gn).connect(master);s.start(t||ac.currentTime);return s}
+function drum(t,acc){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(acc?120:90,t);o.frequency.exponentialRampToValueAtTime(42,t+.18);g.gain.setValueAtTime(acc?.9:.45,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(master);o.start(t);o.stop(t+.32)}
+$('#mute').onclick=()=>{muted=!muted;if(master)master.gain.value=muted?0:1;$('#mute').textContent=muted?'Sound off':'Sound on';$('#mute').setAttribute('aria-pressed',muted)};
+
+/* ---- beat strip + scheduler ---- */
+const beatEl=$('#beat');RHY.forEach((v,i)=>{const s=document.createElement('span');if(v){s.className='on';s.textContent='HEY'}beatEl.appendChild(s)});
+let t0=0,nextStep=0,stepIdx=0,running=false,hits=[],raf=0,mode='build';
+function schedule(){if(!ac)return;while(nextStep<ac.currentTime+0.12){const i=stepIdx%8;
+   if(mode==='build'){ if(i%2===0)drum(nextStep,i===0); if(RHY[i]){play('hey',nextStep,.9);hits.push(nextStep)} }
+   else { if(RHY[i]){play('hey',nextStep,.55)} }
+   const when=nextStep,idx=i;setTimeout(()=>tick(idx),Math.max(0,(when-ac.currentTime)*1000));
+   nextStep+=STEP;stepIdx++}
+ hits=hits.filter(h=>h>ac.currentTime-1)}
+function tick(i){[...beatEl.children].forEach((s,k)=>s.classList.toggle('now',k===i));
+ if(mode==='ripple'&&RHY[i])ripple();}
+let pump=0;function loopSched(){schedule();pump=setTimeout(loopSched,25)}
+
+/* ---- build ---- */
+let raised=0,onBeat=0,taps=0;
+function show(ids){document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('active',ids.includes(e.id)))}
+function startBuild(dz){paint(dz);cards.forEach(c=>c.classList.remove('up'));raised=0;onBeat=0;taps=0;mode='build';
+ $('#meter').textContent='0 / 16 columns';show(['s-build','tap']);
+ if(ac){nextStep=ac.currentTime+.15;stepIdx=0;clearTimeout(pump);loopSched()}}
+function raise(n){for(let k=0;k<n&&raised<16;k++){const x=raised++;colCards(x).forEach((c,y)=>setTimeout(()=>c.classList.add('up'),y*45+k*90))}
+ if(ac)play('flip',0,.8,0.9+Math.random()*.25);
+ $('#meter').textContent=raised+' / 16 columns';if(raised>=16)setTimeout(finish,700)}
+function shout(txt){const c=$('#call');c.textContent=txt;c.classList.remove('go');void c.offsetWidth;c.classList.add('go')}
+$('#tap').addEventListener('pointerdown',e=>{e.preventDefault();if(raised>=16)return;taps++;
+ let good=false;if(ac){const now=ac.currentTime;good=hits.some(h=>Math.abs(h-now)<0.095)}
+ if(good){onBeat++;raise(2);shout(['HEY!','YES!','LOUDER!','ON IT!'][onBeat%4]);if(navigator.vibrate)navigator.vibrate(18)}else{raise(1)}
+});
+$('#tap').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();$('#tap').dispatchEvent(new PointerEvent('pointerdown'))}});
+
+/* ---- reveal ---- */
+let rippleCol=0;
+function ripple(){const offs=[0,2,4,6,8,10,12,14,15,13,11,9,7,5,3,1];cards.forEach((c,i)=>{const x=i%16,y=Math.floor(i/16);setTimeout(()=>{c.classList.remove('pulse');void c.offsetWidth;c.classList.add('pulse')},x*28+y*10)})}
+function finish(){mode='ripple';show(['s-done']);$('#doneTitle').textContent=design.id==='joy'?'Joy, raised!':design.id==='star'?'Star, raised!':'Sunrise, raised!';
+ if(ac){play('roar',0,1);clearTimeout(pump);
+   if(buf.theme){themeSrc&&themeSrc.stop();themeSrc=ac.createBufferSource();themeSrc.buffer=buf.theme;themeSrc.loop=true;themeSrc.loopEnd=Math.min(LOOP,buf.theme.duration);const g=ac.createGain();g.gain.value=.85;themeSrc.connect(g).connect(master);const st=ac.currentTime+.05;themeSrc.start(st);nextStep=st;stepIdx=0}
+   loopSched()}
+ else ripple();
+ award('crowd',{name:'CROWD',color:design.id==='joy'?'#e23a2c':LIGHT,data:{design:design.id,onBeat,taps,rhythm:RHY}});
+ renderSparks(true);$('#end').classList.add('active');$('#endLine').textContent=design.line+' You hit '+onBeat+' HEY'+(onBeat===1?'':'s')+' on the beat. That is what a room you build sounds like.';
+ setTimeout(()=>$('#end').scrollIntoView({behavior:'smooth',block:'start'}),4200)}
+$('#again').onclick=()=>{$('#end').classList.remove('active');if(themeSrc){themeSrc.stop();themeSrc=null}window.scrollTo({top:0,behavior:'smooth'});show(['s-pick','s-pick-b'])};
+
+function renderSparks(fresh){const s=readSparks();['#sparks','#ticketSparks'].forEach(sel=>{const el=$(sel);el.innerHTML='';
+ const ids=[...ORDER];Object.keys(s).forEach(k=>{if(!ids.includes(k)&&!Object.values(NUM).includes(k))ids.push(k)});
+ ids.forEach(id=>{const sp=findSpark(s,id),d=document.createElement('div');d.className='s'+(sp?' got':'')+(fresh&&id==='crowd'?' new':'');
+  d.style.setProperty('--sc',(sp&&sp.color)||'#f4ede0');d.textContent=((sp&&sp.name)||id).slice(0,1).toUpperCase();d.title=(sp&&sp.name)||id;el.appendChild(d)})});
+ $('#missing').innerHTML=missing.length?missing.join('. ')+'.':''}
+renderSparks(false);
+
+$('#go').onclick=()=>{initAudio();if(ac&&ac.state==='suspended')ac.resume();show(['s-pick','s-pick-b'])};
+})();
+</script>
+</body>
+</html>

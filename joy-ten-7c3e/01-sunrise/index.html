@@ -1,0 +1,324 @@
+<!doctype html>
+<!-- STYLE: Layered papercut diorama (Eric Carle meets a Lotte Reiniger shadow stage, in cut construction paper) | WHY: a dawn is about depth and light coming up behind layers, and paper layers make that literal and touchable | ALT: Mary Blair flat midcentury color cards, rejected because flat shapes lose the stacked-depth sunrise -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d2547">
+<title>The Sunrise Switchboard</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{
+  --ink:#1d2140; --paper:#fbf4e6; --paperShadow:rgba(20,16,40,.28);
+  --night1:#141a3a; --night2:#2b2f62;
+  --t:1; --skyTint:#f6b93b;
+  --panel:#e9dcc3; --panelEdge:#c9b28a; --brass:#c99a3e;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#1d2547;color:var(--ink);font-family:"Fredoka",ui-rounded,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100svh;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 0 40px}
+
+/* top strip */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) 14px 8px}
+.sparkbar{display:flex;gap:6px;align-items:center;min-height:30px;flex-wrap:wrap}
+.sparkbar .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#f3e6cc;opacity:.8;margin-right:2px}
+.dot{width:26px;height:26px;border-radius:50%;background:var(--c,#f6b93b);box-shadow:0 2px 0 rgba(0,0,0,.25),inset 0 -3px 0 rgba(0,0,0,.12);display:grid;place-items:center;font-size:9px;font-weight:600;color:#241a10;position:relative}
+.dot::after{content:"";position:absolute;inset:3px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.55)}
+.dot.empty{background:transparent;box-shadow:none;border:1.5px dashed rgba(243,230,204,.45)}
+.dot.empty::after{display:none}
+.mute{appearance:none;border:0;background:var(--paper);color:var(--ink);font:600 13px "Fredoka",sans-serif;padding:8px 12px;border-radius:999px;box-shadow:0 3px 0 var(--paperShadow);cursor:pointer;min-height:36px}
+.mute[aria-pressed="true"]{background:#d9cdb3}
+
+/* title label */
+.title{margin:4px 14px 10px;display:inline-block;background:var(--paper);padding:8px 16px 10px;transform:rotate(-1.2deg);box-shadow:0 4px 0 var(--paperShadow),0 10px 24px rgba(0,0,0,.25);border-radius:3px;clip-path:polygon(0 4%,3% 0,40% 3%,70% 0,100% 5%,99% 60%,100% 100%,60% 97%,30% 100%,0 96%)}
+.title h1{margin:0;font-weight:700;font-size:clamp(24px,6.4vw,40px);line-height:1.02;letter-spacing:-.01em;font-stretch:110%}
+.title p{margin:2px 0 0;font-size:13px;font-weight:500;opacity:.75}
+
+/* STAGE */
+.stage{position:relative;height:min(60svh,640px);min-height:380px;overflow:hidden;border-radius:6px;margin:0 10px;background:var(--night1);box-shadow:inset 0 0 0 6px #f3e6cc,inset 0 0 0 8px #c9b28a,0 18px 40px rgba(0,0,0,.35);container-type:size}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,var(--s1,#6fb6e8) 0%,var(--s2,#f6d48a) 62%,var(--s3,#f6a96b) 100%)}
+.paper{position:absolute;inset:0;background:url(assets/paper.webp) center/600px auto;mix-blend-mode:multiply;opacity:.55;pointer-events:none}
+.stars{position:absolute;inset:0;opacity:calc(1 - var(--t) * 1.6);pointer-events:none}
+.stars i{position:absolute;width:8px;height:8px;background:#fff6d8;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.layer{position:absolute;left:50%;width:max(100%,var(--w,140cqh));transform:translate3d(calc(-50% + var(--px,0px)),0,0);bottom:var(--b,0);pointer-events:none;user-select:none;-webkit-user-drag:none;transition:filter .9s ease}
+.sunwrap{position:absolute;left:58%;width:min(34%,220px);aspect-ratio:1;bottom:calc(10% + var(--t) * 50%);transform:translate3d(-50%,0,0);cursor:pointer;z-index:1}
+.sunwrap img{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 10px rgba(120,40,0,.25));animation:spin 60s linear infinite}
+.sunwrap.wink img{animation:spin 60s linear infinite,boing .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes spin{to{rotate:360deg}}
+@keyframes boing{0%{scale:1}40%{scale:1.18}100%{scale:1}}
+.glow{position:absolute;inset:0;background:radial-gradient(circle at 58% calc(80% - var(--t) * 50%),rgba(255,214,140,calc(.55 * var(--t))) 0,rgba(255,214,140,0) 45%);pointer-events:none}
+#mtn{--w:139cqh;--b:24%;z-index:2;filter:brightness(calc(.45 + var(--t) * .6)) saturate(calc(.6 + var(--t)*.5))}
+#hills,#hillsLit{--w:146cqh;--b:13%;z-index:3}
+#hills{filter:brightness(calc(.4 + var(--t) * .65))}
+#city,#cityLit{--w:124cqh;--b:0%;z-index:4}
+#city{filter:brightness(calc(.5 + var(--t) * .55))}
+#front,#frontLit{--w:88cqh;--b:-2%;z-index:6}
+#front{filter:brightness(calc(.7 + var(--t) * .3))}
+.lit{opacity:0;transition:opacity 1.2s ease}
+#cityLit{-webkit-mask-image:linear-gradient(90deg,#000 var(--wave,-12%),transparent calc(var(--wave,-12%) + 12%));mask-image:linear-gradient(90deg,#000 var(--wave,-12%),transparent calc(var(--wave,-12%) + 12%));opacity:1;transition:none}
+.on-hills #hillsLit,.on-lights #frontLit{opacity:1}
+.birds{position:absolute;inset:0;z-index:5;pointer-events:none}
+.bird{position:absolute;width:clamp(34px,9vw,64px);left:-14%;top:30%;opacity:0}
+.flying .bird{animation:fly var(--d,7s) linear var(--dl,0s) infinite;opacity:1}
+.bird img{width:100%;display:block;animation:flap .5s ease-in-out infinite alternate;transform-origin:50% 60%}
+@keyframes fly{0%{transform:translate(0,0)}25%{transform:translate(32vw,-4vh)}50%{transform:translate(64vw,2vh)}75%{transform:translate(96vw,-3vh)}100%{transform:translate(130vw,1vh)}}
+@media (min-width:900px){@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(600px,-20px)}100%{transform:translate(1250px,10px)}}}
+@keyframes flap{from{transform:scaleY(1) rotate(-3deg)}to{transform:scaleY(.72) rotate(4deg)}}
+
+.banner{position:absolute;left:50%;top:4%;z-index:8;transform:translate(-50%,-320%) rotate(-3deg);opacity:0;background:var(--paper);padding:10px 18px 12px;font-weight:700;font-size:clamp(22px,6vw,38px);box-shadow:0 5px 0 var(--paperShadow),0 14px 30px rgba(0,0,0,.25);white-space:nowrap;transition:transform .9s cubic-bezier(.3,1.5,.5,1),opacity .3s;border-radius:3px}
+.banner small{display:block;font-size:13px;font-weight:500;opacity:.75;white-space:normal}
+.done .banner{transform:translate(-50%,0) rotate(-3deg);opacity:1}
+
+/* SWITCHBOARD */
+.board{margin:16px 10px 0;background:var(--panel);border-radius:10px;padding:14px 14px 16px;box-shadow:0 6px 0 var(--panelEdge),0 18px 30px rgba(0,0,0,.3);position:relative}
+.board::before{content:"";position:absolute;inset:0;border-radius:inherit;background:url(assets/paper.webp) center/500px auto;mix-blend-mode:multiply;opacity:.6;pointer-events:none}
+.board h2{margin:0 0 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;display:flex;justify-content:space-between}
+.board h2 span:last-child{letter-spacing:.04em;text-transform:none;font-weight:500;opacity:.7}
+.lever{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin-bottom:14px;position:relative}
+.lever b{font-size:14px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:42px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:99px;background:linear-gradient(90deg,#2b2f62,#f6a96b,#f6d48a);box-shadow:inset 0 2px 0 rgba(0,0,0,.25)}
+input[type=range]::-moz-range-track{height:14px;border-radius:99px;background:linear-gradient(90deg,#2b2f62,#f6a96b,#f6d48a)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-13px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe9a8,#f6b93b 55%,#e58a2b);box-shadow:0 3px 0 #a8621c,0 6px 10px rgba(0,0,0,.25);border:3px solid #fbf4e6}
+input[type=range]::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:#f6b93b;border:3px solid #fbf4e6}
+.toggles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative}
+.tg{appearance:none;border:0;background:#f7efdc;border-radius:8px;padding:8px 4px 10px;font:600 12px "Fredoka",sans-serif;letter-spacing:.08em;color:var(--ink);box-shadow:0 3px 0 var(--panelEdge);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:92px}
+.tg .sw{width:30px;height:52px;border-radius:15px;background:#2a2d4c;position:relative;box-shadow:inset 0 3px 6px rgba(0,0,0,.5)}
+.tg .sw::after{content:"";position:absolute;left:5px;width:20px;height:20px;border-radius:50%;top:27px;background:radial-gradient(circle at 35% 35%,#fff1c9,var(--brass));box-shadow:0 2px 3px rgba(0,0,0,.5);transition:top .18s cubic-bezier(.3,1.6,.5,1)}
+.tg[aria-pressed="true"] .sw{background:#3c6b4f}
+.tg[aria-pressed="true"] .sw::after{top:5px}
+.tg .lamp{width:10px;height:10px;border-radius:50%;background:#7d6f58;transition:background .2s,box-shadow .2s}
+.tg[aria-pressed="true"] .lamp{background:#ffd76a;box-shadow:0 0 10px #ffc23d}
+.tg:focus-visible,.sw8:focus-visible,input:focus-visible,.next:focus-visible,.mute:focus-visible{outline:3px solid #e2574c;outline-offset:2px}
+.skypick{margin-top:14px;position:relative}
+.skypick p{margin:0 0 14px;font-size:13px;font-weight:500}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw8{appearance:none;border:0;cursor:pointer;width:52px;height:52px;border-radius:50%;background:var(--c);box-shadow:0 3px 0 rgba(0,0,0,.2);position:relative;transition:transform .2s}
+.sw8[aria-checked="true"]{transform:translateY(-4px) scale(1.08);box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink),0 6px 0 rgba(0,0,0,.2)}
+.sw8 span{position:absolute;left:50%;top:100%;transform:translateX(-50%);font-size:11px;margin-top:6px;white-space:nowrap}
+.swatches{padding-bottom:20px}
+.status{margin:10px 0 0;font-size:14px;min-height:1.4em;position:relative}
+
+.copy{color:#f3e6cc;margin:22px 16px 0;max-width:640px;font-size:16px;line-height:1.5}
+.copy h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 4px;color:#ffd76a}
+.next{display:inline-flex;align-items:center;gap:10px;margin:18px 16px 0;background:var(--paper);color:var(--ink);text-decoration:none;font-weight:700;font-size:20px;padding:14px 20px;border-radius:6px;box-shadow:0 5px 0 var(--paperShadow);transform:rotate(.8deg)}
+.next .arrow{display:inline-block;transition:transform .3s}
+.next:hover .arrow{transform:translateX(5px)}
+.done .next{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:rotate(.8deg) translateY(-4px)}}
+.inboard{display:none;margin:12px 0 0;font-size:18px;position:relative}
+.done .inboard{display:inline-flex}
+.credit{color:#f3e6cc;opacity:.6;font-size:12px;margin:22px 16px 0}
+
+/* no-JS: show finished morning, hide controls */
+html:not(.js) .board,html:not(.js) .sparkbar,html:not(.js) .mute{display:none}
+html:not(.js) .birds .bird{opacity:1;left:auto}
+html:not(.js) .bird:nth-child(1){left:12%;top:22%}html:not(.js) .bird:nth-child(2){left:30%;top:16%}html:not(.js) .bird:nth-child(3){left:48%;top:24%}html:not(.js) .bird:nth-child(4){left:66%;top:14%}html:not(.js) .bird:nth-child(5){left:80%;top:26%}
+html.js .nojs{display:none}
+.nojs{color:#f3e6cc;margin:14px 16px 0;font-size:15px}
+@media (min-width:900px){
+  .main{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start;margin:0 10px}
+  .main .stage,.main .board{margin:0}
+  .stage{height:min(78vh,680px)}
+  .stage .layer{width:max(100%,var(--w))}
+}
+@media (prefers-reduced-motion:reduce){
+  .sunwrap img{animation:none}
+  .flying .bird{animation:none;left:auto}
+  .flying .bird:nth-child(1){left:12%;top:22%}.flying .bird:nth-child(2){left:30%;top:16%}.flying .bird:nth-child(3){left:48%;top:24%}.flying .bird:nth-child(4){left:66%;top:14%}.flying .bird:nth-child(5){left:80%;top:26%}
+  .done .next{animation:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="wrap" id="app">
+  <div class="top">
+    <div class="sparkbar" id="sparkbar" aria-label="Sparks you have earned"><span class="lbl">Sparks</span></div>
+    <button class="mute" id="mute" aria-pressed="false" type="button">Sound on</button>
+  </div>
+  <div class="title"><h1>The Sunrise Switchboard</h1><p>Joy Ten, number 01. A papercut Los Angeles, waiting on you.</p></div>
+
+  <div class="main">
+  <div class="stage" id="stage" role="img" aria-label="A layered papercut diorama of Los Angeles at dawn: mountains, the hills with the observatory, the city skyline, palm trees and a rooftop strung with lights.">
+    <div class="sky" id="sky"></div>
+    <div class="stars" id="stars"></div>
+    <div class="glow"></div>
+    <div class="sunwrap" id="sun" title="Tap the sun"><img src="assets/sun.webp" alt=""></div>
+    <img class="layer" id="mtn" src="assets/mtn.webp" alt="" data-depth="4">
+    <img class="layer" id="hills" src="assets/hills.webp" alt="" data-depth="8">
+    <img class="layer lit" id="hillsLit" src="assets/hills_lit.webp" alt="" data-depth="8">
+    <div class="birds" id="birds">
+      <div class="bird" style="--d:9s;--dl:0s;top:26%"><img src="assets/bird0.webp" alt=""></div>
+      <div class="bird" style="--d:8s;--dl:1.2s;top:18%"><img src="assets/bird1.webp" alt=""></div>
+      <div class="bird" style="--d:10s;--dl:2.6s;top:32%"><img src="assets/bird2.webp" alt=""></div>
+      <div class="bird" style="--d:7.5s;--dl:3.4s;top:22%"><img src="assets/bird3.webp" alt=""></div>
+      <div class="bird" style="--d:9.5s;--dl:4.8s;top:14%"><img src="assets/bird4.webp" alt=""></div>
+    </div>
+    <img class="layer" id="city" src="assets/city.webp" alt="" data-depth="13">
+    <img class="layer" id="cityLit" src="assets/city_lit.webp" alt="" data-depth="13">
+    <img class="layer" id="front" src="assets/front.webp" alt="" data-depth="22">
+    <img class="layer lit" id="frontLit" src="assets/front_lit.webp" alt="" data-depth="22">
+    <div class="paper"></div>
+    <div class="banner" id="banner" aria-live="polite">Good morning, Gordon.<small>The city is awake. Your sky is saved.</small></div>
+  </div>
+
+  <p class="nojs">This is the finished morning. With JavaScript on, a switchboard lets you raise the sun yourself, wake the birds, light the hills and the city, string the rooftop lights, and pick the color of the sky.</p>
+
+  <section class="board" id="board" aria-label="The switchboard">
+    <h2><span>Switchboard</span><span id="count">0 of 6 lit</span></h2>
+    <div>
+      <div class="lever">
+        <b>Night</b>
+        <input type="range" id="lever" min="0" max="100" value="0" aria-label="Raise the sun">
+        <b>Sun</b>
+      </div>
+      <div class="toggles">
+        <button class="tg" type="button" data-k="birds" aria-pressed="false"><span class="lamp"></span><span class="sw"></span>BIRDS</button>
+        <button class="tg" type="button" data-k="hills" aria-pressed="false"><span class="lamp"></span><span class="sw"></span>HILLS</button>
+        <button class="tg" type="button" data-k="city" aria-pressed="false"><span class="lamp"></span><span class="sw"></span>CITY</button>
+        <button class="tg" type="button" data-k="lights" aria-pressed="false"><span class="lamp"></span><span class="sw"></span>LIGHTS</button>
+      </div>
+    </div>
+    <div class="skypick">
+      <p>Pick the color of this morning's sky. It becomes your first spark.</p>
+      <div class="swatches" role="radiogroup" aria-label="Sky color">
+        <button class="sw8" type="button" role="radio" aria-checked="false" style="--c:#f6b93b" data-c="#f6b93b" data-n="Marigold"><span>Marigold</span></button>
+        <button class="sw8" type="button" role="radio" aria-checked="false" style="--c:#f7a98b" data-c="#f7a98b" data-n="Peach"><span>Peach</span></button>
+        <button class="sw8" type="button" role="radio" aria-checked="false" style="--c:#ee6c5a" data-c="#ee6c5a" data-n="Coral"><span>Coral</span></button>
+        <button class="sw8" type="button" role="radio" aria-checked="false" style="--c:#b79ad8" data-c="#b79ad8" data-n="Lilac"><span>Lilac</span></button>
+        <button class="sw8" type="button" role="radio" aria-checked="false" style="--c:#6fc7b6" data-c="#6fc7b6" data-n="Seafoam"><span>Seafoam</span></button>
+      </div>
+      <p class="status" id="status" aria-live="polite">Slide the sun up from the dark. Flip anything. There is no wrong order.</p>
+      <a class="next inboard" href="../02-lockbox/">Next: The Mathlete's Lockbox <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+  </div>
+
+  <div class="copy">
+    <h3>The first of ten</h3>
+    <p>Los Angeles is still asleep, and this morning you run the switchboard. Raise the sun, wake the birds, light the hills and the city, and string the rooftop lights. Then pick the color of the sky.</p>
+    <h3>What you carry forward</h3>
+    <p>Your sky color becomes LIGHT, the first spark. It travels with you through all ten rooms, starting with the brass of the next one, a lockbox that only opens for joyful numbers.</p>
+  </div>
+  <a class="next" href="../02-lockbox/">Next: The Mathlete's Lockbox <span class="arrow" aria-hidden="true">&rarr;</span></a>
+  <p class="credit">Papercut art made with Higgsfield. Music and sound made with ElevenLabs. D major, 112 BPM.</p>
+</div>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var app=$('#app'), stage=$('#stage'), root=document.documentElement;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- sparks ---------- */
+  var KEY='joyten.sparks';
+  function readSparks(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+  function saveSpark(id,obj){try{var s=readSparks();s[id]=obj;localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  var ORDER=['light','key','rhythm','crowd','sound','craft','belonging','spotlight','legacy','encore'];
+  function drawSparks(){
+    var s=readSparks(), bar=$('#sparkbar'); bar.innerHTML='<span class="lbl">Sparks</span>';
+    var any=false;
+    ORDER.forEach(function(id){ if(s[id]){any=true;var d=document.createElement('span');d.className='dot';d.style.setProperty('--c',s[id].color||'#f6b93b');d.title=s[id].name||id;d.setAttribute('aria-label',(s[id].name||id)+' spark');bar.appendChild(d);} });
+    if(!s.light){var e=document.createElement('span');e.className='dot empty';e.title='LIGHT, waiting';e.setAttribute('aria-label','LIGHT spark not earned yet');bar.appendChild(e);}
+  }
+  drawSparks();
+
+  /* ---------- stars ---------- */
+  var st=$('#stars'); for(var i=0;i<28;i++){var s=document.createElement('i');s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*48)+'%';var k=4+Math.random()*7;s.style.width=s.style.height=k+'px';st.appendChild(s);}
+
+  /* ---------- audio ---------- */
+  var AC=window.AudioContext||window.webkitAudioContext, ctx=null, master, filt, bufs={}, themeSrc=null, muted=false, started=false;
+  function load(name){return fetch('assets/'+name+'.mp3').then(function(r){return r.arrayBuffer()}).then(function(b){return new Promise(function(res,rej){ctx.decodeAudioData(b,res,rej)})}).then(function(buf){bufs[name]=buf}).catch(function(){})}
+  function startAudio(){
+    if(started||!AC)return; started=true;
+    ctx=new AC(); master=ctx.createGain(); master.gain.value=muted?0:1; master.connect(ctx.destination);
+    filt=ctx.createBiquadFilter(); filt.type='lowpass'; filt.Q.value=.6; filt.connect(master); setFilter();
+    if(ctx.state==='suspended')ctx.resume();
+    load('theme').then(function(){ if(!bufs.theme)return; themeSrc=ctx.createBufferSource(); themeSrc.buffer=bufs.theme; themeSrc.loop=true; var g=ctx.createGain(); g.gain.setValueAtTime(0,ctx.currentTime); g.gain.linearRampToValueAtTime(.8,ctx.currentTime+1.2); themeSrc.connect(g); g.connect(filt); themeSrc.start(); });
+    ['switch','birds','shimmer'].forEach(load);
+  }
+  function sfx(name,vol,rate){ if(!ctx||!bufs[name])return; var s=ctx.createBufferSource(); s.buffer=bufs[name]; if(rate)s.playbackRate.value=rate; var g=ctx.createGain(); g.gain.value=vol||1; s.connect(g); g.connect(master); s.start(); }
+  function setFilter(){ if(!filt)return; var f=320*Math.pow(18000/320,state.t); filt.frequency.setTargetAtTime(f,ctx.currentTime,.08); }
+  $('#mute').addEventListener('click',function(){ muted=!muted; this.setAttribute('aria-pressed',muted); this.textContent=muted?'Sound off':'Sound on'; if(master)master.gain.setTargetAtTime(muted?0:1,ctx.currentTime,.05); if(!started&&!muted)startAudio(); });
+  ['pointerdown','keydown'].forEach(function(ev){document.addEventListener(ev,function first(){ if(!muted)startAudio(); },{once:true,passive:true})});
+
+  /* ---------- state ---------- */
+  var state={t:0,birds:false,hills:false,city:false,lights:false,sky:null,skyName:null,done:false};
+  function mix(a,b,t){var pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16);var r=Math.round(((pa>>16)&255)*(1-t)+((pb>>16)&255)*t),g=Math.round(((pa>>8)&255)*(1-t)+((pb>>8)&255)*t),bl=Math.round((pa&255)*(1-t)+(pb&255)*t);return 'rgb('+r+','+g+','+bl+')'}
+  function hexmix(a,b,t){var c=mix(a,b,t).match(/\d+/g);return '#'+c.map(function(x){return(+x).toString(16).padStart(2,'0')}).join('')}
+  function paintSky(){
+    var t=state.t, tint=state.sky||'#8fc3ea';
+    var nightTop='#141a3a',dawnTop='#4a3f7a',dayTop=hexmix('#7fbfe8',tint,.55);
+    var nightMid='#2b2f62',dawnMid='#e98a6b',dayMid=hexmix('#fbe3b0',tint,.35);
+    var nightLow='#3a3570',dawnLow='#f6b06b',dayLow=hexmix('#fff1d0',tint,.25);
+    function tri(n,d,y){return t<.5?mix(n,d,t*2):mix(d,y,(t-.5)*2)}
+    var sky=$('#sky').style; sky.setProperty('--s1',tri(nightTop,dawnTop,dayTop)); sky.setProperty('--s2',tri(nightMid,dawnMid,dayMid)); sky.setProperty('--s3',tri(nightLow,dawnLow,dayLow));
+    stage.style.setProperty('--t',t.toFixed(3));
+  }
+  function count(){var n=(state.t>.85?1:0)+['birds','hills','city','lights'].filter(function(k){return state[k]}).length+(state.sky?1:0); $('#count').textContent=n+' of 6 lit'; return n;}
+  var lines={birds:'The birds are up. Listen.',hills:'The hills are waking. The observatory too.',city:'Downtown is switching on, window by window.',lights:'Rooftop lights, strung for whoever comes over.'};
+  function say(t){$('#status').textContent=t}
+
+  /* lever */
+  var lever=$('#lever'), lastStep=0;
+  lever.addEventListener('input',function(){
+    state.t=lever.value/100; paintSky(); setFilter();
+    var step=Math.floor(state.t*8); if(step!==lastStep){ sfx('switch',.25,1+step*.06); lastStep=step; }
+    if(state.t>.85&&!state.sunNoted){state.sunNoted=true; say('Sun is up over the San Gabriels. Good work.'); sfx('shimmer',.5);}
+    if(state.t<.3)state.sunNoted=false;
+    count(); check();
+  });
+
+  /* toggles */
+  $$('.tg').forEach(function(b){ b.addEventListener('click',function(){
+    var k=b.dataset.k; state[k]=!state[k]; b.setAttribute('aria-pressed',state[k]); app.classList.toggle('on-'+k,state[k]);
+    sfx('switch',.9,state[k]?1:.85);
+    if(k==='birds'){ $('#birds').classList.toggle('flying',state[k]); if(state[k]) sfx('birds',.7); }
+    if(k==='city') waveCity(state[k]);
+    if(state[k]) say(lines[k]); count(); check();
+  }); });
+
+  var waveRaf=0;
+  function waveCity(on){ cancelAnimationFrame(waveRaf); var el=$('#cityLit'); var from=parseFloat(el.dataset.w||'-12'), to=on?112:-12, t0=performance.now(), dur=reduce?1:1600;
+    (function step(now){ var p=Math.min(1,(now-t0)/dur); var v=from+(to-from)*(1-Math.pow(1-p,3)); el.dataset.w=v; el.style.setProperty('--wave',v+'%'); if(p<1)waveRaf=requestAnimationFrame(step); })(t0); }
+  $('#cityLit').style.setProperty('--wave','-12%');
+
+  /* swatches */
+  $$('.sw8').forEach(function(b){ b.addEventListener('click',function(){
+    $$('.sw8').forEach(function(x){x.setAttribute('aria-checked','false')}); b.setAttribute('aria-checked','true');
+    state.sky=b.dataset.c; state.skyName=b.dataset.n; paintSky(); sfx('switch',.6,1.25); say(state.skyName+' it is. That is your color now.'); count(); check();
+    if(state.done) award();
+  }); });
+
+  /* sun tap */
+  $('#sun').addEventListener('click',function(){ var s=this; s.classList.remove('wink'); void s.offsetWidth; s.classList.add('wink'); sfx('shimmer',.35,1.3); });
+
+  /* parallax */
+  var layers=$$('.layer');
+  function par(x){ layers.forEach(function(l){ l.style.setProperty('--px',(x*(+l.dataset.depth||0))+'px'); }); }
+  if(!reduce){ stage.addEventListener('pointermove',function(e){ var r=stage.getBoundingClientRect(); par(((e.clientX-r.left)/r.width-.5)*-1); });
+    var t0=performance.now(); (function idle(now){ if(!stage.matches(':hover')) par(Math.sin((now-t0)/2600)*.35); requestAnimationFrame(idle); })(t0); }
+
+  function award(){
+    saveSpark('light',{name:'LIGHT',color:state.sky,earnedAt:new Date().toISOString(),data:{sky:state.skyName,hex:state.sky}});
+    drawSparks();
+  }
+  function check(){
+    if(state.done)return;
+    if(count()===6){ state.done=true; app.classList.add('done'); award(); sfx('shimmer',.9); sfx('birds',.5,1.1); say('LIGHT is yours: '+state.skyName+'. Carry it into the lockbox.'); }
+  }
+
+  paintSky();
+  /* returning visitor: restore his color softly */
+  var prev=readSparks().light; if(prev&&prev.color){ say('Welcome back. Your sky was '+(prev.data&&prev.data.sky||'saved')+'. Pick it again, or pick a new one.'); }
+
+  /* QA hook */
+  window.__joy={state:state,finish:function(){ lever.value=100; lever.dispatchEvent(new Event('input')); $$('.tg').forEach(function(b){ if(b.getAttribute('aria-pressed')!=='true') b.click(); }); $$('.sw8')[0].click(); }};
+})();
+</script>
+</body>
+</html>

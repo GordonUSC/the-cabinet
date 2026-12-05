@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- STYLE: Art deco premiere poster (black lacquer, leaf gold, one crimson carpet, Limelight marquee bulbs) | WHY: it is TGA week in LA and the red carpet is a 1920s movie-palace ritual, so the whole screen becomes the theater facade he walks into | ALT: modern broadcast lower-thirds and LED walls, rejected because it reads like a TV graphics package instead of a once-a-year night out -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Red Carpet Run</title>
+<meta name="description" content="Joy Ten, 08: walk the carpet on TGA week, pose on the flash, and compose a three-line toast from every spark you have earned.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{
+  --black:#0b0a09; --lacquer:#15120e; --gold:#d6b25e; --gold-hi:#f4dc97; --gold-lo:#8a6a2c; --red:#b3122a; --cream:#f6ecd2;
+  --deco:'Limelight', 'Didot', Georgia, serif; --body:'Josefin Sans', 'Futura', 'Trebuchet MS', sans-serif;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--black);color:var(--cream)}
+body{font-family:var(--body);font-size:17px;line-height:1.45;overflow-x:hidden}
+a{color:var(--gold-hi)}
+.sunburst{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.18;
+  background:repeating-conic-gradient(from 0deg at 50% 38%, var(--gold-lo) 0 4deg, transparent 4deg 12deg)}
+/* scene */
+.scene{position:relative;height:100svh;min-height:560px;overflow:hidden;z-index:1;background:transparent}
+.frame{position:absolute;left:50%;top:0;height:100%;aspect-ratio:1520/2688;width:auto;min-width:100%;container-type:inline-size;transform-origin:50% 56%;transform:translateX(-50%) scale(1);transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+@supports not (aspect-ratio:1){.frame{width:100%}}
+@media (min-aspect-ratio:3/4){.frame{min-width:0}}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.marquee{position:absolute;left:16%;right:16%;top:31.4%;height:8.6%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;text-align:center;padding:0 2%}
+.mline{font-family:var(--deco);font-size:3.15cqw;letter-spacing:.07em;line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:.6px var(--gold-lo)}
+.mline i{font-style:normal;transition:color .3s, text-shadow .3s}
+.mline i.lit{color:var(--gold-hi);-webkit-text-stroke:0;text-shadow:0 0 6px rgba(244,220,151,.9),0 0 16px rgba(214,178,94,.7)}
+.mline i.dot{color:var(--c,var(--gold));-webkit-text-stroke:0;text-shadow:0 0 6px var(--c,var(--gold))}
+.flashspot{position:absolute;width:34%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.2);opacity:0;pointer-events:none;
+  background:radial-gradient(circle,#fff 0 8%,rgba(255,250,225,.85) 18%,rgba(244,220,151,.35) 38%,transparent 66%)}
+.flashspot.pop{animation:fpop .42s ease-out}
+@keyframes fpop{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
+.whiteout{position:absolute;inset:0;background:#fff8e4;opacity:0;pointer-events:none;z-index:4}
+.whiteout.pop{animation:wo .35s ease-out}
+@keyframes wo{0%{opacity:.55}100%{opacity:0}}
+.sparkle{position:absolute;left:50%;top:66%;width:60vmin;height:60vmin;transform:translate(-50%,-50%);pointer-events:none;z-index:5;opacity:0;
+  background:repeating-conic-gradient(var(--gold-hi) 0 2deg, transparent 2deg 15deg);-webkit-mask:radial-gradient(circle,transparent 0 18%,#000 19% 40%,transparent 60%);mask:radial-gradient(circle,transparent 0 18%,#000 19% 40%,transparent 60%)}
+.sparkle.pop{animation:spk .6s ease-out}
+@keyframes spk{0%{opacity:1;transform:translate(-50%,-50%) scale(.4) rotate(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.4) rotate(40deg)}}
+
+/* overlays */
+.ui{position:absolute;inset:0;z-index:6;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom))}
+.ui > *{pointer-events:auto}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sparks{display:flex;flex-wrap:wrap;gap:5px;list-style:none;margin:0;padding:0;max-width:calc(100% - 110px)}
+.sparks li{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:5px 8px 3px;border:1px solid var(--gold-lo);color:rgba(246,236,210,.55);background:rgba(11,10,9,.7);clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,6px 100%,0 50%)}
+.sparks li.on{border-color:var(--gold);color:var(--gold-hi);background:linear-gradient(var(--lacquer),var(--black))}
+.sparks li.on::before{content:"";display:inline-block;width:7px;height:7px;margin-right:5px;transform:rotate(45deg);background:var(--c,var(--gold));box-shadow:0 0 6px var(--c,var(--gold))}
+.sparks li.mine{border-style:dashed}
+.mute{font-family:var(--body);font-weight:700;font-size:11px;letter-spacing:.18em;border:1px solid var(--gold);background:var(--black);color:var(--gold-hi);padding:9px 10px 7px;cursor:pointer}
+.mute[aria-pressed="true"]{background:var(--gold);color:var(--black)}
+.hud{display:grid;gap:8px;justify-items:center;text-align:center}
+.ticker{display:flex;gap:7px;padding:7px 10px;background:rgba(11,10,9,.82);border:1px solid var(--gold-lo)}
+.ticker span{width:12px;height:12px;border-radius:50%;border:1px solid var(--gold-lo);transition:background .08s, box-shadow .08s}
+.ticker span.hit{background:var(--gold-lo)}
+.ticker span.now{border-color:var(--gold-hi);box-shadow:0 0 0 2px rgba(244,220,151,.4)}
+.ticker span.hit.now{background:var(--gold-hi);box-shadow:0 0 10px var(--gold-hi)}
+.status{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi);background:rgba(11,10,9,.82);padding:5px 10px 3px}
+.status b{color:#fff}
+.posebtn{width:118px;height:118px;border-radius:50%;border:3px solid var(--gold-hi);background:radial-gradient(circle at 50% 40%, #3a2d14, var(--black) 70%);color:var(--gold-hi);font-family:var(--deco);font-size:24px;letter-spacing:.06em;cursor:pointer;
+  box-shadow:0 0 0 6px var(--black),0 0 0 7px var(--gold-lo),0 0 30px rgba(214,178,94,.35);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.posebtn:active{transform:scale(.94)}
+.posebtn:focus-visible,.btn:focus-visible,.chip:focus-visible,.mute:focus-visible{outline:2px solid var(--gold-hi);outline-offset:4px}
+.callout{font-family:var(--deco);font-size:clamp(28px,8vw,46px);color:var(--gold-hi);text-shadow:0 0 14px rgba(244,220,151,.8);height:1.1em;margin:0;opacity:0}
+.callout.pop{animation:co .7s ease-out}
+@keyframes co{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1.08)}80%{opacity:1}100%{opacity:0;transform:scale(1)}}
+
+/* title card */
+.card{position:relative;z-index:7;margin:0 auto;max-width:560px;background:rgba(11,10,9,.9);border:1px solid var(--gold);outline:1px solid var(--gold-lo);outline-offset:5px;padding:22px 20px 20px;text-align:center}
+.card::before,.card::after{content:"";position:absolute;left:50%;width:46px;height:10px;transform:translateX(-50%);background:repeating-linear-gradient(90deg,var(--gold) 0 3px,transparent 3px 7px)}
+.card::before{top:-14px}.card::after{bottom:-14px}
+.eyebrow{font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--deco);font-weight:400;font-size:clamp(44px,13vw,92px);line-height:.95;margin:.12em 0 .1em;color:var(--gold-hi);letter-spacing:.02em;text-shadow:0 2px 0 var(--gold-lo),0 0 24px rgba(214,178,94,.35)}
+.card p{margin:.4em auto;max-width:30em;text-wrap:pretty}
+.uses{font-size:14px;color:rgba(246,236,210,.8)}
+.uses a{color:var(--gold-hi)}
+.btn{font-family:var(--deco);font-size:22px;letter-spacing:.06em;color:var(--black);background:var(--gold-hi);border:0;padding:14px 26px 11px;cursor:pointer;margin-top:10px;box-shadow:0 0 0 3px var(--black),0 0 0 4px var(--gold);touch-action:manipulation}
+.btn:active{transform:translateY(2px)}
+.intro{position:absolute;inset:0;z-index:7;display:flex;align-items:center;padding:16px;transition:opacity .6s}
+.intro.gone{opacity:0;pointer-events:none}
+.hideplay .hud,.hideplay .ticker{visibility:hidden}
+
+/* podium */
+.podium{position:relative;z-index:2;padding:40px 16px 30px;max-width:760px;margin:0 auto}
+.podium h2{font-family:var(--deco);font-weight:400;color:var(--gold-hi);font-size:clamp(36px,9vw,64px);line-height:1;margin:0 0 .2em;text-align:center}
+.podium > p{text-align:center;margin:.3em auto 1.2em;max-width:32em}
+.toastline{border-top:1px solid var(--gold-lo);padding:14px 0 10px}
+.toastline h3{margin:0 0 8px;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--body);font-size:16px;line-height:1.25;text-align:left;color:var(--cream);background:var(--lacquer);border:1px solid var(--gold-lo);padding:10px 12px 8px;cursor:pointer;flex:1 1 220px;touch-action:manipulation}
+.chip small{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.chip[aria-pressed="true"]{background:var(--gold-hi);color:var(--black);border-color:var(--gold-hi)}
+.chip[aria-pressed="true"] small{color:var(--red)}
+.compose{margin:20px 0;padding:22px 18px;border:1px solid var(--gold);outline:1px solid var(--gold-lo);outline-offset:5px;text-align:center;background:var(--black)}
+.compose p{font-family:var(--deco);font-size:clamp(20px,5.4vw,30px);line-height:1.3;color:var(--gold-hi);margin:0;min-height:3.9em}
+.compose p span{display:block}
+.compose p span.empty{color:rgba(214,178,94,.35)}
+.center{text-align:center}
+.stamp{display:inline-block;margin:18px auto 6px;font-family:var(--deco);font-size:30px;letter-spacing:.14em;color:var(--black);background:var(--gold-hi);padding:12px 22px 8px;opacity:0;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
+.stamp.in{animation:st .6s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes st{0%{opacity:0;transform:scale(2)}100%{opacity:1;transform:scale(1)}}
+.stamp small{display:block;font-family:var(--body);font-size:10px;letter-spacing:.3em}
+.next{display:inline-block;margin-top:16px;font-family:var(--deco);font-size:clamp(24px,6.6vw,38px);color:var(--gold-hi);text-decoration:none;border:1px solid var(--gold);outline:1px solid var(--gold-lo);outline-offset:5px;padding:14px 22px 10px}
+.next small{display:block;font-family:var(--body);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.credits{position:relative;z-index:2;font-size:12.5px;color:rgba(246,236,210,.65);text-align:center;padding:20px 16px 40px;border-top:1px solid var(--gold-lo);max-width:760px;margin:0 auto}
+.jsonly{display:none}
+html.js .jsonly{display:revert}
+html.js .podium.waiting{display:none}
+[hidden]{display:none !important}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div class="sunburst" aria-hidden="true"></div>
+<section class="scene" id="scene" aria-label="The red carpet">
+  <div class="frame" id="frame">
+    <img src="assets/deco.webp" alt="Art deco theater entrance at night in black and gold, a red carpet running up to glowing doors between velvet ropes, photographers with flashbulbs on both sides." width="1000" height="1768">
+    <div class="marquee" id="marquee" aria-label="Marquee"></div>
+  </div>
+  <div class="whiteout" id="whiteout"></div>
+  <div class="sparkle" id="sparkle"></div>
+  <div class="ui hideplay" id="ui">
+    <div class="topbar">
+      <ul class="sparks" id="sparkbar" aria-label="Sparks earned so far"></ul>
+      <button class="mute jsonly" id="mute" type="button" aria-pressed="false">SOUND ON</button>
+    </div>
+    <div class="hud" id="hud">
+      <p class="callout" id="callout" aria-live="polite">Perfect</p>
+      <div class="ticker" id="ticker" aria-label="Your rhythm: the flashes follow it"></div>
+      <div class="status" id="status">Step <b id="stepN">0</b> of 16 · Perfect poses <b id="perfN">0</b></div>
+      <button class="posebtn jsonly" id="walk" type="button" aria-label="Step forward and strike a pose">POSE</button>
+    </div>
+  </div>
+  <div class="intro" id="intro">
+    <div class="card">
+      <div class="eyebrow">Joy Ten · 08 of 10 · TGA week, Los Angeles</div>
+      <h1>Red Carpet Run</h1>
+      <p>The car door opens. The carpet is rolled out. The photographers are ready. Tap to walk, and strike a pose when a flash pops.</p>
+      <p class="uses" id="usesRhythm">The flashes pop on the rhythm you tapped in Mise en Place.</p>
+      <p class="uses" id="usesAll">The marquee spells out every spark you have earned so far.</p>
+      <button class="btn jsonly" id="start" type="button">Step out of the car</button>
+    </div>
+  </div>
+</section>
+
+<section class="podium waiting" id="podium" aria-label="Your toast">
+  <h2>Your toast</h2>
+  <p>At the top of the stairs, someone hands you a glass. Build three lines from what you made tonight.</p>
+  <div class="toastline" data-line="0"><h3>First, raise it to</h3><div class="chips">
+    <button class="chip" type="button" data-spark="LIGHT" data-alt="To a brand new sunrise,"><small>light</small><span>To the sky I lit at sunrise,</span></button>
+    <button class="chip" type="button" data-spark="KEY" data-alt="To a lock with a joyful number inside,"><small>key</small><span>To the lock that opened on a perfect number,</span></button>
+    <button class="chip" type="button" data-spark="RHYTHM" data-alt="To a beat tapped out over a hot stove,"><small>rhythm</small><span>To the beat I tapped out over the stove,</span></button>
+  </div></div>
+  <div class="toastline" data-line="1"><h3>Then to</h3><div class="chips">
+    <button class="chip" type="button" data-spark="CROWD" data-alt="to a stadium singing it back,"><small>crowd</small><span>to a whole stadium chanting it back,</span></button>
+    <button class="chip" type="button" data-spark="SOUND" data-alt="to a low note that moves the sand,"><small>sound</small><span>to the bass that bloomed in the sand,</span></button>
+    <button class="chip" type="button" data-spark="CRAFT" data-alt="to seven crafts that make one game,"><small>craft</small><span>to seven crafts that became one game,</span></button>
+  </div></div>
+  <div class="toastline" data-line="2"><h3>And last, to</h3><div class="chips">
+    <button class="chip" type="button" data-spark="BELONGING" data-head="1" data-alt="and to everyone at the long table."><small>belonging</small><span>and to everyone at the long table.</span></button>
+    <button class="chip" type="button" data-spark="BELONGING" data-alt="and to the one who almost didn't come."><small>belonging</small><span>and to the one who almost didn't come.</span></button>
+    <button class="chip" type="button" data-spark="BELONGING" data-alt="and to every chair, filled."><small>belonging</small><span>and to every chair, filled.</span></button>
+  </div></div>
+  <div class="compose" aria-live="polite"><p id="composed"><span class="empty">To ...</span><span class="empty">to ...</span><span class="empty">and to ...</span></p></div>
+  <div class="center">
+    <button class="btn jsonly" id="raise" type="button" disabled>Raise your glass</button>
+    <div><div class="stamp" id="stamp" aria-hidden="true">SPOTLIGHT<small>spark earned</small></div></div>
+    <a class="next" href="../09-postcards/"><small>Next</small>Postcards from the Future</a>
+  </div>
+</section>
+<footer class="credits">Theater facade: AI-generated with Higgsfield (GPT Image 2.6), labeled AI art. Swing theme, announcer, flashbulbs and crowd: ElevenLabs. Joy Ten, made for you. <a href="../09-postcards/">Next: Postcards from the Future</a></footer>
+
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var KEY='joyten.sparks';
+function readSparks(){try{var s=JSON.parse(localStorage.getItem(KEY)||'{}');return (s&&typeof s==='object')?s:{}}catch(e){return {}}}
+function getSpark(s,name){name=name.toLowerCase();for(var k in s){var v=s[k];if(!v)continue;var kn=String(k).toLowerCase(),vn=String(v.name||'').toLowerCase();if(kn===name||vn===name||kn.indexOf(name)>-1)return v;}return null}
+function okColor(c){return typeof c==='string'&&window.CSS&&CSS.supports('color',c)}
+function sparkColor(sp){if(!sp)return null;var d=sp.data||{};var cands=[d.color,d.sky,d.skyColor,d.hex,sp.color];for(var i=0;i<cands.length;i++)if(okColor(cands[i]))return cands[i];return null}
+function findPattern(d){if(!d)return null;function ok(a){return Array.isArray(a)&&a.length>=4&&a.every(function(x){return typeof x==='number'||typeof x==='boolean'})}if(ok(d))return d;if(typeof d==='string'&&/^[01xX.\-]{4,}$/.test(d))return d.split('').map(function(c){return c==='1'||c==='x'||c==='X'});for(var k in d){if(ok(d[k]))return d[k];if(typeof d[k]==='string'&&/^[01xX.\-]{4,}$/.test(d[k]))return d[k].split('').map(function(c){return c==='1'||c==='x'||c==='X'})}return null}
+function award(id,name,color,data){var s=readSparks();s[id]={name:name,color:color,earnedAt:new Date().toISOString(),data:data};try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+var ORDER=[['LIGHT','01-sunrise'],['KEY','02-lockbox'],['RHYTHM','03-mise'],['CROWD','04-tifo'],['SOUND','05-bloom'],['CRAFT','06-anatomy'],['BELONGING','07-table'],['SPOTLIGHT','08-carpet'],['LEGACY','09-postcards'],['ENCORE','10-encore']];
+var sparks=readSparks();
+function drawBar(){sparks=readSparks();var ul=document.getElementById('sparkbar');ul.innerHTML='';ORDER.forEach(function(o){var sp=getSpark(sparks,o[0]);if(!sp&&o[0]!=='SPOTLIGHT')return;var li=document.createElement('li');li.textContent=o[0];if(sp){li.className='on';li.style.setProperty('--c',sparkColor(sp)||'#d6b25e')}else li.className='mine';ul.appendChild(li)})}
+drawBar();
+
+/* marquee from earned sparks */
+var earned=ORDER.slice(0,7).filter(function(o){return getSpark(sparks,o[0])});
+var words=earned.length?earned.map(function(o){return o[0]}):['JOY','TEN'];
+var NL=words.length>4?3:2;var lines=[];for(var q=0;q<NL;q++)lines.push([]);var len=0;var total=words.join(' ').length;words.forEach(function(w){lines[Math.min(NL-1,Math.floor(len/(total/NL)))].push(w);len+=w.length+1});
+var mq=document.getElementById('marquee');var letters=[];
+lines.forEach(function(ws){if(!ws.length)return;var d=document.createElement('div');d.className='mline';ws.forEach(function(w,wi){if(wi){var dot=document.createElement('i');dot.className='dot';dot.textContent=' ♦ ';var sp=getSpark(sparks,w);if(sp)dot.style.setProperty('--c',sparkColor(sp)||'#d6b25e');d.appendChild(dot)}w.split('').forEach(function(ch){var i=document.createElement('i');i.textContent=ch;d.appendChild(i);letters.push(i)})});mq.appendChild(d)});
+if(!earned.length){document.getElementById('usesAll').innerHTML='The marquee will spell your sparks. <a href="../01-sunrise/">Play 01 first to make this yours.</a>'}
+/* rhythm */
+var pat=findPattern((getSpark(sparks,'RHYTHM')||{}).data);
+if(pat){pat=pat.slice(0,8).map(function(x){return !!x});while(pat.length<8)pat.push(false);if(!pat.some(Boolean))pat=null}
+if(!pat){pat=[true,false,false,true,false,false,true,false];document.getElementById('usesRhythm').innerHTML='Tonight the flashes pop on a classic tresillo beat. <a href="../03-mise/">Play 03 first and they follow your rhythm.</a>'}
+var tk=document.getElementById('ticker');var tdots=pat.map(function(h){var s=document.createElement('span');if(h)s.className='hit';tk.appendChild(s);return s});
+
+/* flash spots */
+var SPOTS=[[8,50.5],[16.7,54.5],[11.8,61.7],[25.5,57.2],[92,50.5],[82.5,54.5],[88.4,61.7],[74.7,57.2]];
+var frame=document.getElementById('frame');var spots=SPOTS.map(function(p){var d=document.createElement('div');d.className='flashspot';d.style.left=p[0]+'%';d.style.top=p[1]+'%';frame.appendChild(d);return d});
+
+/* audio */
+var AC=window.AudioContext||window.webkitAudioContext,ctx=null,master=null,musicGain=null,bufs={},muted=false;
+try{muted=localStorage.getItem('joyten.muted')==='1'}catch(e){}
+var muteBtn=document.getElementById('mute');function paintMute(){muteBtn.setAttribute('aria-pressed',muted?'true':'false');muteBtn.textContent=muted?'SOUND OFF':'SOUND ON'}paintMute();
+muteBtn.addEventListener('click',function(){muted=!muted;try{localStorage.setItem('joyten.muted',muted?'1':'0')}catch(e){}paintMute();if(master)master.gain.setTargetAtTime(muted?0:1,ctx.currentTime,.05)});
+var FILES={theme:'assets/theme.mp3',flash:'assets/flash.mp3',cheer:'assets/cheer.mp3',intro:'assets/vo-intro.mp3',toast:'assets/vo-toast.mp3'};
+function initAudio(){if(ctx||!AC)return Promise.resolve();ctx=new AC();if(ctx.state==='suspended')ctx.resume();master=ctx.createGain();master.gain.value=muted?0:1;master.connect(ctx.destination);musicGain=ctx.createGain();musicGain.gain.value=.55;musicGain.connect(master);
+ return Promise.all(Object.keys(FILES).map(function(k){return fetch(FILES[k]).then(function(r){return r.arrayBuffer()}).then(function(a){return new Promise(function(res,rej){ctx.decodeAudioData(a,res,rej)})}).then(function(b){bufs[k]=b}).catch(function(e){console.warn('audio load',k,e)})}))}
+function play(name,vol,rate,when){if(!ctx||!bufs[name])return null;var s=ctx.createBufferSource();s.buffer=bufs[name];if(rate)s.playbackRate.value=rate;var g=ctx.createGain();g.gain.value=vol==null?1:vol;s.connect(g);g.connect(master);s.start(when||0);return {s:s,g:g}}
+function duck(on,secs){if(!musicGain)return;musicGain.gain.setTargetAtTime(on?.2:.55,ctx.currentTime,.15);if(on&&secs)setTimeout(function(){duck(false)},secs*1000)}
+
+/* clock */
+var EIGHTH=60/112/2,t0=null;function now(){return ctx?ctx.currentTime:performance.now()/1000}
+var step=0,perfect=0,STEPS=16,running=false,lastIdx=-1,flashTimes=[];
+function loop(){if(!running)return;var t=now()-t0;var idx=Math.floor(t/EIGHTH);if(idx!==lastIdx){lastIdx=idx;var k=((idx%8)+8)%8;tdots.forEach(function(d,i){d.classList.toggle('now',i===k)});if(pat[k]){fire(k);flashTimes.push(t0+idx*EIGHTH);if(flashTimes.length>8)flashTimes.shift()}}requestAnimationFrame(loop)}
+function fire(k){var sp=spots[(k*3+lastIdx)%spots.length];sp.classList.remove('pop');void sp.offsetWidth;sp.classList.add('pop');play('flash',.35,.95+Math.random()*.15)}
+function pop(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+
+var startBtn=document.getElementById('start');
+startBtn.addEventListener('click',function(){startBtn.disabled=true;initAudio().then(function(){t0=now()+.05;if(ctx){var m=play('theme',1,1,t0);if(m){m.s.loop=true;m.g.disconnect();m.g.connect(musicGain)}play('cheer',.5);var v=play('intro',1,1,ctx.currentTime+.3);if(v)duck(true,13)}running=true;requestAnimationFrame(loop)});
+ document.getElementById('intro').classList.add('gone');document.getElementById('ui').classList.remove('hideplay')});
+
+var walkBtn=document.getElementById('walk');var callout=document.getElementById('callout');
+walkBtn.addEventListener('click',function(){if(!running||step>=STEPS)return;var t=now();var best=9;flashTimes.forEach(function(ft){best=Math.min(best,Math.abs(t-ft))});
+ /* also the next upcoming flash */
+ for(var j=1;j<=2;j++){var ni=lastIdx+j;if(pat[((ni%8)+8)%8])best=Math.min(best,Math.abs(t0+ni*EIGHTH-t))}
+ step++;var perf=best<.13;
+ if(perf){perfect++;callout.textContent=['Perfect','Iconic','Stunning','Legendary','Gorgeous'][perfect%5];pop(callout);pop(document.getElementById('sparkle'));pop(document.getElementById('whiteout'));play('flash',.7,1.15)}
+ document.getElementById('stepN').textContent=step;document.getElementById('perfN').textContent=perfect;
+ frame.style.transform='translateX(-50%) scale('+(1+step/STEPS*.62)+')';
+ var lit=Math.round(step/STEPS*letters.length);letters.forEach(function(l,i){l.classList.toggle('lit',i<lit)});
+ if(step>=STEPS)arrive()});
+
+function arrive(){walkBtn.disabled=true;callout.textContent='You made it';pop(callout);play('cheer',.9);var p=document.getElementById('podium');p.classList.remove('waiting');setTimeout(function(){p.scrollIntoView({behavior:'smooth',block:'start'})},900)}
+
+/* toast composer */
+var HEADNAMES={first:'the First-Timer',mentor:'the Mentor',cook:'the Cook who brought too much',scholar:'the Scholar',kid:'the Kid with the question',builder:'the Quiet Builder',laugh:'the Big Laugh',almost:'the one who almost didn\'t come'};
+var bel=getSpark(sparks,'BELONGING');var head=bel&&bel.data&&(bel.data.headOfTable||(bel.data.seats&&bel.data.seats.head));
+document.querySelectorAll('.chip').forEach(function(c){var sp=getSpark(sparks,c.dataset.spark);var span=c.querySelector('span');
+ if(c.dataset.head&&head&&HEADNAMES[head]){span.textContent='and to '+HEADNAMES[head]+' at the head of my table.'}
+ if(sp&&c.dataset.spark==='KEY'){var nums=sp.data&&(sp.data.numbers||sp.data.answers);if(Array.isArray(nums)&&nums.length&&String(nums[nums.length-1]).length<9)span.textContent='To the lock that opened on '+nums[nums.length-1]+','}
+ if(!sp){span.textContent=c.dataset.alt;c.querySelector('small').textContent=c.dataset.spark.toLowerCase()+' · still to come'}});
+var pick=[null,null,null];var composed=document.getElementById('composed').children;var raise=document.getElementById('raise');
+document.querySelectorAll('.toastline').forEach(function(tl){var line=+tl.dataset.line;tl.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed','false');c.addEventListener('click',function(){tl.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});c.setAttribute('aria-pressed','true');pick[line]=c.querySelector('span').textContent;composed[line].textContent=pick[line];composed[line].classList.remove('empty');if(ctx)play('flash',.25,1.3+line*.1);raise.disabled=pick.some(function(x){return !x})})})});
+var raised=false;
+raise.addEventListener('click',function(){if(raised)return;raised=true;raise.textContent='Cheers!';if(ctx){play('cheer',1);var v=play('toast',1,1,ctx.currentTime+.4);if(v)duck(true,10)}
+ var i=0;var iv=setInterval(function(){pop(spots[i%spots.length]);pop(document.getElementById('whiteout'));i++;if(i>9)clearInterval(iv)},140);
+ award('spotlight','SPOTLIGHT','#d6b25e',{toast:pick.slice(),perfectPoses:perfect,steps:step});drawBar();var st=document.getElementById('stamp');st.classList.add('in');st.setAttribute('aria-hidden','false')});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!doctype html>
+<!-- STYLE: Swiss International Typographic Style (Muller-Brockmann grid, red, black and cream) | WHY: a mathlete puzzle wants the cleanest grid and the biggest numerals, so the numbers are the hero | ALT: Victorian brass-and-velvet safe-cracker, rejected because ornament would bury the math -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f2ead8">
+<title>The Mathlete's Lockbox</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{--red:#e1251b;--ink:#111;--cream:#f2ead8;--rule:#111;--light:#c99a3e;--g:16px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--ink);font-family:"Archivo",Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{background:var(--cream) url(assets/paper.webp) center/700px auto;min-height:100svh;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--g) 48px}
+.bar{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--rule);padding:max(12px,env(safe-area-inset-top)) 0 10px;gap:12px}
+.sparks{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.sparks .lbl{margin-right:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--ink);padding:3px 6px 3px 3px;background:#fff8}
+.chip i{width:12px;height:12px;background:var(--c);display:block}
+.chip.empty{border-style:dashed;opacity:.6}
+.mute{appearance:none;border:2px solid var(--ink);background:transparent;font:700 12px "Archivo",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;cursor:pointer;min-height:38px}
+.mute[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+header.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;padding:18px 0 14px;border-bottom:2px solid var(--rule);align-items:end}
+.num{font-family:"Archivo Black",sans-serif;color:var(--red);font-size:clamp(96px,30vw,220px);line-height:.78;letter-spacing:-.06em}
+.hero h1{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(26px,7.6vw,64px);line-height:.92;margin:0;letter-spacing:-.025em;text-transform:uppercase;font-stretch:90%}
+.hero .kick{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;font-size:14px;line-height:1.35}
+.hero .kick p{margin:0}
+.hero .kick b{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.tint{display:flex;align-items:center;gap:8px;font-size:12px;margin-top:10px;grid-column:1/-1}
+.tint i{width:18px;height:18px;background:var(--light);border:1.5px solid var(--ink)}
+
+.lock{overflow:clip;display:grid;grid-template-columns:56px 1fr;border-bottom:2px solid var(--rule);padding:18px 0 22px;gap:0 12px;position:relative}
+.lock .n{font-family:"Archivo Black",sans-serif;font-size:56px;line-height:.8;color:var(--ink)}
+.lock.open .n{color:var(--red)}
+.lock h2{margin:0 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+.lock .clue{font-size:clamp(19px,5vw,26px);line-height:1.12;font-weight:700;margin:0 0 14px;letter-spacing:-.01em;font-stretch:95%;max-width:30ch}
+.device{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;margin-top:30px;position:relative}
+.shackle{width:calc(var(--wn) * 60px - 20px);height:62px;position:relative;transition:transform .5s cubic-bezier(.3,1.7,.5,1);transform-origin:15% 100%;margin-bottom:-6px;z-index:0}
+.shackle span{position:absolute;inset:0;border-radius:60px 60px 0 0;padding:15px 15px 0;background:url(assets/brass.webp) center/200px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);box-shadow:inset 0 2px 0 #fff6}
+.shackle span::after{content:"";position:absolute;inset:0;background:var(--light);mix-blend-mode:color;opacity:.55}
+.open .shackle{transform:translateY(-16px) rotate(-10deg)}
+.body{position:relative;padding:16px 16px 14px;background:url(assets/brass.webp) center/300px;border-radius:14px;box-shadow:0 2px 0 #0004,inset 0 2px 0 #fff6,inset 0 -4px 0 #0003,0 14px 22px -10px #0006;z-index:1}
+.body::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--light);mix-blend-mode:color;opacity:.55;pointer-events:none}
+.wheels{display:flex;gap:8px;position:relative}
+.wheel{display:flex;flex-direction:column;align-items:center;gap:4px}
+.step{appearance:none;border:0;background:#111;color:var(--cream);width:52px;height:34px;font:900 14px "Archivo",sans-serif;cursor:pointer;display:grid;place-items:center}
+.step:active{background:var(--red)}
+.win{width:52px;height:86px;background:#111;overflow:hidden;position:relative;touch-action:none;cursor:ns-resize;box-shadow:inset 0 10px 12px -6px #000,inset 0 -10px 12px -6px #000}
+.win::after{content:"";position:absolute;inset:0;background:linear-gradient(#111 0,#1110 30%,#1110 70%,#111 100%);pointer-events:none}
+.strip{position:absolute;left:0;right:0;top:0;transition:transform .16s cubic-bezier(.3,1.4,.5,1)}
+.strip span{display:block;height:48px;line-height:48px;text-align:center;font-family:"Archivo Black",sans-serif;font-size:36px;color:var(--cream);font-variant-numeric:tabular-nums}
+.win:focus-visible,.step:focus-visible,.mute:focus-visible,.hint:focus-visible,.next:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.readout{margin-top:14px;font-variant-numeric:tabular-nums;font-size:clamp(16px,4.4vw,20px);font-weight:600;min-height:2.6em;text-align:center;line-height:1.3}
+.readout .eq{color:var(--red);font-weight:800}
+.readout .ok{background:var(--red);color:#fff;padding:0 6px}
+.actions{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.hint{appearance:none;background:none;border:0;border-bottom:2px solid var(--ink);font:700 12px "Archivo",sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:6px 0;cursor:pointer}
+.stamp{position:absolute;right:0;top:40px;z-index:3;font-family:"Archivo Black",sans-serif;font-size:22px;color:var(--red);border:4px solid var(--red);padding:2px 10px 0;transform:rotate(8deg) scale(1.6);opacity:0;transition:transform .35s cubic-bezier(.3,1.8,.5,1),opacity .2s;pointer-events:none;letter-spacing:.02em}
+.open .stamp{opacity:1;transform:rotate(8deg) scale(1)}
+.after{font-size:14px;line-height:1.4;max-width:42ch;margin:12px auto 0;text-align:center;min-height:1.4em}
+
+.final{padding:26px 0 8px;display:grid;gap:14px;border-bottom:2px solid var(--rule)}
+.final h2{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(28px,8vw,56px);line-height:.95;margin:0;text-transform:uppercase;letter-spacing:-.02em}
+.final h2 em{font-style:normal;color:var(--red)}
+.keybox{position:relative;height:clamp(150px,22vw,230px);display:grid;place-items:center;overflow:hidden}
+.keybox img{width:min(84%,440px);transform:translateY(140%) rotate(-12deg);transition:transform 1.1s cubic-bezier(.2,1.4,.4,1);filter:drop-shadow(0 10px 12px #0005)}
+.keybox .tintk{position:absolute;inset:0}
+.won .keybox img{transform:translateY(0) rotate(-6deg)}
+.final p{margin:0;font-size:15px;line-height:1.45;max-width:60ch}
+.next{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:var(--cream);text-decoration:none;padding:18px 16px;font-family:"Archivo Black",sans-serif;font-size:clamp(18px,5vw,28px);text-transform:uppercase;letter-spacing:-.01em;margin-top:18px}
+.next span{color:var(--red);font-size:1.3em}
+.won .next{background:var(--red)}
+.won .next span{color:var(--ink)}
+.credit{font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-top:18px;opacity:.7}
+.missing{font-size:12px;margin-top:6px}
+html:not(.js) .step,html:not(.js) .hint,html:not(.js) .mute,html:not(.js) .sparks{display:none}
+html.js .nojs{display:none}
+@media (min-width:860px){
+  .locks{display:grid;grid-template-columns:repeat(3,1fr);gap:0 0;border-bottom:2px solid var(--rule)}
+  .lock{border-bottom:0;border-right:2px solid var(--rule);padding:22px 18px 26px;grid-template-columns:64px 1fr}
+  .lock:last-child{border-right:0}
+  .lock:first-child{padding-left:0}
+  .hero{grid-template-columns:auto 1fr 1fr}
+  .hero .kick{grid-column:3;margin:0;grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.strip,.shackle,.stamp,.keybox img{transition:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="wrap" id="app">
+  <div class="bar">
+    <div class="sparks" id="sparks" aria-label="Sparks you have earned"><span class="lbl">Sparks</span></div>
+    <button class="mute" id="mute" type="button" aria-pressed="false">Sound on</button>
+  </div>
+  <header class="hero">
+    <div class="num" aria-hidden="true">02</div>
+    <h1>The Mathlete's Lockbox</h1>
+    <div class="kick">
+      <p><b>The rule</b>Three locks. Each one opens only for a joyful number. Spin the wheels and watch the math work live under them.</p>
+      <p><b>The prize</b>Open all three and the KEY is yours. It unlocks the spice drawer in the next room.</p>
+    </div>
+    <div class="tint" id="tint"><i></i><span id="tintTxt">Brass tinted with your LIGHT from 01.</span></div>
+  </header>
+
+  <p class="nojs">With JavaScript on, the wheels spin and the locks open. The answers below the clues are all real, and all a little bit wonderful.</p>
+
+  <div class="locks">
+  <section class="lock" data-lock="0" style="--wn:3">
+    <div class="n">1</div>
+    <div>
+      <h2>Lock one, three wheels</h2>
+      <p class="clue">I am the sum of the cubes of my own digits.</p>
+    </div>
+    <div class="device">
+      <div class="shackle"><span></span></div>
+      <div class="body"><div class="wheels"></div></div>
+      <div class="readout" aria-live="polite"></div>
+      <div class="actions"><button class="hint" type="button">Nudge me</button></div>
+      <p class="after"></p>
+    </div>
+    <div class="stamp" aria-hidden="true">OPEN</div>
+  </section>
+
+  <section class="lock" data-lock="1" style="--wn:2">
+    <div class="n">2</div>
+    <div>
+      <h2>Lock two, two wheels</h2>
+      <p class="clue">I am perfect: the sum of my divisors, not counting me, is me.</p>
+    </div>
+    <div class="device">
+      <div class="shackle"><span></span></div>
+      <div class="body"><div class="wheels"></div></div>
+      <div class="readout" aria-live="polite"></div>
+      <div class="actions"><button class="hint" type="button">Nudge me</button></div>
+      <p class="after"></p>
+    </div>
+    <div class="stamp" aria-hidden="true">OPEN</div>
+  </section>
+
+  <section class="lock" data-lock="2" style="--wn:4">
+    <div class="n">3</div>
+    <div>
+      <h2>Lock three, four wheels</h2>
+      <p class="clue">I am a sum of two cubes in two different ways. The famous taxi number.</p>
+    </div>
+    <div class="device">
+      <div class="shackle"><span></span></div>
+      <div class="body"><div class="wheels"></div></div>
+      <div class="readout" aria-live="polite"></div>
+      <div class="actions"><button class="hint" type="button">Nudge me</button></div>
+      <p class="after"></p>
+    </div>
+    <div class="stamp" aria-hidden="true">OPEN</div>
+  </section>
+  </div>
+
+  <section class="final" id="final">
+    <h2>Three locks. <em>One key.</em></h2>
+    <div class="keybox"><img src="assets/key.webp" alt="A brass skeleton key with a star cut into its ring"></div>
+    <p id="finalTxt">Open all three locks and the key rises out of the box. Numbers that describe themselves, numbers that are exactly enough, a number with two lives. Each one is a small, true thing that was always going to be there.</p>
+  </section>
+  <a class="next" href="../03-mise/">Next: Mise en Place <span aria-hidden="true">&rarr;</span></a>
+  <p class="credit">Brass, key and paper made with Higgsfield. Music and sound made with ElevenLabs. D major, 112 BPM.</p>
+</div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var app=$('#app');
+  /* sparks */
+  var KEY='joyten.sparks', ORDER=['light','key','rhythm','crowd','sound','craft','belonging','spotlight','legacy','encore'];
+  function readSparks(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+  function saveSpark(id,o){try{var s=readSparks();s[id]=o;localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  function drawSparks(){var s=readSparks(),b=$('#sparks');b.innerHTML='<span class="lbl">Sparks</span>';
+    ORDER.forEach(function(id,i){ if(s[id]){var c=document.createElement('span');c.className='chip';c.innerHTML='<i style="--c:'+(s[id].color||'#c99a3e')+'"></i>'+String(i+1).padStart(2,'0')+' '+(s[id].name||id);b.appendChild(c);} });
+    if(!s.key){var e=document.createElement('span');e.className='chip empty';e.innerHTML='<i style="--c:transparent"></i>02 KEY';b.appendChild(e);} }
+  drawSparks();
+  var sp=readSparks(), light=sp.light&&sp.light.color;
+  if(light){ document.documentElement.style.setProperty('--light',light); $('#tintTxt').textContent='Brass tinted '+((sp.light.data&&sp.light.data.sky)||'with your color')+', the sky you picked in 01.'; }
+  else { $('#tintTxt').innerHTML='Plain brass for now. <a href="../01-sunrise/">Play 01 first</a> to tint it with your own sky.'; }
+
+  /* audio */
+  var AC=window.AudioContext||window.webkitAudioContext, ctx, master, bufs={}, started=false, muted=false;
+  function load(n){return fetch('assets/'+n+'.mp3').then(function(r){return r.arrayBuffer()}).then(function(b){return new Promise(function(res,rej){ctx.decodeAudioData(b,res,rej)})}).then(function(x){bufs[n]=x}).catch(function(){})}
+  function start(){ if(started||!AC)return; started=true; ctx=new AC(); master=ctx.createGain(); master.gain.value=muted?0:1; master.connect(ctx.destination); if(ctx.state==='suspended')ctx.resume();
+    load('theme').then(function(){ if(!bufs.theme)return; var s=ctx.createBufferSource(); s.buffer=bufs.theme; s.loop=true; var g=ctx.createGain(); g.gain.setValueAtTime(0,ctx.currentTime); g.gain.linearRampToValueAtTime(.6,ctx.currentTime+1); s.connect(g); g.connect(master); s.start(); });
+    ['tick','open','key'].forEach(load); }
+  function sfx(n,v,r){ if(!ctx||!bufs[n])return; var s=ctx.createBufferSource(); s.buffer=bufs[n]; if(r)s.playbackRate.value=r; var g=ctx.createGain(); g.gain.value=v||1; s.connect(g); g.connect(master); s.start(); }
+  $('#mute').addEventListener('click',function(){ muted=!muted; this.setAttribute('aria-pressed',muted); this.textContent=muted?'Sound off':'Sound on'; if(master)master.gain.setTargetAtTime(muted?0:1,ctx.currentTime,.05); if(!muted)start(); });
+  ['pointerdown','keydown'].forEach(function(ev){document.addEventListener(ev,function(){ if(!muted)start(); },{once:true,passive:true})});
+
+  /* math */
+  function cubeSum(n,d){ var s=String(n).padStart(d,'0').split(''); return {parts:s.map(function(x){return x+'³'}).join(' + '), total:s.reduce(function(a,x){return a+Math.pow(+x,3)},0)} }
+  function divisors(n){ var r=[]; for(var i=1;i<n;i++) if(n%i===0) r.push(i); return r; }
+  function cubeWays(n){ var w=[]; for(var a=1;a*a*a<n;a++){ for(var b=a;a*a*a+b*b*b<=n;b++){ if(a*a*a+b*b*b===n) w.push([a,b]); } } return w; }
+  var found=[null,null,null];
+  var LOCKS=[
+    { d:3, hints:[153,370,371,407],
+      read:function(n){ var c=cubeSum(n,3); var ok=c.total===n&&n>=100; return {ok:ok, html:c.parts+' = <span class="eq">'+c.total+'</span>'+(ok?' <span class="ok">= '+n+'</span>':(c.total===n?' (needs three real digits)':''))}; },
+      after:function(n){ return 'There are exactly four of these in the whole number line: 153, 370, 371, 407. You found '+n+'. Mathematicians call them narcissistic numbers, which is a lot of name for a number that simply knows itself.'; } },
+    { d:2, hints:[28,6],
+      read:function(n){ if(n<2) return {ok:false,html:n===1?'1 has no divisors below it. Keep spinning.':'Spin the wheels.'}; var dv=divisors(n), s=dv.reduce(function(a,b){return a+b},0); var ok=s===n;
+        return {ok:ok, html:(dv.length>7?dv.slice(0,7).join(' + ')+' + ...':dv.join(' + '))+' = <span class="eq">'+s+'</span>'+(ok?' <span class="ok">= '+n+'</span>':(s>n?' (too generous)':' (not quite enough)'))}; },
+      after:function(n){ return n===28?'28 = 1 + 2 + 4 + 7 + 14. Exactly enough, nothing missing, nothing extra. The next perfect number is 496.':'6 = 1 + 2 + 3. The very first perfect number. 28 is the other one that fits on these wheels.'; } },
+    { d:4, hints:[1729,4104],
+      read:function(n){ var w=cubeWays(n); var ok=w.length>=2; if(!w.length) return {ok:false,html:'Not a sum of two cubes. Try somewhere else.'};
+        return {ok:ok, html:n+' = '+w.map(function(p){return p[0]+'³ + '+p[1]+'³'}).join(' <span class="eq">=</span> ')+(ok?' <span class="ok">two ways</span>':' (one way so far)')}; },
+      after:function(n){ return n===1729?'1729 = 1³ + 12³ = 9³ + 10³. The smallest number with two lives, first noticed on the number of a taxi.':n+' works too: two different pairs of cubes. The smallest such number is 1729.'; } }
+  ];
+
+  /* wheels */
+  $$('.lock').forEach(function(lockEl){
+    var L=LOCKS[+lockEl.dataset.lock], wrap=$('.wheels',lockEl), vals=[], wheels=[], hintI=0;
+    for(var i=0;i<L.d;i++){ (function(i){
+      vals[i]=0;
+      var w=document.createElement('div'); w.className='wheel';
+      w.innerHTML='<button class="step" type="button" aria-label="Wheel '+(i+1)+' up">&#9650;</button><div class="win" tabindex="0" role="spinbutton" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-label="Wheel '+(i+1)+'"><div class="strip">'+[9,0,1,2,3,4,5,6,7,8,9,0].map(function(x){return '<span>'+x+'</span>'}).join('')+'</div></div><button class="step" type="button" aria-label="Wheel '+(i+1)+' down">&#9660;</button>';
+      wrap.appendChild(w);
+      var strip=$('.strip',w), win=$('.win',w), pos=1;
+      function place(anim){ strip.style.transition=anim?'':'none'; strip.style.transform='translateY('+(19-pos*48)+'px)'; }
+      function set(v,dir){ v=(v+10)%10; var old=vals[i]; vals[i]=v; win.setAttribute('aria-valuenow',v);
+        if(dir===1&&old===9){pos=11;} else if(dir===-1&&old===0){pos=0;} else pos=v+1;
+        place(true); if(pos===11||pos===0){ setTimeout(function(){pos=v+1;place(false);},170); }
+        update(); }
+      wheels[i]={set:set,get:function(){return vals[i]}};
+      place(false);
+      var btns=$$('.step',w);
+      btns[0].addEventListener('click',function(){ bump(1); });
+      btns[1].addEventListener('click',function(){ bump(-1); });
+      function bump(d){ set(vals[i]+d,d); sfx('tick',.9,.9+vals[i]*.04); }
+      win.addEventListener('keydown',function(e){ if(e.key==='ArrowUp'){bump(1);e.preventDefault()} if(e.key==='ArrowDown'){bump(-1);e.preventDefault()} if(/^[0-9]$/.test(e.key)){ set(+e.key,0); sfx('tick',.9); } });
+      var y0=null,acc=0;
+      win.addEventListener('pointerdown',function(e){ y0=e.clientY; acc=0; win.setPointerCapture(e.pointerId); });
+      win.addEventListener('pointermove',function(e){ if(y0===null)return; acc+=y0-e.clientY; y0=e.clientY; while(acc>26){bump(1);acc-=26} while(acc<-26){bump(-1);acc+=26} });
+      win.addEventListener('pointerup',function(e){ if(y0!==null&&Math.abs(acc)<4&&e.pointerType!=='mouse'){} y0=null; });
+      win.addEventListener('wheel',function(e){ e.preventDefault(); bump(e.deltaY<0?1:-1); },{passive:false});
+    })(i); }
+    var ro=$('.readout',lockEl), after=$('.after',lockEl);
+    function value(){ return +vals.join(''); }
+    function update(){ var n=value(), r=L.read(n); ro.innerHTML=r.html;
+      if(r.ok && !lockEl.classList.contains('open')){ lockEl.classList.add('open'); found[+lockEl.dataset.lock]=n; after.textContent=L.after(n); sfx('open',1); if(navigator.vibrate)navigator.vibrate(30); checkAll(); }
+      else if(!r.ok && lockEl.classList.contains('open')){ /* stays open: once open, always open */ }
+    }
+    lockEl._update=update;
+    $('.hint',lockEl).addEventListener('click',function(){
+      var target=L.hints[hintI%L.hints.length]; hintI++;
+      var digits=String(target).padStart(L.d,'0').split('').map(Number), k=0;
+      (function spin(){ var done=true; wheels.forEach(function(w,ix){ if(w.get()!==digits[ix]){ done=false; w.set(w.get()+1,1); } }); sfx('tick',.6,1.2); if(!done) setTimeout(spin,70); })();
+      this.textContent='Another one';
+    });
+    update();
+  });
+
+  function checkAll(){ if(found.every(function(x){return x!==null})){ app.classList.add('won');
+      $('#finalTxt').textContent='The key is yours, made from the numbers you found: '+found.join(', ')+'. It carries your '+((sp.light&&sp.light.data&&sp.light.data.sky)||'brass')+' shine into the kitchen next door, where a spice drawer has been waiting for it.';
+      saveSpark('key',{name:'KEY',color:light||'#c99a3e',earnedAt:new Date().toISOString(),data:{numbers:found.slice()}}); drawSparks();
+      setTimeout(function(){ sfx('key',1); },350);
+      var f=$('#final'); if(f.scrollIntoView) setTimeout(function(){ f.scrollIntoView({behavior:'smooth',block:'center'}); },900);
+  } }
+  $$('.lock').forEach(function(l){ $('.device',l).appendChild($('.stamp',l)); });
+  window.__joy={finish:function(){ $$('.hint').forEach(function(b){b.click()}); }};
+})();
+</script>
+</body>
+</html>

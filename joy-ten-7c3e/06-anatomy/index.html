@@ -1,0 +1,362 @@
+<!doctype html>
+<!-- STYLE: Cyanotype engineering blueprint (Prussian blue sun-print, white drafting line, hand-lettered callouts in Architects Daughter, B612 Mono part numbers) | WHY: CTIN 463 takes a game apart to see how it lives, and an exploded-view drawing is exactly that act made visible and touchable | ALT: glossy 3D product render of a cabinet (rejected: it shows the finished object, not the anatomy, and it would feel like an ad) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#123f86">
+<title>Anatomy of a Joy</title>
+<meta name="description" content="An exploded-view blueprint of a game. Snap the seven crafts together and the game comes alive.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{--blue:#123f86;--deep:#0b2c63;--ink:#f2f7ff;--soft:#bcd3f5;--faint:#ffffff38;--acc:#ffd166;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--blue);color:var(--ink)}
+body{font-family:'B612 Mono',ui-monospace,monospace;min-height:100svh;overflow-x:hidden;
+  background:url(assets/paper.jpg) center/cover fixed,var(--blue)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;
+  background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:24px 24px}
+.hand{font-family:'Architects Daughter',cursive}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px dashed var(--acc);outline-offset:4px}
+a{color:var(--ink)}
+
+.page{position:relative;max-width:980px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px 40px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1.5px solid var(--faint);padding-bottom:10px}
+.head h1{font-family:'Architects Daughter',cursive;font-weight:400;font-size:clamp(30px,8.4vw,54px);line-height:1}
+.head .no{font-size:11px;letter-spacing:.14em;color:var(--soft);text-align:right;line-height:1.6;white-space:nowrap}
+.mute{background:transparent;border:1.5px solid var(--ink);padding:6px 10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border-radius:2px;margin-top:6px}
+
+/* intro */
+.intro{display:grid;gap:18px;margin-top:16px}
+@media (min-width:860px){.intro{grid-template-columns:minmax(0,420px) 1fr;align-items:center}}
+.sheet{position:relative;border:1.5px solid var(--faint);padding:8px;background:#ffffff08;transform:rotate(-1deg)}
+.sheet img{display:block;width:100%;height:auto;aspect-ratio:1520/2688;object-fit:cover}
+.sheet .stamp{position:absolute;right:14px;bottom:14px;font-size:10px;letter-spacing:.12em;background:var(--deep);padding:4px 7px;border:1px solid var(--faint)}
+.intro p{font-size:16px;line-height:1.6;color:var(--soft);max-width:44ch}
+.intro .lead{font-family:'Architects Daughter',cursive;font-size:clamp(22px,6vw,30px);line-height:1.25;color:var(--ink)}
+.go{justify-self:start;background:var(--ink);color:var(--deep);border:0;padding:15px 22px;font-family:'Architects Daughter',cursive;font-size:22px;border-radius:2px;box-shadow:4px 4px 0 var(--deep)}
+.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--deep)}
+.uses{font-size:12px!important;line-height:1.6}
+.uses a{color:var(--acc)}
+
+/* drawing */
+.bench{display:none;gap:12px;margin-top:12px}
+.js .bench.on{display:grid}
+.js .intro.off{display:none}
+.stageWrap{position:relative;width:min(100%,calc((100svh - 230px) * .6667),560px);margin:0 auto;aspect-ratio:400/600;overflow:hidden}
+.zoomer{position:absolute;inset:0;transform-origin:50% 30.2%;transition:transform 1.6s cubic-bezier(.6,0,.2,1)}
+.zoomer.zoom{transform:scale(2.55)}
+svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg *{vector-effect:non-scaling-stroke}
+.ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.thin{stroke-width:1;opacity:.75}
+.fillw{fill:#ffffff14}
+.ghost{fill:none;stroke:#ffffff55;stroke-width:1.2;stroke-dasharray:5 5}
+.part{cursor:pointer;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.part .hit{fill:#ffffff01;stroke:none}
+.part:hover .ln{stroke:var(--acc)}
+.part.placed{cursor:default}
+.part.placed:hover .ln{stroke:var(--ink)}
+.tag{font-family:'B612 Mono',monospace;font-size:10px;fill:var(--acc);letter-spacing:.08em}
+.part.placed .tag{opacity:0;transition:opacity .3s}
+.callout{font-family:'Architects Daughter',cursive;fill:var(--ink);font-size:17px;opacity:0;transition:opacity .6s .4s}
+.callout.show,.cbg.show{opacity:1}
+.callout .sub{font-size:12.5px;fill:var(--soft)}
+.cbg{fill:#0b2c63;fill-opacity:.88;stroke:#ffffff40;stroke-width:1;opacity:0;transition:opacity .6s .4s}
+.lead-line{stroke:#ffffff70;stroke-dasharray:2 4;fill:none;opacity:0;transition:opacity .6s .5s}
+.lead-line.show{opacity:1}
+#body.solid .ln{stroke-dasharray:none}
+#body .ln{stroke-dasharray:6 5}
+.bulb{fill:#ffffff22;stroke:var(--ink);stroke-width:1}
+.lit .bulb{animation:chase 1.07s steps(1) infinite}
+@keyframes chase{0%,49%{fill:var(--acc)}50%,100%{fill:#ffffff22}}
+.lit .ray{stroke:var(--acc)}
+.trace{stroke-dasharray:4 6}
+.live .trace{animation:flow .6s linear infinite;stroke:var(--acc)}
+@keyframes flow{to{stroke-dashoffset:-20}}
+.live .led{animation:blink .27s steps(1) infinite}
+@keyframes blink{50%{fill:var(--acc)}}
+.wiggle .stick{animation:wig 1.07s ease-in-out infinite;transform-origin:150px 270px;transform-box:view-box}
+@keyframes wig{25%{transform:rotate(-14deg)}75%{transform:rotate(12deg)}}
+.wiggle .btnc{animation:blink .536s steps(1) infinite}
+.thump .ring{animation:thump .536s ease-out infinite;transform-origin:200px 352px;transform-box:view-box}
+@keyframes thump{0%{transform:scale(1.18);opacity:1}100%{transform:scale(1);opacity:.6}}
+.twinkle .star{animation:tw 1.6s ease-in-out infinite}
+.twinkle .star:nth-child(2n){animation-delay:.5s}
+@keyframes tw{50%{opacity:.2}}
+.storypath{stroke-dasharray:3 4}
+#scr .glow{opacity:0;transition:opacity .8s}
+#scr.on .glow{opacity:1}
+
+canvas#game{position:absolute;left:36%;top:23%;width:28%;height:14.33%;border-radius:6px;opacity:0;transition:opacity .6s .9s;image-rendering:auto}
+.zoom canvas#game{opacity:1}
+.screenTap{position:absolute;inset:0;background:transparent;border:0;display:none;z-index:5}
+.screenTap.on{display:block}
+.prompt{position:absolute;left:0;right:0;bottom:6%;text-align:center;font-family:'Architects Daughter',cursive;font-size:clamp(18px,5vw,24px);opacity:0;transition:opacity .5s;pointer-events:none;text-shadow:0 2px 0 var(--deep)}
+.prompt.show{opacity:1}
+
+.status{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.12em;color:var(--soft);text-transform:uppercase}
+.status b{color:var(--ink)}
+
+/* title block = spark bar */
+.tblock{display:grid;grid-template-columns:auto 1fr;border:1.5px solid var(--ink);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.tblock>div{padding:6px 8px;border-right:1px solid var(--faint);border-bottom:1px solid var(--faint)}
+.tblock .k{color:var(--soft)}
+.parts{display:flex;gap:4px;flex-wrap:wrap}
+.parts i{width:20px;height:20px;border:1px dashed #ffffff66;display:grid;place-items:center;font-style:normal;font-size:8px;color:#ffffff88}
+.parts i.got{border:1.5px solid var(--ink);background:var(--sc);color:#0b2c63;font-weight:700}
+.parts i.new{animation:pop 1s ease-out 2}
+@keyframes pop{50%{transform:scale(1.4) rotate(8deg)}}
+
+.end{display:none;margin-top:16px;border:1.5px solid var(--ink);padding:18px;background:#0b2c63cc;gap:12px}
+.end.show{display:grid}
+.end h2{font-family:'Architects Daughter',cursive;font-weight:400;font-size:clamp(28px,8vw,40px);line-height:1.1}
+.end h2 em{font-style:normal;color:var(--acc)}
+.end p{color:var(--soft);line-height:1.6;font-size:14px}
+.next{justify-self:start;display:inline-block;background:var(--ink);color:var(--deep);text-decoration:none;font-family:'Architects Daughter',cursive;font-size:22px;padding:12px 18px;box-shadow:4px 4px 0 var(--deep);border-radius:2px}
+.how{margin-top:26px;border-top:1.5px solid var(--faint);padding-top:14px;color:var(--soft);line-height:1.65;font-size:14px;max-width:62ch}
+.how h2{font-family:'Architects Daughter',cursive;font-weight:400;color:var(--ink);font-size:24px;margin-bottom:6px}
+.how p{margin-bottom:10px}
+.credit{font-size:10px;letter-spacing:.1em;color:#ffffff88;text-transform:uppercase}
+.js .how{display:none}
+html:not(.js) .go,html:not(.js) .mute,html:not(.js) .bench{display:none}
+@media (prefers-reduced-motion:reduce){.zoomer{transition-duration:.01s}.part{transition-duration:.01s}*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="page">
+  <header class="head">
+    <h1>Anatomy of a Joy</h1>
+    <div class="no">Sheet 06 of 10<br>Scale 1 : joy<br><button class="mute" id="mute" aria-pressed="false" hidden>Sound on</button></div>
+  </header>
+
+  <section class="intro" id="intro">
+    <figure class="sheet"><img src="assets/blueprint.jpg" alt="A cyanotype exploded-view drawing of an arcade cabinet, its parts floating apart along dashed assembly lines" width="1520" height="2688"><figcaption class="stamp">Drawing: Higgsfield</figcaption></figure>
+    <div style="display:grid;gap:16px">
+      <p class="lead">Every game you have ever loved is seven crafts holding hands.</p>
+      <p>On this sheet the cabinet is in pieces. Design, art, audio, code, story, production and marketing are floating apart on their assembly lines. Tap each one home. Every craft you add wakes something up, and when the seventh snaps in, the machine boots and plays the bass line you wrote in Bass Bloom.</p>
+      <button class="go" id="go">Unroll the drawing</button>
+      <p class="uses" id="uses"></p>
+    </div>
+  </section>
+
+  <section class="bench" id="bench" aria-label="The drawing">
+    <div class="status"><span>Assembly <b id="count">0 / 7</b></span><span id="hintTop">tap a part</span></div>
+    <div class="stageWrap" id="stageWrap">
+      <div class="zoomer" id="zoomer">
+        <svg viewBox="0 0 400 600" role="img" aria-label="Exploded view of an arcade cabinet">
+          <!-- drafting marks -->
+          <g class="thin ln" opacity=".5"><path d="M20 30 H60 M20 30 V70 M380 30 H340 M380 30 V70 M20 570 H60 M20 570 V530 M380 570 H340 M380 570 V530"/><circle cx="36" cy="552" r="10"/><path d="M26 552 H46 M36 542 V562"/></g>
+          <g id="callouts"></g>
+          <!-- production: the cabinet body -->
+          <g id="body" class="part" data-craft="production" data-dx="0" data-dy="0" tabindex="0" role="button" aria-label="Production: the cabinet frame">
+            <path class="hit" d="M90 60 H310 V555 H90 Z"/>
+            <g id="bodyShape" style="transform-box:view-box;transform-origin:200px 300px;transition:transform .9s cubic-bezier(.3,1.5,.5,1)">
+              <path class="ln" d="M120 70 H280 V245 L300 282 V300 L282 312 V540 H118 V312 L100 300 V282 L120 245 Z"/>
+              <rect class="ln" x="130" y="540" width="22" height="10"/><rect class="ln" x="248" y="540" width="22" height="10"/>
+              <path class="ln thin" d="M126 318 H274 M126 480 H274"/>
+              <g class="bolts" opacity="0"><circle class="ln thin" cx="128" cy="80" r="3"/><circle class="ln thin" cx="272" cy="80" r="3"/><circle class="ln thin" cx="128" cy="530" r="3"/><circle class="ln thin" cx="272" cy="530" r="3"/></g>
+            </g>
+            <text class="tag" x="282" y="566">P-06 PRODUCTION</text>
+          </g>
+          <!-- ghost slots -->
+          <g aria-hidden="true">
+            <rect class="ghost" x="130" y="78" width="140" height="40"/><rect class="ghost" x="130" y="126" width="140" height="112"/>
+            <path class="ghost" d="M104 252 H296 L300 292 H100 Z"/><circle class="ghost" cx="200" cy="352" r="22"/><rect class="ghost" x="140" y="392" width="120" height="70"/>
+          </g>
+          <!-- story: bezel -->
+          <g class="part" data-craft="story" data-dx="-118" data-dy="-6" data-r="-8" tabindex="0" role="button" aria-label="Story: the bezel">
+            <rect class="hit" x="126" y="122" width="148" height="120"/>
+            <rect class="ln fillw" x="130" y="126" width="140" height="112" rx="4"/>
+            <path class="ln thin storypath" d="M136 232 C150 210 132 196 140 180 S134 150 142 134"/>
+            <g class="stars"><path class="ln thin star" d="M262 134 l2 5 5 0 -4 3 2 5 -5 -3 -5 3 2 -5 -4 -3 5 0z"/><path class="ln thin star" d="M258 222 l1.5 3.5 3.5 0 -3 2 1.5 3.5 -3.5 -2 -3.5 2 1.5 -3.5 -3 -2 3.5 0z"/><circle class="ln thin star" cx="140" cy="132" r="2"/></g>
+            <text class="tag" x="128" y="118">P-05 STORY</text>
+          </g>
+          <!-- art: screen -->
+          <g class="part" id="scr" data-craft="art" data-dx="118" data-dy="6" data-r="8" tabindex="0" role="button" aria-label="Art: the screen">
+            <rect class="hit" x="140" y="134" width="120" height="94"/>
+            <rect class="glow" x="144" y="138" width="112" height="86" rx="6" fill="url(#sky)"/>
+            <rect class="ln" x="144" y="138" width="112" height="86" rx="6"/>
+            <path class="ln thin" d="M148 150 H252 M148 162 H252 M148 174 H252 M148 186 H252 M148 198 H252 M148 210 H252" opacity=".25"/>
+            <text class="tag" x="152" y="240">P-02 ART</text>
+          </g>
+          <!-- marketing: marquee -->
+          <g class="part" id="marq" data-craft="marketing" data-dx="0" data-dy="-60" data-r="-4" tabindex="0" role="button" aria-label="Marketing: the marquee">
+            <rect class="hit" x="126" y="74" width="148" height="48"/>
+            <rect class="ln fillw" x="130" y="78" width="140" height="40" rx="3"/>
+            <g class="ln thin"><path class="ray" d="M200 112 L170 82 M200 112 L185 80 M200 112 L200 80 M200 112 L215 80 M200 112 L230 82 M200 112 L160 92 M200 112 L240 92"/></g>
+            <g>
+              <circle class="bulb" cx="140" cy="88" r="3"/><circle class="bulb" cx="140" cy="108" r="3" style="animation-delay:.27s"/><circle class="bulb" cx="260" cy="88" r="3" style="animation-delay:.54s"/><circle class="bulb" cx="260" cy="108" r="3" style="animation-delay:.81s"/>
+            </g>
+            <text class="tag" x="132" y="72">P-07 MARKETING</text>
+          </g>
+          <!-- design: control panel -->
+          <g class="part" id="panel" data-craft="design" data-dx="92" data-dy="44" data-r="5" tabindex="0" role="button" aria-label="Design: the controls">
+            <path class="hit" d="M100 246 H300 V296 H100 Z"/>
+            <path class="ln fillw" d="M104 252 H296 L300 292 H100 Z"/>
+            <g class="stick"><path class="ln" d="M150 270 V256"/><circle class="ln fillw" cx="150" cy="252" r="7"/></g>
+            <ellipse class="ln thin" cx="150" cy="272" rx="12" ry="4"/>
+            <g><circle class="ln btnc" cx="214" cy="266" r="6"/><circle class="ln btnc" cx="234" cy="262" r="6" style="animation-delay:.27s"/><circle class="ln btnc" cx="254" cy="266" r="6"/><circle class="ln btnc" cx="274" cy="270" r="6" style="animation-delay:.27s"/></g>
+            <text class="tag" x="104" y="306">P-01 DESIGN</text>
+          </g>
+          <!-- audio: speaker -->
+          <g class="part" id="spk" data-craft="audio" data-dx="-122" data-dy="18" data-r="-6" tabindex="0" role="button" aria-label="Audio: the speaker">
+            <rect class="hit" x="172" y="324" width="56" height="56"/>
+            <circle class="ln fillw" cx="200" cy="352" r="22"/><circle class="ln thin ring" cx="200" cy="352" r="15"/><circle class="ln thin" cx="200" cy="352" r="8"/><circle class="ln" cx="200" cy="352" r="2"/>
+            <text class="tag" x="174" y="390">P-03 AUDIO</text>
+          </g>
+          <!-- code: circuit board -->
+          <g class="part" id="pcb" data-craft="code" data-dx="-104" data-dy="62" data-r="5" tabindex="0" role="button" aria-label="Code: the circuit board">
+            <rect class="hit" x="136" y="388" width="128" height="78"/>
+            <rect class="ln fillw" x="140" y="392" width="120" height="70" rx="2"/>
+            <rect class="ln" x="184" y="410" width="32" height="32"/>
+            <g class="ln thin"><path class="trace" d="M150 402 H184 M150 418 H170 V426 H184 M216 418 H250 M216 432 H238 V452 M200 442 V456 H150 M200 410 V398"/></g>
+            <circle class="ln led" cx="248" cy="402" r="3" fill="#ffffff22"/><circle class="ln led" cx="150" cy="452" r="3" fill="#ffffff22" style="animation-delay:.13s"/>
+            <text class="tag" x="142" y="476">P-04 CODE</text>
+          </g>
+          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2c63"/><stop offset="1" stop-color="#2f6fd0"/></linearGradient></defs>
+        </svg>
+        <canvas id="game" width="560" height="430" aria-hidden="true"></canvas>
+      </div>
+      <button class="screenTap" id="screenTap" aria-label="Jump"></button>
+      <div class="prompt" id="prompt">tap to hop your bass line</div>
+    </div>
+    <div class="tblock" aria-label="Title block with your sparks">
+      <div class="k">Drawn by</div><div>you, at the bench</div>
+      <div class="k">Sparks</div><div><span class="parts" id="sparks"></span></div>
+      <div class="k">Line</div><div id="lineTxt">D . F# . A B . D</div>
+    </div>
+    <p class="credit">Drawing and paper: Higgsfield · Theme, snaps, power-up and voice: ElevenLabs</p>
+  </section>
+
+  <section class="end" id="end" aria-label="Your spark">
+    <h2>You earned <em>Craft</em></h2>
+    <p id="endLine">Seven crafts, one joy. You just did in two minutes what a whole studio does in two years, and it hopped to your bass line.</p>
+    <a class="next" href="../07-table/">Next: The Long Table</a>
+  </section>
+
+  <section class="how" aria-label="About this piece">
+    <h2>What happens here</h2>
+    <p>The cabinet on this sheet is drawn in an exploded view, the way engineers show how a machine goes together. Seven parts float on their assembly lines, one for each craft that makes a game: design is the controls, art is the screen, audio is the speaker, code is the circuit board, story is the bezel with its little winding path, production is the frame that holds it all, and marketing is the lit marquee that says come play.</p>
+    <p>Tap a part and it snaps home with a click and a one-line description in a warm voice. Each craft wakes something: the speaker opens the muffled music, the board lights its traces, the marquee chases its bulbs. When all seven are in, the machine powers on, the drawing zooms into the screen, and a tiny game runs on the bass line you wrote in Bass Bloom. Every hop plays one of your notes. You earn the CRAFT spark, and the next stop is The Long Table.</p>
+    <p>This piece needs JavaScript and a tap to start sound. With it off, this sheet and this note are the whole show.</p>
+    <a class="next" href="../07-table/">Next: The Long Table</a>
+  </section>
+</div>
+
+<script>
+(()=>{
+const SK='joyten.sparks',ORDER=['light','key','rhythm','crowd','sound','craft','belonging','spotlight','legacy','encore'];
+const NUM={light:'01',key:'02',rhythm:'03',crowd:'04',sound:'05',craft:'06',belonging:'07',spotlight:'08',legacy:'09',encore:'10'};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function readSparks(){try{const v=JSON.parse(localStorage.getItem(SK)||'{}');return v&&typeof v==='object'?v:{}}catch(e){return{}}}
+function findSpark(s,id){if(s[id])return s[id];if(s[NUM[id]])return s[NUM[id]];for(const k in s){const n=((s[k]&&s[k].name)||k)+'';if(n.toLowerCase()===id)return s[k]}return null}
+function award(id,obj){const s=readSparks();s[id]=Object.assign({earnedAt:new Date().toISOString()},obj);try{localStorage.setItem(SK,JSON.stringify(s))}catch(e){}}
+const okColor=c=>typeof c==='string'&&/^(#[0-9a-f]{3,8}|rgb|hsl|oklch)/i.test(c.trim());
+const NAMES=['D','E','F#','G','A','B','C#','D'],SEMI=[0,2,4,5,7,9,11,12];
+
+/* earlier sparks: SOUND (and RHYTHM as fallback) */
+const sparks=readSparks(),soS=findSpark(sparks,'sound'),rS=findSpark(sparks,'rhythm');
+let RHY=[1,0,1,0,1,1,0,1],NOTES=[0,null,2,null,4,5,null,7],ACC='#ffd166';
+if(rS){let d=rS.data;if(d&&!Array.isArray(d))d=d.steps||d.rhythm||(typeof d.pattern==="string"?[...d.pattern].map(c=>c==="x"?1:0):d.pattern);if(Array.isArray(d)&&d.length===8&&d.some(Boolean))RHY=d.map(x=>x?1:0)}
+if(soS&&soS.data){const d=soS.data;if(Array.isArray(d.rhythm)&&d.rhythm.length===8)RHY=d.rhythm.map(x=>x?1:0);if(Array.isArray(d.notes)&&d.notes.length===8)NOTES=d.notes.map(v=>Number.isInteger(v)&&v>=0&&v<8?v:null);if(okColor(soS.color))ACC=soS.color.trim()}
+else{let k=0;const def=[0,2,4,5,7,4,2,0];NOTES=RHY.map(v=>v?def[k++%8]:null)}
+NOTES=NOTES.map((v,i)=>RHY[i]?(v==null?0:v):null);
+document.documentElement.style.setProperty('--acc',ACC);
+$('#lineTxt').textContent=NOTES.map(v=>v==null?'.':NAMES[v]).join(' ');
+$('#uses').innerHTML=soS?'Your SOUND spark from Bass Bloom is loaded: the machine will play your line, '+NOTES.map(v=>v==null?'.':NAMES[v]).join(' ')+'.':'Using a starter bass line. <a href="../05-bloom/">Play 05 Bass Bloom first</a> to make the machine play yours.';
+
+function renderSparks(fresh){const s=readSparks(),el=$('#sparks');el.innerHTML='';
+ ORDER.forEach((id,i)=>{const sp=findSpark(s,id),t=document.createElement('i');t.textContent=String(i+1).padStart(2,'0');t.title=(sp&&sp.name)||id;
+  if(sp){t.className='got'+(fresh&&id==='craft'?' new':'');t.style.setProperty('--sc',okColor(sp.color)?sp.color:'#f2f7ff')}el.appendChild(t)})}
+renderSparks(false);
+
+/* audio */
+let ac,master,lp,buf={},muted=false,theme=null;const LOOP=34.2857;
+async function load(n){try{const r=await fetch('assets/'+n+'.mp3');buf[n]=await ac.decodeAudioData(await r.arrayBuffer())}catch(e){console.warn('audio',n,e)}}
+function initAudio(){if(ac)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=new AC();master=ac.createGain();master.connect(ac.destination);
+ lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=420;lp.Q.value=.7;lp.connect(master);
+ const names=['theme','snap','poweron','v_design','v_art','v_audio','v_code','v_story','v_production','v_marketing','v_alive'];
+ Promise.all(names.map(load)).then(startTheme);$('#mute').hidden=false}
+function startTheme(){if(!ac||!buf.theme||theme)return;theme=ac.createBufferSource();theme.buffer=buf.theme;theme.loop=true;theme.loopEnd=Math.min(LOOP,buf.theme.duration);
+ const g=ac.createGain();g.gain.value=.75;theme.connect(g).connect(lp);theme.start(ac.currentTime+.05)}
+function play(n,g=1,rate=1,dest){if(!ac||!buf[n])return;const s=ac.createBufferSource();s.buffer=buf[n];s.playbackRate.value=rate;const gn=ac.createGain();gn.gain.value=g;s.connect(gn).connect(dest||master);s.start();return s}
+let voice=null;function say(n){if(voice){try{voice.stop()}catch(e){}}voice=play('v_'+n,1.1)}
+function pluck(i,t){if(!ac)return;t=t||ac.currentTime;const f=146.83*Math.pow(2,SEMI[i]/12)*2;const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();o.type='triangle';o2.type='square';o.frequency.value=f;o2.frequency.value=f*2;
+ const g2=ac.createGain();g2.gain.value=.08;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.005);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g);o2.connect(g2).connect(g);g.connect(master);o.start(t);o2.start(t);o.stop(t+.4);o2.stop(t+.4)}
+function bonk(){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(90,t+.15);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(master);o.start(t);o.stop(t+.22)}
+$('#mute').onclick=()=>{muted=!muted;if(master)master.gain.value=muted?0:1;$('#mute').textContent=muted?'Sound off':'Sound on';$('#mute').setAttribute('aria-pressed',muted)};
+
+/* exploded layout */
+const CRAFT={design:['Design','what you do, and why it is fun'],art:['Art','everything you see'],audio:['Audio','everything you feel'],code:['Code','the part that makes it all listen'],
+ story:['Story','the reason you care'],production:['Production','holds it together, gets it out the door'],marketing:['Marketing','the light that says come play']};
+const parts=$$('.part');let placed=[],booted=false;
+parts.forEach(p=>{const dx=+p.dataset.dx||0,dy=+p.dataset.dy||0,r=+p.dataset.r||0;
+ if(p.dataset.craft==='production'){$('#bodyShape').style.transform='scale(1.1)'}else{p.style.transform=`translate(${dx}px,${dy}px) rotate(${r}deg)`;p.style.transformBox='fill-box';p.style.transformOrigin='center'}
+ const act=e=>{e&&e.preventDefault();place(p)};p.addEventListener('click',act);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')act(e)})});
+function callout(p){const c=p.dataset.craft,[name,line]=CRAFT[c],dx=+p.dataset.dx||0,dy=+p.dataset.dy||0;
+ const bb=p.getBBox();let x=bb.x+bb.width/2+dx,y=bb.y+bb.height/2+dy;if(c==='production'){x=330;y=470}
+ const left=x<200,tx=left?8:276,ty=Math.max(40,Math.min(540,y));
+ const words=line.split(' '),rows=[''];words.forEach(w=>{if((rows[rows.length-1]+' '+w).trim().length>17)rows.push(w);else rows[rows.length-1]=(rows[rows.length-1]+' '+w).trim()});
+ const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+ g.innerHTML=`<path class="lead-line" d="M${left?tx+112:tx-4} ${ty-5} L${bb.x+bb.width/2} ${bb.y+bb.height/2}"/><rect class="cbg"/><text class="callout" x="${tx}" y="${ty}">${name}`+rows.map((r,i)=>`<tspan class="sub" x="${tx}" dy="${i?13:16}">${r}</tspan>`).join('')+`</text>`;
+ $('#callouts').appendChild(g);const tb=g.querySelector('text').getBBox(),rc=g.querySelector('rect');rc.setAttribute('x',tb.x-5);rc.setAttribute('y',tb.y-3);rc.setAttribute('width',tb.width+10);rc.setAttribute('height',tb.height+6);
+ requestAnimationFrame(()=>g.querySelectorAll('.callout,.lead-line,.cbg').forEach(e=>e.classList.add('show')))}
+function place(p){if(!ac){initAudio()}if(ac&&ac.state==='suspended')ac.resume();if(p.classList.contains('placed')||booted)return;
+ const c=p.dataset.craft;p.classList.add('placed');placed.push(c);callout(p);
+ if(c==='production'){$('#bodyShape').style.transform='scale(1)';setTimeout(()=>{$('#body').classList.add('solid');$('#body .bolts').setAttribute('opacity','1')},500)}else p.style.transform='translate(0,0) rotate(0)';
+ setTimeout(()=>{play('snap',1,.9+Math.random()*.2);say(c);if(navigator.vibrate)navigator.vibrate(12);wake(c)},420);
+ $('#count').textContent=placed.length+' / 7';$('#hintTop').textContent=placed.length<7?(7-placed.length)+' to go':'powering on';
+ if(placed.length===7)setTimeout(boot,3400)}
+function wake(c){const t=ac?ac.currentTime:0;
+ if(c==='audio'&&lp){lp.frequency.cancelScheduledValues(t);lp.frequency.setValueAtTime(lp.frequency.value,t);lp.frequency.exponentialRampToValueAtTime(18000,t+1.6);$('#spk').classList.add('thump')}
+ else if(lp&&lp.frequency.value<4000){lp.frequency.setTargetAtTime(Math.min(3000,lp.frequency.value*1.35),t,.3)}
+ if(c==='marketing')$('#marq').classList.add('lit');if(c==='code')$('#pcb').classList.add('live');if(c==='design')$('#panel').classList.add('wiggle');
+ if(c==='story')document.querySelector('[data-craft=story]').classList.add('twinkle');if(c==='art')$('#scr').classList.add('on')}
+
+/* boot + the tiny game */
+const cv=$('#game'),g=cv.getContext('2d');let gs=null;
+function boot(){booted=true;play('poweron',1);setTimeout(()=>say('alive'),1300);if(lp)lp.frequency.setTargetAtTime(18000,ac?ac.currentTime:0,.2);
+ $('#zoomer').classList.add('zoom');$('#hintTop').textContent='it is alive';
+ setTimeout(startGame,2600)}
+const BEAT=60/112;
+function startGame(){const now=ac?ac.currentTime:performance.now()/1000;const t0=now+BEAT*2;const obs=[];
+ for(let loop=0;loop<2;loop++)RHY.forEach((v,i)=>{if(v)obs.push({t:t0+(loop*8+i)*BEAT*.5*2,n:NOTES[i],done:false,ok:false})});
+ gs={t0,obs,jumpT:-9,score:0,end:t0+16*BEAT+BEAT,bonks:0,parts:[]};$('#screenTap').classList.add('on');$('#prompt').classList.add('show');requestAnimationFrame(loopG)}
+function clock(){return ac?ac.currentTime:performance.now()/1000}
+function jump(){if(!gs)return;const t=clock();if(t-gs.jumpT>.38)gs.jumpT=t;$('#prompt').classList.remove('show')}
+$('#screenTap').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
+document.addEventListener('keydown',e=>{if(gs&&(e.key===' '||e.key==='ArrowUp')){e.preventDefault();jump()}});
+function loopG(){if(!gs)return;g.setTransform(2,0,0,2,0,0);const t=clock(),W=280,H=215,gy=H*.8,hx=W*.24,SPD=W*.5; // px per second
+ g.fillStyle='#0b2c63';g.fillRect(0,0,W,H);
+ g.strokeStyle='#ffffff18';g.lineWidth=1;for(let x=(-(t*SPD*.3))%14;x<W;x+=14){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}
+ g.strokeStyle='#f2f7ff';g.lineWidth=2;g.beginPath();g.moveTo(0,gy);g.lineTo(W,gy);g.stroke();
+ // hero
+ const jt=t-gs.jumpT,air=jt>=0&&jt<.42?Math.sin(jt/.42*Math.PI):0,hy=gy-14-air*H*.42;
+ const squash=gs.bonkT&&t-gs.bonkT<.2?.7:1;
+ g.save();g.translate(hx,hy+14);g.scale(1/squash,squash);g.strokeStyle='#f2f7ff';g.lineWidth=2;g.beginPath();g.arc(0,-14,9,0,Math.PI*2);g.stroke();
+ g.beginPath();g.moveTo(-3,-16);g.lineTo(-3,-13);g.moveTo(3,-16);g.lineTo(3,-13);g.stroke();g.beginPath();g.arc(0,-11,3,0,Math.PI);g.stroke();
+ const leg=air?0:Math.sin(t*18)*4;g.beginPath();g.moveTo(-4,-5);g.lineTo(-4+leg,0);g.moveTo(4,-5);g.lineTo(4-leg,0);g.stroke();g.restore();
+ // obstacles: arrive at hx exactly on their beat
+ gs.obs.forEach(o=>{const x=hx+(o.t-t)*SPD;if(x<-20||x>W+20)return;const h=10+o.n*3.2,w=12;
+  if(!o.done&&t>=o.t){o.done=true;o.ok=air>.35;if(o.ok){gs.score++;pluck(o.n,o.t);burst(hx,gy-h,ACC)}else{gs.bonks++;gs.bonkT=t;bonk();burst(hx,gy-h,'#f2f7ff')}}
+  if(o.done&&o.ok)return;g.strokeStyle=o.done?'#ffffff55':'#f2f7ff';g.lineWidth=2;g.strokeRect(x-w/2,gy-h,w,h);g.fillStyle='#f2f7ff';g.font='bold 9px "B612 Mono",monospace';g.textAlign='center';g.fillText(NAMES[o.n],x,gy-h-4)});
+ gs.parts=gs.parts.filter(p=>t-p.t<.6);gs.parts.forEach(p=>{const k=(t-p.t)/.6;g.fillStyle=p.c;g.globalAlpha=1-k;g.fillRect(p.x+p.vx*k*30,p.y+p.vy*k*30+k*k*20,3,3);g.globalAlpha=1});
+ g.fillStyle='#f2f7ff';g.font='bold 11px "B612 Mono",monospace';g.textAlign='left';g.fillText('JOYS '+gs.score,8,16);
+ if(t<gs.end)requestAnimationFrame(loopG);else finish()}
+function burst(x,y,c){for(let i=0;i<10;i++){const a=Math.random()*6.28;gs.parts.push({x,y,vx:Math.cos(a),vy:Math.sin(a)-1,t:clock(),c})}}
+function finish(){const sc=gs.score,tot=gs.obs.length;$('#screenTap').classList.remove('on');$('#prompt').classList.remove('show');
+ g.setTransform(2,0,0,2,0,0);g.fillStyle='#0b2c63cc';g.fillRect(0,0,280,215);g.fillStyle='#f2f7ff';g.textAlign='center';g.font='bold 20px "B612 Mono",monospace';g.fillText("IT'S ALIVE",140,101);
+ g.font='11px "B612 Mono",monospace';g.fillText(sc+' of '+tot+' notes hopped',140,123);
+ award('craft',{name:'CRAFT',color:'#9fd8ff',data:{order:placed,hopped:sc,of:tot,line:NOTES}});renderSparks(true);
+ $('#endLine').textContent='You put it together in your own order, '+placed.map(c=>CRAFT[c][0]).join(', ')+', and it hopped '+sc+' of '+tot+' of your notes. Seven crafts, one joy. Next, a long table with a seat for everyone who makes them.';
+ setTimeout(()=>{$('#zoomer').classList.remove('zoom');$('#end').classList.add('show');setTimeout(()=>$('#end').scrollIntoView({behavior:'smooth',block:'center'}),600)},1800);gs=null}
+
+$('#go').onclick=()=>{initAudio();if(ac&&ac.state==='suspended')ac.resume();$('#intro').classList.add('off');$('#bench').classList.add('on')};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- STYLE: Vintage two-color letterpress (deep navy and marigold ink bitten into white cotton stock, slab woodtype, rubber postmarks, handwritten backs) | WHY: a postcard is a small, physical, handwritten promise from far away, and letterpress makes the future feel touchable instead of sci-fi | ALT: retro-futurist space-age travel posters in teal and coral, rejected because it would make the future feel like a theme park rather than a letter from someone real to us -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Postcards from the Future</title>
+<meta name="description" content="Joy Ten, 09: four imagined postcards from future people whose paths a room like yours opened, each read aloud. Then send one stamp back.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{
+  --stock:#f6f5f1; --navy:#1d2d5a; --navy-lo:#41507a; --gold:#efb12f; --gold-lo:#c98f14; --ink:#16224a; --post:#c2402a;
+  --slab:'Alfa Slab One', 'Rockwell', Georgia, serif; --hand:'Caveat', 'Bradley Hand', cursive; --type:'Special Elite', 'Courier New', monospace;
+  --craft:#efb12f;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--stock);color:var(--ink)}
+body{font-family:var(--type);font-size:16px;line-height:1.5;overflow-x:hidden;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(239,177,47,.10), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(29,45,90,.025) 0 1px, transparent 1px 4px)}
+.fiber{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .52 0 0 0 0 .45 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
+a{color:var(--navy)}
+.wrap{max-width:1100px;margin:0 auto;padding-left:16px;padding-right:16px}
+header.top{padding-top:26px;padding-bottom:10px;position:relative}
+.eyebrow{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--navy-lo);padding-right:118px}
+h1{font-family:var(--slab);font-weight:400;color:var(--navy);font-size:clamp(46px,13.5vw,120px);line-height:.9;margin:.16em 0 .14em;letter-spacing:.005em;
+  text-shadow:0 1px 0 rgba(255,255,255,.9),0 -1px 0 rgba(10,18,40,.35)}
+h1 .from{display:block;font-family:var(--hand);font-weight:700;color:var(--gold-lo);font-size:.42em;line-height:1;margin:.05em 0 -.02em .1em;text-shadow:none;transform:rotate(-3deg);transform-origin:left}
+.lede{max-width:34em;font-size:clamp(15.5px,4vw,18px);text-wrap:pretty;margin:.3em 0 .6em}
+.imagined{display:inline-block;font-family:var(--slab);font-size:15px;letter-spacing:.16em;color:var(--post);border:3px double var(--post);padding:4px 10px 2px;transform:rotate(-4deg);opacity:.9;mix-blend-mode:multiply}
+.sparks{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 8px;padding:0}
+.sparks li{position:relative;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy-lo);padding:8px 8px 6px;background:var(--stock);
+  border:1.5px dashed rgba(29,45,90,.35)}
+.sparks li.on{color:var(--stock);background:var(--c,var(--navy));border:3px dotted var(--stock);outline:1px solid var(--c,var(--navy));padding:9px 10px 7px;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.sparks li.mine{border-color:var(--gold-lo);color:var(--gold-lo)}
+.uses{font-size:14px;max-width:44em;margin:4px 0}
+.uses a{font-weight:700}
+.btn{font-family:var(--slab);font-size:21px;letter-spacing:.04em;color:var(--stock);background:var(--navy);border:0;padding:15px 22px 12px;cursor:pointer;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 3px 0 var(--gold-lo);touch-action:manipulation}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 -1px 0 rgba(0,0,0,.25),0 1px 0 var(--gold-lo)}
+.btn:focus-visible,.card:focus-visible,.stampbtn:focus-visible,.mute:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.mute{position:fixed;z-index:60;top:max(10px,env(safe-area-inset-top));right:12px;font-family:var(--type);font-size:12px;letter-spacing:.1em;background:var(--stock);color:var(--navy);border:2px solid var(--navy);padding:7px 10px 5px;cursor:pointer;box-shadow:3px 3px 0 var(--gold)}
+.mute[aria-pressed="true"]{background:var(--navy);color:var(--stock)}
+
+/* cards */
+.mail{padding-top:8px;padding-bottom:20px}
+.mail h2{font-family:var(--slab);font-weight:400;font-size:clamp(26px,7vw,40px);color:var(--navy);margin:8px 0 4px}
+.tip{font-size:14px;color:var(--navy-lo);margin:0 0 16px}
+.cards{display:grid;grid-template-columns:1fr;gap:26px;list-style:none;margin:0;padding:0}
+@media (min-width:860px){.cards{grid-template-columns:1fr 1fr;gap:34px}}
+.card{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit;perspective:1400px;touch-action:manipulation}
+.card .inner{position:relative;display:grid}
+.face{background:#fffefa;border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 10px 24px -12px rgba(22,34,74,.45);border:1px solid rgba(29,45,90,.12)}
+.front{padding:10px;position:relative;display:flex;flex-direction:column}
+.teaser{flex:1;display:flex;flex-direction:column;justify-content:center;font-family:var(--hand);font-size:24px;line-height:1.1;color:var(--navy);padding:12px 6px 4px}
+.teaser small{font-family:var(--type);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-lo);margin-top:6px}
+.front img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:2px}
+.front .imagined{position:absolute;right:16px;top:16px;background:rgba(255,254,250,.86);font-size:13px}
+.front .yr{position:absolute;left:18px;top:18px;font-family:var(--slab);color:var(--navy);background:var(--gold);font-size:15px;padding:4px 8px 2px;letter-spacing:.08em}
+.back{padding:16px 16px 14px;display:grid;grid-template-columns:1.35fr 1fr;gap:12px;align-content:start;min-height:100%}
+.back .msg{font-family:var(--hand);font-size:clamp(19px,5.2vw,25px);line-height:1.18;color:var(--navy);border-right:1.5px solid rgba(29,45,90,.25);padding-right:12px}
+.back .msg .pp{display:block;margin:0 0 .35em}
+.back .sig{font-size:.85em;color:var(--gold-lo)}
+.back .side{display:flex;flex-direction:column;gap:8px;font-size:12px;position:relative}
+.pstamp{align-self:flex-end;width:74px;height:88px;background:var(--craft);color:var(--navy);display:grid;place-items:center;text-align:center;font-family:var(--slab);font-size:11px;letter-spacing:.06em;padding:6px;line-height:1.1;border:4px dotted #fffefa;outline:1px solid var(--craft);
+  }
+.pstamp{border:4px dotted #fffefa;outline:1px solid var(--craft)}
+.pstamp b{display:block;font-size:22px}
+.postmark{position:absolute;right:46px;top:30px;width:84px;height:84px;border:2px solid var(--post);border-radius:50%;color:var(--post);display:grid;place-items:center;text-align:center;font-size:10px;letter-spacing:.08em;line-height:1.2;transform:rotate(-14deg);opacity:.85;mix-blend-mode:multiply;padding:6px}
+.postmark::after{content:"";position:absolute;left:-40px;right:-60px;top:50%;height:16px;margin-top:-8px;background:repeating-linear-gradient(180deg,var(--post) 0 2px,transparent 2px 5px);opacity:.6;z-index:-1}
+.addr{margin-top:auto;border-bottom:1.5px solid rgba(29,45,90,.3);padding-bottom:3px;font-size:12.5px}
+.seatnote{font-size:12px;color:var(--navy-lo);background:rgba(239,177,47,.16);padding:5px 7px;line-height:1.35}
+.back .imagined{font-size:11px;align-self:flex-start;border-width:3px}
+@media (max-width:520px){.back .side{display:grid;grid-template-columns:1fr 80px;gap:8px;align-items:start}.back .side .pstamp{grid-column:2;grid-row:1/span 2}.back .side .postmark{right:60px;top:-6px;width:70px;height:70px;font-size:9px;opacity:.55}.back{grid-template-columns:1fr}.back .msg{border-right:0;padding-right:0;border-bottom:1.5px solid rgba(29,45,90,.25);padding-bottom:10px}.postmark{right:84px;top:4px}}
+/* JS on: flip */
+html.js .card .inner{transition:transform .8s cubic-bezier(.3,1.25,.4,1);transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+html.js .card .face{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+html.js .card .back{transform:rotateY(180deg)}
+html.js .card.flipped .inner{transform:rotateY(180deg)}
+html.js .card .front{transition:visibility 0s .36s}
+html.js .card .back{visibility:hidden;transition:visibility 0s .36s}
+html.js .card.flipped .front{visibility:hidden}
+html.js .card.flipped .back{visibility:visible}
+.card .imagined,.card .postmark{mix-blend-mode:normal}
+html.js .cards li:nth-child(odd) .card{transform:rotate(-1.2deg)} html.js .cards li:nth-child(even) .card{transform:rotate(1.4deg)}
+html.js .cards li{opacity:0;transform:translateY(-40px)}
+html.js .cards.arrived li{animation:drop .7s cubic-bezier(.3,1.4,.5,1) forwards}
+html.js .cards.arrived li:nth-child(2){animation-delay:.18s}html.js .cards.arrived li:nth-child(3){animation-delay:.36s}html.js .cards.arrived li:nth-child(4){animation-delay:.54s}
+@keyframes drop{to{opacity:1;transform:none}}
+.card .read{position:absolute;left:12px;top:-12px;z-index:3;font-family:var(--slab);font-size:12px;letter-spacing:.12em;color:var(--stock);background:var(--navy);padding:3px 8px 1px;display:none;transform:rotate(-3deg)}
+.card.done .read{display:block}
+.hint-flip{display:none}
+html.js .hint-flip{display:inline}
+
+/* reply */
+.reply{padding-top:16px;padding-bottom:30px;border-top:2px dashed rgba(29,45,90,.3);margin-top:20px}
+.reply h2{font-family:var(--slab);font-weight:400;font-size:clamp(28px,7.5vw,48px);color:var(--navy);margin:8px 0 4px}
+.stamps{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0}
+.stampbtn{border:0;cursor:pointer;width:118px;height:140px;background:var(--navy);color:var(--stock);font-family:var(--slab);font-size:13px;letter-spacing:.06em;display:grid;place-items:center;text-align:center;padding:10px;line-height:1.15;touch-action:manipulation;transition:transform .2s}
+.stampbtn{border:5px dotted var(--stock)}
+.stampbtn svg{width:52px;height:52px;display:block;margin:0 auto 6px}
+.stampbtn:nth-child(2){background:var(--gold);color:var(--navy)}
+.stampbtn:nth-child(3){background:var(--post)}
+.stampbtn.chosen{transform:rotate(-6deg) scale(1.08)}
+.stampbtn[disabled]:not(.chosen){opacity:.35}
+.outbox{display:none;margin:12px 0;padding:16px;background:#fffefa;border:1px solid rgba(29,45,90,.15);box-shadow:0 10px 24px -12px rgba(22,34,74,.45);max-width:560px;position:relative}
+.outbox.show{display:block;animation:slide .6s ease}
+@keyframes slide{from{transform:translateY(20px);opacity:0}}
+.outbox p{font-family:var(--hand);font-size:24px;line-height:1.2;color:var(--navy);margin:0 0 6px}
+.outbox .bigmark{position:absolute;right:14px;top:-18px;font-family:var(--slab);font-size:16px;letter-spacing:.14em;color:var(--post);border:3px double var(--post);padding:6px 10px 3px;transform:rotate(8deg) scale(2);opacity:0;background:rgba(255,254,250,.8)}
+.outbox.show .bigmark{animation:thunk .4s .25s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes thunk{to{transform:rotate(8deg) scale(1);opacity:1}}
+.next{display:inline-block;margin-top:12px;font-family:var(--slab);font-size:clamp(24px,6.6vw,36px);color:var(--stock);background:var(--navy);text-decoration:none;padding:14px 22px 10px;box-shadow:0 4px 0 var(--gold-lo)}
+.next small{display:block;font-family:var(--type);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.credits{font-size:12.5px;color:var(--navy-lo);border-top:1.5px solid rgba(29,45,90,.25);padding-top:14px;padding-bottom:40px}
+.jsonly{display:none}
+html.js .jsonly{display:revert}
+html.js .mail.waiting .cards{visibility:hidden}
+[hidden]{display:none !important}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}html.js .cards li{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="fiber" aria-hidden="true"></div>
+<button class="mute jsonly" id="mute" type="button" aria-pressed="false">SOUND ON</button>
+<header class="top wrap">
+  <div class="eyebrow">Joy Ten · 09 of 10 · general delivery</div>
+  <h1><span class="from">postcards from</span>The Future</h1>
+  <p class="lede">Four postcards arrived for the long table. Every sender is <b>imagined</b>: no real people, no real names. Just the kinds of lives a room like yours keeps opening. Each one is read aloud.</p>
+  <span class="imagined">IMAGINED · NOT REAL PEOPLE</span>
+  <ul class="sparks" id="sparkbar" aria-label="Sparks earned so far"></ul>
+  <p class="uses" id="usesBelonging">The senders are the guests you seated at The Long Table, and each card remembers where you put them.</p>
+  <p class="uses" id="usesCraft">Every postage stamp is printed in one of the crafts from your game.</p>
+  <p class="jsonly" style="margin:14px 0 0"><button class="btn" id="start" type="button">Check the mail</button></p>
+</header>
+
+<main>
+  <section class="mail wrap waiting" id="mail" aria-label="The postcards">
+    <h2>In the mailbox</h2>
+    <p class="tip"><span class="hint-flip">Tap a card to turn it over and hear it. </span>Postmarks are from years that have not happened yet.</p>
+    <ol class="cards" id="cards">
+      <li><button class="card" type="button" data-i="0" data-who="first" data-craft="0" aria-label="Postcard from an imagined first-timer, 2029. Tap to turn over.">
+        <span class="read">read</span>
+        <span class="inner">
+          <span class="face front"><img src="assets/front1.webp" alt="Letterpress illustration of a small desk at sunrise with a laptop showing a tiny pixel game, a plant, a mug and a name badge on the lamp." loading="lazy"><span class="imagined">IMAGINED</span><span class="yr">2029</span><span class="teaser">From an imagined first-timer<small class="hint-flip">tap to turn it over</small></span></span>
+          <span class="face back">
+            <span class="msg"><span class="pp">Hi! You won't remember me. I was the one by the door with my badge on upside down. Somebody pulled out a chair and said, sit, we saved this one.</span><span class="pp">Anyway. I shipped my first game this spring. It's small and weird and completely mine. Wish you were here. Actually, you kind of are.</span><span class="pp sig">An imagined first-timer</span></span>
+            <span class="side"><span class="pstamp"><span><b>29</b><span class="cname">design</span></span></span><span class="postmark">FUTURE P.O.<br>SPRING<br>2029</span><span class="imagined">IMAGINED</span><span class="seatnote" data-seat></span><span class="addr">To: The Long Table<br>Los Angeles, CA</span></span>
+          </span>
+        </span></button></li>
+      <li><button class="card" type="button" data-i="1" data-who="almost" data-craft="1" aria-label="Postcard from an imagined guest who almost did not come, 2034. Tap to turn over.">
+        <span class="read">read</span>
+        <span class="inner">
+          <span class="face front"><img src="assets/front2.webp" alt="Letterpress illustration of a warm room with a long dinner table set for twelve under string lights and one extra chair beside the open door." loading="lazy"><span class="imagined">IMAGINED</span><span class="yr">2034</span><span class="teaser">From an imagined guest who almost stayed home<small class="hint-flip">tap to turn it over</small></span></span>
+          <span class="face back">
+            <span class="msg"><span class="pp">I almost turned the car around that night. Parked. Unparked. Parked again. I am so glad I stayed.</span><span class="pp">Tonight I'm hosting my own table. Twelve chairs. And I left one right by the door, just in case.</span><span class="pp sig">An imagined almost-didn't-come</span></span>
+            <span class="side"><span class="pstamp"><span><b>34</b><span class="cname">art</span></span></span><span class="postmark">FUTURE P.O.<br>AUTUMN<br>2034</span><span class="imagined">IMAGINED</span><span class="seatnote" data-seat></span><span class="addr">To: The Long Table<br>Los Angeles, CA</span></span>
+          </span>
+        </span></button></li>
+      <li><button class="card" type="button" data-i="2" data-who="scholar" data-craft="2" aria-label="Postcard from an imagined scholar, 2038. Tap to turn over.">
+        <span class="read">read</span>
+        <span class="inner">
+          <span class="face front"><img src="assets/front3.webp" alt="Letterpress illustration of an empty lecture room with tiered wooden seats and a chalkboard full of playful game design sketches." loading="lazy"><span class="imagined">IMAGINED</span><span class="yr">2038</span><span class="teaser">From an imagined scholar<small class="hint-flip">tap to turn it over</small></span></span>
+          <span class="face back">
+            <span class="msg"><span class="pp">Greetings from my very first day teaching! Forty students, and the one in the back row already has a better idea than mine.</span><span class="pp">So I told them the secret I learned at a long table: the room is the curriculum. Then we played.</span><span class="pp sig">An imagined scholar, now a professor</span></span>
+            <span class="side"><span class="pstamp"><span><b>38</b><span class="cname">audio</span></span></span><span class="postmark">FUTURE P.O.<br>FIRST DAY<br>2038</span><span class="imagined">IMAGINED</span><span class="seatnote" data-seat></span><span class="addr">To: The Long Table<br>Los Angeles, CA</span></span>
+          </span>
+        </span></button></li>
+      <li><button class="card" type="button" data-i="3" data-who="kid" data-craft="3" aria-label="Postcard from an imagined studio, 2046. Tap to turn over.">
+        <span class="read">read</span>
+        <span class="inner">
+          <span class="face front"><img src="assets/front4.webp" alt="Letterpress illustration of a hopeful seaside city at dusk, glowing studio windows with long tables and lanterns inside, a small hot air balloon above." loading="lazy"><span class="imagined">IMAGINED</span><span class="yr">2046</span><span class="teaser">From an imagined studio, all grown up<small class="hint-flip">tap to turn it over</small></span></span>
+          <span class="face back">
+            <span class="msg"><span class="pp">Dear table. The ones who first sat at you are running studios now, and every studio has a long table of its own.</span><span class="pp">Our game went to number one this week. We celebrated the right way. Everyone got a seat, and the first toast went to the quietest person in the room.</span><span class="pp sig">An imagined kid who asked the question, all grown up</span></span>
+            <span class="side"><span class="pstamp"><span><b>46</b><span class="cname">code</span></span></span><span class="postmark">FUTURE P.O.<br>LAUNCH WEEK<br>2046</span><span class="imagined">IMAGINED</span><span class="seatnote" data-seat></span><span class="addr">To: The Long Table<br>Los Angeles, CA</span></span>
+          </span>
+        </span></button></li>
+    </ol>
+  </section>
+
+  <section class="reply wrap" id="reply">
+    <h2>Send one back</h2>
+    <p class="uses">Choose a stamp for your reply to the future. <span id="replyHint">It will travel with you to the last room.</span></p>
+    <div class="stamps jsonly" id="stamps">
+      <button class="stampbtn" type="button" data-stamp="chair" aria-label="The chair stamp"><span><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M18 8h24v22H18zM14 30h32v6H14zM17 36v18M43 36v18M22 12v14M30 12v14M38 12v14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>A SAVED CHAIR</span></button>
+      <button class="stampbtn" type="button" data-stamp="lantern" aria-label="The lantern stamp"><span><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4v6M22 10h16M20 14c-6 6-6 26 0 32h20c6-6 6-26 0-32zM22 46v6h16v-6M30 22v14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>A LIT LANTERN</span></button>
+      <button class="stampbtn" type="button" data-stamp="controller" aria-label="The controller stamp"><span><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M14 22h32c6 0 9 6 10 14s-2 12-6 12c-5 0-7-7-11-7H21c-4 0-6 7-11 7-4 0-7-4-6-12s4-14 10-14zM18 30v8M14 34h8M40 32h.1M45 36h.1" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>A SECOND PLAYER</span></button>
+    </div>
+    <div class="outbox" id="outbox" aria-live="polite"><span class="bigmark">LEGACY</span><p id="outText">Dear future: we saved you a seat.</p><span class="uses">Postmarked today. Spark earned: LEGACY.</span></div>
+    <a class="next" href="../10-encore/"><small>Next</small>Encore: The Constellation</a>
+  </section>
+
+  <footer class="credits wrap">All four senders are imagined; any resemblance to real people is unintended. Postcard fronts: AI-generated with Higgsfield (GPT Image 2.6) in a letterpress style. Voices, music and paper sounds: ElevenLabs (voices Apollo Benz, Kaito Nguyen, Amara, Emma, Alden Merritt). Joy Ten, made for you. <a href="../10-encore/">Next: Encore</a></footer>
+</main>
+
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var KEY='joyten.sparks';
+function readSparks(){try{var s=JSON.parse(localStorage.getItem(KEY)||'{}');return (s&&typeof s==='object')?s:{}}catch(e){return {}}}
+function getSpark(s,name){name=name.toLowerCase();for(var k in s){var v=s[k];if(!v)continue;var kn=String(k).toLowerCase(),vn=String(v.name||'').toLowerCase();if(kn===name||vn===name||kn.indexOf(name)>-1)return v;}return null}
+function okColor(c){return typeof c==='string'&&window.CSS&&CSS.supports('color',c)}
+function sparkColor(sp){if(!sp)return null;var d=sp.data||{};var cands=[d.color,d.sky,d.skyColor,d.hex,sp.color];for(var i=0;i<cands.length;i++)if(okColor(cands[i]))return cands[i];return null}
+function strArr(d){if(!d||typeof d!=='object')return null;if(Array.isArray(d)&&d.length&&d.every(function(x){return typeof x==='string'}))return d;for(var k in d){var v=d[k];if(Array.isArray(v)&&v.length&&v.every(function(x){return typeof x==='string'}))return v;if(Array.isArray(v)&&v.length&&v.every(function(x){return x&&typeof x==='object'&&(x.name||x.craft)}))return v.map(function(x){return x.name||x.craft})}return null}
+function award(id,name,color,data){var s=readSparks();s[id]={name:name,color:color,earnedAt:new Date().toISOString(),data:data};try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+var ORDER=['LIGHT','KEY','RHYTHM','CROWD','SOUND','CRAFT','BELONGING','SPOTLIGHT','LEGACY','ENCORE'];
+var sparks=readSparks();
+function drawBar(){sparks=readSparks();var ul=document.getElementById('sparkbar');ul.innerHTML='';ORDER.forEach(function(o){var sp=getSpark(sparks,o);if(!sp&&o!=='LEGACY')return;var li=document.createElement('li');li.textContent=o;if(sp){li.className='on';var col=sparkColor(sp)||'#1d2d5a';li.style.setProperty('--c',col);var m=/^#([0-9a-f]{6})$/i.exec(col);if(m){var v=parseInt(m[1],16);if(((v>>16)*299+((v>>8)&255)*587+(v&255)*114)/1000>170)li.style.color='#1d2d5a'}}else li.className='mine';ul.appendChild(li)})}
+drawBar();
+
+/* CRAFT: stamps */
+var craftSp=getSpark(sparks,'CRAFT');var crafts=craftSp?strArr(craftSp.data):null;
+if(craftSp){var cc=sparkColor(craftSp);if(cc)document.documentElement.style.setProperty('--craft',cc);if(crafts&&crafts.length){document.querySelectorAll('.card').forEach(function(c){var n=c.querySelector('.cname');n.textContent=String(crafts[(+c.dataset.craft)%crafts.length]).slice(0,14)})}}
+else{document.getElementById('usesCraft').innerHTML='Every postage stamp is printed in a craft of game making. <a href="../06-anatomy/">Play 06 first to print them in yours.</a>'}
+/* contrast guard for craft stamp text */
+(function(){var c=getComputedStyle(document.documentElement).getPropertyValue('--craft').trim();var m=c.match(/^#([0-9a-f]{6})$/i);if(m){var v=parseInt(m[1],16),r=v>>16,g=(v>>8)&255,b=v&255;if((r*299+g*587+b*114)/1000<120)document.querySelectorAll('.pstamp').forEach(function(p){p.style.color='#f6f5f1'})}})();
+/* BELONGING: where you seated each sender */
+var NAMES={first:'the First-Timer',mentor:'the Mentor',cook:'the Cook',scholar:'the Scholar',kid:'the Kid with the question',builder:'the Quiet Builder',laugh:'the Big Laugh',almost:'the one who almost didn\'t come'};
+var WHERE={head:'at the head of the table',foot:'at the foot of the table',L1:'on the left, by the lanterns',R1:'on the right, by the lanterns',L2:'on the left, by the bread',R2:'on the right, by the bread',L3:'on the left, by the flowers',R3:'on the right, by the flowers'};
+var NB={head:['L1','R1'],L1:['head','L2','R1'],R1:['head','R2','L1'],L2:['L1','L3','R2'],R2:['R1','R3','L2'],L3:['L2','foot','R3'],R3:['R2','foot','L3'],foot:['L3','R3']};
+var bel=getSpark(sparks,'BELONGING');var seats=bel&&bel.data&&bel.data.seats;
+document.querySelectorAll('.card').forEach(function(c){var note=c.querySelector('[data-seat]');var who=c.dataset.who;var at=null;
+ if(seats){for(var k in seats)if(seats[k]===who)at=k}
+ if(at&&WHERE[at]){var nbs=(NB[at]||[]).map(function(n){return seats[n]}).filter(function(x){return x&&NAMES[x]});note.textContent='You seated them '+WHERE[at]+(nbs.length?', next to '+NAMES[nbs[0]]:'')+'.'}
+ else note.textContent='A chair at the long table was saved for them.'});
+if(!seats){document.getElementById('usesBelonging').innerHTML='The senders are guests from a long table. <a href="../07-table/">Play 07 first to seat them yourself.</a>'}
+
+/* audio */
+var AC=window.AudioContext||window.webkitAudioContext,ctx=null,master=null,musicGain=null,bufs={},muted=false,voice=null;
+try{muted=localStorage.getItem('joyten.muted')==='1'}catch(e){}
+var muteBtn=document.getElementById('mute');function paintMute(){muteBtn.setAttribute('aria-pressed',muted?'true':'false');muteBtn.textContent=muted?'SOUND OFF':'SOUND ON'}paintMute();
+muteBtn.addEventListener('click',function(){muted=!muted;try{localStorage.setItem('joyten.muted',muted?'1':'0')}catch(e){}paintMute();if(master)master.gain.setTargetAtTime(muted?0:1,ctx.currentTime,.05)});
+var FILES={theme:'assets/theme.mp3',flip:'assets/flip.mp3',stamp:'assets/stamp.mp3',intro:'assets/vo-intro.mp3',v0:'assets/vo-1.mp3',v1:'assets/vo-2.mp3',v2:'assets/vo-3.mp3',v3:'assets/vo-4.mp3'};
+function initAudio(){if(ctx||!AC)return Promise.resolve();ctx=new AC();if(ctx.state==='suspended')ctx.resume();master=ctx.createGain();master.gain.value=muted?0:1;master.connect(ctx.destination);musicGain=ctx.createGain();musicGain.gain.value=.5;musicGain.connect(master);
+ return Promise.all(Object.keys(FILES).map(function(k){return fetch(FILES[k]).then(function(r){return r.arrayBuffer()}).then(function(a){return new Promise(function(res,rej){ctx.decodeAudioData(a,res,rej)})}).then(function(b){bufs[k]=b}).catch(function(e){console.warn('audio load',k,e)})}))}
+function play(name,vol,rate,when){if(!ctx||!bufs[name])return null;var s=ctx.createBufferSource();s.buffer=bufs[name];if(rate)s.playbackRate.value=rate;var g=ctx.createGain();g.gain.value=vol==null?1:vol;s.connect(g);g.connect(master);s.start(when||0);return {s:s,g:g}}
+function speak(name){if(!ctx)return;if(voice){try{voice.s.stop()}catch(e){}}voice=play(name,1,1,ctx.currentTime+.25);if(!voice)return;musicGain.gain.setTargetAtTime(.16,ctx.currentTime,.2);var me=voice;voice.s.onended=function(){if(voice===me){voice=null;musicGain.gain.setTargetAtTime(.5,ctx.currentTime,.4)}}}
+
+var mail=document.getElementById('mail');var cardsEl=document.getElementById('cards');var started=false;
+document.getElementById('start').addEventListener('click',function(){if(started)return;started=true;this.parentNode.hidden=true;mail.classList.remove('waiting');cardsEl.classList.add('arrived');
+ initAudio().then(function(){var m=play('theme',1);if(m){m.s.loop=true;m.g.disconnect();m.g.connect(musicGain)}speak('intro')});
+ setTimeout(function(){mail.scrollIntoView({behavior:'smooth',block:'start'})},200)});
+var read={};
+document.querySelectorAll('.card').forEach(function(c){c.addEventListener('click',function(){if(!started)return;var i=+c.dataset.i;var f=!c.classList.contains('flipped');c.classList.toggle('flipped',f);play('flip',.8,.95+Math.random()*.1);
+ if(f){speak('v'+i);read[i]=1;c.classList.add('done');c.setAttribute('aria-label',c.getAttribute('aria-label').replace('Tap to turn over.','Turned over.'))}else if(voice){try{voice.s.stop()}catch(e){}}
+ if(Object.keys(read).length===4)document.getElementById('replyHint').textContent='You read all four. Pick the stamp you want to send.'})});
+
+var chosen=false;var LINES={chair:'Dear future: we saved you a seat. It is right by the door.',lantern:'Dear future: we left the lights on. Follow them in.',controller:'Dear future: player two, press start. We waited for you.'};
+document.querySelectorAll('.stampbtn').forEach(function(b){b.addEventListener('click',function(){if(chosen)return;chosen=true;initAudio().then(function(){play('stamp',1)});b.classList.add('chosen');document.querySelectorAll('.stampbtn').forEach(function(x){x.disabled=true});
+ var st=b.dataset.stamp;document.getElementById('outText').textContent=LINES[st];document.getElementById('outbox').classList.add('show');
+ award('legacy','LEGACY','#1d2d5a',{stamp:st,reply:LINES[st],postcardsRead:Object.keys(read).map(Number).sort()});drawBar()})});
+})();
+</script>
+</body>
+</html>

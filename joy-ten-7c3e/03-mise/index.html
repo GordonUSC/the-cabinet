@@ -1,0 +1,236 @@
+<!doctype html>
+<!-- STYLE: Gouache cookbook recipe card on cobalt gingham (Alice and Martin Provensen warmth, hand-lettered) | WHY: cooking joy is tactile and homemade, and thick matte paint plus a handwritten card feels made by a person | ALT: Bauhaus kitchen-tile grid sequencer, rejected because it would read as a drum machine, not a meal -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a55a8">
+<title>Mise en Place</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{--cobalt:#2a55a8;--cobalt2:#3f6fc4;--ink:#2b2118;--card:#eed9b8;--chop:#e8762b;--sizzle:#e2b021;--stir:#2f5fb3;--spice:#c8402e;--key:#c99a3e}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--ink);font-family:"Kalam",cursive;-webkit-text-size-adjust:100%}
+body{min-height:100svh;overflow-x:hidden;background-color:#f4f1ea;
+  background-image:linear-gradient(90deg,rgba(42,85,168,.55) 50%,transparent 50%),linear-gradient(rgba(42,85,168,.55) 50%,transparent 50%);
+  background-size:44px 44px}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 12px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.sparks{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--card);padding:6px 10px 6px 12px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.sparks .lbl{font-family:"Caveat Brush",cursive;font-size:18px;line-height:1}
+.blob{width:22px;height:22px;background:var(--c);border-radius:58% 42% 55% 45%/50% 60% 40% 50%;display:inline-block;box-shadow:inset -2px -3px 0 rgba(0,0,0,.15)}
+.blob.empty{background:transparent;border:2px dashed #8a7a66}
+.mute{appearance:none;border:0;background:var(--card);font:700 15px "Kalam",cursive;padding:8px 14px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer;min-height:40px;color:var(--ink)}
+.mute[aria-pressed="true"]{background:#e3d6b9}
+.card{background:url(assets/card.webp) top center/100% auto no-repeat,repeating-linear-gradient(180deg,transparent 0 37px,rgba(120,150,200,.3) 37px 38.5px),var(--card);border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 22px 40px rgba(20,30,60,.35);padding:calc(min(100vw - 24px,956px) * .13) 18px 26px;position:relative;transform:rotate(-.4deg)}
+.card h1{font-family:"Caveat Brush",cursive;font-weight:400;font-size:clamp(46px,13vw,86px);line-height:.9;margin:4px 0 2px;color:#b8361f;letter-spacing:.01em}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin:0 0 6px}
+.meta b{font-family:"Caveat Brush",cursive;font-weight:400;font-size:19px;color:var(--cobalt)}
+.intro{font-size:17px;line-height:1.35;margin:6px 0 12px;max-width:52ch}
+.kitchen{display:grid;gap:16px}
+.pads{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pad{appearance:none;border:0;background:rgba(255,255,255,.55);border-radius:18px 22px 16px 24px;padding:6px 6px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:700 18px "Kalam",cursive;color:var(--ink);position:relative;box-shadow:0 3px 0 rgba(90,60,30,.18);touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:132px}
+.pad img{width:88%;max-width:140px;aspect-ratio:1;object-fit:contain;transition:transform .12s cubic-bezier(.3,1.8,.5,1);pointer-events:none}
+.pad .lab{display:flex;align-items:center;gap:6px;margin-top:2px;position:relative;z-index:1;background:rgba(247,238,217,.9);padding:0 10px;border-radius:999px}
+.pad .lab i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.pad.hit img{transform:scale(1.12) rotate(-4deg)}
+.pad.hit::after{content:"";position:absolute;left:50%;top:44%;width:120px;height:120px;margin:-60px;border-radius:50%;border:5px solid var(--c);opacity:0;animation:ring .45s ease-out}
+@keyframes ring{from{transform:scale(.4);opacity:.8}to{transform:scale(1.2);opacity:0}}
+.pad:focus-visible,.dotc:focus-visible,.btn:focus-visible,.mute:focus-visible,.next:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.drawer{position:relative;overflow:hidden}
+.drawer .front{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(247,238,217,.92);border-radius:inherit;transition:transform .7s cubic-bezier(.5,0,.2,1.2);z-index:2;padding:6px;text-align:center}
+.drawer .front img{width:86%;max-width:170px;aspect-ratio:auto}
+.drawer .front small{font-size:13px;line-height:1.15}
+.drawer .front .use{appearance:none;border:0;background:var(--key);color:#2b1d08;font:700 14px "Kalam",cursive;border-radius:999px;padding:4px 12px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.drawer.open .front{transform:translateY(105%)}
+.keyturn{display:inline-block;width:34px!important;max-width:34px!important;vertical-align:middle;transition:transform .5s}
+.drawer.turning .keyturn{transform:rotate(90deg)}
+
+.grid{background:rgba(255,255,255,.5);border-radius:14px;padding:10px 8px 12px}
+.grid h2{font-family:"Caveat Brush",cursive;font-weight:400;font-size:26px;margin:0 4px 4px;color:var(--cobalt)}
+.row{display:grid;grid-template-columns:62px repeat(8,1fr);align-items:center;gap:4px;padding:3px 0;border-bottom:1.5px solid rgba(120,150,200,.35)}
+.row .nm{font-size:15px;font-weight:700;padding-left:4px}
+.row.locked{opacity:.35}
+.dotc{appearance:none;border:0;padding:0;aspect-ratio:1;width:100%;max-width:38px;justify-self:center;border-radius:58% 42% 55% 45%/50% 60% 40% 50%;background:transparent;box-shadow:inset 0 0 0 2px rgba(43,33,24,.28);cursor:pointer;transition:transform .12s,background .12s;touch-action:manipulation}
+.dotc.on{background:var(--c);box-shadow:inset -3px -4px 0 rgba(0,0,0,.16)}
+.dotc.beat{transform:scale(1.18)}
+.steps{display:grid;grid-template-columns:62px repeat(8,1fr);gap:4px;margin-top:4px;font-size:13px;text-align:center;color:#6b5a46}
+.steps span.now{color:var(--spice);font-weight:700}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{appearance:none;border:0;border-radius:999px;padding:10px 16px;font:700 17px "Kalam",cursive;cursor:pointer;background:var(--cobalt);color:#fff;box-shadow:0 3px 0 #1b3a78;min-height:44px}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.btn.plate{background:#b8361f;box-shadow:0 3px 0 #7c2212}
+.btn[disabled]{opacity:.45;cursor:default}
+.status{font-size:17px;min-height:1.5em;margin:10px 4px 0}
+.dish{position:relative;display:grid;place-items:center;margin-top:4px}
+.dish img{width:min(56%,300px);transition:transform .6s cubic-bezier(.3,1.6,.5,1),filter .6s;filter:saturate(var(--sat,.4)) brightness(var(--br,1.08));transform:scale(var(--sc,.82)) rotate(var(--rot,0deg))}
+.dish .steam{position:absolute;top:2%;left:50%;width:120px;height:60px;margin-left:-60px;opacity:var(--steam,0);transition:opacity .6s}
+.dish .steam i{position:absolute;bottom:0;width:10px;height:44px;border-left:4px solid rgba(255,255,255,.85);border-radius:50%;animation:steam 2.2s ease-in-out infinite}
+.dish .steam i:nth-child(1){left:28px}.dish .steam i:nth-child(2){left:56px;animation-delay:.6s}.dish .steam i:nth-child(3){left:84px;animation-delay:1.2s}
+@keyframes steam{0%{transform:translateY(10px) scaleY(.6);opacity:0}40%{opacity:1}100%{transform:translateY(-22px) scaleY(1.1);opacity:0}}
+.served{position:absolute;bottom:4%;left:50%;transform:translateX(-50%) rotate(-5deg) scale(.4);opacity:0;font-family:"Caveat Brush",cursive;font-size:clamp(30px,8vw,46px);color:#b8361f;background:#fffaf0;padding:2px 16px;border-radius:6px;box-shadow:0 4px 0 rgba(0,0,0,.12);transition:transform .5s cubic-bezier(.3,1.8,.5,1),opacity .3s;white-space:nowrap}
+.plated .served{opacity:1;transform:translateX(-50%) rotate(-5deg) scale(1)}
+.notes{margin-top:18px;font-size:17px;line-height:1.4}
+.notes h3{font-family:"Caveat Brush",cursive;font-weight:400;font-size:24px;color:var(--cobalt);margin:12px 0 2px}
+.next{display:flex;justify-content:space-between;align-items:center;margin-top:18px;background:#b8361f;color:#fff8ec;text-decoration:none;font-family:"Caveat Brush",cursive;font-size:clamp(26px,7vw,36px);padding:10px 20px;border-radius:12px 16px 10px 18px;box-shadow:0 4px 0 #7c2212;transform:rotate(.6deg)}
+.plated .next{animation:wob 1.4s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(-.6deg) translateY(-3px)}}
+.credit{font-size:13px;opacity:.75;margin-top:16px}
+html:not(.js) .ctrls,html:not(.js) .mute,html:not(.js) .sparks,html:not(.js) .drawer .front{display:none}
+html.js .nojs{display:none}
+@media (min-width:860px){
+  .dish img{width:min(78%,300px)}
+  .kitchen{grid-template-columns:1fr 1.15fr;align-items:start}
+  .card{padding:calc(min(100vw - 24px,956px) * .13) 34px 34px}
+  .pads{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.pad img,.dish img,.drawer .front,.served{transition:none}.pad.hit::after,.dish .steam i,.plated .next{animation:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="wrap" id="app">
+  <div class="top">
+    <div class="sparks" id="sparks" aria-label="Sparks you have earned"><span class="lbl">sparks</span></div>
+    <button class="mute" id="mute" type="button" aria-pressed="false">Sound on</button>
+  </div>
+  <article class="card">
+    <h1>Mise en Place</h1>
+    <p class="meta"><span><b>Recipe</b> No. 03 of ten</span><span><b>Serves</b> you</span><span><b>Tempo</b> 112, in D</span></p>
+    <p class="intro">Everything in its place, and everything on the beat. Tap the knife, the pan and the pot while the band plays, and the card writes down your groove, eight steps at a time. Plate it when it tastes right.</p>
+    <p class="nojs">With JavaScript on, the four stations play real kitchen sounds on the beat and the grid below records your rhythm.</p>
+
+    <div class="kitchen">
+      <div>
+        <div class="pads">
+          <button class="pad" type="button" data-row="0" style="--c:var(--chop)"><img src="assets/knife.webp" alt=""><span class="lab"><i></i>Chop</span></button>
+          <button class="pad" type="button" data-row="1" style="--c:var(--sizzle)"><img src="assets/skillet.webp" alt=""><span class="lab"><i></i>Sizzle</span></button>
+          <button class="pad" type="button" data-row="2" style="--c:var(--stir)"><img src="assets/pot.webp" alt=""><span class="lab"><i></i>Stir</span></button>
+          <div class="pad drawer" id="drawer" style="--c:var(--spice)">
+            <button class="pad" type="button" data-row="3" style="--c:var(--spice);position:absolute;inset:0;background:transparent;box-shadow:none" aria-label="Spice"><img src="assets/spice.webp" alt=""><span class="lab"><i></i>Spice</span></button>
+            <div class="front" id="drawerFront">
+              <img src="assets/drawer.webp" alt="A small wooden spice drawer with a brass keyhole">
+              <small id="drawerTxt">The spice drawer is locked.</small>
+              <button class="use" id="useKey" type="button"><img class="keyturn" src="assets/key.webp" alt=""> Use the key</button>
+            </div>
+          </div>
+        </div>
+        <div class="dish" id="dish">
+          <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="assets/dish.webp" alt="A bowl of tomato pasta with basil, painted in gouache">
+          <div class="served" aria-hidden="true">Dinner is served</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="grid" id="grid" role="group" aria-label="Your eight-step rhythm">
+          <h2>Your groove</h2>
+        </div>
+        <div class="ctrls">
+          <button class="btn" id="play" type="button">Start cooking</button>
+          <button class="btn alt" id="starter" type="button">Chef's starter</button>
+          <button class="btn alt" id="clear" type="button">Clean the board</button>
+          <button class="btn plate" id="plate" type="button" disabled>Plate it</button>
+        </div>
+        <p class="status" id="status" aria-live="polite">Press Start cooking, then tap a station on the beat.</p>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h3>Chef's notes</h3>
+      <p>The spice drawer opens with the KEY you earned in the lockbox. Your groove becomes RHYTHM, the third spark, and it travels next door to the stadium, where a whole crowd is about to chant it back to you.</p>
+    </div>
+    <a class="next" href="../04-tifo/">Next: Tifo <span aria-hidden="true">&rarr;</span></a>
+    <p class="credit">Gouache art made with Higgsfield. Music and kitchen sounds made with ElevenLabs. D major, 112 BPM.</p>
+  </article>
+</div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var app=$('#app');
+  var KEY='joyten.sparks', ORDER=['light','key','rhythm','crowd','sound','craft','belonging','spotlight','legacy','encore'];
+  function readSparks(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+  function saveSpark(id,o){try{var s=readSparks();s[id]=o;localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  function drawSparks(){ var s=readSparks(),b=$('#sparks'); b.innerHTML='<span class="lbl">sparks</span>';
+    ORDER.forEach(function(id){ if(s[id]){ var d=document.createElement('span'); d.className='blob'; d.style.setProperty('--c',s[id].color||'#c99a3e'); d.title=s[id].name||id; d.setAttribute('aria-label',(s[id].name||id)+' spark'); b.appendChild(d);} });
+    if(!s.rhythm){ var e=document.createElement('span'); e.className='blob empty'; e.title='RHYTHM, cooking'; b.appendChild(e);} }
+  drawSparks();
+  var sp=readSparks();
+  if(sp.key&&sp.key.color) document.documentElement.style.setProperty('--key',sp.key.color);
+  if(sp.key){ $('#drawerTxt').textContent='Locked. Good thing you brought the key from the lockbox.'; }
+  else { $('#drawerTxt').innerHTML='Locked. <a href="../02-lockbox/">Play 02</a> to earn the key, or use the spare.'; $('#useKey').innerHTML='<img class="keyturn" src="assets/key.webp" alt=""> Use the spare'; }
+
+  /* audio */
+  var AC=window.AudioContext||window.webkitAudioContext, ctx=null, master, bufs={}, muted=false, started=false;
+  var BPM=112, STEP=60/BPM/2, T0=0, playing=false, nextStep=0, nextTime=0, timer=null;
+  var NAMES=['chop','sizzle','stir','spice'];
+  function load(n){return fetch('assets/'+n+'.mp3').then(function(r){return r.arrayBuffer()}).then(function(b){return new Promise(function(res,rej){ctx.decodeAudioData(b,res,rej)})}).then(function(x){bufs[n]=x}).catch(function(){})}
+  function ensure(){ if(ctx||!AC) return Promise.resolve(); ctx=new AC(); master=ctx.createGain(); master.gain.value=muted?0:1; master.connect(ctx.destination); if(ctx.state==='suspended')ctx.resume(); return Promise.all(['theme','chop','sizzle','stir','spice','drawer'].map(load)); }
+  function play(n,when,vol){ if(!ctx||!bufs[n])return; var s=ctx.createBufferSource(); s.buffer=bufs[n]; var g=ctx.createGain(); g.gain.value=vol||1; s.connect(g); g.connect(master); s.start(when||0); }
+  var themeSrc=null, themeGain=null;
+  $('#mute').addEventListener('click',function(){ muted=!muted; this.setAttribute('aria-pressed',muted); this.textContent=muted?'Sound off':'Sound on'; if(master)master.gain.setTargetAtTime(muted?0:1,ctx.currentTime,.05); });
+  function now(){ return ctx?ctx.currentTime:performance.now()/1000; }
+
+  /* grid */
+  var grid=$('#grid'), cells=[[],[],[],[]], pat=[[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0]];
+  var LABELS=['Chop','Sizzle','Stir','Spice'], COLORS=['var(--chop)','var(--sizzle)','var(--stir)','var(--spice)'];
+  LABELS.forEach(function(lb,r){ var row=document.createElement('div'); row.className='row'+(r===3?' locked':''); row.innerHTML='<span class="nm">'+lb+'</span>';
+    for(var c=0;c<8;c++){ (function(c){ var b=document.createElement('button'); b.type='button'; b.className='dotc'; b.style.setProperty('--c',COLORS[r]); b.setAttribute('aria-label',lb+' on step '+(c+1)); b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',function(){ if(r===3&&!drawerOpen){ say('The spice drawer is still locked.'); return; } ensure(); setCell(r,c,!pat[r][c]); if(pat[r][c]) play(NAMES[r],0,.9); });
+      row.appendChild(b); cells[r][c]=b; })(c); }
+    grid.appendChild(row); if(r===3) spiceRow=row; });
+  var spiceRow; var stepsRow=document.createElement('div'); stepsRow.className='steps'; stepsRow.innerHTML='<span></span>'+[1,2,3,4,5,6,7,8].map(function(n){return '<span>'+n+'</span>'}).join(''); grid.appendChild(stepsRow);
+  var stepLabels=$$('span',stepsRow).slice(1);
+  function setCell(r,c,on){ pat[r][c]=on?1:0; cells[r][c].classList.toggle('on',!!on); cells[r][c].setAttribute('aria-pressed',!!on); taste(); }
+  function hits(){ var n=0; pat.forEach(function(row){row.forEach(function(v){n+=v})}); return n; }
+  function taste(){ var n=hits(), k=Math.min(1,n/10); var d=$('#dish').style; d.setProperty('--sat',(.4+k*.7).toFixed(2)); d.setProperty('--sc',(.82+k*.18).toFixed(2)); d.setProperty('--br',(1.08-k*.08).toFixed(2)); d.setProperty('--steam',n>=4?1:0);
+    $('#plate').disabled=n<4; }
+  function say(t){ $('#status').textContent=t; }
+
+  /* scheduler */
+  function schedule(){ while(nextTime<now()+0.12){ var s=nextStep%8; for(var r=0;r<4;r++){ if(pat[r][s]) play(NAMES[r],nextTime,.95); } (function(s,t){ setTimeout(function(){ beat(s); },Math.max(0,(t-now())*1000)); })(s,nextTime); nextStep++; nextTime+=STEP; } }
+  var lastBeat=-1;
+  function beat(s){ stepLabels.forEach(function(l,i){l.classList.toggle('now',i===s)}); for(var r=0;r<4;r++){ cells[r][s].classList.add('beat'); (function(el){ setTimeout(function(){el.classList.remove('beat')},110); })(cells[r][s]); if(pat[r][s]) flash(r); } lastBeat=s; }
+  function startLoop(){ ensure().then(function(){ if(playing)return; playing=true; var TS=now()+0.08; T0=TS+0.033; nextStep=0; nextTime=T0; /* theme beats measured at 0.033s phase */
+      if(ctx&&bufs.theme){ themeSrc=ctx.createBufferSource(); themeSrc.buffer=bufs.theme; themeSrc.loop=true; themeGain=ctx.createGain(); themeGain.gain.value=.55; themeSrc.connect(themeGain); themeGain.connect(master); themeSrc.start(TS); }
+      timer=setInterval(schedule,25); schedule(); $('#play').textContent='Stop the stove'; say('The stove is on. Tap a station on the beat, or tap the dots.'); }); }
+  function stopLoop(){ playing=false; clearInterval(timer); if(themeSrc){ try{themeSrc.stop()}catch(e){} themeSrc=null; } $('#play').textContent='Start cooking'; stepLabels.forEach(function(l){l.classList.remove('now')}); }
+  $('#play').addEventListener('click',function(){ playing?stopLoop():startLoop(); });
+
+  /* pads: play now + record quantized */
+  function flash(r){ var p=$$('.pad[data-row="'+r+'"]')[0]; if(!p)return; var host=r===3?$('#drawer'):p; host.classList.remove('hit'); void host.offsetWidth; host.classList.add('hit'); p.classList.remove('hit'); void p.offsetWidth; p.classList.add('hit'); }
+  $$('.pad[data-row]').forEach(function(p){ p.addEventListener('pointerdown',function(e){ e.preventDefault(); hitPad(+p.dataset.row); }); p.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); hitPad(+p.dataset.row); } }); });
+  function hitPad(r){ ensure().then(function(){ play(NAMES[r],0,1); flash(r);
+      if(playing){ var s=Math.round((now()-T0)/STEP)%8; if(s<0)s+=8; if(!pat[r][s]){ setCell(r,s,1); say(LABELS[r]+' on step '+(s+1)+'. Written down.'); } }
+      else say('Press Start cooking to record that on the beat.'); }); }
+
+  /* drawer */
+  var drawerOpen=false;
+  $('#useKey').addEventListener('click',function(){ var d=$('#drawer'); d.classList.add('turning'); ensure().then(function(){ play('drawer',0,1); });
+    setTimeout(function(){ d.classList.add('open'); drawerOpen=true; spiceRow.classList.remove('locked'); say(sp.key?'Your key fits. The spices are out.':'The spare works too. The spices are out.'); },520); });
+
+  /* starter + clear */
+  var STARTER=[[1,0,0,0,1,0,0,0],[0,0,1,0,0,0,1,0],[0,1,0,1,0,1,0,1],[0,0,0,0,0,0,0,0]];
+  $('#starter').addEventListener('click',function(){ STARTER.forEach(function(row,r){ row.forEach(function(v,c){ setCell(r,c,v); }); }); say('A simple groove to riff on. Change anything.'); if(!playing) startLoop(); });
+  $('#clear').addEventListener('click',function(){ for(var r=0;r<4;r++)for(var c=0;c<8;c++)setCell(r,c,0); say('Clean board. Fresh start.'); });
+
+  /* plate */
+  $('#plate').addEventListener('click',function(){
+    var intensity=[0,0,0,0,0,0,0,0], acc=[0,0,0,0,0,0,0,0]; for(var c=0;c<8;c++){ for(var r=0;r<4;r++) if(pat[r][c]) intensity[c]++; if(pat[0][c]||pat[1][c]||pat[3][c]) acc[c]=1; }
+    var steps=acc.some(function(v){return v})?acc:intensity.map(function(v){return v?1:0});
+    var data={steps:steps,intensity:intensity,pattern:steps.map(function(v){return v?'x':'.'}).join(''),layers:{chop:pat[0].slice(),sizzle:pat[1].slice(),stir:pat[2].slice(),spice:pat[3].slice()},bpm:BPM,key:'D major'};
+    saveSpark('rhythm',{name:'RHYTHM',color:'#4f8a3c',earnedAt:new Date().toISOString(),data:data}); drawSparks();
+    app.classList.add('plated'); $('#dish').style.setProperty('--rot','-4deg');
+    say('Plated. Your groove is '+data.pattern+' and it is now a spark called RHYTHM.');
+    ensure().then(function(){ [0,1,2].forEach(function(i){ play(['chop','stir','spice'][i],now()+i*STEP,1); }); });
+  });
+
+  taste();
+  window.__joy={finish:function(){ $('#useKey').click(); setTimeout(function(){ $('#starter').click(); setCell(3,7,1); setTimeout(function(){ $('#plate').click(); },700); },700); }};
+})();
+</script>
+</body>
+</html>
