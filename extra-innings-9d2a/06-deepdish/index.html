@@ -1,0 +1,370 @@
+<!doctype html>
+<!-- STYLE: Midcentury diner menu card (red gingham border, cream card stock, Alfa Slab One headers, Yellowtail neon script, Courier Prime order ticket, warm tungsten food photography) | WHY: the deep dish break should feel like sliding into a red vinyl booth and handing the cook a ticket, warm and a little greasy, the opposite of the gym innings around it | ALT: a hand-lettered chalkboard pizzeria wall (rejected: chalk reads as a craft beer bar and loses the warm photo menu he would actually order from) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* iOS sound fix 2026-12-05: play through the silent switch and unlock on a real tap */
+(function(){
+ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+ var A=window.AudioContext||window.webkitAudioContext, list=[];
+ if(A){ var W=function(o){ var c=o?new A(o):new A(); list.push(c); return c; }; W.prototype=A.prototype; window.AudioContext=W; window.webkitAudioContext=W; }
+ var el=null, done=false;
+ function kick(){
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  list.forEach(function(c){ if(c.state!=='running'){ try{c.resume()}catch(e){} } });
+  if(!done){ try{ el=el||new Audio('data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAAFgAACbEAHR0dHSgoKCgoMzMzMz09PT09SEhISFNTU1NTXl5eXmlpaWlpc3Nzc35+fn5+iYmJiZSUlJSUnp6enp6pqamptLS0tLS/v7+/ysrKysrU1NTU39/f39/q6urq9fX19fX/////AAAAAExhdmM2Mi4yOAAAAAAAAAAAAAAAACQELwAAAAAAAAmxyOH5+wAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV'); el.setAttribute('playsinline',''); el.loop=true; el.volume=0.01; var p=el.play(); if(p&&p.then)p.then(function(){done=true},function(){}); else done=true; }catch(e){} }
+ }
+ ['touchend','pointerup','click','keydown'].forEach(function(ev){ document.addEventListener(ev,kick,{capture:true,passive:true}); });
+ document.addEventListener('visibilitychange',function(){ if(!document.hidden) list.forEach(function(c){ if(c.state!=='running'){try{c.resume()}catch(e){}} }); });
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b8122b">
+<title>The Deep Dish Break</title>
+<meta name="description" content="Extra Innings, inning 6: build a Chicago deep dish in the right order, bake it, and pull the cheese.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{--red:#b8122b;--cream:#fbf2dc;--ink:#2b1a12;--mus:#e3a13b;--teal:#2c8c86;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--red)}
+body{font-family:'Courier Prime','Courier New',monospace;color:var(--ink);font-size:15px;min-height:100svh;overflow-x:hidden;-webkit-text-size-adjust:100%;
+ background:repeating-linear-gradient(0deg,rgba(255,255,255,.0) 0 14px,rgba(255,255,255,.55) 14px 28px),repeating-linear-gradient(90deg,var(--red) 0 14px,#e6a0a6 14px 28px);background-blend-mode:normal}
+.card{max-width:640px;margin:max(14px,env(safe-area-inset-top)) auto max(18px,env(safe-area-inset-bottom));background:var(--cream);border-radius:6px;box-shadow:0 10px 30px rgba(60,0,0,.35),inset 0 0 0 2px var(--red),inset 0 0 0 7px var(--cream),inset 0 0 0 9px var(--red);padding:20px 18px 22px;position:relative;width:calc(100% - 24px)}
+h1,h2,.slab{font-family:'Alfa Slab One',Rockwell,serif;font-weight:400;line-height:.95;color:var(--red)}
+.script{font-family:Yellowtail,cursive;font-weight:400;color:var(--teal)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+a{color:var(--red)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.mute{border:2px solid var(--red);background:transparent;color:var(--red);padding:4px 9px;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px}
+.ls{margin:10px 0 4px;display:grid;grid-template-columns:auto repeat(10,1fr) 4px repeat(3,auto);font-size:11px;text-align:center;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.ls span{padding:4px 0;min-width:0;overflow:hidden;white-space:nowrap;border-left:1px dotted #2b1a1255}
+.ls span:first-child{border-left:0;text-align:left;font-weight:700;padding-right:6px}
+.ls .got{color:#fff;background:var(--c);font-weight:700}
+.ls .now{background:var(--mus);font-weight:700}
+.ls .gap{background:var(--ink)}
+.ls .hd{font-weight:700;padding:4px 4px}
+.stats{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:11px;margin:4px 0 6px;min-height:16px}
+.stats b{color:var(--c,var(--ink))}
+.stats b::before{content:'\2022 ';}
+.rule{border:0;border-top:2px dashed #2b1a1240;margin:12px 0}
+
+/* intro */
+.mast{text-align:center;padding:8px 0 4px}
+.mast .script{font-size:clamp(40px,12vw,64px);line-height:1;display:block;transform:rotate(-4deg);margin-bottom:-4px}
+.mast h1{font-size:clamp(46px,14vw,86px);letter-spacing:.01em;text-shadow:3px 3px 0 #f2c9a0}
+.mast p{font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-top:8px}
+.photo{margin:14px auto 6px;width:min(100%,430px);background:#fff;padding:8px 8px 30px;box-shadow:0 6px 18px rgba(60,20,0,.28);transform:rotate(1.6deg);position:relative}
+.photo img{width:100%;height:auto;display:block;filter:sepia(.18) saturate(1.1) contrast(1.02)}
+.photo figcaption{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-family:Yellowtail,cursive;font-size:21px;color:var(--teal)}
+.menu{list-style:none;margin:10px 0 0}
+.menu li{display:flex;align-items:baseline;gap:6px;padding:4px 0;font-size:14px}
+.menu li b{font-family:'Alfa Slab One',serif;font-weight:400;color:var(--red);font-size:15px}
+.menu li i{flex:1;border-bottom:2px dotted #2b1a1255;transform:translateY(-4px)}
+.menu li span{font-weight:700}
+.uses{font-size:13px;line-height:1.45;margin-top:10px;background:#fff7e4;border:1px solid #e9cf9d;padding:8px 10px}
+.go{display:block;margin:16px auto 0;background:var(--red);color:var(--cream);border:0;border-radius:999px;padding:15px 30px 13px;font-family:'Alfa Slab One',serif;font-size:22px;letter-spacing:.02em;box-shadow:0 4px 0 #7a0c1c}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #7a0c1c}
+.hardrow{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:12px;font-size:12px;flex-wrap:wrap}
+.tog{border:2px solid var(--ink);background:transparent;padding:5px 10px;font-weight:700;font-size:12px;border-radius:999px}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--mus)}
+
+/* kitchen */
+.kitchen{display:none}
+.ticket{background:#fffef6;border:1px solid #d9cfa8;box-shadow:0 2px 6px rgba(0,0,0,.12);padding:8px 12px 10px;font-size:13px;line-height:1.35;position:relative;transform:rotate(-.8deg)}
+.ticket::before{content:'';position:absolute;left:0;right:0;top:-6px;height:6px;background:radial-gradient(circle at 6px 6px,transparent 4px,#fffef6 4.5px) 0 0/12px 6px}
+.ticket .no{font-weight:700;font-size:16px;display:flex;justify-content:space-between}
+.ticket .steps{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;font-size:12px}
+.ticket .steps span{border:1.5px solid var(--ink);padding:0 5px;border-radius:3px;opacity:.45}
+.ticket .steps span.done{opacity:1;background:var(--ink);color:var(--cream)}
+.ticket .steps span.cur{opacity:1;border-color:var(--red);color:var(--red)}
+.board{position:relative;margin:12px auto 0;width:min(100%,460px);aspect-ratio:1/1.18;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:8px;overflow:hidden;background:#3a2418}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hint{position:absolute;left:8px;right:8px;top:8px;text-align:center;pointer-events:none;font-weight:700;font-size:14px;color:var(--cream);text-shadow:0 1px 3px #000,0 0 12px #000}
+.hint .script{display:block;font-size:30px;color:#ffd98a;line-height:1.05}
+.meter{position:absolute;left:10px;right:10px;bottom:10px;height:12px;border-radius:99px;background:rgba(0,0,0,.45);overflow:hidden;pointer-events:none}
+.meter i{position:absolute;inset:0;width:0;background:var(--mus);border-radius:99px}
+.tray{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.ing{border:2px solid var(--ink);background:#fff7e4;border-radius:8px;padding:6px 2px 5px;text-align:center;font-weight:700;font-size:11px;line-height:1.2}
+.ing img{display:block;width:44px;height:44px;border-radius:50%;object-fit:cover;margin:0 auto 4px;border:2px solid var(--ink)}
+.ing.used{opacity:.3}
+.ing.nope{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.act{display:flex;gap:8px;margin-top:10px}
+.act button{flex:1;border:0;border-radius:999px;padding:13px 10px 11px;font-family:'Alfa Slab One',serif;font-size:17px;background:var(--teal);color:#fff;box-shadow:0 3px 0 #1a5d59}
+.act button[hidden]{display:none}
+.say{margin-top:10px;font-size:13px;line-height:1.4;min-height:38px;border-left:4px solid var(--red);padding:2px 0 2px 10px}
+.tally{display:flex;justify-content:space-between;font-size:12px;margin-top:8px;font-weight:700}
+
+/* end */
+.end{display:none;text-align:center}
+.end .script{font-size:clamp(38px,11vw,58px);display:block;transform:rotate(-3deg)}
+.end h2{font-size:clamp(50px,15vw,92px)}
+.bill{text-align:left;background:#fffef6;border:1px solid #d9cfa8;padding:10px 14px;margin:12px auto 0;max-width:420px;font-size:14px;line-height:1.55;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.bill div{display:flex;justify-content:space-between;gap:10px}
+.bill .tot{border-top:2px dashed var(--ink);margin-top:6px;padding-top:6px;font-weight:700;font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.next{display:inline-block;background:var(--red);color:var(--cream);text-decoration:none;border-radius:999px;padding:13px 24px 11px;font-family:'Alfa Slab One',serif;font-size:20px;box-shadow:0 4px 0 #7a0c1c}
+.again{border:2px solid var(--ink);background:transparent;border-radius:999px;padding:10px 16px;font-weight:700;font-size:13px}
+.credit{font-size:11px;margin-top:16px;line-height:1.5;text-align:center;opacity:.8}
+
+.how{font-size:15px;line-height:1.55;padding-top:6px}
+.how h2{font-size:30px;margin:14px 0 8px}
+.how p{margin:0 0 10px}
+.js .how{display:none}
+.js .kitchen.on,.js .end.on{display:block}
+.js .intro.off{display:none}
+html:not(.js) .go,html:not(.js) .mute,html:not(.js) .hardrow{display:none}
+@media (prefers-reduced-motion:reduce){.ing.nope{animation:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<main class="card">
+  <header class="top"><span>Extra Innings &middot; Inning 6</span><button class="mute" id="mute" aria-pressed="false" hidden>Sound on</button></header>
+  <div class="ls" id="ls" aria-label="Linescore"></div>
+  <div class="stats" id="stats" aria-label="Your stats so far"></div>
+
+  <section class="intro" id="intro">
+    <div class="mast"><span class="script">The Seventh Inning Slice</span><h1>Deep Dish Break</h1><p>Served in the sixth &middot; built in order</p></div>
+    <figure class="photo"><img src="assets/hero.jpg" alt="A warm photo of a deep dish slice lifting out of a dark pan, a long cheese pull, chunky tomato sauce on top, red checked tablecloth" width="900" height="1125"><figcaption>Our specialty, your build</figcaption></figure>
+    <ul class="menu" aria-label="The build">
+      <li><b>1. Buttery crust</b><i></i><span>up the walls</span></li>
+      <li><b>2. Cheese</b><i></i><span>on the bottom</span></li>
+      <li><b>3. Sausage</b><i></i><span>edge to edge</span></li>
+      <li><b>4. Sauce</b><i></i><span>on TOP</span></li>
+      <li><b>5. Bake</b><i></i><span>pull it golden</span></li>
+      <li><b>6. The pull</b><i></i><span>slow and long</span></li>
+    </ul>
+    <p class="uses" id="uses">Order number from your season in inning 3.</p>
+    <button class="go" id="go">Order up</button>
+    <div class="hardrow"><button class="tog" id="hard" aria-pressed="false">Dinner rush (hard): off</button><span id="pb"></span></div>
+  </section>
+
+  <section class="kitchen" id="kitchen" aria-label="The kitchen">
+    <div class="ticket"><div class="no"><span id="tno">ORDER No. 2026</span><span>TBL 31</span></div>1 DEEP DISH, sausage. Chicago order, please.<div class="steps" id="steps"></div></div>
+    <div class="board" id="board">
+      <canvas id="cv" aria-label="Top-down view of the deep dish pan where you build each layer"></canvas>
+      <div class="hint" id="hint"></div>
+      <div class="meter" id="meter" hidden><i id="mbar"></i></div>
+    </div>
+    <div class="tray" id="tray" aria-label="Ingredients, pick the next layer"></div>
+    <div class="act"><button id="act" hidden>Done</button></div>
+    <p class="say" id="say" aria-live="polite">Pick what goes in the pan first.</p>
+    <div class="tally"><span id="tScore">Build 0</span><span id="tPB"></span></div>
+  </section>
+
+  <section class="end" id="end" aria-label="Your pie">
+    <span class="script" id="endS">Order up!</span>
+    <h2 id="endT">Chicago approved</h2>
+    <div class="bill" id="bill"></div>
+    <div class="btns"><a class="next" href="../07-shamash/">Next: inning 7</a><button class="again" id="again">Bake another</button><button class="again" id="hard2">Dinner rush</button></div>
+    <p class="credit">Made for you by Darby, Gordon's AI assistant, because Gordon asked. Food photos: Higgsfield. Jukebox theme and kitchen sounds: ElevenLabs.</p>
+  </section>
+
+  <section class="how" aria-label="About this inning">
+    <h2>Inning 6: the deep dish break</h2>
+    <p>A diner menu you can cook from. The ticket comes in with your order number, and you build a Chicago deep dish the right way: buttery crust pressed up the walls of the pan, cheese on the bottom, sausage pressed edge to edge, and the chunky sauce on top. Put it together out of order and the cook will let you know.</p>
+    <p>Each layer is a little skill: trace the rim to raise the crust, shingle the cheese without waste, hold to spread the sausage and stop at the wall, paint the sauce without slopping the crust. Then pull it from the oven at golden, and lift a slice slowly for the longest cheese pull you can. Your build score becomes the SLICE stat.</p>
+    <p>This inning needs JavaScript and a tap to start sound.</p>
+    <a class="next" href="../07-shamash/">Next: inning 7, Eight Nights</a>
+    <p class="credit">Made for you by Darby, Gordon's AI assistant, because Gordon asked.</p>
+  </section>
+</main>
+
+<script>
+(()=>{
+const SK='extrainnings.stats',PBK='extrainnings.pb.slice';
+const ORDER=[['call','01'],['swing','02'],['season','03'],['heater','04'],['hands','05'],['slice','06'],['light','07'],['snipe','08'],['shipped','09'],['ringer','10']];
+const $=s=>document.querySelector(s);
+function readStats(){try{const v=JSON.parse(localStorage.getItem(SK)||'{}');return v&&typeof v==='object'?v:{}}catch(e){return{}}}
+function findStat(s,id){if(s[id])return s[id];for(const k in s){const n=((s[k]&&s[k].name)||k)+'';if(n.toLowerCase()===id)return s[k]}return null}
+function award(id,obj){const s=readStats();s[id]=Object.assign({earnedAt:new Date().toISOString()},obj);try{localStorage.setItem(SK,JSON.stringify(s))}catch(e){}}
+const okC=c=>typeof c==='string'&&/^(#[0-9a-f]{3,8}|rgb|hsl|oklch)/i.test(c.trim());
+function num(d,keys){if(typeof d==='number')return d;if(!d||typeof d!=='object')return null;for(const k of keys){const v=d[k];if(typeof v==='number'&&isFinite(v))return v;if(typeof v==='string'&&/^\d{3,4}$/.test(v.trim()))return +v}return null}
+let Hn=0,En=0;
+function renderLS(){const s=readStats();let r=0;let h='<span>KRAMER</span>';
+ ORDER.forEach(([id],i)=>{const st=findStat(s,id);if(st)r++;const lab=i===9?'X':String(i+1);h+='<span class="'+(st?'got':'')+(id==='slice'&&!st?' now':'')+'" style="--c:'+(st&&okC(st.color)?st.color:'#2b1a12')+'" title="'+(st?(st.name||id):'inning '+lab)+'">'+lab+'</span>'});
+ h+='<span class="gap"></span><span class="hd">R '+r+'</span><span class="hd">H '+Hn+'</span><span class="hd">E '+En+'</span>';$('#ls').innerHTML=h;
+ const row=$('#stats');row.innerHTML='';ORDER.forEach(([id])=>{const st=findStat(s,id);if(!st)return;const b=document.createElement('b');b.style.setProperty('--c',okC(st.color)?st.color:'#2b1a12');b.textContent=(st.name||id.toUpperCase())+(st.data&&st.data.label?' '+st.data.label:'');row.appendChild(b)})}
+renderLS();
+
+/* earlier stat: SEASON year from inning 3 becomes the order number */
+const seasonS=findStat(readStats(),'season');let YEAR=num(seasonS&&seasonS.data,['year','season','value']);if(YEAR==null&&seasonS)YEAR=num(seasonS,['year','value']);
+const ORDERNO=YEAR!=null?String(YEAR):'0031';
+$('#tno').textContent='ORDER No. '+ORDERNO;
+$('#uses').innerHTML=YEAR!=null?'Your ticket is <b>Order No. '+YEAR+'</b>, the season you landed on in inning 3. One hundred seasons of ballpark, one deep dish.':'Your ticket is Order No. 0031 for now. <a href="../01-signs/">Start at inning 1 to make this yours</a> (inning 3 sets the order number).';
+
+function getPB(){try{return JSON.parse(localStorage.getItem(PBK)||'{}')||{}}catch(e){return{}}}
+function showPB(){const p=getPB(),t=[];if(p.normal)t.push('Best build: '+p.normal);if(p.hard)t.push('Rush best: '+p.hard);if(p.pull)t.push('Longest pull: '+p.pull+' in');$('#pb').textContent=t.join(' / ');$('#tPB').textContent=p[HARD?'hard':'normal']?'Best '+p[HARD?'hard':'normal']:''}
+let HARD=false;showPB();
+$('#hard').onclick=()=>{HARD=!HARD;$('#hard').setAttribute('aria-pressed',HARD);$('#hard').textContent='Dinner rush (hard): '+(HARD?'on':'off');showPB()};
+
+/* audio */
+let ac,master,music,buf={},muted=false,sizzleNode=null,stretchNode=null;
+async function load(n){try{const r=await fetch('assets/'+n+'.mp3');buf[n]=await ac.decodeAudioData(await r.arrayBuffer())}catch(e){console.warn('audio',n,e)}}
+function initAudio(){if(ac)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=new AC();window.__ac=ac;master=ac.createGain();master.connect(ac.destination);['press','layer','sauce','oven','sizzle','bell','stretch'].forEach(load);load('theme').then(startMusic);$('#mute').hidden=false}
+function startMusic(){if(!buf.theme||music)return;music=ac.createBufferSource();music.buffer=buf.theme;music.loop=true;const g=ac.createGain();g.gain.value=.45;music.connect(g).connect(master);music.start(ac.currentTime+.05);window.__musicStarted=true}
+function sfx(n,g=1,rate=1,loop=false){if(!ac||!buf[n])return null;const s=ac.createBufferSource();s.buffer=buf[n];s.loop=loop;s.playbackRate.value=rate;const gn=ac.createGain();gn.gain.value=g;s.connect(gn).connect(master);s.start();return s}
+let lastPress=0;function tick(n,g){const t=performance.now();if(t-lastPress>140){lastPress=t;sfx(n,g,.9+Math.random()*.25)}}
+$('#mute').onclick=()=>{muted=!muted;if(master)master.gain.value=muted?0:1;$('#mute').textContent=muted?'Sound off':'Sound on';$('#mute').setAttribute('aria-pressed',muted)};
+
+/* images */
+const IMG={};['pan','dough','cheese','sausage','sauce','baked'].forEach(n=>{const i=new Image();i.src='assets/'+n+(n==='pan'?'.webp':'.jpg');IMG[n]=i});
+const ING=[{id:'crust',name:'Buttery dough',img:'dough'},{id:'cheese',name:'Mozzarella',img:'cheese'},{id:'sausage',name:'Sausage',img:'sausage'},{id:'sauce',name:'Chunky sauce',img:'sauce'}];
+const STEPS=['crust','cheese','sausage','sauce','bake','pull'];
+const LABEL={crust:'Crust',cheese:'Cheese',sausage:'Sausage',sauce:'Sauce',bake:'Bake',pull:'Pull'};
+
+/* geometry: pan photo is drawn in the bottom square of the board */
+const cv=$('#cv'),cx=cv.getContext('2d');let W=0,H=0,DPR=1,S=0,OY=0;
+const PAN={cx:.487,cy:.507,R:.383};
+function size(){const r=cv.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);S=W;OY=H-S}
+function P(u,v){return[u*S,OY+v*S]}
+function toPan(e){const r=cv.getBoundingClientRect();const x=(e.clientX-r.left),y=(e.clientY-r.top);return{u:x/S,v:(y-OY)/S,x,y}}
+function polar(p){const dx=p.u-PAN.cx,dy=p.v-PAN.cy;return{r:Math.hypot(dx,dy)/PAN.R,a:Math.atan2(dy,dx)}}
+
+/* state */
+let step=0,mode='pick',scores={},orderMiss=0,total=0,playing=false;
+let sectors=new Array(36).fill(0),crustT0=0,slices=[],sausR=0,sausHold=null,sauceMask=null,sauceOut=0,sauceT0=0,bakeP=0,bakeOn=false,bakeT0=0,pulled=false,lift=0,snapped=false,pullMax=0,ptr=null,lastPt=null;
+const tray=$('#tray');
+function buildTray(){tray.innerHTML='';const sh=ING.slice().sort(()=>Math.random()-.5);sh.forEach(g=>{const b=document.createElement('button');b.className='ing';b.dataset.id=g.id;b.innerHTML='<img src="assets/'+g.img+'.jpg" alt="">'+g.name;b.onclick=()=>pick(g.id,b);tray.appendChild(b)})}
+function renderSteps(){$('#steps').innerHTML=STEPS.map((s,i)=>'<span class="'+(i<step?'done':i===step?'cur':'')+'">'+(i+1)+' '+LABEL[s]+'</span>').join('')}
+function say(t){$('#say').textContent=t}
+function hint(big,small){$('#hint').innerHTML=(big?'<span class="script">'+big+'</span>':'')+(small||'')}
+function meter(v){const m=$('#meter');if(v==null){m.hidden=true;return}m.hidden=false;$('#mbar').style.width=Math.max(0,Math.min(100,v*100))+'%'}
+function tally(){$('#tScore').textContent='Build '+Math.round(total)}
+const WRONG={crust:'Every deep dish starts with the buttery crust. Dough first.',cheese:'Cheese goes on the bottom, right on the crust. That is the Chicago move.',sausage:'Sausage sits on the cheese, pressed edge to edge.',sauce:'Sauce goes on TOP, eh? Last layer in the pan.'};
+function pick(id,btn){if(mode!=='pick'||!playing)return;const want=STEPS[step];
+ if(id!==want){orderMiss++;En++;total=Math.max(0,total-15);tally();renderLS();btn.classList.remove('nope');void btn.offsetWidth;btn.classList.add('nope');sfx('layer',.4,.6);say('Not yet. '+WRONG[want]+' (minus 15)');return}
+ btn.classList.add('used');btn.disabled=true;sfx('layer',.7);Hn++;renderLS();begin(id)}
+function begin(id){mode=id;renderSteps();$('#act').hidden=true;
+ if(id==='crust'){sectors.fill(0);crustT0=performance.now();hint('Press the crust','trace a full lap around the pan wall');say('Run your finger around the inside of the pan to press the buttery dough up the walls. One clean lap. Quick hands.');meter(0)}
+ if(id==='cheese'){slices=[];hint('Shingle the cheese','tap to lay each slice, cover the bottom');say('Lay the mozzarella right on the crust. Cover every bit of the bottom with as few slices as you can. You have '+(HARD?7:9)+'.');meter(0);$('#act').hidden=false;$('#act').textContent='Cheese is down'}
+ if(id==='sausage'){sausR=0;sausHold=null;hint('Press the sausage','hold to spread it, let go at the wall');say('Hold anywhere to press the sausage out from the middle. Let go right when it kisses the crust wall. Too far and you bury the crust.');meter(null)}
+ if(id==='sauce'){sauceMask=document.createElement('canvas');sauceMask.width=sauceMask.height=256;sauceOut=0;sauceT0=0;hint('Sauce on top','paint it on, keep the crust clean');say('Ladle the chunky sauce over the top. Paint it edge to edge inside the crust, and keep it off the buttery rim. Clock starts when you start.');meter(0);$('#act').hidden=false;$('#act').textContent='Sauced'}
+ if(id==='bake'){bakeP=0;bakeOn=true;bakeT0=performance.now();sfx('oven',.8);sizzleNode=sfx('sizzle',.45,1,true);hint('Into the oven','pull it at golden');say('In it goes. Watch the crust turn. Pull it the moment it hits golden, not a second after.');meter(0);$('#act').hidden=false;$('#act').textContent='Pull it out'}
+ if(id==='pull'){lift=0;snapped=false;pulled=false;pullMax=0;hint('The cheese pull','grab the bottom slice, drag it up slow');say('Grab the slice and lift it slow. The slower and longer, the better the pull. Go too fast and it snaps.');meter(null)}
+}
+function finishStep(sc,msg){scores[mode]=Math.max(0,Math.min(100,Math.round(sc)));total+=scores[mode];tally();sfx('bell',.35,1.2);say(msg+' ('+scores[mode]+'/100)');$('#act').hidden=true;meter(null);
+ step++;renderSteps();const nx=STEPS[step];tray.style.display=step>=4?'none':'';
+ if(nx==='bake'){setTimeout(()=>begin('bake'),900);mode='wait'}
+ else if(nx==='pull'){mode='wait'}
+ else if(nx){mode='pick';setTimeout(()=>hint('Next layer?','pick it from the tray'),700)}
+}
+
+/* input */
+const board=$('#board');
+board.addEventListener('pointerdown',e=>{if(!playing)return;e.preventDefault();try{board.setPointerCapture(e.pointerId)}catch(_){}ptr=e.pointerId;const p=toPan(e);lastPt={...p,t:performance.now()};down(p)});
+board.addEventListener('pointermove',e=>{if(e.pointerId!==ptr)return;const p=toPan(e);move(p);lastPt={...p,t:performance.now()}});
+board.addEventListener('pointerup',e=>{if(e.pointerId!==ptr)return;ptr=null;up(toPan(e))});
+board.addEventListener('pointercancel',()=>{ptr=null;if(mode==='sausage'&&sausHold)up(null)});
+function down(p){
+ if(mode==='crust')crustAt(p);
+ if(mode==='cheese')cheeseAt(p);
+ if(mode==='sausage'){sausHold={t0:performance.now(),r0:sausR};tick('press',.6)}
+ if(mode==='sauce'){if(!sauceT0)sauceT0=performance.now();sauceAt(p,p);sfx('sauce',.6)}
+ if(mode==='pull'&&!pulled){pullStart=p}
+}
+let pullStart=null,pullVel=0;
+function move(p){
+ if(mode==='crust')crustAt(p);
+ if(mode==='sauce'&&lastPt){sauceAt(lastPt,p);if(Math.random()<.05)sfx('sauce',.35,1.1)}
+ if(mode==='pull'&&pullStart&&!pulled){const dt=Math.max(8,performance.now()-lastPt.t);const dy=(lastPt.y-p.y)/S;pullVel=pullVel*.7+.3*(dy/(dt/1000));lift=Math.max(0,(pullStart.v-p.v));pullMax=Math.max(pullMax,lift);
+  if(!stretchNode&&lift>.03){stretchNode=sfx('stretch',.7,.9,true)}
+  if(pullVel>(HARD?.75:1.0)&&lift>.06){snap('Snapped! Too quick. Lift it like you are framing a pitch: slow, quiet, steady.')}}
+}
+function up(p){
+ if(mode==='sausage'&&sausHold){sausHold=null;const r=sausR,err=Math.abs(r-.9);let sc=100-err*420;let m;if(r>1.0){sc=Math.min(sc,30);m='Whoa, over the wall. Buried the crust a little.'}else if(err<.04)m='Edge to edge. That is how they do it.';else if(r<.9)m='A little shy of the wall. Next time hold a beat longer.';else m='Snug to the wall. Nice.';finishStep(sc,m)}
+ if(mode==='pull'&&pullStart&&!pulled){if(lift>.05){pulled=true;endPull()}else pullStart=null}
+}
+function crustAt(p){const q=polar(p);if(q.r<.55||q.r>1.35)return;const i=Math.floor(((q.a+Math.PI)/(2*Math.PI))*36)%36;if(!sectors[i]){sectors[i]=1;tick('press',.55)}
+ const c=sectors.reduce((a,b)=>a+b,0)/36;meter(c);if(c>=1)endCrust()}
+function endCrust(){if(mode!=='crust')return;const t=(performance.now()-crustT0)/1000,lim=HARD?2.6:3.6;const sc=100-Math.max(0,t-lim)*12;finishStep(sc,t<lim?'Crust is up the walls in '+t.toFixed(1)+' s. Buttery and even.':'Crust is up, '+t.toFixed(1)+' s. A quicker lap keeps it even.')}
+const CH_N=()=>HARD?7:9,CH_R=.33;
+function cheeseCover(){let n=0,c=0;for(let i=0;i<22;i++)for(let j=0;j<22;j++){const x=(i+.5)/22*2-1,y=(j+.5)/22*2-1;if(x*x+y*y>.78*.78)continue;n++;if(slices.some(s=>Math.hypot(x-s.x,y-s.y)<CH_R))c++}return n?c/n:0}
+function cheeseAt(p){if(slices.length>=CH_N())return;const dx=(p.u-PAN.cx)/PAN.R,dy=(p.v-PAN.cy)/PAN.R;if(Math.hypot(dx,dy)>1.05)return;slices.push({x:dx,y:dy,rot:Math.random()*6.28,t:performance.now()});sfx('layer',.8,.9+Math.random()*.2);
+ const c=cheeseCover();meter(c);hint('Shingle the cheese',slices.length+' of '+CH_N()+' slices &middot; '+Math.round(c*100)+'% covered');if(slices.length>=CH_N()||c>=.985)endCheese()}
+function endCheese(){if(mode!=='cheese')return;const c=cheeseCover();const sc=c*100-(c>.97?0:0)+(c>.97?Math.max(0,(CH_N()-slices.length))*3:0);finishStep(Math.min(100,sc),c>.97?'Wall to wall mozzarella with '+slices.length+' slices. Gorgeous.':Math.round(c*100)+'% covered. Gaps let the sauce sneak down.')}
+function sauceAt(a,b){const m=sauceMask.getContext('2d');m.fillStyle='#fff';const steps=Math.max(1,Math.ceil(Math.hypot(b.u-a.u,b.v-a.v)/.01));
+ for(let k=0;k<=steps;k++){const u=a.u+(b.u-a.u)*k/steps,v=a.v+(b.v-a.v)*k/steps;const q=polar({u,v});if(q.r>.94&&q.r<1.25)sauceOut+=.004;m.beginPath();m.arc((u-PAN.cx)/PAN.R*64+128,(v-PAN.cy)/PAN.R*64+128,.22*64,0,7);m.fill()}
+ meter(sauceCover())}
+function sauceCover(){if(!sauceMask)return 0;const d=sauceMask.getContext('2d').getImageData(0,0,256,256).data;let n=0,c=0;for(let y=0;y<256;y+=6)for(let x=0;x<256;x+=6){const dx=(x-128)/64,dy=(y-128)/64;if(dx*dx+dy*dy>.86*.86)continue;n++;if(d[(y*256+x)*4+3]>100)c++}return n?c/n:0}
+function endSauce(){if(mode!=='sauce')return;const c=sauceCover(),t=sauceT0?(performance.now()-sauceT0)/1000:9,lim=HARD?4:5.5;const sc=c*100-Math.min(40,sauceOut*60)-Math.max(0,t-lim)*6;finishStep(sc,(c>.93?'Sauce on top, edge to edge. ':'Some bare cheese showing. ')+(sauceOut>.25?'A little slopped onto the crust.':'Crust stayed clean.'))}
+function endBake(){if(mode!=='bake')return;bakeOn=false;if(sizzleNode){try{sizzleNode.stop()}catch(e){}sizzleNode=null}sfx('oven',.6,1.1);const p=bakeP,lo=HARD?.70:.66,hi=HARD?.78:.82,mid=(lo+hi)/2;let sc,m;
+ if(p<lo){sc=100-(lo-p)*420;m='A little pale. Give it another minute next time.'}else if(p>hi){sc=100-(p-hi)*420;m=p>.95?'Dark around the edges. That crust saw too much oven.':'Deep golden, close to too far.'}else{sc=100-Math.abs(p-mid)/(hi-lo)*30;m='Golden. Right out of the oven, perfect.'}
+ sfx('bell',.9);finishStep(sc,m);setTimeout(()=>{if(STEPS[step]==='pull')begin('pull')},1200)}
+function snap(m){if(pulled)return;pulled=true;snapped=true;if(stretchNode){try{stretchNode.stop()}catch(e){}stretchNode=null}sfx('layer',.8,1.4);endPull(m)}
+function endPull(m){if(stretchNode){try{stretchNode.stop()}catch(e){}stretchNode=null}const inches=+(pullMax/.766*12).toFixed(1);const sc=snapped?Math.min(55,inches/12*100):Math.min(100,inches/10.5*100);window.__pull=inches;
+ finishStep(sc,m||('A '+inches+' inch cheese pull. '+(inches>=9?'Siiiick! That is the photo for the menu.':'Nice and gooey. Slower and higher next time.')));setTimeout(()=>finish(inches),1400)}
+
+/* drawing */
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(mode==='sausage'&&sausHold){const t=(now-sausHold.t0)/1000;sausR=Math.min(1.25,sausHold.r0+t*t*.55+t*.35)}
+ if(mode==='bake'&&bakeOn){bakeP=Math.min(1,(now-bakeT0)/1000/(HARD?4.2:6));meter(bakeP);if(bakeP>=1)endBake()}
+ if(mode==='crust'&&crustT0&&(now-crustT0)/1000>8&&!scores.crust){endCrust()}
+ draw(now);requestAnimationFrame(frame)}
+function texCircle(img,x,y,r,rot,alpha){if(!img.complete||!img.naturalWidth)return;cx.save();cx.globalAlpha=alpha==null?1:alpha;cx.beginPath();cx.arc(x,y,r,0,7);cx.clip();cx.translate(x,y);cx.rotate(rot||0);const s=r*2.4;cx.drawImage(img,-s/2,-s/2,s,s);cx.restore()}
+function draw(now){if(!W)return;cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
+ // booth backdrop: warm gradient and checked cloth strip at top
+ const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#4a2a1c');g.addColorStop(1,'#26150e');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ const done=mode==='pull'||(mode==='wait'&&STEPS[step]==='pull')||mode==='end';
+ if(done&&IMG.baked.complete){drawPull(now);return}
+ const [pcx,pcy]=P(PAN.cx,PAN.cy),R=PAN.R*S;
+ if(IMG.pan.complete)cx.drawImage(IMG.pan,0,OY,S,S);
+ // crust: floor wedges + wall ring
+ const crustDone=step>0;
+ if(crustDone||mode==='crust'){cx.save();cx.beginPath();for(let i=0;i<36;i++){if(!crustDone&&!sectors[i])continue;const a0=-Math.PI+i/36*2*Math.PI-.02,a1=a0+2*Math.PI/36+.04;cx.moveTo(pcx,pcy);cx.arc(pcx,pcy,R*1.03,a0,a1);cx.closePath()}cx.clip();
+  if(IMG.dough.complete)cx.drawImage(IMG.dough,pcx-R*1.1,pcy-R*1.1,R*2.2,R*2.2);
+  const rg=cx.createRadialGradient(pcx,pcy,R*.8,pcx,pcy,R*1.03);rg.addColorStop(0,'rgba(0,0,0,0)');rg.addColorStop(.6,'rgba(120,60,0,.15)');rg.addColorStop(.75,'rgba(255,230,150,.35)');rg.addColorStop(1,'rgba(90,40,0,.35)');cx.fillStyle=rg;cx.fillRect(pcx-R*1.1,pcy-R*1.1,R*2.2,R*2.2);cx.restore()}
+ // cheese
+ const cheeseOn=step>1||mode==='cheese';if(cheeseOn){cx.save();cx.beginPath();cx.arc(pcx,pcy,R*.86,0,7);cx.clip();slices.forEach(s=>{const k=Math.min(1,(now-s.t)/180);const x=pcx+s.x*R,y=pcy+s.y*R-(1-k)*30;cx.shadowColor='rgba(80,40,0,.35)';cx.shadowBlur=8;texCircle(IMG.cheese,x,y,CH_R*R,s.rot,1)});cx.restore()}
+ // sausage
+ const sausOn=step>2||mode==='sausage';if(sausOn&&sausR>0){cx.save();cx.beginPath();const rr=sausR*R;for(let i=0;i<=40;i++){const a=i/40*2*Math.PI,j=1+.035*Math.sin(a*7)+.02*Math.sin(a*13);const x=pcx+Math.cos(a)*rr*j,y=pcy+Math.sin(a)*rr*j;i?cx.lineTo(x,y):cx.moveTo(x,y)}cx.closePath();cx.clip();cx.drawImage(IMG.sausage,pcx-R*1.3,pcy-R*1.3,R*2.6,R*2.6);cx.restore();
+  if(mode==='sausage'){cx.strokeStyle='rgba(255,217,138,.85)';cx.setLineDash([6,6]);cx.lineWidth=2;cx.beginPath();cx.arc(pcx,pcy,R*.9,0,7);cx.stroke();cx.setLineDash([])}}
+ // sauce
+ const sauceOn=step>3||mode==='sauce';if(sauceOn&&sauceMask&&IMG.sauce.complete){const off=document.createElement('canvas');const sz=Math.ceil(R*4);off.width=off.height=sz;const o=off.getContext('2d');o.drawImage(IMG.sauce,0,0,sz,sz);o.globalCompositeOperation='destination-in';o.drawImage(sauceMask,0,0,sz,sz);cx.drawImage(off,pcx-sz/2,pcy-sz/2)}
+ // baking tint
+ if(mode==='bake'||(step>4)){const p=step>4?Math.min(bakeP,1):bakeP;cx.save();cx.beginPath();cx.arc(pcx,pcy,R*1.03,0,7);cx.clip();cx.globalCompositeOperation='multiply';cx.fillStyle='rgba('+Math.round(255-p*60)+','+Math.round(235-p*120)+','+Math.round(200-p*170)+','+(p*.75)+')';cx.fillRect(pcx-R*1.1,pcy-R*1.1,R*2.2,R*2.2);cx.restore();
+  if(mode==='bake'){cx.fillStyle='rgba(255,140,40,'+(.12+.06*Math.sin(now/120))+')';cx.fillRect(0,0,W,H)}}
+ // order hint ring on crust step
+ if(mode==='crust'){cx.strokeStyle='rgba(255,217,138,.6)';cx.lineWidth=R*.18;cx.setLineDash([4,10]);cx.beginPath();cx.arc(pcx,pcy,R*.93,0,7);cx.stroke();cx.setLineDash([])}
+ if(mode==='bake'){const lo=HARD?.70:.66,hi=HARD?.78:.82;cx.fillStyle='rgba(0,0,0,.5)';cx.fillRect(10,H-34,W-20,10);cx.fillStyle='rgba(255,217,138,.9)';cx.fillRect(10+(W-20)*lo,H-34,(W-20)*(hi-lo),10)}
+}
+function drawPull(now){const img=IMG.baked;const s=S,ox=0,oy=OY;cx.drawImage(img,ox,oy,s,s);
+ const c={x:.49*s,y:oy+.5*s},R=.47*s;const a0=Math.PI/2-.42,a1=Math.PI/2+.42;const L=lift*s;
+ // hole where the slice was
+ if(lift>0||mode==='pull'){cx.save();cx.beginPath();cx.moveTo(c.x,c.y);cx.arc(c.x,c.y,R,a0,a1);cx.closePath();cx.fillStyle=lift>0?'rgba(60,25,10,.85)':'rgba(0,0,0,0)';cx.fill();if(mode==='pull'&&lift===0){cx.strokeStyle='rgba(255,217,138,.9)';cx.setLineDash([6,6]);cx.lineWidth=2;cx.stroke();cx.setLineDash([])}cx.restore()}
+ // strands
+ if(lift>0&&!snapped){const n=11;for(let i=0;i<n;i++){const t=(i+.5)/n,a=a0+(a1-a0)*t;const r0=R*(.15+.7*((i*37)%10)/10);const x0=c.x+Math.cos(a)*r0,y0=c.y+Math.sin(a)*r0;const x1=x0+Math.sin(i)*4,y1=y0-L;
+  cx.strokeStyle='rgba(250,226,160,'+(.95-lift)+')';cx.lineWidth=Math.max(1.2,(13-lift*16)*(.5+.5*Math.sin(i*2.1)**2));cx.beginPath();cx.moveTo(x0,y0);cx.bezierCurveTo(x0+6*Math.sin(now/300+i),y0-L*.35,x1-6,y1+L*.35,x1,y1);cx.stroke()}}
+ // lifted slice
+ if(lift>0||mode==='pull'){cx.save();cx.translate(0,-L);if(lift>0){cx.save();cx.shadowColor='rgba(0,0,0,.55)';cx.shadowBlur=18;cx.shadowOffsetY=10;cx.beginPath();cx.moveTo(c.x,c.y);cx.arc(c.x,c.y,R,a0,a1);cx.closePath();cx.fillStyle='#3a1a0c';cx.fill();cx.restore()}cx.beginPath();cx.moveTo(c.x,c.y);cx.arc(c.x,c.y,R,a0,a1);cx.closePath();cx.clip();cx.drawImage(img,ox,oy,s,s);cx.restore();
+  cx.save();cx.translate(0,-L);cx.strokeStyle='rgba(40,15,5,.5)';cx.lineWidth=2;cx.beginPath();cx.moveTo(c.x,c.y);cx.arc(c.x,c.y,R,a0,a1);cx.closePath();cx.stroke();cx.restore()}
+ if(lift>0){const inches=(lift/.766*12).toFixed(1);cx.font='400 '+Math.round(s*.09)+'px "Alfa Slab One",serif';cx.textAlign='left';cx.fillStyle='#ffd98a';cx.shadowColor='#000';cx.shadowBlur=8;cx.fillText(inches+'"',14,H-16);cx.shadowBlur=0}
+}
+
+function finish(inches){playing=false;mode='end';const p=getPB(),key=HARD?'hard':'normal',sc=Math.round(total),isPB=!p[key]||sc>p[key];if(isPB)p[key]=sc;if(!p.pull||inches>p.pull)p.pull=inches;try{localStorage.setItem(PBK,JSON.stringify(p))}catch(e){}
+ const grade=sc>=560?'Perfect pie':sc>=500?'Chicago approved':sc>=420?'Solid slice':sc>=340?'Good eats':'Rookie pie';
+ award('slice',{name:'SLICE',color:'#e3a13b',data:{build:sc,label:sc+' build',grade,pull:inches,order:orderMiss?'fixed '+orderMiss:'clean',ticket:ORDERNO,hard:HARD}});
+ sfx('bell',1);$('#kitchen').classList.remove('on');$('#end').classList.add('on');
+ $('#endS').textContent='Order No. '+ORDERNO+', up!';$('#endT').textContent=grade;
+ const row=(a,b)=>'<div><span>'+a+'</span><span>'+b+'</span></div>';
+ $('#bill').innerHTML=row('Buttery crust',scores.crust||0)+row('Cheese on the bottom',scores.cheese||0)+row('Sausage, edge to edge',scores.sausage||0)+row('Sauce on top',scores.sauce||0)+row('Bake',scores.bake||0)+row('Cheese pull ('+inches+' in)',scores.pull||0)+(orderMiss?row('Out of order x'+orderMiss,'-'+orderMiss*15):row('Built in order','clean'))+'<div class="tot"><span>SLICE '+sc+'</span><span>'+(isPB?'new best':'best '+p[key])+'</span></div>';
+ renderLS();showPB();window.scrollTo({top:0,behavior:'smooth'});window.__sliceDone=true}
+function start(){initAudio();if(ac&&ac.state==='suspended')ac.resume();if(ac)startMusic();sfx('bell',.7);
+ $('#intro').classList.add('off');$('#end').classList.remove('on');$('#kitchen').classList.add('on');size();
+ step=0;mode='pick';scores={};orderMiss=0;total=0;Hn=0;En=0;slices=[];sausR=0;sauceMask=null;bakeP=0;lift=0;pulled=false;snapped=false;pullStart=null;pullVel=0;sectors.fill(0);crustT0=0;
+ tray.style.display='';buildTray();renderSteps();tally();renderLS();showPB();hint('Ticket in','what goes in the pan first?');say('Pick what goes in the pan first.');playing=true;meter(null)}
+$('#act').addEventListener('click',()=>{if(mode==='cheese')endCheese();else if(mode==='sauce')endSauce();else if(mode==='bake')endBake()});
+$('#go').addEventListener('click',start);$('#again').addEventListener('click',start);
+$('#hard2').addEventListener('click',()=>{HARD=true;$('#hard').setAttribute('aria-pressed','true');$('#hard').textContent='Dinner rush (hard): on';start()});
+window.addEventListener('resize',()=>{if(playing)size()});
+requestAnimationFrame(t=>{last=t;frame(t)});
+/* test hook for QA and the preview recorder: screen point for pan coords */
+window.__slice={state:()=>({mode,step,total:Math.round(total),scores,bakeP,sausR}),pt:(u,v)=>{const r=cv.getBoundingClientRect();return{x:r.left+u*S,y:r.top+OY+v*S}},pan:PAN};
+})();
+</script>
+</body>
+</html>

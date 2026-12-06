@@ -1,0 +1,472 @@
+<!doctype html>
+<!-- STYLE: Vintage scorebook page (graphite pencil on cream ledger stock, Old Standard TT printed headers, Kalam pencil hand, red baseball-stitch accents) | WHY: a catcher calls the game and a scorer writes it down, so the whole inning lives on the page where games have always been remembered | ALT: broadcast strike-zone overlay with neon pitch trails, rejected because it is cold TV graphics and would look like every pitch-tracking app -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* iOS sound fix 2026-12-05: play through the silent switch and unlock on a real tap */
+(function(){
+ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+ var A=window.AudioContext||window.webkitAudioContext, list=[];
+ if(A){ var W=function(o){ var c=o?new A(o):new A(); list.push(c); return c; }; W.prototype=A.prototype; window.AudioContext=W; window.webkitAudioContext=W; }
+ var el=null, done=false;
+ function kick(){
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  list.forEach(function(c){ if(c.state!=='running'){ try{c.resume()}catch(e){} } });
+  if(!done){ try{ el=el||new Audio('data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAAFgAACbEAHR0dHSgoKCgoMzMzMz09PT09SEhISFNTU1NTXl5eXmlpaWlpc3Nzc35+fn5+iYmJiZSUlJSUnp6enp6pqamptLS0tLS/v7+/ysrKysrU1NTU39/f39/q6urq9fX19fX/////AAAAAExhdmM2Mi4yOAAAAAAAAAAAAAAAACQELwAAAAAAAAmxyOH5+wAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV'); el.setAttribute('playsinline',''); el.loop=true; el.volume=0.01; var p=el.play(); if(p&&p.then)p.then(function(){done=true},function(){}); else done=true; }catch(e){} }
+ }
+ ['touchend','pointerup','click','keydown'].forEach(function(ev){ document.addEventListener(ev,kick,{capture:true,passive:true}); });
+ document.addEventListener('visibilitychange',function(){ if(!document.hidden) list.forEach(function(c){ if(c.state!=='running'){try{c.resume()}catch(e){}} }); });
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#efe3c6">
+<title>Call the Game · Inning 1</title>
+<meta name="description" content="Extra Innings, inning 1: you are the catcher. Read the hitter, put down the sign, set up the glove, frame the pitch, strike him out.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{--paper:#efe3c6;--ink:#2b2a27;--lead:#4a4843;--soft:#7d776a;--rule:#9fb3c4;--red:#b3261e;--red2:#d0453a;--hl:#f6e7a8;
+  --hand:"Kalam","Comic Sans MS",cursive;--print:"Old Standard TT",Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%}
+body{font-family:var(--print);background:var(--paper) url(assets/paper.webp) center top/620px auto;min-height:100svh;overflow-x:hidden}
+a{color:var(--red)}
+button{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 14px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kick{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.kick b{color:var(--red)}
+.mute{appearance:none;background:transparent;border:1.5px solid var(--ink);border-radius:2px;padding:6px 10px;font:700 11px var(--print);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;min-height:36px}
+.mute[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+h1{font-family:var(--print);font-weight:700;font-size:clamp(34px,10vw,64px);line-height:.92;margin:8px 0 2px;letter-spacing:-.01em}
+h1 i{font-weight:400;color:var(--red)}
+.sub{font-family:var(--hand);font-size:17px;line-height:1.25;margin:2px 0 8px;color:var(--lead)}
+.stitch{height:16px;margin:8px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16'%3E%3Cpath d='M0 8 Q10 4 20 8 T40 8' fill='none' stroke='%23b3261e' stroke-width='1' opacity='.55'/%3E%3Cg stroke='%23b3261e' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 3 L8 7 M4 13 L8 9 M24 3 L28 7 M24 13 L28 9'/%3E%3C/g%3E%3C/svg%3E") left center/40px 16px repeat-x}
+/* linescore */
+.ls{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed;margin:4px 0 2px}
+.ls th,.ls td{border:1px solid var(--rule);text-align:center;padding:2px 0;font-size:12px;height:24px}
+.ls th{font-weight:700;font-size:10px;letter-spacing:.06em;color:var(--lead)}
+.ls th.nm{width:22%;text-align:left;padding-left:4px}
+.ls td.nm{text-align:left;padding-left:4px;font-family:var(--hand);font-size:13px}
+.ls td.on{font-family:var(--hand);font-size:15px;color:var(--ink)}
+.ls td.now{position:relative}
+.ls td.now::after{content:"";position:absolute;inset:1px 3px;border:2px solid var(--red);border-radius:50%;transform:rotate(-8deg)}
+.ls .tot{background:#0000000a;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;font-size:11px;align-items:center}
+.chips .lbl{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:10px}
+.chip{font-family:var(--hand);font-size:14px;border:1.5px solid var(--ink);padding:0 8px;border-radius:12px 10px 13px 9px;background:#fff6}
+.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:0}
+.chip.empty{border-style:dashed;opacity:.55}
+
+/* game */
+.game{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+.field{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;align-items:end}
+.batter{position:relative;height:290px;border-right:1px dashed var(--soft)}
+.batter img{position:absolute;bottom:0;left:50%;height:96%;transform:translateX(-52%);transition:transform .25s,opacity .3s;filter:contrast(1.05)}
+.batter.swing img{transform:translateX(-40%) rotate(8deg)}
+.tag{font-family:var(--hand);font-size:15px;line-height:1.2;color:var(--lead);margin:2px 0 0;min-height:1.2em}
+.tag b{color:var(--red);font-weight:700}
+.zonewrap{position:relative;aspect-ratio:1/1.08;max-width:340px;width:100%;justify-self:center;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.zlab{position:absolute;font:700 9px var(--print);letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+.zone{position:absolute;inset:6% 2% 10% 2%;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr)}
+.cell{appearance:none;border:0;background:transparent;position:relative;cursor:pointer;padding:0}
+.cell::before{content:"";position:absolute;inset:2px;border-radius:4px}
+.cell.in::before{border:1px solid #2b2a2733;background:#fff4}
+.cell.out::before{border:1.5px dashed #2b2a2755;background:repeating-linear-gradient(135deg,#0000 0 5px,#2b2a2710 5px 6px)}
+.cell:hover::before{background:#f6e7a855}
+.cell.sel::before{background:var(--hl);border:2px solid var(--ink)}
+.zbox{position:absolute;left:20%;right:20%;top:20%;bottom:20%;border:2.5px solid var(--ink);border-radius:3px;pointer-events:none;filter:url(#pencil)}
+.mitt{position:absolute;width:30%;pointer-events:none;transform:translate(-50%,-50%) scale(.95);transition:left .25s,top .25s,transform .12s;opacity:0;filter:drop-shadow(0 3px 2px #0003)}
+.mitt.show{opacity:.95}
+.mitt.pop{transform:translate(-50%,-50%) scale(1.08) rotate(-4deg)}
+.ball{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fbf7ec;border:1.5px solid var(--lead);pointer-events:none;opacity:0;box-shadow:0 2px 3px #0003}
+.ball::before,.ball::after{content:"";position:absolute;top:2px;bottom:2px;width:9px;border:1.5px dashed var(--red);border-radius:50%}
+.ball::before{left:-3px;border-left:0;border-top:0;border-bottom:0}
+.ball::after{right:-3px;border-right:0;border-top:0;border-bottom:0}
+.ring{position:absolute;border:2px solid var(--red);border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%)}
+.mark{position:absolute;font-family:var(--hand);font-size:13px;color:var(--lead);pointer-events:none;transform:translate(-50%,-50%)}
+.call{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-6deg) scale(.6);font-family:var(--hand);font-weight:700;font-size:clamp(28px,9vw,44px);color:var(--red);opacity:0;pointer-events:none;white-space:nowrap;transition:transform .25s cubic-bezier(.3,1.8,.5,1),opacity .2s;text-shadow:0 0 6px var(--paper)}
+.call.show{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1)}
+.k-back{display:inline-block;transform:scaleX(-1)}
+.count{display:flex;gap:14px;align-items:center;justify-content:space-between;font-size:12px;flex-wrap:wrap}
+.count .dots{display:flex;gap:10px;align-items:center}
+.count .d{display:inline-flex;align-items:center;gap:3px;font-weight:700;letter-spacing:.1em}
+.count .d span{width:11px;height:11px;border:1.5px solid var(--ink);border-radius:50%}
+.count .d span.f{background:var(--ink)}
+.count .d.s span.f{background:var(--red);border-color:var(--red)}
+.bases{width:38px;height:24px;position:relative}
+.bases i{position:absolute;width:10px;height:10px;border:1.5px solid var(--ink);transform:rotate(45deg);background:transparent}
+.bases i.on{background:var(--red);border-color:var(--red)}
+.bases i:nth-child(1){right:2px;top:8px}.bases i:nth-child(2){left:13px;top:0}.bases i:nth-child(3){left:2px;top:8px}
+.note{font-family:var(--hand);font-size:17px;line-height:1.25;min-height:2.5em;margin:0;color:var(--ink)}
+.note b{color:var(--red)}
+.signs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sign{appearance:none;border:1.5px solid var(--ink);background:#fff5;border-radius:3px;padding:4px 2px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:72px}
+.sign svg{width:44px;height:40px}
+.sign b{font:700 15px var(--print)}
+.sign small{font-family:var(--hand);font-size:12px;line-height:1}
+.sign[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.sign[aria-pressed="true"] svg{filter:invert(1)}
+.row{display:flex;gap:8px;align-items:stretch}
+.go{appearance:none;flex:1;border:0;background:var(--red);color:#fff8ee;font:700 18px var(--print);letter-spacing:.06em;text-transform:uppercase;padding:14px 10px;border-radius:3px;cursor:pointer;min-height:54px;box-shadow:0 3px 0 #6d1712}
+.go:disabled{background:#b9ab8f;box-shadow:none;cursor:default}
+.go:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #6d1712}
+.clock{font:700 13px var(--print);display:flex;align-items:center;justify-content:center;min-width:64px;border:1.5px solid var(--ink);border-radius:3px;font-variant-numeric:tabular-nums}
+.clock.hot{color:#fff;background:var(--red);border-color:var(--red)}
+.book{border-top:2px solid var(--ink);padding-top:6px}
+.book h2{font:700 11px var(--print);letter-spacing:.2em;text-transform:uppercase;margin:0 0 4px}
+.lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px}
+.ab{border:1px solid var(--rule);height:58px;position:relative;font-family:var(--hand);background:#fff3}
+.ab .n{position:absolute;left:3px;top:0;font:700 9px var(--print);color:var(--soft)}
+.ab .r{position:absolute;inset:12px 0 0;display:grid;place-items:center;font-size:22px;line-height:1;color:var(--ink)}
+.ab .r.k{color:var(--red);font-weight:700}
+.ab .pc{position:absolute;right:3px;bottom:1px;font-size:11px;color:var(--soft)}
+/* overlays */
+.introwrap{margin-top:10px}
+.introwrap .sheet{max-width:640px}
+.sheet{display:none;border:2px solid var(--ink);background:#f7eed8ee;padding:16px;border-radius:3px;position:relative}
+.sheet.show{display:block}
+.sheet h2{font:700 clamp(24px,7vw,36px)/1 var(--print);margin:0 0 8px}
+.sheet p{font-family:var(--hand);font-size:17px;line-height:1.3;margin:0 0 10px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-family:var(--hand);font-size:15px;margin:6px 0 12px}
+.legend b{font-family:var(--print)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.tog{appearance:none;border:1.5px solid var(--ink);background:transparent;border-radius:3px;padding:10px 12px;font:700 13px var(--print);letter-spacing:.06em;cursor:pointer;min-height:44px}
+.tog[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.pb{font-family:var(--hand);font-size:15px}
+.big{font:700 clamp(54px,18vw,110px)/.9 var(--print);color:var(--red);margin:4px 0}
+.next{display:flex;justify-content:space-between;align-items:center;margin-top:12px;border:2px solid var(--ink);padding:14px;text-decoration:none;color:var(--ink);font:700 clamp(18px,5vw,24px) var(--print);background:#fff6}
+.next span{color:var(--red)}
+.credit{font-size:12px;line-height:1.4;color:var(--lead);margin-top:16px}
+.missing{font-family:var(--hand);font-size:14px}
+.how{margin-top:18px;border-top:1px solid var(--rule);padding-top:10px;font-size:15px;line-height:1.45}
+.how h2{font:700 16px var(--print);margin:12px 0 4px}
+.how .sk{display:flex;gap:8px;justify-content:space-between;margin:8px 0}
+.how .sk img{width:30%;height:auto}
+html:not(.js) .game,html:not(.js) .introwrap,html:not(.js) .mute,html:not(.js) .chips{display:none}
+html.js .nojs{display:none}
+@media (min-width:900px){
+  .wrap{padding-top:22px}
+  .game{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .field{grid-template-columns:170px minmax(0,1fr)}
+  .batter{height:380px}
+  .right{position:sticky;top:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
+<div class="wrap">
+  <div class="top">
+    <div class="kick">Extra Innings · <b>Inning 1</b></div>
+    <button class="mute" id="mute" type="button" aria-pressed="false">Sound on</button>
+  </div>
+  <h1>Call the <i>Game</i></h1>
+  <p class="sub">You're behind the dish. Read him, put down the sign, set the glove, stick the pitch. Three outs.</p>
+  <table class="ls" id="ls" aria-label="Linescore, innings one to ten"></table>
+  <div class="chips" id="chips" aria-label="Stats on your card"></div>
+  <div class="stitch" aria-hidden="true"></div>
+
+  <p class="nojs">With JavaScript on, this page is a playable half inning: you call every pitch as the catcher. Here is the scouting report it plays from.</p>
+
+  <div class="introwrap">
+    <div class="sheet show" id="intro">
+      <h2>Inning 1. You're catching.</h2>
+      <p>Every hitter tells you something: where he stands, how early he gets going, what he just did. Read it, then call it.</p>
+      <div class="legend">
+        <span><b>1</b> Four-seam heater</span><span><b>2</b> Curveball</span>
+        <span><b>3</b> Slider</span><span><b>4</b> Changeup</span>
+      </div>
+      <p>Pick a sign, tap a box to set your glove (outer boxes are chase spots), throw it. When the ball reaches the glove, <b>tap to stick it</b>. A clean frame steals strikes on the edges. Blocking matters in the dirt.</p>
+      <div class="opts">
+        <button class="tog" id="hardT" type="button" aria-pressed="false">Hard mode</button>
+        <span class="pb" id="pbTxt"></span>
+      </div>
+      <p class="pb" style="margin-top:8px" id="hardTxt">Hard mode: no scouting notes, a wilder arm, a tighter frame window, and the pitch clock is on you.</p>
+      <div class="row" style="margin-top:8px"><button class="go" id="start" type="button">Play ball</button></div>
+    </div>
+  </div>
+  <div class="game" id="game">
+    <div class="left">
+      <div class="count" aria-live="polite">
+        <span id="who" class="pb">Batter 1</span>
+        <span class="dots">
+          <span class="d" aria-label="balls">B <span></span><span></span><span></span></span>
+          <span class="d s" aria-label="strikes">S <span></span><span></span></span>
+          <span class="d" aria-label="outs">O <span></span><span></span></span>
+          <span class="bases" aria-label="runners"><i></i><i></i><i></i></span>
+        </span>
+      </div>
+      <p class="tag" id="tag"></p>
+      <div class="field">
+        <div class="batter" id="batter"><img id="bimg" src="assets/b_crowd.webp" alt="Pencil sketch of the hitter in his stance"></div>
+        <div class="zonewrap" id="zw">
+          <span class="zlab" style="left:2%;top:0">Up</span>
+          <span class="zlab" style="left:2%;bottom:0">Dirt</span>
+          <span class="zlab" style="left:22%;bottom:3%">In</span>
+          <span class="zlab" style="right:22%;bottom:3%">Away</span>
+          <div class="zone" id="zone"></div>
+          <div class="zbox" id="zbox"></div>
+          <img class="mitt" id="mitt" src="assets/mitt.webp" alt="">
+          <div class="ring" id="ring"></div>
+          <div class="ball" id="ball"></div>
+          <div class="call" id="call"></div>
+        </div>
+      </div>
+      <p class="note" id="note" aria-live="polite"></p>
+    </div>
+    <div class="right">
+      <div id="play" hidden>
+        <div class="signs" id="signs" role="group" aria-label="Put down the sign"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="go" id="throw" type="button" disabled>Pick a sign</button>
+          <div class="clock" id="clock" aria-label="Pitch clock">&nbsp;</div>
+        </div>
+        <div class="book" style="margin-top:10px">
+          <h2>Scorebook</h2>
+          <div class="lines" id="lines"></div>
+        </div>
+      </div>
+      <div class="sheet" id="end">
+        <p class="kick" style="margin:0">Side retired</p>
+        <h2 id="endTitle">Three up, three down.</h2>
+        <div class="big" id="endK">0 K</div>
+        <p id="endLine"></p>
+        <p class="pb" id="endScore"></p>
+        <div class="opts">
+          <button class="tog" id="again" type="button">One more inning</button>
+          <button class="tog" id="hardAgain" type="button">Hard mode</button>
+        </div>
+        <p class="missing" id="missing"></p>
+      </div>
+    </div>
+  </div>
+
+  <a class="next" href="../02-seams/">Next: Inning 2, See the Seams <span aria-hidden="true">&rarr;</span></a>
+
+  <section class="how" aria-label="About this inning">
+    <h2>The scouting report</h2>
+    <div class="sk"><img src="assets/b_crowd.webp" alt="Pencil sketch of a hitter crowding the plate, leaning in"><img src="assets/b_open.webp" alt="Pencil sketch of a hitter in a wide open stance, front foot pulled away"><img src="assets/b_kick.webp" alt="Pencil sketch of a power hitter with a high leg kick"></div>
+    <p><b>Crowds the plate.</b> He's leaning out over it to cover the outer edge. Bust him in on the hands with hard stuff; anything away he can reach.</p>
+    <p><b>Open stance, bailing.</b> His front side is flying open. He can't cover the outer edge: spin it away. Leave it in and he turns on it.</p>
+    <p><b>Big leg kick.</b> Long swing, lots of power. Elevated heat beats him; a changeup wrecks his timing. Do not throw him a fastball down the middle.</p>
+    <p><b>Timing tells.</b> Way out in front means he's sitting on the heater, so change speeds. Late means your heater has him, so keep pumping it. Never show him the same pitch in the same spot twice in a row.</p>
+    <h2>The signs</h2>
+    <p>One finger is the fastball, two the curve, three the slider, four the changeup. The glove sets the spot. Two-strike chase pitches live in the outer boxes: heat up out of the zone, a curve in the dirt.</p>
+    <p class="credit">Made for you by Darby, Gordon's AI assistant, because Gordon asked. Sketches, mitt and paper made with Higgsfield. Music and sound made with ElevenLabs (G major, 120 BPM, played like a transistor radio in the dugout).</p>
+  </section>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+/* ---------- stats + linescore (shared contract) ---------- */
+var SK='extrainnings.stats', IDS=['call','swing','season','heater','hands','slice','light','snipe','shipped','ringer'];
+function stats(){try{var v=JSON.parse(localStorage.getItem(SK)||'{}');return v&&typeof v==='object'?v:{}}catch(e){return {}}}
+function award(id,o){try{var s=stats();s[id]=o;localStorage.setItem(SK,JSON.stringify(s))}catch(e){}}
+function chipLabel(id,o){var d=o.data||{};if(id==='call')return 'CALL '+(d.k!=null?d.k+'K':'');if(id==='swing')return 'SWING '+(d.avgText||'');if(id==='season')return 'SEASON '+(d.year||'');return (o.name||id.toUpperCase())+(d.value!=null?' '+d.value:'')}
+function drawCard(){var s=stats(),c=$('#chips');c.innerHTML='<span class="lbl">Your card</span>';
+  IDS.forEach(function(id){if(s[id]){var e=document.createElement('span');e.className='chip';e.innerHTML='<i style="--c:'+(s[id].color||'#2b2a27')+'"></i>'+chipLabel(id,s[id]);c.appendChild(e)}});
+  if(!s.call){var e=document.createElement('span');e.className='chip empty';e.textContent='CALL ?';c.appendChild(e)}
+  var t=$('#ls'),h='<tr><th class="nm">Extra Innings</th>';for(var i=1;i<=10;i++)h+='<th>'+i+'</th>';h+='<th>R</th><th>H</th><th>E</th></tr><tr><td class="nm">Kramer</td>';
+  var r=0,hits=0;IDS.forEach(function(id,i){var on=!!s[id];if(on)r++;h+='<td class="'+(on?'on':'')+(i===0?' now':'')+'">'+(on?'1':'')+'</td>'});
+  if(s.swing&&s.swing.data&&s.swing.data.hits!=null)hits=s.swing.data.hits;
+  h+='<td class="tot">'+r+'</td><td class="tot">'+hits+'</td><td class="tot">0</td></tr>';t.innerHTML=h}
+drawCard();
+
+/* ---------- audio ---------- */
+var ctx=null,master=null,bufs={},muted=false,started=false,theme=null;
+function load(n){return fetch('assets/'+n+'.mp3').then(function(r){return r.arrayBuffer()}).then(function(b){return new Promise(function(res,rej){ctx.decodeAudioData(b,res,rej)})}).then(function(x){bufs[n]=x}).catch(function(e){console.warn('audio',n)})}
+function startAudio(){if(started)return;var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;started=true;ctx=new AC();master=ctx.createGain();master.gain.value=muted?0:1;master.connect(ctx.destination);if(ctx.state!=='running'){try{ctx.resume()}catch(e){}}
+  load('theme').then(function(){if(!bufs.theme)return;var s=ctx.createBufferSource();s.buffer=bufs.theme;s.loop=true;var g=ctx.createGain();g.gain.setValueAtTime(0,ctx.currentTime);g.gain.linearRampToValueAtTime(.55,ctx.currentTime+1.2);s.connect(g);g.connect(master);s.start();theme=g});
+  ['mitt','mitt2','pencil','whoosh','crowd','bat'].forEach(load)}
+function sfx(n,v,r){if(!ctx||!bufs[n])return;var s=ctx.createBufferSource();s.buffer=bufs[n];if(r)s.playbackRate.value=r;var g=ctx.createGain();g.gain.value=v==null?1:v;s.connect(g);g.connect(master);s.start()}
+$('#mute').addEventListener('click',function(){muted=!muted;this.setAttribute('aria-pressed',muted);this.textContent=muted?'Sound off':'Sound on';if(master)master.gain.setTargetAtTime(muted?0:1,ctx.currentTime,.05)});
+window.__audioState=function(){return ctx?ctx.state:'none'};
+
+/* ---------- pitches and signs ---------- */
+var P=[{id:'FB',n:1,name:'Heater',full:'four-seam fastball',t:520,soft:false},
+       {id:'CB',n:2,name:'Curve',full:'curveball',t:760,soft:true},
+       {id:'SL',n:3,name:'Slider',full:'slider',t:660,soft:true},
+       {id:'CH',n:4,name:'Change',full:'changeup',t:720,soft:true}];
+function fingers(n){var s='<svg viewBox="0 0 44 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#pencil)">';
+  s+='<path d="M7 4 Q7 1 11 1 L33 1 Q37 1 37 5 L37 13 Q37 16 33 16 L11 16 Q7 16 7 12 Z" fill="#0000000d"/><path d="M12 6 Q14 4 16 6 M19 6 Q21 4 23 6 M26 6 Q28 4 30 6" />';
+  var xs=n===1?[22]:n===2?[18,26]:n===3?[14,22,30]:[12.5,19.5,26.5,33.5];
+  xs.forEach(function(x,i){var L=n===4&&(i===0||i===3)?31:36;s+='<path d="M'+(x-2.6)+' 15 L'+(x-2.6)+' '+(L-2)+' Q'+x+' '+(L+2)+' '+(x+2.6)+' '+(L-2)+' L'+(x+2.6)+' 15"/><path d="M'+(x-1.4)+' '+(L-4)+' Q'+x+' '+(L-6)+' '+(x+1.4)+' '+(L-4)+'" stroke-width="1"/>'});
+  return s+'</g></svg>'}
+var signsEl=$('#signs');P.forEach(function(p){var b=document.createElement('button');b.className='sign';b.type='button';b.dataset.p=p.id;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',p.n+' finger'+(p.n>1?'s':'')+', '+p.full);b.innerHTML=fingers(p.n)+'<b>'+p.n+'</b><small>'+p.name+'</small>';b.addEventListener('click',function(){pickSign(p.id)});signsEl.appendChild(b)});
+/* zone cells: rows -2..2 (up to dirt), cols -2..2 (in to away, from the catcher's view a right-handed hitter stands on the left) */
+var zone=$('#zone'),cells=[];
+for(var r=-2;r<=2;r++)for(var c=-2;c<=2;c++){(function(r,c){var b=document.createElement('button');b.type='button';var inz=Math.abs(r)<=1&&Math.abs(c)<=1;b.className='cell '+(inz?'in':'out');b.dataset.r=r;b.dataset.c=c;
+  b.setAttribute('aria-label',(inz?'Zone ':'Chase ')+(r<0?(r===-2?'way up ':'up '):r>0?(r===2?'in the dirt ':'down '):'middle height ')+(c<0?(c===-2?'off the plate in':'inside'):c>0?(c===2?'off the plate away':'away'):'middle'));
+  b.addEventListener('click',function(e){if(phase==='flight'){e.preventDefault();return}pickLoc(r,c)});zone.appendChild(b);cells.push(b)})(r,c)}
+/* coordinates: cell units -> percent of zonewrap. zone inset 6% top, 10% bottom, 2% sides; 5 cells */
+function toPct(x,y){return {l:2+(x+2.5)/5*96, t:6+(y+2.5)/5*84}}
+
+/* ---------- hitters ---------- */
+var TYPES={
+ crowd:{img:'b_crowd',tag:'Crowds the plate',tip:'Bust him <b>inside</b> with hard stuff. Away is his.',weak:function(x,y,p){return x<=-0.6&&(p==='FB'||p==='SL')},hot:function(x,y,p){return x>=0.6&&Math.abs(y)<=1.2}},
+ open:{img:'b_open',tag:'Open stance, bailing',tip:'He flies open. <b>Spin it away.</b> Never leave it in.',weak:function(x,y,p){return x>=0.6&&(p==='SL'||p==='CB')},hot:function(x,y,p){return x<=-0.4&&Math.abs(y)<=1.2}},
+ kick:{img:'b_kick',tag:'Big leg kick, big power',tip:'Elevate the <b>heater</b>, or pull the string with a <b>change</b>. Nothing middle.',weak:function(x,y,p){return (p==='FB'&&y<=-0.7)||(p==='CH'&&y>=0.4)},hot:function(x,y,p){return Math.abs(x)<=0.6&&y>=-0.4&&y<=1.1&&p!=='CH'}}};
+var APPROACH={fb:'Sits on the heater',soft:'Hunting soft stuff'};
+var hard=false,phase='idle',lineup=[],bi=0,batter=null,count={b:0,s:0},outs=0,bases=[0,0,0],runs=0,hits=0,walks=0,ks=0,pitches=0,steals=0,clean=0,abPitches=0,prev=null,sel={p:null,r:null,c:null},clockT=null,clockLeft=0,bookN=0,score=0;
+var PBK='extrainnings.pb.signs';
+function pb(){try{return JSON.parse(localStorage.getItem(PBK)||'{}')||{}}catch(e){return {}}}
+function showPB(){var b=pb();$('#pbTxt').textContent=(b.normal||b.hard)?'Best: '+(b.normal||0)+' pts'+(b.hard?' · hard '+b.hard:''):'No best yet. Set the bar.'}
+showPB();
+$('#hardT').addEventListener('click',function(){hard=!hard;this.setAttribute('aria-pressed',hard)});
+
+function newLineup(){var k=['crowd','open','kick'],L=[];for(var i=0;i<9;i++){L.push({type:k[(i+Math.floor(Math.random()*3))%3],app:Math.random()<.55?'fb':'soft',spot:i+1})}
+  for(var i=0;i<3;i++){if(i>0&&L[i].type===L[i-1].type)L[i].type=k[(k.indexOf(L[i].type)+1)%3]}return L}
+function setBatter(){batter=lineup[bi];count={b:0,s:0};prev=null;abPitches=0;var T=TYPES[batter.type];
+  var im=$('#bimg');im.style.opacity=0;setTimeout(function(){im.src='assets/'+T.img+'.webp';im.style.opacity=1},200);
+  $('#who').textContent='Batter '+batter.spot+(batter.spot===1?' · leadoff':batter.spot===3?' · three hole':batter.spot===4?' · cleanup':'');
+  $('#tag').innerHTML=hard?'<b>No report.</b> Read the sketch.':'<b>'+T.tag+'.</b> '+APPROACH[batter.app]+'.';
+  note(hard?'New hitter. Look at the stance. First pitch tells you the rest.':T.tip+(batter.app==='fb'?' He is geared up for heat.':' He is waiting on spin.'));
+  drawCount()}
+function note(h){$('#note').innerHTML=h}
+function drawCount(){var d=$$('.count .d');[count.b,count.s,outs].forEach(function(v,i){$$('span',d[i]).forEach(function(s,k){s.classList.toggle('f',k<v)})});$$('.bases i').forEach(function(e,i){e.classList.toggle('on',!!bases[i])})}
+
+/* ---------- picking ---------- */
+function pickSign(id){if(phase!=='call')return;sel.p=id;$$('.sign').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===id)});sfx('pencil',.5,1+Math.random()*.2);refreshGo()}
+function pickLoc(r,c){if(phase!=='call')return;sel.r=r;sel.c=c;cells.forEach(function(b){b.classList.toggle('sel',+b.dataset.r===r&&+b.dataset.c===c)});
+  var m=$('#mitt'),q=toPct(c,r);m.style.left=q.l+'%';m.style.top=q.t+'%';m.classList.add('show');sfx('pencil',.35,.85);refreshGo()}
+function refreshGo(){var g=$('#throw');if(!sel.p&&sel.r==null){g.disabled=true;g.textContent='Pick a sign';return}if(!sel.p){g.disabled=true;g.textContent='Now the sign';return}if(sel.r==null){g.disabled=true;g.textContent='Set the glove';return}g.disabled=false;g.textContent='Throw it'}
+$('#throw').addEventListener('click',function(){if(phase==='call'&&sel.p&&sel.r!=null)deliver()});
+
+/* pitch clock (hard mode): real rule, a pitcher's clock violation is an automatic ball */
+function startClock(){stopClock();var el=$('#clock');if(!hard){el.textContent='';el.classList.remove('hot');return}clockLeft=12;el.textContent=':'+clockLeft;
+  clockT=setInterval(function(){clockLeft--;el.textContent=':'+(clockLeft<10?'0':'')+Math.max(0,clockLeft);el.classList.toggle('hot',clockLeft<=4);if(clockLeft<=0){stopClock();if(phase==='call'){pitches++;abPitches++;stamp('Clock!');note('<b>Pitch clock violation.</b> Automatic ball. Call it faster.');ball(false)}}},1000)}
+function stopClock(){if(clockT){clearInterval(clockT);clockT=null}}
+
+/* ---------- the pitch ---------- */
+var flight=null;
+function gauss(){var u=1-Math.random(),v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function deliver(){stopClock();phase='flight';$('#throw').disabled=true;$('#throw').textContent='Stick it!';
+  var p=P.filter(function(x){return x.id===sel.p})[0],err=hard?.42:.24;
+  var tx=sel.c+gauss()*err,ty=sel.r+gauss()*err*(p.id==='FB'?.8:1.1);
+  /* breaking pitches finish where the glove is, but they get there with movement */
+  var dur=p.t*(hard?.82:1),t0=performance.now()+260;pitches++;abPitches++;
+  var decision=decide(p,tx,ty);
+  flight={p:p,tx:tx,ty:ty,dur:dur,t0:t0,tap:null,decision:decision};
+  var bEl=$('#ball'),ring=$('#ring');
+  (function step(now){if(!flight)return;var k=(now-flight.t0)/flight.dur;
+    if(k<0){requestAnimationFrame(step);return}
+    if(k>1.35){resolve();return}
+    var kk=Math.min(1,k),sx=0,sy=-2.2,x,y;
+    /* movement shapes: curve 12-6 drop late, slider sweeps glove side late, change fades arm side and sinks */
+    var late=kk*kk;
+    if(p.id==='CB'){x=sx+(tx-sx)*kk;y=sy+(ty-sy-1.4)*kk+1.4*late*late}
+    else if(p.id==='SL'){x=sx+(tx-sx-1.1)*kk+1.1*late*late;y=sy+(ty-sy)*kk}
+    else if(p.id==='CH'){x=sx+(tx-sx+.6)*kk-.6*late;y=sy+(ty-sy-.5)*kk+.5*late}
+    else{x=sx+(tx-sx)*kk;y=sy+(ty-sy)*kk}
+    var q=toPct(x,y),sz=.35+.65*kk;bEl.style.left=q.l+'%';bEl.style.top=q.t+'%';bEl.style.opacity=k>1.02?0:1;bEl.style.transform='scale('+sz+') rotate('+(k*900)+'deg)';
+    var Q=toPct(tx,ty),rr=Math.max(26,(1-kk)*140+26);ring.style.left=Q.l+'%';ring.style.top=Q.t+'%';ring.style.width=ring.style.height=rr+'px';ring.style.opacity=kk<1?.85:0;
+    if(flight.decision.swing&&!flight.swung&&k>=.86){flight.swung=true;swingAnim();sfx('whoosh',.7)}
+    requestAnimationFrame(step)})(performance.now());
+  sfx('whoosh',.18,1.6)}
+function swingAnim(){var b=$('#batter');b.classList.add('swing');setTimeout(function(){b.classList.remove('swing')},420)}
+/* tap anywhere on the zone (or the button) to frame */
+function frameTap(e){if(phase!=='flight'||!flight||flight.tap!=null)return;flight.tap=performance.now()-(flight.t0+flight.dur);if(e&&e.cancelable)e.preventDefault()}
+$('#zw').addEventListener('pointerdown',function(e){if(phase==='flight')frameTap(e)});
+$('#throw').addEventListener('pointerdown',function(e){if(phase==='flight')frameTap(e)});
+document.addEventListener('keydown',function(e){if(e.key===' '&&phase==='flight'){frameTap(e)}});
+
+function locClass(x,y){var ax=Math.abs(x),ay=Math.abs(y),m=Math.max(ax,ay);return m<=1.5?(m>1.25?'corner':'zone'):m<=1.95?'edge':(y>1.95?'dirt':'ball')}
+function decide(p,x,y){var T=TYPES[batter.type],soft=p.soft,e=0,why=[];var lc=locClass(x,y),inZ=lc==='zone'||lc==='corner';
+  if(T.weak(x,y,p.id)){e+=.55;why.push('weak')}
+  if(T.hot(x,y,p.id)){e-=.55;why.push('hot')}
+  if(Math.abs(x)<.55&&Math.abs(y)<.55){e-=.45;why.push('meatball')}
+  if(lc==='corner')e+=.15;
+  if(batter.app==='fb'){e+=soft?.4:-.35}else{e+=soft?-.25:.35}
+  if((p.id==='CB'||p.id==='CH')&&y<-.6){e-=.45;why.push('hanger')}
+  if(prev){if(prev.p===p.id&&Math.abs(prev.x-x)<.8&&Math.abs(prev.y-y)<.8){e-=.45;why.push('seen')}
+    else{if(Math.sign(prev.y)!==Math.sign(y)&&Math.abs(prev.y-y)>=1.4){e+=.22;why.push('eye')}
+      if(prev.p==='FB'&&soft){e+=.12}if(!prev.soft&&!soft&&prev.p===p.id)e-=.05}}
+  var two=count.s===2,chase;
+  if(inZ)var sw=count.b===0&&count.s===0?.6:two?.92:.76;
+  else{chase=.1+(two?.22:0)+Math.max(0,e)*.35;if(soft&&y>1.6)chase+=.2;if(p.id==='FB'&&y<-1.6&&(batter.type==='kick'||batter.app==='fb'))chase+=.22;if(lc==='ball'&&y<=1.95&&Math.abs(x)>1.95)chase-=.05;sw=Math.min(.85,Math.max(.03,chase))}
+  if(hard)e-=.05;
+  var swing=Math.random()<sw;var c=.5-e+(Math.random()-.5)*.5-(inZ?0:.35);
+  return {swing:swing,c:c,e:e,lc:lc,why:why}}
+function resolve(){var f=flight;flight=null;phase='result';$('#ring').style.opacity=0;$('#ball').style.opacity=0;
+  var d=f.decision,p=f.p,dt=f.tap,win=hard?{p:45,g:95}:{p:70,g:140};
+  var frame=dt==null?'none':Math.abs(dt)<=win.p?'perfect':Math.abs(dt)<=win.g?'good':'late';
+  var app=batter.app,tell='';
+  if(d.swing){tell=p.soft?(app==='fb'?'Way out in front.':'Stayed back on it.'):(app==='fb'?'Right on time with it.':'Late. Your heater beat him.')}
+  prev={p:p.id,x:f.tx,y:f.ty,soft:p.soft};
+  var m=$('#mitt');
+  if(d.swing){
+    if(d.c<.16){ /* whiff */ caught(frame);count.s++;mark('swing');if(count.s>=3){strikeout(false,tell);return}stamp('Swing and miss!');note('<b>Swing and a miss.</b> '+tell+' '+sayFrame(frame,true));return nextPitch()}
+    if(d.c<.38){sfx('bat',.35,1.5);if(count.s<2)count.s++;stamp('Foul');note('<b>Fouled off.</b> '+tell);return nextPitch()}
+    /* in play */
+    sfx('bat',d.c>.8?1:.7,d.c>.8?1:1.15);
+    if(d.c<.62){var o=['6-3','4-3','5-3','1-3','F8','F9','F7','P4','P6','L6','3U'][Math.floor(Math.random()*11)];out(o,'<b>'+(o[0]==='F'?'Fly out':o[0]==='P'?'Popped up':o[0]==='L'?'Lined out':'Grounded out')+', '+o+'.</b> '+tell+' Weak contact. That\'s the job.');return}
+    hits++;var hb=d.c>.95?4:d.c>.82?2:1;advance(hb,true);
+    var lab=hb===4?'HR':hb===2?'2B':'1B';book(lab,false);
+    stamp(hb===4?'Gone.':hb===2?'Double':'Base hit');note('<b>'+(hb===4?'Deep. That one is gone.':hb===2?'Into the gap, double.':'Base hit.')+'</b> '+tell+' '+whyLine(d));sfx('crowd',.25);return nextBatter(900)}
+  /* take */
+  var strike=false,lc=d.lc,stole=false;
+  if(lc==='zone')strike=frame!=='none'||Math.random()<.85;
+  else if(lc==='corner')strike=frame==='perfect'||frame==='good'||(frame==='late'&&Math.random()<.6)||(frame==='none'&&Math.random()<.35);
+  else if(lc==='edge'){strike=frame==='perfect'?Math.random()<.72:frame==='good'?Math.random()<.32:false;stole=strike}
+  if(lc==='dirt'){ if(frame==='perfect'||frame==='good'){sfx('mitt2',.6,.8)}else{ if(bases.some(Boolean)){advance(0,false,true);count.b++;mark('ball');stamp('Passed ball');note('<b>Got by you.</b> Runners move up. Get your knees down and tap on time.');if(count.b>=4)return walk();return nextPitch()} } }
+  else caught(frame);
+  mark(strike?'k':'ball');
+  if(strike){count.s++;if(stole)steals++;if(count.s>=3){strikeout(true,'Froze him.');return}stamp(stole?'Stolen strike':'Strike');note((stole?'<b>Stole that one.</b> Beautiful frame. ':'<b>Called strike.</b> ')+'He took it. '+sayFrame(frame,false));return nextPitch()}
+  count.b++;stamp('Ball');note('<b>Ball'+(count.b>1?' '+count.b:'')+'.</b> '+(lc==='edge'?(frame==='none'?'Edge pitch, no frame. Tap when it hits the glove.':'Just missed. '+sayFrame(frame,false)):lc==='dirt'?'Blocked it clean.':'He spit on it.'));if(count.b>=4)return walk();nextPitch()}
+function sayFrame(f,sw){return f==='perfect'?'Stuck it.':f==='good'?'Clean catch.':f==='late'?'Frame was off.':sw?'':'No frame on that.'}
+function whyLine(d){if(d.why.indexOf('meatball')>=0)return 'Middle-middle. He\'s not missing that.';if(d.why.indexOf('hanger')>=0)return 'Hung it up there. Spin goes down.';if(d.why.indexOf('seen')>=0)return 'Same pitch, same spot. He saw it twice.';if(d.why.indexOf('hot')>=0)return 'That\'s his happy zone.';return 'Good hitters hit good pitches sometimes.'}
+function caught(f){var m=$('#mitt');sfx(f==='perfect'?'mitt':'mitt2',f==='perfect'?1:.7,f==='late'?.85:1);m.classList.add('pop');setTimeout(function(){m.classList.remove('pop')},140)}
+var stampT=null;function stamp(t){var c=$('#call');c.innerHTML=t;c.classList.add('show');clearTimeout(stampT);stampT=setTimeout(function(){c.classList.remove('show')},900)}
+function mark(kind){/* pencil pitch mark at the spot */var z=$('#zw'),q=prev?toPct(prev.x,prev.y):null;if(!q)return;var s=document.createElement('span');s.className='mark';s.style.left=q.l+'%';s.style.top=q.t+'%';s.textContent=kind==='ball'?'o':kind==='k'?'x':'/';s.dataset.m=1;z.appendChild(s)}
+function clearMarks(){$$('.mark').forEach(function(e){e.remove()})}
+function advance(n,hit,pb){var nb=[0,0,0],sc=0;if(n===0&&pb){for(var i=2;i>=0;i--){if(bases[i]){if(i===2)sc++;else nb[i+1]=1}}}
+  else{for(var i=2;i>=0;i--){if(bases[i]){if(i+n>=3)sc++;else nb[i+n]=1}}if(n>=4)sc++;else nb[n-1]=1}
+  bases=nb;runs+=sc;drawCount()}
+function walk(){walks++;var nb=bases.slice();if(nb[0]){if(nb[1]){if(nb[2])runs++;nb[2]=1}nb[1]=1}nb[0]=1;bases=nb;book('BB',false);stamp('Ball four');note('<b>Walked him.</b> Free passes hurt. Attack the zone early in the count.');nextBatter(800)}
+function strikeout(looking,tell){ks++;outs++;book('K',looking);stamp(looking?'<span class="k-back">K</span> looking!':'K swinging!');sfx('crowd',.8);
+  var hype=['Siiiiick.','Epic!!','Badass!','Filthy.','Sat him down.'][Math.floor(Math.random()*5)];
+  note('<b>Strike three'+(looking?', looking':'')+'.</b> '+tell+' '+hype);if(navigator.vibrate)navigator.vibrate(30);nextBatter(1100)}
+function out(code,msg){outs++;book(code,false);stamp(code);note(msg);nextBatter(1000)}
+function book(code,back){bookN++;var e=document.createElement('div');e.className='ab';e.innerHTML='<span class="n">'+batter.spot+'</span><span class="r'+(code==='K'?' k':'')+'">'+(back?'<span class="k-back">K</span>':code)+'</span><span class="pc">'+abPitches+'p</span>';$('#lines').appendChild(e);sfx('pencil',.6)}
+function nextPitch(){drawCount();setTimeout(callPhase,700)}
+function nextBatter(ms){drawCount();setTimeout(function(){clearMarks();if(outs>=3||bi>=8){return endInning()}bi++;setBatter();callPhase()},ms||900)}
+function callPhase(){phase='call';sel={p:null,r:null,c:null};$$('.sign').forEach(function(b){b.setAttribute('aria-pressed','false')});cells.forEach(function(b){b.classList.remove('sel')});$('#mitt').classList.remove('show');refreshGo();startClock()}
+
+/* ---------- start / end ---------- */
+function begin(){startAudio();lineup=newLineup();bi=0;outs=0;bases=[0,0,0];runs=0;hits=0;walks=0;ks=0;pitches=0;steals=0;bookN=0;$('#lines').innerHTML='';clearMarks();
+  $('#intro').classList.remove('show');$('.introwrap').hidden=true;$('#end').classList.remove('show');$('#play').hidden=false;setBatter();callPhase();
+  var g=$('#game');if(g.scrollIntoView&&window.innerWidth<900)g.scrollIntoView({behavior:'smooth',block:'start'})}
+$('#start').addEventListener('click',begin);
+function endInning(){phase='done';stopClock();$('#play').hidden=true;
+  var otherOuts=Math.max(0,outs-ks);score=ks*250+otherOuts*80+steals*60-runs*150-hits*40-walks*60-pitches*8+(runs===0?200:0);score=Math.max(0,Math.round(score*(hard?1.5:1)));
+  var b=pb(),key=hard?'hard':'normal',best=!b[key]||score>b[key];if(best){b[key]=score;try{localStorage.setItem(PBK,JSON.stringify(b))}catch(e){}}
+  var s=stats(),old=s.call&&s.call.data&&s.call.data.k;var keep=old==null||ks>=old;
+  if(keep)award('call',{name:'CALL',color:'#b3261e',earnedAt:new Date().toISOString(),data:{k:ks,value:ks+'K',pitches:pitches,runs:runs,hits:hits,steals:steals,score:score,hard:hard}});
+  drawCard();showPB();
+  $('#endTitle').textContent=runs===0?(outs>=3&&hits===0&&walks===0?'Three up, three down.':'Zero on the board.'):runs+(runs===1?' run':' runs')+' across. Shake it off.';
+  $('#endK').textContent=ks+' K';
+  $('#endLine').textContent=(ks>=3?'Struck out the side. That is a catcher running the show.':ks===2?'Two punchouts. The pitcher owes you dinner.':ks===1?'One punchout on the card. Hard mode is waiting when you want it.':'Outs are outs, but the card wants a K. Run it back.')+' '+pitches+' pitches'+(steals?', '+steals+' stolen strike'+(steals>1?'s':''):'')+'.';
+  $('#endScore').textContent='Score '+score+(hard?' (hard)':'')+(best?' · new personal best!':' · best '+b[key])+(keep?' · CALL '+ks+'K is on your card.':' · Your card keeps CALL '+old+'K.');
+  $('#missing').innerHTML='Next up, inning 2: you hit third, and what you just learned about calling pitches comes with you.';
+  $('#end').classList.add('show');sfx('crowd',.6);var e=$('#end');if(e.scrollIntoView)setTimeout(function(){e.scrollIntoView({behavior:'smooth',block:'center'})},200)}
+$('#again').addEventListener('click',function(){hard=false;$('#hardT').setAttribute('aria-pressed','false');begin()});
+$('#hardAgain').addEventListener('click',function(){hard=true;$('#hardT').setAttribute('aria-pressed','true');begin()});
+/* QA hook: plays a sensible half inning through the real handlers (pickSign, pickLoc, the Throw button, a framed tap) */
+window.__extra={state:function(){return {phase:phase,outs:outs,ks:ks,pitches:pitches,runs:runs}},
+  auto:function(){var PLAN={crowd:[['FB',-1,-1],['SL',1,1],['FB',0,-1]],open:[['SL',1,1],['CB',1,1],['FB',-2,1]],kick:[['FB',-1,1],['CH',1,1],['FB',-2,0]]};
+    (function tick(){if(phase==='done')return;
+      if(phase==='call'){var pl=PLAN[batter.type][abPitches%3];var p=pl[0],r=pl[1],c=pl[2];
+        if(p==='FB'&&batter.app==='fb'&&r>-2){p='CH';r=1;c=1}
+        if(count.s===2){p=batter.type==='kick'?'FB':'CB';r=batter.type==='kick'?-2:2;c=0}
+        pickSign(p);pickLoc(r,c);$('#throw').click()}
+      else if(phase==='flight'&&flight&&flight.tap==null&&performance.now()>=flight.t0+flight.dur-15){frameTap()}
+      setTimeout(tick,phase==='flight'?6:80)})()}};
+})();
+</script>
+</body>
+</html>

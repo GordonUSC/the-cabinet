@@ -1,0 +1,436 @@
+<!doctype html>
+<!-- STYLE: Northwoods winter woodcut (WPA national park relief prints meets a Scandinavian linocut, navy ink, dusk rose, ice blue on cream) | WHY: a frozen lake at dusk is all line and shadow, and a carved print gives the cold, crisp, handmade feel of outdoor hockey, nothing like the papercut window before it or the blueprint after | ALT: Flat vector broadcast graphics with a glowing puck trail, dropped because it reads like a TV package and loses the quiet lake -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* iOS sound fix 2026-12-05: play through the silent switch and unlock on a real tap */
+(function(){
+ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+ var A=window.AudioContext||window.webkitAudioContext, list=[];
+ if(A){ var W=function(o){ var c=o?new A(o):new A(); list.push(c); return c; }; W.prototype=A.prototype; window.AudioContext=W; window.webkitAudioContext=W; }
+ var el=null, done=false;
+ function kick(){
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  list.forEach(function(c){ if(c.state!=='running'){ try{c.resume()}catch(e){} } });
+  if(!done){ try{ el=el||new Audio('data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAAFgAACbEAHR0dHSgoKCgoMzMzMz09PT09SEhISFNTU1NTXl5eXmlpaWlpc3Nzc35+fn5+iYmJiZSUlJSUnp6enp6pqamptLS0tLS/v7+/ysrKysrU1NTU39/f39/q6urq9fX19fX/////AAAAAExhdmM2Mi4yOAAAAAAAAAAAAAAAACQELwAAAAAAAAmxyOH5+wAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV'); el.setAttribute('playsinline',''); el.loop=true; el.volume=0.01; var p=el.play(); if(p&&p.then)p.then(function(){done=true},function(){}); else done=true; }catch(e){} }
+ }
+ ['touchend','pointerup','click','keydown'].forEach(function(ev){ document.addEventListener(ev,kick,{capture:true,passive:true}); });
+ document.addEventListener('visibilitychange',function(){ if(!document.hidden) list.forEach(function(c){ if(c.state!=='running'){try{c.resume()}catch(e){}} }); });
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1d2a4f">
+<title>Pond Hockey &middot; Inning 8</title>
+<link rel="preload" href="assets/fonts/AlfaSlabOne-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ZillaSlab-normal-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'Alfa Slab One'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/AlfaSlabOne-normal-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Zilla Slab'; font-style: italic; font-weight: 500; font-display: swap; src: url(assets/fonts/ZillaSlab-italic-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Zilla Slab'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/ZillaSlab-normal-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Zilla Slab'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/ZillaSlab-normal-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } 
+:root{
+  --ink:#1d2a4f; --ink2:#2c3d6b; --cream:#f3ead6; --paper:#efe4cb; --rose:#e3877f; --ice:#a9c6e3; --ice2:#d6e6f3; --snow:#fbf7ee;
+  --slab:"Alfa Slab One","Rockwell",Georgia,serif; --text:"Zilla Slab","Rockwell",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font-family:var(--text);font-weight:500;font-size:18px;line-height:1.4;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.stage{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage picture,.stage .bg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.stage .bg{object-fit:cover;object-position:50% 40%}
+#rink{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}
+
+.top{position:relative;z-index:3;padding:calc(12px + env(safe-area-inset-top)) 16px 0;text-align:center;pointer-events:none}
+.top a,.top button{pointer-events:auto}
+.kicker{display:inline-block;margin:0;font-family:var(--slab);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);background:var(--ink);padding:4px 10px}
+h1{font-family:var(--slab);font-weight:400;margin:.12em 0 0;font-size:clamp(46px,14vw,92px);line-height:.9;color:var(--ink);
+  text-shadow:2px 2px 0 var(--cream),-1px -1px 0 var(--cream),1px -1px 0 var(--cream),-1px 1px 0 var(--cream)}
+.chips{list-style:none;margin:8px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:540px}
+.chips li{font-family:var(--slab);font-size:10.5px;letter-spacing:.1em;padding:3px 7px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);display:flex;gap:5px;align-items:center}
+.chips li i{width:9px;height:9px;border-radius:50%;background:var(--c);border:1.5px solid var(--ink)}
+.chips li.off{opacity:.55;border-style:dashed}
+.chips li.hot{background:var(--ink);color:var(--cream)}
+.chips li.link{background:none;border:0;font-family:var(--text);font-size:14px;letter-spacing:0}
+
+.hud{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:0 14px calc(12px + env(safe-area-inset-bottom));text-align:center;pointer-events:none}
+.hud button,.hud a{pointer-events:auto}
+.board{display:flex;justify-content:center;gap:0;margin:8px auto 6px;width:max-content;border:3px solid var(--ink);background:var(--cream)}
+.board div{padding:4px 12px;font-family:var(--slab);font-size:11px;letter-spacing:.12em;text-align:center;border-left:2px solid var(--ink)}
+.board div:first-child{border-left:0}
+.board b{display:block;font-size:22px;letter-spacing:0;line-height:1.05}
+.pucks{display:flex;gap:4px;justify-content:center;margin:0 0 8px}
+.pucks i{width:16px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 2px 0 #0b1226}
+.pucks i.used{background:none;border:2px solid var(--ink);box-shadow:none;opacity:.5}
+.pucks i.goal{background:var(--rose)}
+.call{font-family:var(--slab);font-size:clamp(26px,8vw,40px);line-height:1;margin:0 0 4px;min-height:1.05em;color:var(--ink);text-shadow:2px 2px 0 var(--cream)}
+.say{margin:0 auto 10px;max-width:32ch;font-size:17px;line-height:1.3;color:var(--ink);background:rgba(243,234,214,.9);padding:6px 10px;border:2px solid var(--ink);text-wrap:balance}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.go{font-family:var(--slab);font-size:19px;color:var(--cream);background:var(--ink);border:0;padding:12px 22px;min-height:48px;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;box-shadow:4px 4px 0 var(--rose)}
+.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--rose)}
+.ghost{font-family:var(--slab);font-size:15px;color:var(--ink);background:var(--cream);border:2px solid var(--ink);padding:10px 14px;min-height:46px;cursor:pointer}
+.ghost[aria-pressed="true"]{background:var(--rose)}
+.mute{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:6;font-family:var(--slab);font-size:12px;color:var(--cream);background:var(--ink);border:0;padding:9px 12px;min-height:40px;cursor:pointer}
+@media (max-width:560px){html.js .top{padding-top:calc(40px + env(safe-area-inset-top))}}
+
+.ls{border-collapse:collapse;margin:10px auto 0;font-family:var(--slab);font-size:11px;background:var(--cream);border:3px solid var(--ink)}
+.ls th,.ls td{width:23px;padding:3px 0;text-align:center;border-left:2px solid var(--ink);font-weight:400}
+.ls thead th{background:var(--ink);color:var(--cream)}
+.ls th[scope=row]{width:30px;border-left:0;background:var(--ink);color:var(--cream)}
+.ls td a{text-decoration:none;color:#8a92ad;display:block}
+.ls td.on a{color:var(--ink)}
+.ls td.on{box-shadow:inset 0 -4px 0 var(--c)}
+.ls .now{background:var(--rose)}
+.ls thead th.now{background:var(--rose);color:var(--ink)}
+
+.print{background:var(--paper);padding:44px 16px 56px;border-top:6px solid var(--ink)}
+.print .in{max-width:640px;margin:0 auto}
+.print h2{font-family:var(--slab);font-weight:400;font-size:32px;margin:0 0 6px;text-align:center}
+.lede{text-align:center;margin:0 auto 22px;max-width:36ch;text-wrap:balance}
+.rules{list-style:none;padding:0;margin:0;border-top:3px solid var(--ink)}
+.rules li{padding:12px 4px;border-bottom:2px solid var(--ink);display:grid;grid-template-columns:5.6em 1fr;gap:10px}
+.rules b{font-family:var(--slab);font-weight:400}
+.next{text-align:center;margin:30px 0 0;font-family:var(--slab);font-size:22px}
+.credits{margin:34px auto 0;font-size:13px;line-height:1.7;text-align:center;max-width:56ch;color:#4a5578}
+noscript p{text-align:center}
+html:not(.js) .stage{min-height:70svh}
+html:not(.js) .hud{display:none}
+@media (min-width:900px){.say{font-size:19px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<main>
+<section class="stage" id="stage" aria-label="A frozen lake at dusk with a snowbank goal">
+  <picture>
+    <source media="(min-aspect-ratio: 1/1)" srcset="assets/lake-wide.jpg">
+    <img class="bg" src="assets/lake-tall.jpg" alt="A woodcut print of a frozen lake at dusk: pine trees, a low pink sun, skate scratches on the ice and a small shanty" width="1080" height="1910">
+  </picture>
+  <canvas id="rink" aria-hidden="true"></canvas>
+  <button class="mute" id="mute" type="button" aria-pressed="false" hidden>Sound on</button>
+  <header class="top">
+    <p class="kicker">Extra Innings &middot; Inning 8</p>
+    <h1>Pond Hockey</h1>
+    <ul class="chips" id="chips" aria-label="Stats on your card"></ul>
+    <div class="board" id="board" hidden><div>Goals<b id="g">0</b></div><div>Score<b id="sc">0</b></div><div>Best<b id="bs">0</b></div></div>
+    <div class="pucks" id="pucks" aria-hidden="true"></div>
+  </header>
+  <div class="hud">
+    <p class="call" id="call" aria-live="polite"></p>
+    <p class="say" id="say" aria-live="polite">Eight pucks. One defender. Drag side to side to dangle, then flick up to snipe.</p>
+    <div class="btns">
+      <button class="go" id="start" type="button">Drop the puck</button>
+      <button class="ghost" id="hard" type="button" aria-pressed="false">Hard mode</button>
+      <a class="go" id="nextbtn" href="../09-ship/" hidden>Next: Inning 9</a>
+    </div>
+    <div id="ls"></div>
+  </div>
+</section>
+
+<section class="print" aria-labelledby="h2">
+  <div class="in">
+    <h2 id="h2">Boots for posts</h2>
+    <p class="lede">A frozen Minnesota lake at dusk, a snowbank goal, and one buddy in a toque who refuses to let anything by.</p>
+    <ul class="rules">
+      <li><b>Dangle</b><span>Drag the puck side to side. The defender follows your hands. Make him lean.</span></li>
+      <li><b>Snipe</b><span>Flick up to shoot at the open side. Corners score extra.</span></li>
+      <li><b>Heater</b><span>Your shot speed comes from your HEATER stat in inning 4. Faster puck, less time for him to react.</span></li>
+      <li><b>Hard</b><span>Quicker defender, narrower goal. Real snipers only.</span></li>
+    </ul>
+    <noscript><p>Turn on JavaScript to take your shots. The lake will wait.</p></noscript>
+    <p class="next"><a href="../09-ship/">Next: Inning 9, Ship It</a></p>
+    <p class="credits">Made for you by Darby, Gordon's AI assistant, because Gordon asked.<br>
+      Lake art generated with Higgsfield (GPT Image 2.6), labeled as AI art. Music ElevenLabs Eleven Music v2.5, G major, 120 BPM.
+      Shot and snowbank sounds ElevenLabs sound effects. Type Alfa Slab One and Zilla Slab.</p>
+  </div>
+</section>
+</main>
+<script>
+/* Extra Innings shared bits: stats, linescore, best scores */
+var EI=(function(){
+ var STATS=[
+  {n:1,id:"call",name:"CALL",slug:"01-signs",title:"Call the Game",c:"#d2453f"},
+  {n:2,id:"swing",name:"SWING",slug:"02-seams",title:"See the Seams",c:"#3d6bff"},
+  {n:3,id:"season",name:"SEASON",slug:"03-centennial",title:"One Hundred Seasons",c:"#d9973a"},
+  {n:4,id:"heater",name:"HEATER",slug:"04-heater",title:"Rip Heaters",c:"#ff6a3d"},
+  {n:5,id:"hands",name:"HANDS",slug:"05-catch",title:"Make the Catch",c:"#ffd23f"},
+  {n:6,id:"slice",name:"SLICE",slug:"06-deepdish",title:"Seventh Inning Slice",c:"#e8503a"},
+  {n:7,id:"light",name:"LIGHT",slug:"07-shamash",title:"Eight Nights",c:"#ffc94d"},
+  {n:8,id:"snipe",name:"SNIPE",slug:"08-pond",title:"Pond Hockey",c:"#7cc6ff"},
+  {n:9,id:"shipped",name:"SHIPPED",slug:"09-ship",title:"Ship It",c:"#39e889"},
+  {n:10,id:"ringer",name:"RINGER",slug:"10-vegas",title:"Destined for Las Vegas",c:"#ff3ea5"}];
+ var KEY="extrainnings.stats";
+ function raw(){try{var o=JSON.parse(localStorage.getItem(KEY)||"{}");return (o&&typeof o==="object")?o:{}}catch(e){return {}}}
+ function norm(s){return String(s==null?"":s).toLowerCase().replace(/[^a-z0-9]/g,"")}
+ function goodColor(c){return typeof c==="string"&&/^(#[0-9a-f]{3,8}|rgb|hsl|oklch|oklab)/i.test(c.trim())}
+ function find(r,x){
+  var al=[x.id,norm(x.name),norm(x.slug),norm(x.slug.slice(3)),String(x.n),("0"+x.n).slice(-2)];
+  var ks=Object.keys(r);
+  for(var i=0;i<ks.length;i++){var v=r[ks[i]];if(!v||typeof v!=="object")continue;
+   if(al.indexOf(norm(ks[i]))>=0||norm(v.name)===x.id||norm(v.id)===x.id)return v;}
+  return null;
+ }
+ function all(){var r=raw();return STATS.map(function(x){var s=find(r,x);
+  return {n:x.n,id:x.id,name:x.name,slug:x.slug,title:x.title,earned:!!s,stat:s,color:(s&&goodColor(s.color))?s.color.trim():x.c};});}
+ function get(id){var a=all();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+ var PREF=["value","k","ks","strikeouts","avg","average","year","mph","speed","catches","build","nights","goals","count","shipped","score"];
+ function value(s){
+  if(!s)return "";var d=s.data;
+  if(d==null)return "";
+  if(typeof d!=="object")return String(d).slice(0,12);
+  for(var i=0;i<PREF.length;i++){var v=d[PREF[i]];if(v!=null&&(typeof v==="number"||typeof v==="string"))return fmt(PREF[i],v);}
+  var ks=Object.keys(d);for(var j=0;j<ks.length;j++){var w=d[ks[j]];if(typeof w==="number"||(typeof w==="string"&&w.length<14))return String(w);}
+  return "";
+ }
+ function fmt(k,v){if(k==="avg"||k==="average"){var n=Number(v);if(!isNaN(n)&&n<1)return n.toFixed(3).replace(/^0/,"");}
+  if(k==="mph"||k==="speed")return Math.round(Number(v))+" mph";return String(v).slice(0,14)}
+ function save(id,obj){var r=raw();
+  Object.keys(r).forEach(function(k){if(norm(k)===id&&k!==id)delete r[k]});
+  r[id]=obj;try{localStorage.setItem(KEY,JSON.stringify(r))}catch(e){}}
+ function best(key,score){var k="extrainnings.best."+key,b=0;try{b=Number(localStorage.getItem(k))||0}catch(e){}
+  if(score!=null&&score>b){try{localStorage.setItem(k,String(score))}catch(e){}return {best:score,isNew:true,prev:b}}
+  return {best:b,isNew:false,prev:b}}
+ function linescore(el,current){
+  var a=all();var runs=0;
+  var h='<table class="ls" aria-label="Linescore: innings played so far"><thead><tr><th scope="col"><span class="sr">Team</span></th>';
+  a.forEach(function(x){h+='<th scope="col"'+(x.n===current?' class="now"':'')+'>'+(x.n===10?"X":x.n)+'</th>'});
+  h+='<th scope="col" class="r">R</th></tr></thead><tbody><tr><th scope="row">MK</th>';
+  a.forEach(function(x){if(x.earned)runs++;
+   h+='<td class="'+(x.earned?"on":"off")+(x.n===current?" now":"")+'" style="--c:'+x.color+'"><a href="../'+x.slug+'/" aria-label="Inning '+x.n+', '+x.title+(x.earned?", played":", not played yet")+'">'+(x.earned?"1":(x.n===current?"&#9679;":"0"))+'</a></td>'});
+  h+='<td class="r">'+runs+'</td></tr></tbody></table>';
+  el.innerHTML=h;return runs;
+ }
+ return {STATS:STATS,all:all,get:get,value:value,save:save,best:best,linescore:linescore,goodColor:goodColor};
+})();
+
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var INK="#1d2a4f",CREAM="#f3ead6",ROSE="#e3877f",SNOW="#fbf7ee",ICE="#a9c6e3";
+
+/* stats */
+var S=EI.all(),chips=$("chips"),heater=EI.get("heater");
+var mph=48,heaterMine=false;
+if(heater&&heater.earned){var d=heater.stat.data||{},v=Number(d.mph!=null?d.mph:(d.speed!=null?d.speed:(typeof d==="number"?d:NaN)));
+  if(!isNaN(v)&&v>10&&v<130){mph=Math.round(v);heaterMine=true}else if(heater.earned){heaterMine=true}}
+S.filter(function(x){return x.n<8}).forEach(function(x){var li=document.createElement("li");
+  if(!x.earned)li.className="off";if(x.id==="heater"&&x.earned)li.className="hot";
+  li.style.setProperty("--c",x.color);var v=x.earned?EI.value(x.stat):"";li.innerHTML="<i></i>"+x.name+(v?" "+v:"");chips.appendChild(li)});
+if(!heaterMine){var li=document.createElement("li");li.className="link";li.innerHTML='<a href="../01-signs/">Start at inning 1 to make this yours</a>';chips.appendChild(li)}
+
+/* canvas geometry */
+var stage=$("stage"),cv=$("rink"),g=cv.getContext("2d"),W=0,H=0,DPR=1,PX=0,PW=0;
+var goalY,goalW,defY,startY,laneW;
+function layout(){var r=stage.getBoundingClientRect();W=r.width;H=r.height;DPR=Math.min(2,devicePixelRatio||1);
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  PW=Math.min(W,560);PX=(W-PW)/2;
+  goalY=H*(W>H?0.50:0.47);startY=H*(W>H?0.80:0.68);defY=goalY+(startY-goalY)*0.42;
+  goalW=PW*(hard?0.40:0.50);laneW=PW*0.7;
+  if(puck&&!puck.flying){puck.y=startY}
+}
+window.addEventListener("resize",layout);
+function persp(y){return 0.45+0.55*(y-goalY)/(startY-goalY)}  // scale by depth
+
+/* audio */
+var ctx=null,master=null,buf={},t0=0,muted=false,bytes={};
+var files={theme:"assets/theme.mp3",shot:"assets/shot.mp3",shot2:"assets/shot2.mp3",snow:"assets/snow.mp3",snow2:"assets/snow2.mp3"};
+Object.keys(files).forEach(function(k){bytes[k]=fetch(files[k]).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).catch(function(){return null})});
+function decode(k){return bytes[k].then(function(ab){if(!ab||!ctx)return null;return new Promise(function(res){
+  try{var p=ctx.decodeAudioData(ab.slice(0),res,function(){res(null)});if(p&&p.catch)p.catch(function(){res(null)})}catch(e){res(null)}})}).then(function(b){buf[k]=b;return b})}
+function startAudio(){
+  if(ctx)return;var AC=window.AudioContext||window.webkitAudioContext;try{ctx=new AC()}catch(e){ctx=null}
+  $("mute").hidden=false;if(!ctx)return;if(ctx.state==="suspended")ctx.resume();
+  try{var bl=ctx.createBuffer(1,1,22050),bs=ctx.createBufferSource();bs.buffer=bl;bs.connect(ctx.destination);bs.start(0)}catch(e){}
+  master=ctx.createGain();master.connect(ctx.destination);window.__pond={ctx:ctx};
+  var mg=ctx.createGain();mg.gain.value=0;mg.connect(master);
+  decode("theme").then(function(b){if(!b)return;var s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.loopEnd=Math.min(32,b.duration);s.connect(mg);s.start();
+    mg.gain.setValueAtTime(0,ctx.currentTime);mg.gain.linearRampToValueAtTime(.5,ctx.currentTime+1.5)});
+  ["shot","shot2","snow","snow2"].forEach(decode);
+}
+function play(k,vol){if(!ctx||!buf[k])return;var s=ctx.createBufferSource(),gn=ctx.createGain();gn.gain.value=vol==null?1:vol;s.buffer=buf[k];s.connect(gn);gn.connect(master);s.start()}
+function clank(){if(!ctx)return;var t=ctx.currentTime,o=ctx.createOscillator(),gn=ctx.createGain();o.type="triangle";o.frequency.setValueAtTime(330,t);o.frequency.exponentialRampToValueAtTime(140,t+.12);
+  gn.gain.setValueAtTime(.25,t);gn.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(gn);gn.connect(master);o.start(t);o.stop(t+.22)}
+$("mute").addEventListener("click",function(){muted=!muted;if(master)master.gain.setTargetAtTime(muted?0:1,ctx.currentTime,.05);this.textContent=muted?"Sound off":"Sound on";this.setAttribute("aria-pressed",String(muted))});
+
+/* game */
+var hard=false,state="intro",shots=0,goals=0,score=0,streak=0,results=[];
+var N=8,puck=null,def={x:0,vx:0,lean:0,lunge:0},trail=[],flakes=[],msgT=0;
+var pucksEl=$("pucks");
+function drawPucks(){pucksEl.innerHTML="";for(var i=0;i<N;i++){var e=document.createElement("i");if(i<shots)e.className=results[i]?"used goal":"used";pucksEl.appendChild(e)}}
+function bestKey(){return "pond"+(hard?".hard":"")}
+function upd(){$("g").textContent=goals;$("sc").textContent=score;$("bs").textContent=Math.max(score,EI.best(bestKey()).best)}
+$("hard").addEventListener("click",function(){if(state==="play")return;hard=!hard;this.setAttribute("aria-pressed",String(hard));this.textContent=hard?"Hard mode: on":"Hard mode";layout();upd()});
+function say(h){$("say").innerHTML=h}
+function call(t){$("call").textContent=t;msgT=performance.now()}
+function newPuck(){puck={x:PX+PW/2,y:startY,flying:false,vx:0,vy:0,t:0,hold:false};def.x=PX+PW/2;def.lunge=0;trail=[]}
+function begin(){
+  startAudio();state="play";shots=0;goals=0;score=0;streak=0;results=[];
+  $("start").hidden=true;$("hard").hidden=true;$("nextbtn").hidden=true;$("board").hidden=false;$("chips").hidden=true;layout();newPuck();drawPucks();upd();call("");
+  say("Shot speed <b>"+mph+" mph</b>"+(heaterMine?", straight from your HEATER.":" (house speed).")+" Drag to dangle, flick up to shoot.");
+}
+$("start").addEventListener("click",begin);
+
+/* input: drag to dangle, flick to shoot */
+var drag=null;
+stage.addEventListener("pointerdown",function(e){
+  if(state!=="play"||!puck||puck.flying)return;if(e.target.closest("button,a"))return;
+  drag={id:e.pointerId,x0:e.clientX,px0:puck.x,pts:[{x:e.clientX,y:e.clientY,t:performance.now()}]};puck.hold=true;
+  try{stage.setPointerCapture(e.pointerId)}catch(_){}
+});
+stage.addEventListener("pointermove",function(e){if(!drag||e.pointerId!==drag.id)return;
+  var nx=drag.px0+(e.clientX-drag.x0);puck.x=Math.max(PX+PW/2-laneW/2,Math.min(PX+PW/2+laneW/2,nx));
+  drag.pts.push({x:e.clientX,y:e.clientY,t:performance.now()});if(drag.pts.length>12)drag.pts.shift();
+  // flick detection mid-drag
+  var f=flick(drag.pts);
+  if(f&&f.dy<-40&&(-f.dy/f.dt)>0.45){shoot(f.dx,f.dy);drag=null;puck.hold=false}
+});
+/* the flick is the last upward stroke only, so the sideways dangle does not bend the aim */
+function flick(p){if(p.length<2)return null;var j=p.length-1,b=p[j];
+  while(j>0&&p[j-1].y>p[j].y+0.5&&b.t-p[j-1].t<220)j--;
+  var a=p[j];return {dx:b.x-a.x,dy:b.y-a.y,dt:Math.max(16,b.t-a.t)}}
+function endDrag(e){if(!drag||e.pointerId!==drag.id)return;var f=flick(drag.pts);
+  if(f&&f.dy<-24)shoot(f.dx,f.dy);drag=null;if(puck)puck.hold=false}
+stage.addEventListener("pointerup",endDrag);stage.addEventListener("pointercancel",endDrag);
+document.addEventListener("keydown",function(e){if(state!=="play"||!puck||puck.flying)return;
+  if(e.key==="ArrowLeft"){puck.x=Math.max(PX+PW/2-laneW/2,puck.x-PW*0.06);e.preventDefault()}
+  if(e.key==="ArrowRight"){puck.x=Math.min(PX+PW/2+laneW/2,puck.x+PW*0.06);e.preventDefault()}
+  if(e.key==="ArrowUp"||e.key===" "){shoot((PX+PW/2-puck.x)*0.25+(def.x<puck.x?-30:30),-100);e.preventDefault()}});
+function shoot(dx,dy){
+  if(!puck||puck.flying||state!=="play")return;
+  // aim: extend flick direction to the goal line
+  var ang=Math.atan2(dx,-dy);ang=Math.max(-0.75,Math.min(0.75,ang));
+  var dist=puck.y-goalY,ax=puck.x+Math.tan(ang)*dist*1.15;
+  var speed=(mph/60)*H*0.9; // px per second, HEATER sets it
+  var len=Math.hypot(ax-puck.x,dist),T=len/speed;
+  puck.flying=true;puck.sx=puck.x;puck.sy=puck.y;puck.ax=ax;puck.T=T;puck.t=0;puck.blocked=false;
+  play(Math.random()<.5?"shot":"shot2",.9);
+  // defender reacts after a short read
+  def.react=(hard?0.08:0.16);def.goal=puck.sx+(ax-puck.sx)*(puck.sy-defY)/(puck.sy-goalY);
+}
+function finishShot(kind,bonus){
+  shots++;var pts=0;
+  if(kind==="goal"){goals++;streak++;pts=100+(bonus?50:0)+(streak>1?25*(streak-1):0);results.push(true);
+    call(bonus?(Math.random()<.5?"Top cheese!":"Bar down. Siiiick!"):(streak>2?"Hat trick heat!":"Snipe!"));play("snow",1);}
+  else{streak=0;results.push(false);call(kind==="block"?"Stuffed by the toque.":"Wide. Into the snowbank.");if(kind==="wide")play("snow2",.8)}
+  score+=pts;upd();drawPucks();
+  if(shots>=N){setTimeout(endGame,900)}else setTimeout(function(){if(state==="play")newPuck()},650);
+}
+function endGame(){
+  state="done";puck=null;var b=EI.best(bestKey(),score);
+  EI.save("snipe",{name:"SNIPE",color:"#7cc6ff",earnedAt:new Date().toISOString(),data:{goals:goals,shots:N,score:score,mph:mph,hard:hard}});
+  EI.linescore($("ls"),8);
+  call(goals>=7?"Epic!!":goals>=5?"Badass!":goals>=3?"Nice hands.":"The lake wants a rematch.");
+  say("SNIPE "+goals+" of "+N+" is on your card. Score <b>"+score+"</b>"+(b.isNew?", a new best.":", best "+b.best+".")+(hard?"":" Try hard mode, eh?"));
+  $("start").hidden=false;$("hard").hidden=false;$("chips").hidden=false;$("start").textContent="One more period";$("nextbtn").hidden=false;
+}
+
+/* drawing: woodcut look */
+function hatch(x,y,w,h,step,col){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.strokeStyle=col;g.lineWidth=1;
+  for(var i=-h;i<w;i+=step){g.beginPath();g.moveTo(x+i,y+h);g.lineTo(x+i+h,y);g.stroke()}g.restore()}
+function drawGoal(){
+  var cx=PX+PW/2,w=goalW,y=goalY,hgt=w*0.30;
+  // snowbank mound behind
+  g.fillStyle=SNOW;g.strokeStyle=INK;g.lineWidth=2.5;
+  g.beginPath();g.moveTo(cx-w*0.82,y+6);
+  g.bezierCurveTo(cx-w*0.7,y-hgt*1.1,cx-w*0.2,y-hgt*1.35,cx,y-hgt*1.25);
+  g.bezierCurveTo(cx+w*0.25,y-hgt*1.4,cx+w*0.72,y-hgt*1.05,cx+w*0.84,y+6);g.closePath();g.fill();g.stroke();
+  // carved lines on snow
+  g.strokeStyle="rgba(29,42,79,.35)";g.lineWidth=1.2;
+  for(var i=0;i<6;i++){g.beginPath();var yy=y-hgt*(0.25+i*0.15);g.moveTo(cx-w*(0.6-i*0.05),yy);g.quadraticCurveTo(cx,yy-6,cx+w*(0.55-i*0.06),yy+2);g.stroke()}
+  // goal mouth (dark hollow)
+  g.fillStyle=INK;g.beginPath();g.moveTo(cx-w/2,y+2);g.quadraticCurveTo(cx,y-hgt*1.15,cx+w/2,y+2);g.closePath();g.fill();
+  hatch(cx-w/2,y-hgt,w,hgt+2,6,"rgba(169,198,227,.18)");
+  // corner zones hint
+  g.strokeStyle="rgba(227,135,127,.85)";g.lineWidth=2;g.setLineDash([4,4]);
+  g.beginPath();g.moveTo(cx-w*0.28,y-2);g.lineTo(cx-w*0.28,y-hgt*0.7);g.moveTo(cx+w*0.28,y-2);g.lineTo(cx+w*0.28,y-hgt*0.7);g.stroke();g.setLineDash([]);
+  // boots as posts
+  [-1,1].forEach(function(s){var bx=cx+s*w/2,by=y+4,sc=w/180;
+    g.fillStyle=INK;g.beginPath();g.moveTo(bx-7*sc,by-28*sc);g.lineTo(bx+7*sc,by-28*sc);g.lineTo(bx+7*sc,by-6*sc);g.lineTo(bx+s*18*sc,by-4*sc);g.lineTo(bx+s*18*sc,by);g.lineTo(bx-7*sc*s,by);g.closePath();g.fill();
+    g.fillStyle=ROSE;g.fillRect(bx-7*sc,by-28*sc,14*sc,5*sc)});
+}
+function drawDefender(t){
+  var x=def.x,y=defY,sc=persp(y)*PW/420,lean=def.lean;
+  g.save();g.translate(x,y);g.scale(sc,sc);g.rotate(lean*0.25);
+  // shadow
+  g.fillStyle="rgba(29,42,79,.25)";g.beginPath();g.ellipse(0,4,34,7,0,0,6.283);g.fill();
+  g.fillStyle=INK;g.strokeStyle=INK;g.lineWidth=3;g.lineCap="round";
+  // legs and skates
+  g.beginPath();g.moveTo(-10,-34);g.lineTo(-16,-2);g.moveTo(10,-34);g.lineTo(16,-2);g.lineWidth=9;g.stroke();
+  g.lineWidth=3;g.beginPath();g.moveTo(-24,2);g.lineTo(-8,2);g.moveTo(8,2);g.lineTo(24,2);g.stroke();
+  // body (sweater)
+  g.fillStyle=CREAM;g.beginPath();g.moveTo(-20,-36);g.lineTo(20,-36);g.lineTo(16,-78);g.lineTo(-16,-78);g.closePath();g.fill();g.lineWidth=3;g.stroke();
+  g.fillStyle=ROSE;g.fillRect(-19,-58,38,7);
+  hatch(-18,-76,36,38,5,"rgba(29,42,79,.25)");
+  // head + toque with pompom
+  g.fillStyle="#e9c9a8";g.beginPath();g.arc(0,-90,11,0,6.283);g.fill();g.stroke();
+  g.fillStyle=INK;g.beginPath();g.moveTo(-12,-92);g.quadraticCurveTo(0,-114,12,-92);g.closePath();g.fill();
+  g.fillStyle=ROSE;g.fillRect(-12,-95,24,4);g.fillStyle=SNOW;g.beginPath();g.arc(0,-109,5,0,6.283);g.fill();g.stroke();
+  // stick, blade on the ice toward lean
+  var sx=lean*22+(def.lunge*26);
+  g.strokeStyle="#7a4b2a";g.lineWidth=5;g.beginPath();g.moveTo(14,-60);g.lineTo(26+sx,2);g.stroke();
+  g.strokeStyle=INK;g.lineWidth=7;g.beginPath();g.moveTo(22+sx,2);g.lineTo(46+sx,2);g.stroke();
+  g.restore();
+}
+function defReach(){var sc=persp(defY)*PW/420,side=def.lean>=0?1:-1,base=(26+def.lunge*14)*sc,stick=18*sc;
+  return {l:def.x-base-(side<0?stick:0),r:def.x+base+(side>0?stick:0)}}
+function drawPuck(){
+  if(!puck)return;var sc=persp(puck.y)*PW/420;
+  for(var i=0;i<trail.length;i++){var tr=trail[i];g.fillStyle="rgba(251,247,238,"+(i/trail.length*.6)+")";g.beginPath();g.ellipse(tr.x,tr.y,9*tr.s,3*tr.s,0,0,6.283);g.fill()}
+  g.fillStyle="rgba(29,42,79,.3)";g.beginPath();g.ellipse(puck.x+2,puck.y+3,13*sc,5*sc,0,0,6.283);g.fill();
+  g.fillStyle="#0e152c";g.beginPath();g.ellipse(puck.x,puck.y,13*sc,5.5*sc,0,0,6.283);g.fill();
+  g.fillStyle="#3a4a78";g.beginPath();g.ellipse(puck.x,puck.y-1.5*sc,11*sc,3.5*sc,0,0,6.283);g.fill();
+  if(!puck.flying&&state==="play"){
+    // player's stick blade and aim hint
+    g.strokeStyle="#7a4b2a";g.lineWidth=6*sc;g.lineCap="round";g.beginPath();g.moveTo(puck.x+30*sc,puck.y+70*sc);g.lineTo(puck.x+8*sc,puck.y+8*sc);g.stroke();
+    g.strokeStyle=INK;g.lineWidth=8*sc;g.beginPath();g.moveTo(puck.x+10*sc,puck.y+9*sc);g.lineTo(puck.x-14*sc,puck.y+10*sc);g.stroke();
+    if(!hard){g.strokeStyle="rgba(29,42,79,.35)";g.setLineDash([3,7]);g.lineWidth=2;g.beginPath();g.moveTo(puck.x,puck.y-14);g.lineTo(puck.x,goalY+10);g.stroke();g.setLineDash([])}
+  }
+}
+var last=performance.now();
+function step(now){
+  var dt=Math.min(0.05,(now-last)/1000);last=now;
+  g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);
+  if(state!=="intro"||true){
+    // defender logic
+    if(state==="play"&&puck){
+      var spd=(hard?1.55:1)*PW*0.62, cx=PX+PW/2;
+      var want;
+      if(puck.flying){def.react-=dt;want=def.react<=0?def.goal:def.x;if(def.react<=0)def.lunge=Math.min(1,def.lunge+dt*6)}
+      else{ // shadow the puck with a lag, plus a lazy sway
+        want=cx+(puck.x-cx)*0.92+Math.sin(now/700)*PW*0.04}
+      var dx=want-def.x,cap=spd*dt*(puck.flying?(hard?1.3:0.6):1),mv=puck.flying?dx:dx*Math.min(1,dt*(hard?4.2:3.2));
+      def.x+=Math.max(-cap,Math.min(cap,mv));def.lean+=((Math.sign(dx)*Math.min(1,Math.abs(dx)/60))-def.lean)*0.15;
+      if(!puck.flying)def.lunge=Math.max(0,def.lunge-dt*3);
+      def.x=Math.max(PX+PW*0.12,Math.min(PX+PW*0.88,def.x));
+      // puck flight
+      if(puck.flying){puck.t+=dt;var k=Math.min(1,puck.t/puck.T),py=puck.y;
+        puck.x=puck.sx+(puck.ax-puck.sx)*k;puck.y=puck.sy+(goalY-puck.sy)*k;
+        trail.push({x:puck.x,y:puck.y,s:persp(puck.y)*PW/420});if(trail.length>10)trail.shift();
+        if(!puck.blocked&&py>defY&&puck.y<=defY){var rr=defReach();if(puck.x>rr.l&&puck.x<rr.r){puck.blocked=true;clank();
+            puck.flying=false;var px=puck.x;setTimeout(function(){},0);finishShot("block");puck.x=px;puck.y=defY+8}}
+        if(puck&&puck.flying&&k>=1){puck.flying=false;var off=Math.abs(puck.x-(PX+PW/2));
+          if(off<goalW/2-6){finishShot("goal",off>goalW*0.28)}else{finishShot("wide")}
+          puck.y=goalY-4}
+      }
+    }
+    drawGoal();
+    if(state!=="intro")drawDefender(now);else{def.x=PX+PW/2+Math.sin(now/900)*PW*0.18;def.lean=Math.cos(now/900)*.5;drawDefender(now)}
+    drawPuck();
+  }
+  requestAnimationFrame(step);
+}
+EI.linescore($("ls"),8);
+layout();def.x=PX+PW/2;requestAnimationFrame(step);
+window.__pondState=function(){return {state:state,shots:shots,goals:goals,score:score,mph:mph,def:def.x,puck:puck&&{x:puck.x,y:puck.y,flying:puck.flying},PX:PX,PW:PW,goalY:goalY,startY:startY}};
+window.__pondShoot=function(aimx){if(!puck||puck.flying)return false;var dy=-(puck.y-goalY),dx=(aimx-puck.x)/1.15;shoot(dx,dy);return true};
+window.__pondDangle=function(x){if(puck&&!puck.flying)puck.x=x};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,606 @@
+<!doctype html>
+<!-- STYLE: Hand-painted folk art ballpark on barn wood (sign-painter lettering in Rye, a hand-built wooden scoreboard with Alfa Slab flip tiles, flat Grandma Moses style landscape with lollipop trees and stitched outlines, a grain of brushed paint over everything) | WHY: a hundred seasons of a town ballpark is a folk story, so it should look painted by a neighbor on a barn door, warm and handmade, unlike the pencil scorebook of inning 1 and the night broadcast of inning 2 | ALT: a sepia photo album that ages from 1927 to 2026, dropped because it reads as nostalgia instead of play and needs photo art we did not make -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* iOS sound fix 2026-12-05: play through the silent switch and unlock on a real tap */
+(function(){
+ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+ var A=window.AudioContext||window.webkitAudioContext, list=[];
+ if(A){ var W=function(o){ var c=o?new A(o):new A(); list.push(c); return c; }; W.prototype=A.prototype; window.AudioContext=W; window.webkitAudioContext=W; }
+ var el=null, done=false;
+ function kick(){
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  list.forEach(function(c){ if(c.state!=='running'){ try{c.resume()}catch(e){} } });
+  if(!done){ try{ el=el||new Audio('data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAAFgAACbEAHR0dHSgoKCgoMzMzMz09PT09SEhISFNTU1NTXl5eXmlpaWlpc3Nzc35+fn5+iYmJiZSUlJSUnp6enp6pqamptLS0tLS/v7+/ysrKysrU1NTU39/f39/q6urq9fX19fX/////AAAAAExhdmM2Mi4yOAAAAAAAAAAAAAAAACQELwAAAAAAAAmxyOH5+wAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV'); el.setAttribute('playsinline',''); el.loop=true; el.volume=0.01; var p=el.play(); if(p&&p.then)p.then(function(){done=true},function(){}); else done=true; }catch(e){} }
+ }
+ ['touchend','pointerup','click','keydown'].forEach(function(ev){ document.addEventListener(ev,kick,{capture:true,passive:true}); });
+ document.addEventListener('visibilitychange',function(){ if(!document.hidden) list.forEach(function(c){ if(c.state!=='running'){try{c.resume()}catch(e){}} }); });
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3b2414">
+<title>One Hundred Seasons &middot; Inning 3</title>
+<meta name="description" content="Extra Innings, inning 3: flip the hand-painted scoreboard through one hundred seasons of a little town ballpark, right on the beat, all the way to 2026.">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="preload" href="assets/fonts/Rye-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/AlfaSlabOne-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+:root{
+  --wood:#5a3a22; --wood2:#6e4a2c; --wood3:#3b2414; --cream:#f3e6c4; --cream2:#e6d3a3; --barn:#a8322a; --barn2:#c9482f;
+  --mustard:#dca73a; --green:#2f5d3a; --green2:#4f8a4a; --sky1:#a8d0dc; --sky2:#f2dfae; --ink:#24160c; --royal:#2a4fa8;
+  --sign:"Rye","Rockwell",Georgia,serif; --slab:"Alfa Slab One","Rockwell",Georgia,serif; --body:"Alegreya",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--wood3);color:var(--cream)}
+body{font-family:var(--body);font-weight:500;font-size:18px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-color:var(--wood3);
+  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 118px),
+   repeating-linear-gradient(0deg,rgba(255,220,170,.035) 0 1px,transparent 1px 7px,rgba(0,0,0,.05) 7px 8px,transparent 8px 19px),
+   linear-gradient(90deg,#3b2414,#4a2e1a 30%,#3e2616 60%,#4b2f1b)}
+a{color:var(--mustard)}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.wrap{max-width:720px;margin:0 auto;padding:0 12px}
+.stage{position:relative;padding:calc(10px + env(safe-area-inset-top)) 0 calc(12px + env(safe-area-inset-bottom));touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.top{text-align:center;position:relative}
+.kicker{margin:0;font:400 12px/1 var(--slab);letter-spacing:.2em;text-transform:uppercase;color:var(--mustard)}
+h1{margin:6px 0 0;font:400 clamp(34px,10.4vw,64px)/.95 var(--sign);color:var(--cream);letter-spacing:.01em;
+  text-shadow:2px 2px 0 var(--barn),4px 4px 0 rgba(0,0,0,.35)}
+.mute{position:absolute;top:0;right:0;font:400 12px var(--slab);letter-spacing:.08em;color:var(--cream);background:rgba(36,22,12,.7);
+  border:2px solid var(--cream2);border-radius:4px;padding:7px 10px;min-height:40px;cursor:pointer}
+@media (max-width:520px){.top{padding-top:44px}}
+.chips{list-style:none;margin:10px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.chips li{font:400 11px/1 var(--slab);letter-spacing:.08em;padding:6px 9px;border-radius:3px;background:var(--cream);color:var(--ink);
+  box-shadow:inset 0 0 0 2px var(--c,#777),2px 2px 0 rgba(0,0,0,.35);transform:rotate(-1deg)}
+.chips li:nth-child(2n){transform:rotate(1.2deg)}
+.chips li.off{background:transparent;color:var(--cream2);box-shadow:inset 0 0 0 2px rgba(243,230,196,.35);opacity:.8}
+.chips li.link{background:none;box-shadow:none;font:500 15px var(--body);letter-spacing:0;transform:none;padding:4px 2px}
+
+/* the hand-built scoreboard */
+.board{position:relative;margin:12px auto 0;max-width:560px;border-radius:6px;padding:10px 12px 12px;color:var(--cream);
+  background-color:var(--green);
+  background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 22px),
+   radial-gradient(120% 80% at 30% 20%,rgba(255,255,255,.08),transparent 60%);
+  box-shadow:0 0 0 6px var(--wood2),0 0 0 8px var(--wood3),0 0 0 10px var(--wood2),6px 8px 0 10px rgba(0,0,0,.35)}
+.board .head{display:flex;justify-content:space-between;align-items:center;gap:8px;font:400 13px var(--sign);letter-spacing:.06em}
+.board .head span{white-space:nowrap}
+.bulb{width:18px;height:18px;border-radius:50%;background:#6b5a2c;box-shadow:inset 0 -2px 0 rgba(0,0,0,.3);position:relative;flex:none}
+.bulb.on{background:#ffe9a0;box-shadow:0 0 12px 4px rgba(255,220,120,.75),inset 0 -2px 0 rgba(0,0,0,.15)}
+.bulb i{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border:2px solid var(--cream);border-radius:50%;opacity:0;pointer-events:none}
+.tiles{display:flex;justify-content:center;gap:8px;margin:8px 0 6px;perspective:400px}
+.tile{width:min(19vw,84px);height:min(25vw,108px);background:#18241a;color:var(--cream);border-radius:4px;display:grid;place-items:center;
+  font:400 min(17vw,78px)/1 var(--slab);box-shadow:inset 0 0 0 3px #0e160f,inset 0 -50% 0 rgba(255,255,255,.03),2px 3px 0 rgba(0,0,0,.4);position:relative}
+.tile::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:2px;background:rgba(0,0,0,.55)}
+.tile.flip{animation:flip .2s ease-in-out}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(88deg);filter:brightness(.6)}100%{transform:rotateX(0)}}
+.tile.gold{color:#ffe08a}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center;font:400 11px var(--slab);letter-spacing:.1em;color:var(--cream2)}
+.row b{display:block;font:400 22px/1.1 var(--slab);letter-spacing:0;color:var(--cream)}
+.marquee{margin:8px 0 0;text-align:center;font:400 15px/1.25 var(--sign);color:#ffe08a;min-height:1.25em}
+
+/* folk art park */
+.park{position:relative;margin:16px auto 0;max-width:640px;border-radius:4px;overflow:hidden;cursor:pointer;
+  box-shadow:0 0 0 5px var(--cream2),0 0 0 9px var(--barn),5px 7px 0 9px rgba(0,0,0,.35)}
+.park svg{display:block;width:100%;height:auto}
+.era{transition:opacity .5s ease,transform .6s cubic-bezier(.2,1.5,.4,1);transform-box:fill-box;transform-origin:50% 100%}
+html.js .era.wait{opacity:0;transform:translateY(10px) scale(.92)}
+.fan{transform-box:fill-box;transform-origin:50% 100%}
+.done .fan{animation:bob .5s ease-in-out infinite alternate}
+.done .fan:nth-child(3n){animation-delay:.25s}
+@keyframes bob{to{transform:translateY(-2.5px)}}
+.lamp{fill:#8c7a4a;transition:fill .6s}
+.night .lamp{fill:#fff4bf}
+.beam{opacity:0;transition:opacity 1s}
+.night .beam{opacity:.5}
+.cap{position:absolute;left:8px;right:8px;top:8px;text-align:center;pointer-events:none}
+.cap span{display:inline-block;background:var(--cream);color:var(--ink);font:500 15px/1.25 var(--body);padding:5px 10px;border-radius:3px;
+  box-shadow:2px 2px 0 rgba(0,0,0,.35);max-width:34ch;transform:rotate(-.8deg);transition:opacity .3s}
+.cap span:empty{opacity:0}
+.cap b{font:400 15px var(--slab);color:var(--barn)}
+.judge{position:absolute;left:0;right:0;top:44%;text-align:center;font:400 clamp(28px,9vw,46px)/1 var(--sign);color:#fff3c8;pointer-events:none;
+  text-shadow:2px 2px 0 var(--barn),0 0 14px rgba(0,0,0,.5);opacity:0}
+.judge.pop{animation:pop .55s ease-out}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1.08)}70%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+
+/* hud */
+.hud{text-align:center;margin-top:14px}
+.say{margin:0 auto 10px;max-width:32ch;min-height:2.9em;font-size:18px;line-height:1.3;text-wrap:balance}
+.say b{color:var(--mustard)}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.go{font:400 19px var(--slab);letter-spacing:.03em;color:var(--ink);background:var(--mustard);border:0;border-radius:4px;padding:12px 22px;min-height:50px;
+  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;box-shadow:inset 0 -4px 0 #a5781f,3px 3px 0 rgba(0,0,0,.4)}
+.go:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 #a5781f,1px 1px 0 rgba(0,0,0,.4)}
+.go.red{background:var(--barn2);color:var(--cream);box-shadow:inset 0 -4px 0 #7a2018,3px 3px 0 rgba(0,0,0,.4)}
+.ghost{font:500 16px var(--body);color:var(--cream);background:rgba(36,22,12,.6);border:2px solid var(--cream2);border-radius:4px;padding:9px 14px;min-height:48px;cursor:pointer}
+.ghost[aria-pressed="true"]{background:var(--cream);color:var(--ink)}
+.swingline{margin:10px auto 0;max-width:36ch;font-size:15px;color:var(--cream2)}
+.swingline b{color:var(--cream)}
+.best{margin:6px 0 0;font:400 12px var(--slab);letter-spacing:.1em;color:var(--cream2)}
+
+/* comeback sign */
+.sign{display:none;margin:14px auto 0;max-width:520px;background:var(--cream);color:var(--ink);border-radius:4px;padding:16px 16px 14px;text-align:center;
+  box-shadow:inset 0 0 0 3px var(--barn),inset 0 0 0 6px var(--cream),inset 0 0 0 7px var(--barn),4px 5px 0 rgba(0,0,0,.4);transform:rotate(-.6deg)}
+.sign.on{display:block;animation:hang .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes hang{0%{transform:translateY(-30px) rotate(-6deg);opacity:0}100%{transform:rotate(-.6deg);opacity:1}}
+.sign h2{margin:0;font:400 clamp(26px,8vw,38px)/1 var(--sign);color:var(--barn)}
+.sign p{margin:8px auto 0;max-width:34ch}
+.sign .card{display:inline-block;margin-top:10px;font:400 18px var(--slab);background:var(--green);color:var(--cream);padding:6px 12px;border-radius:3px}
+
+/* linescore */
+.ls{border-collapse:collapse;margin:14px auto 0;font:400 12px var(--slab);background:var(--cream);color:var(--ink);box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+.ls th,.ls td{padding:4px 0;width:25px;text-align:center;border-left:1px solid rgba(36,22,12,.25)}
+.ls thead th{background:var(--barn);color:var(--cream);font-weight:400}
+.ls th[scope=row]{width:32px;border-left:0}
+.ls td a{color:#9b8a68;text-decoration:none;display:block}
+.ls td.on a{color:var(--c)}
+.ls td.now{background:#f7d98c}
+.ls td.now a{color:var(--ink)}
+.ls .r{font-weight:400}
+
+/* the printed page below */
+.paper{margin-top:26px;background:var(--cream);color:var(--ink);padding:34px 16px 40px;
+  background-image:radial-gradient(rgba(90,58,34,.08) 1px,transparent 1.2px);background-size:7px 7px}
+.paper .in{max-width:640px;margin:0 auto}
+.paper h2{margin:0 0 4px;text-align:center;font:400 clamp(26px,7vw,36px)/1.05 var(--sign);color:var(--barn)}
+.paper .lede{text-align:center;max-width:36ch;margin:0 auto 18px;font-style:italic}
+.decades{list-style:none;margin:0;padding:0}
+.decades li{display:grid;grid-template-columns:4.2em 1fr;gap:10px;padding:9px 0;border-bottom:2px dotted rgba(168,50,42,.35)}
+.decades li b{font:400 20px var(--slab);color:var(--green)}
+.decades li:last-child b{color:var(--barn)}
+.paper .how{margin-top:20px}
+.paper a{color:var(--barn)}
+.next{text-align:center;margin:26px 0 0;font:400 20px var(--slab)}
+.credits{margin:28px auto 0;font-size:13.5px;line-height:1.6;text-align:center;max-width:56ch;color:#5a4630}
+noscript p{text-align:center}
+
+@media (min-width:900px){
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:36px;align-items:start;max-width:1180px;margin:0 auto;padding-top:28px}
+  .stage>*{min-width:0}
+  .stage .top{grid-column:1/-1}
+  .board{grid-column:1;grid-row:2;margin-top:22px;width:100%}
+  .hud{grid-column:1;grid-row:3}
+  #ls{grid-column:1;grid-row:4}
+  .park{grid-column:2;grid-row:2/span 3;margin-top:22px;width:100%}
+  .sign{grid-column:2;grid-row:5}
+  .mute{top:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<main>
+<div class="wrap" style="max-width:1200px">
+<section class="stage" id="stage" aria-label="One Hundred Seasons, a hand-painted ballpark game">
+  <header class="top">
+    <p class="kicker">Extra Innings &middot; Inning 3</p>
+    <h1>One Hundred Seasons</h1>
+    <button class="mute" id="mute" type="button" aria-pressed="false" hidden>Sound on</button>
+    <ul class="chips" id="chips" aria-label="Stats you have earned so far"></ul>
+  </header>
+
+  <div class="board" role="group" aria-label="The wooden scoreboard">
+    <div class="head"><span>TOWN BALLPARK</span><span class="bulb" id="bulb" aria-hidden="true"><i id="ring"></i></span><span>EST. 1927</span></div>
+    <div class="tiles" id="tiles" aria-live="off"><div class="tile">1</div><div class="tile">9</div><div class="tile">2</div><div class="tile">7</div></div>
+    <div class="row"><span>SEASON<b id="sn">1</b></span><span>SCORE<b id="sc">0</b></span><span>STREAK<b id="st">0</b></span></div>
+    <p class="marquee" id="marquee">A hundred seasons. One tap each.</p>
+  </div>
+  <div class="park" id="park" role="img" aria-label="A folk art painting of a small town ballpark that grows over a hundred years: bleachers, a covered grandstand, a scoreboard, light towers, a concession stand and a full crowd">
+    <svg viewBox="0 0 400 290" aria-hidden="true">
+      <defs>
+        <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#a8d0dc"/><stop id="s2" offset="1" stop-color="#f2dfae"/></linearGradient>
+        <filter id="paint" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .13  0 0 0 0 .05  0 0 0 .5 0"/></filter>
+        <pattern id="planks" width="8" height="6" patternUnits="userSpaceOnUse"><rect width="8" height="6" fill="#b07a45"/><path d="M0 5.5h8" stroke="#6e4a2c" stroke-width="1"/></pattern>
+        <pattern id="mow" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="22" height="22" fill="#4f8a4a"/><rect width="11" height="22" fill="#579552"/></pattern>
+      </defs>
+      <rect width="400" height="290" fill="url(#skyg)"/>
+      <g id="stars" opacity="0">
+        <circle cx="40" cy="22" r="1.4" fill="#fff6d0"/><circle cx="96" cy="40" r="1" fill="#fff6d0"/><circle cx="150" cy="16" r="1.3" fill="#fff6d0"/><circle cx="232" cy="30" r="1" fill="#fff6d0"/><circle cx="286" cy="14" r="1.5" fill="#fff6d0"/><circle cx="356" cy="44" r="1.1" fill="#fff6d0"/><circle cx="196" cy="52" r=".9" fill="#fff6d0"/>
+      </g>
+      <g id="sun"><circle cx="330" cy="46" r="19" fill="#f6c453"/><g stroke="#f6c453" stroke-width="3" stroke-linecap="round"><path d="M330 16v-8M330 76v8M300 46h-8M360 46h8M309 25l-5-5M351 67l5 5M351 25l5-5M309 67l-5 5"/></g><circle cx="330" cy="46" r="13" fill="#fbd877"/></g>
+      <g filter="url(#paint)">
+        <path d="M0 112C50 92 92 96 140 106s90-20 150-14 80 16 110 10v40H0z" fill="#6f9a6a"/>
+        <path d="M0 126c60-14 110-8 160 0s110-18 160-10 60 10 80 8v40H0z" fill="#3f6f45"/>
+        <g fill="#2f5d3a"><circle cx="18" cy="108" r="10"/><circle cx="34" cy="112" r="8"/><circle cx="120" cy="104" r="9"/><circle cx="262" cy="98" r="10"/><circle cx="280" cy="104" r="7"/><circle cx="384" cy="104" r="9"/></g>
+        <g stroke="#5a3a22" stroke-width="2"><path d="M18 118v8M34 120v6M120 113v8M262 108v8M280 111v6M384 113v8"/></g>
+        <path d="M0 142C80 128 320 128 400 142V290H0z" fill="url(#mow)"/>
+        <!-- infield -->
+        <path d="M200 176l70 46-70 48-70-48z" fill="#c98b4f"/>
+        <path d="M200 190l50 32-50 34-50-34z" fill="url(#mow)"/>
+        <g fill="#f3e6c4"><path d="M196 266h8v5l-4 4-4-4z"/><rect x="264" y="218" width="8" height="7" transform="rotate(45 268 222)"/><rect x="196" y="172" width="8" height="7" transform="rotate(45 200 176)"/><rect x="128" y="218" width="8" height="7" transform="rotate(45 132 222)"/></g>
+        <ellipse cx="200" cy="224" rx="9" ry="5" fill="#c98b4f"/><rect x="197" y="222" width="6" height="2" fill="#f3e6c4"/>
+        <path d="M200 270L64 158M200 270l136-112" stroke="#f3e6c4" stroke-width="1.4" stroke-dasharray="3 3" opacity=".8"/>
+      </g>
+
+      <!-- 1927: split rail fence, backstop, bench -->
+      <g class="era" data-era="0" filter="url(#paint)">
+        <path d="M34 150Q200 120 366 150" fill="none" stroke="#8a5a32" stroke-width="2.5"/>
+        <path d="M34 144Q200 114 366 144" fill="none" stroke="#8a5a32" stroke-width="2"/>
+        <g stroke="#5a3a22" stroke-width="2.2"><path d="M40 141v12M80 132v12M120 126v12M160 123v12M200 122v12M240 123v12M280 126v12M320 132v12M360 141v12"/></g>
+        <path d="M176 288v-20q24-10 48 0v20" fill="none" stroke="#5a3a22" stroke-width="2.6"/>
+        <path d="M178 286v-16m6 18v-21m6 21v-22m6 22v-23m6 23v-23m6 23v-22m6 22v-21m6 19v-17" stroke="#8a5a32" stroke-width=".8" opacity=".8"/>
+        <rect x="236" y="262" width="34" height="5" fill="#8a5a32"/><path d="M240 267v7M266 267v7" stroke="#5a3a22" stroke-width="2"/>
+      </g>
+      <!-- 1937: first base bleachers -->
+      <g class="era" data-era="1" filter="url(#paint)">
+        <path d="M300 176l100-18v90l-100 30z" fill="url(#planks)" stroke="#5a3a22" stroke-width="1.5"/>
+        <g stroke="#6e4a2c" stroke-width="1.6"><path d="M300 196l100-20M300 216l100-22M300 236l100-24M300 256l100-26"/></g>
+      </g>
+      <!-- 1947: grandstand roof -->
+      <g class="era" data-era="2" filter="url(#paint)">
+        <path d="M292 172l108-22v-12l-112 22z" fill="#a8322a" stroke="#5a3a22" stroke-width="1.5"/>
+        <g fill="#f3e6c4"><path d="M300 166l10-2v4l-10 2zM322 162l10-2v4l-10 2zM344 157l10-2v4l-10 2zM366 153l10-2v4l-10 2z"/></g>
+        <path d="M296 172v-8M396 152v-8" stroke="#5a3a22" stroke-width="2.4"/>
+      </g>
+      <!-- 1957: center field scoreboard -->
+      <g class="era" data-era="3" filter="url(#paint)">
+        <path d="M184 120v-6M216 120v-6" stroke="#5a3a22" stroke-width="3"/>
+        <rect x="168" y="84" width="64" height="32" rx="2" fill="#2f5d3a" stroke="#6e4a2c" stroke-width="3"/>
+        <text id="miniyear" x="200" y="106" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" font-size="15" fill="#f3e6c4">1957</text>
+        <path d="M176 90h48" stroke="#f3e6c4" stroke-width="1" stroke-dasharray="2 3"/>
+      </g>
+      <!-- 1967: third base bleachers -->
+      <g class="era" data-era="4" filter="url(#paint)">
+        <path d="M100 176L0 158v90l100 30z" fill="url(#planks)" stroke="#5a3a22" stroke-width="1.5"/>
+        <g stroke="#6e4a2c" stroke-width="1.6"><path d="M100 196L0 176M100 216L0 194M100 236L0 212M100 256L0 230"/></g>
+      </g>
+      <!-- 1977: light towers -->
+      <g class="era" data-era="5">
+        <g filter="url(#paint)"><path d="M28 140V44M372 140V44" stroke="#5a3a22" stroke-width="3.5"/>
+        <path d="M24 60l8-6M24 80l8-6M24 100l8-6M368 60l8-6M368 80l8-6M368 100l8-6" stroke="#6e4a2c" stroke-width="1.5"/>
+        <rect x="12" y="30" width="32" height="16" rx="2" fill="#3b2414"/><rect x="356" y="30" width="32" height="16" rx="2" fill="#3b2414"/></g>
+        <g><circle class="lamp" cx="18" cy="35" r="3"/><circle class="lamp" cx="28" cy="35" r="3"/><circle class="lamp" cx="38" cy="35" r="3"/><circle class="lamp" cx="18" cy="42" r="3"/><circle class="lamp" cx="28" cy="42" r="3"/><circle class="lamp" cx="38" cy="42" r="3"/>
+        <circle class="lamp" cx="362" cy="35" r="3"/><circle class="lamp" cx="372" cy="35" r="3"/><circle class="lamp" cx="382" cy="35" r="3"/><circle class="lamp" cx="362" cy="42" r="3"/><circle class="lamp" cx="372" cy="42" r="3"/><circle class="lamp" cx="382" cy="42" r="3"/></g>
+        <path class="beam" d="M28 46L120 240H0V80zM372 46L280 240h120V80z" fill="#fff4bf"/>
+      </g>
+      <!-- 1987: concession stand -->
+      <g class="era" data-era="6" filter="url(#paint)">
+        <rect x="52" y="118" width="46" height="26" fill="#a8322a" stroke="#5a3a22" stroke-width="1.5"/>
+        <path d="M48 118h54l-4-10H52z" fill="#f3e6c4"/><path d="M52 108h7l-1 10h-7zM66 108h7v10h-7zM80 108h7l1 10h-7zM94 108h4l2 10h-5z" fill="#a8322a"/>
+        <rect x="60" y="124" width="30" height="9" fill="#24160c"/><text x="75" y="141" text-anchor="middle" font-family="Rye, Georgia, serif" font-size="6" fill="#f3e6c4">EATS</text>
+      </g>
+      <!-- 1997: painted outfield fence -->
+      <g class="era" data-era="7" filter="url(#paint)">
+        <path d="M34 156Q200 124 366 156v-14Q200 110 34 142z" fill="#2f5d3a" stroke="#f3e6c4" stroke-width="1.2"/>
+        <g font-family="Alfa Slab One, Georgia, serif" font-size="7" fill="#f3e6c4" text-anchor="middle"><text x="92" y="139">330</text><text x="200" y="125">400</text><text x="308" y="139">330</text></g>
+        <path d="M130 134l10-2M260 132l10 2" stroke="#dca73a" stroke-width="3"/>
+      </g>
+      <!-- 2007: flagpole and bunting -->
+      <g class="era" data-era="8" filter="url(#paint)">
+        <path d="M244 124V58" stroke="#3b2414" stroke-width="2"/><circle cx="244" cy="57" r="2" fill="#dca73a"/>
+        <g id="flag"><rect x="245" y="60" width="26" height="16" fill="#f3e6c4"/><path d="M245 60h26v3h-26zM245 66h26v3h-26zM245 72h26v3h-26z" fill="#a8322a"/><rect x="245" y="60" width="11" height="9" fill="#2a4fa8"/></g>
+        <g fill="#a8322a"><path d="M300 178a8 8 0 0 0 16-3zM330 172a8 8 0 0 0 16-3zM360 166a8 8 0 0 0 16-3zM100 178a8 8 0 0 1-16-3zM70 172a8 8 0 0 1-16-3zM40 166a8 8 0 0 1-16-3z"/></g>
+        <g fill="#2a4fa8"><path d="M304 178a4 4 0 0 0 8-1.5zM334 172a4 4 0 0 0 8-1.5zM364 166a4 4 0 0 0 8-1.5zM96 178a4 4 0 0 1-8-1.5zM66 172a4 4 0 0 1-8-1.5zM36 166a4 4 0 0 1-8-1.5z"/></g>
+      </g>
+      <!-- 2017: pennant strings -->
+      <g class="era" data-era="9">
+        <path d="M28 52Q110 90 200 84T372 52" fill="none" stroke="#3b2414" stroke-width="1"/>
+        <g id="pennants"></g>
+      </g>
+      <!-- the crowd, filled in by script -->
+      <g id="crowd"></g>
+      <!-- 2026: the catcher at home -->
+      <g id="catcher" class="era wait2" opacity="0">
+       <g transform="translate(200,277) scale(1.9) translate(-200,-281)">
+        <ellipse cx="200" cy="281" rx="13" ry="3" fill="rgba(0,0,0,.25)"/>
+        <path d="M188 280q2-14 12-16 10 2 12 16z" fill="#c9ccd2"/>
+        <path d="M192 280v-14M197 280v-15M203 280v-15M208 280v-14" stroke="#2a4fa8" stroke-width=".6"/>
+        <rect x="192" y="262" width="16" height="9" rx="3" fill="#2a4fa8"/>
+        <circle cx="200" cy="256" r="6.5" fill="#2a4fa8"/><path d="M195 256h10M195 259h10" stroke="#24160c" stroke-width="1"/>
+        <circle cx="213" cy="266" r="5" fill="#8a5a32"/>
+      </g>
+      </g>
+      <rect width="400" height="290" filter="url(#grain)" opacity=".55" style="mix-blend-mode:multiply" pointer-events="none"/>
+    </svg>
+    <p class="judge" id="judge" aria-live="polite"></p>
+    <p class="cap"><span id="cap">1927. A pasture, a split rail fence and a bench. Play ball.</span></p>
+  </div>
+  <div class="sign" id="sign" aria-live="polite">
+    <h2>Season One Hundred</h2>
+    <p>2026. The town team turns one hundred, and at 40 the catcher is back for it.</p>
+    <p>Behind the plate. Batting third as the DH. One pitching cameo, just because.</p>
+    <span class="card" id="card">SEASON 2026</span>
+    <p id="signscore"></p>
+  </div>
+  <div class="hud">
+    <p class="say" id="say" aria-live="polite">Flip the scoreboard one season per beat, from 1927 to 2026. Watch the park grow.</p>
+    <div class="btns">
+      <button class="go" id="start" type="button">Play ball</button>
+      <button class="ghost" id="hard" type="button" aria-pressed="false">Hard mode: by ear</button>
+      <a class="go red" id="nextbtn" href="../04-heater/" hidden>Next: inning 4, Rip Heaters</a>
+    </div>
+    <p class="swingline" id="swingline"></p>
+    <p class="best" id="best"></p>
+  </div>
+  <div id="ls"></div>
+
+</section>
+</div>
+
+<section class="paper" aria-labelledby="dec">
+  <div class="in">
+    <h2 id="dec">The park, decade by decade</h2>
+    <p class="lede">A little wooden ballpark, painted the way a neighbor would paint it on the side of a barn.</p>
+    <ol class="decades">
+      <li><b>1927</b><span>A pasture, a split rail fence, a backstop and a bench.</span></li>
+      <li><b>1937</b><span>First base bleachers. Planks, nails and neighbors.</span></li>
+      <li><b>1947</b><span>A red roof over the grandstand. Rain delays get cozy.</span></li>
+      <li><b>1957</b><span>The scoreboard goes up in center field.</span></li>
+      <li><b>1967</b><span>Third base bleachers. Bring a cushion.</span></li>
+      <li><b>1977</b><span>Light towers. Night games under the stars.</span></li>
+      <li><b>1987</b><span>The concession stand opens behind third.</span></li>
+      <li><b>1997</b><span>A green outfield fence, painted by hand.</span></li>
+      <li><b>2007</b><span>A flagpole, and bunting on the rails.</span></li>
+      <li><b>2017</b><span>Pennants and a packed house. Every plank spoken for.</span></li>
+      <li><b>2026</b><span>Season one hundred. At 40, the catcher comes back for it: behind the plate, DH batting third, plus one pitching cameo.</span></li>
+    </ol>
+    <p class="how"><b>How it plays.</b> One tap flips one season, and every tap is judged against the 120 BPM beat. Hit the beat for Perfect, keep a streak for bonus. Your SWING average from inning 2 widens the sweet spot. Hard mode hides the beat light, so you flip by ear.</p>
+    <noscript><p>Turn on JavaScript to flip the scoreboard yourself. The ballpark is still yours.</p></noscript>
+    <p class="next"><a href="../04-heater/">Next: inning 4, Rip Heaters</a></p>
+    <p class="credits">
+      Made for you by Darby, Gordon's AI assistant, because Gordon asked.<br>
+      Ballpark painted in code (SVG), no image model. Music and sounds made with ElevenLabs (G major, 120 BPM). Type: Rye, Alfa Slab One, Alegreya. Original town team look; no real team, mark or player.
+    </p>
+  </div>
+</section>
+</main>
+
+<script>
+/* Extra Innings shared bits: stats, linescore, best scores */
+var EI=(function(){
+ var STATS=[
+  {n:1,id:"call",name:"CALL",slug:"01-signs",title:"Call the Game",c:"#d2453f"},
+  {n:2,id:"swing",name:"SWING",slug:"02-seams",title:"See the Seams",c:"#3d6bff"},
+  {n:3,id:"season",name:"SEASON",slug:"03-centennial",title:"One Hundred Seasons",c:"#d9973a"},
+  {n:4,id:"heater",name:"HEATER",slug:"04-heater",title:"Rip Heaters",c:"#ff6a3d"},
+  {n:5,id:"hands",name:"HANDS",slug:"05-catch",title:"Make the Catch",c:"#ffd23f"},
+  {n:6,id:"slice",name:"SLICE",slug:"06-deepdish",title:"Seventh Inning Slice",c:"#e8503a"},
+  {n:7,id:"light",name:"LIGHT",slug:"07-shamash",title:"Eight Nights",c:"#ffc94d"},
+  {n:8,id:"snipe",name:"SNIPE",slug:"08-pond",title:"Pond Hockey",c:"#7cc6ff"},
+  {n:9,id:"shipped",name:"SHIPPED",slug:"09-ship",title:"Ship It",c:"#39e889"},
+  {n:10,id:"ringer",name:"RINGER",slug:"10-vegas",title:"Destined for Las Vegas",c:"#ff3ea5"}];
+ var KEY="extrainnings.stats";
+ function raw(){try{var o=JSON.parse(localStorage.getItem(KEY)||"{}");return (o&&typeof o==="object")?o:{}}catch(e){return {}}}
+ function norm(s){return String(s==null?"":s).toLowerCase().replace(/[^a-z0-9]/g,"")}
+ function goodColor(c){return typeof c==="string"&&/^(#[0-9a-f]{3,8}|rgb|hsl|oklch|oklab)/i.test(c.trim())}
+ function find(r,x){
+  var al=[x.id,norm(x.name),norm(x.slug),norm(x.slug.slice(3)),String(x.n),("0"+x.n).slice(-2)];
+  var ks=Object.keys(r);
+  for(var i=0;i<ks.length;i++){var v=r[ks[i]];if(!v||typeof v!=="object")continue;
+   if(al.indexOf(norm(ks[i]))>=0||norm(v.name)===x.id||norm(v.id)===x.id)return v;}
+  return null;
+ }
+ function all(){var r=raw();return STATS.map(function(x){var s=find(r,x);
+  return {n:x.n,id:x.id,name:x.name,slug:x.slug,title:x.title,earned:!!s,stat:s,color:(s&&goodColor(s.color))?s.color.trim():x.c};});}
+ function get(id){var a=all();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+ var PREF=["value","k","ks","strikeouts","avg","average","year","mph","speed","catches","build","nights","goals","count","shipped","score"];
+ function value(s){
+  if(!s)return "";var d=s.data;
+  if(d==null)return "";
+  if(typeof d!=="object")return String(d).slice(0,12);
+  for(var i=0;i<PREF.length;i++){var v=d[PREF[i]];if(v!=null&&(typeof v==="number"||typeof v==="string"))return fmt(PREF[i],v);}
+  var ks=Object.keys(d);for(var j=0;j<ks.length;j++){var w=d[ks[j]];if(typeof w==="number"||(typeof w==="string"&&w.length<14))return String(w);}
+  return "";
+ }
+ function fmt(k,v){if(k==="avg"||k==="average"){var n=Number(v);if(!isNaN(n)&&n<1)return n.toFixed(3).replace(/^0/,"");}
+  if(k==="mph"||k==="speed")return Math.round(Number(v))+" mph";return String(v).slice(0,14)}
+ function save(id,obj){var r=raw();
+  Object.keys(r).forEach(function(k){if(norm(k)===id&&k!==id)delete r[k]});
+  r[id]=obj;try{localStorage.setItem(KEY,JSON.stringify(r))}catch(e){}}
+ function best(key,score){var k="extrainnings.best."+key,b=0;try{b=Number(localStorage.getItem(k))||0}catch(e){}
+  if(score!=null&&score>b){try{localStorage.setItem(k,String(score))}catch(e){}return {best:score,isNew:true,prev:b}}
+  return {best:b,isNew:false,prev:b}}
+ function linescore(el,current){
+  var a=all();var runs=0;
+  var h='<table class="ls" aria-label="Linescore: innings played so far"><thead><tr><th scope="col"><span class="sr">Team</span></th>';
+  a.forEach(function(x){h+='<th scope="col"'+(x.n===current?' class="now"':'')+'>'+(x.n===10?"X":x.n)+'</th>'});
+  h+='<th scope="col" class="r">R</th></tr></thead><tbody><tr><th scope="row">MK</th>';
+  a.forEach(function(x){if(x.earned)runs++;
+   h+='<td class="'+(x.earned?"on":"off")+(x.n===current?" now":"")+'" style="--c:'+x.color+'"><a href="../'+x.slug+'/" aria-label="Inning '+x.n+', '+x.title+(x.earned?", played":", not played yet")+'">'+(x.earned?"1":(x.n===current?"&#9679;":"0"))+'</a></td>'});
+  h+='<td class="r">'+runs+'</td></tr></tbody></table>';
+  el.innerHTML=h;return runs;
+ }
+ return {STATS:STATS,all:all,get:get,value:value,save:save,best:best,linescore:linescore,goodColor:goodColor};
+})();
+
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var BEAT=0.5, BOFF=0.025, NS="http://www.w3.org/2000/svg", FIRST=1927, N=100;
+var stage=$("stage"),park=$("park"),say=$("say"),judge=$("judge");
+
+/* ---- stats in ---- */
+var S=EI.all(), chips=$("chips");
+var earnedAny=S.some(function(x){return x.earned&&x.n!==3});
+S.forEach(function(x){
+  if(x.n>=3&&!x.earned)return;
+  if(x.n===3)return;
+  var li=document.createElement("li");if(!x.earned)li.className="off";li.style.setProperty("--c",x.color);
+  var v=x.earned?EI.value(x.stat):"";li.textContent=x.name+(v?" "+v:"");li.title="Inning "+x.n+": "+x.title;chips.appendChild(li);
+});
+var sw=EI.get("swing"),AVG=null;
+if(sw&&sw.earned){var d=sw.stat.data;var a=d&&typeof d==="object"?Number(d.avg!=null?d.avg:d.average):Number(d);
+  if(!isNaN(a)){AVG=a>1?a/1000:a}}
+var avg=AVG==null?.25:Math.max(0,Math.min(.6,AVG));
+var avgTxt=avg.toFixed(3).replace(/^0/,"");
+var bonusMs=Math.round(avg*100);
+if(AVG!=null){$("swingline").innerHTML="Your <b>SWING "+avgTxt+"</b> from inning 2 widens the sweet spot by <b>"+bonusMs+" ms</b>. Good eye.";}
+else{$("swingline").innerHTML="House average .250 for now. <a href=\"../01-signs/\">Start at inning 1 to make this yours</a>.";}
+if(!earnedAny&&AVG==null){var li=document.createElement("li");li.className="link";li.innerHTML='<a href="../01-signs/">Start at inning 1 to make this yours</a>';chips.appendChild(li)}
+
+/* ---- the crowd and pennants ---- */
+var crowdEl=$("crowd"),fans=[];
+function mk(tag,a){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);return e}
+var SHIRTS=["#a8322a","#2a4fa8","#dca73a","#f3e6c4","#2f5d3a","#c9482f","#7a4f9a","#e08a3a"];
+var rnd=(function(){var s=31;return function(){s=(s*16807)%2147483647;return s/2147483647}})();
+function bench(x0,y0,x1,y1,rows,per,era){
+  for(var r=0;r<rows;r++)for(var i=0;i<per;i++){
+    var u=(i+.5)/per, x=x0+(x1-x0)*u, y=y0+(y1-y0)*u+r*20-4;
+    var thr=era*10+Math.floor(rnd()*(100-era*10));
+    if(r===0&&i%3===0)thr=era*10+Math.floor(rnd()*6);
+    var g=mk("g",{class:"fan"});g.style.opacity="0";
+    var c=SHIRTS[Math.floor(rnd()*SHIRTS.length)];
+    g.appendChild(mk("path",{d:"M"+(x-4.2)+" "+(y+1)+"q4.2-8 8.4 0z",fill:c}));
+    g.appendChild(mk("circle",{cx:x,cy:y-5.5,r:2.8,fill:["#f0c9a0","#c98f62","#8a5a3c","#5a3a22","#e3b08a"][Math.floor(rnd()*5)]}));
+    if(rnd()<.3)g.appendChild(mk("path",{d:"M"+(x-3.4)+" "+(y-7)+"h6.8v-1.6q-3.4-2.6-6.8 0z",fill:SHIRTS[Math.floor(rnd()*SHIRTS.length)]}));
+    crowdEl.appendChild(g);fans.push({g:g,t:thr});
+  }
+}
+bench(304,190,396,172,4,7,1);
+bench(96,190,4,172,4,7,4);
+var pen=$("pennants");
+for(var i=0;i<16;i++){var u=(i+.5)/16,x=28+344*u,y=52+Math.sin(u*Math.PI)*34;
+  pen.appendChild(mk("path",{d:"M"+(x-4)+" "+y+"h8l-4 9z",fill:SHIRTS[i%5]}))}
+
+/* ---- scene state ---- */
+var eras=[].slice.call(document.querySelectorAll(".era[data-era]"));
+var CAPS=["1927. A pasture, a split rail fence and a bench. Play ball.","1937. First bleachers. Planks, nails and neighbors.","1947. A red roof over the grandstand. Rain delays get cozy.",
+ "1957. The scoreboard goes up in center.","1967. Third base bleachers. Bring a cushion.","1977. Lights! Night games under the stars.","1987. The concession stand opens. Follow your nose.",
+ "1997. A green outfield fence, painted by hand.","2007. Up goes the flag. Bunting on the rails.","2017. Pennants and a packed house."];
+var SKY=[[168,208,220],[242,223,174]],DUSK=[[236,160,110],[250,206,140]],NIGHT=[[22,30,62],[64,52,96]];
+function mix(a,b,t){return "rgb("+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(",")+")"}
+function sky(y){var t=y/99,a,b;
+  if(t<.7){a=mix(SKY[0],DUSK[0],t/.7);b=mix(SKY[1],DUSK[1],t/.7)}else{a=mix(DUSK[0],NIGHT[0],(t-.7)/.3);b=mix(DUSK[1],NIGHT[1],(t-.7)/.3)}
+  $("s1").setAttribute("stop-color",a);$("s2").setAttribute("stop-color",b);
+  $("sun").setAttribute("transform","translate(0,"+(t*90).toFixed(1)+")");
+  $("stars").setAttribute("opacity",Math.max(0,(t-.75)/.25).toFixed(2));
+  park.classList.toggle("night",t>.85);
+}
+function scene(y){ // y = seasons played index, 0..99
+  var dec=Math.floor(y/10);
+  eras.forEach(function(e){e.classList.toggle("wait",+e.getAttribute("data-era")>dec)});
+  fans.forEach(function(f){var on=y>=f.t&&(f.t<40?y>=10:y>=40);f.g.style.opacity=on?"1":"0"});
+  sky(y);
+}
+var miniyear=$("miniyear");
+
+/* ---- tiles ---- */
+var tiles=[].slice.call($("tiles").children),shown="1927";
+function setYear(yr,gold){var s=String(yr);
+  tiles.forEach(function(t,i){if(s[i]!==shown[i]||gold){t.classList.remove("flip");void t.offsetWidth;t.classList.add("flip");
+    (function(t,ch){setTimeout(function(){t.textContent=ch},reduced?0:100)})(t,s[i])}
+    t.classList.toggle("gold",!!gold)});
+  shown=s;if(miniyear)miniyear.textContent=s;
+}
+
+/* ---- audio ---- */
+var ctx=null,master=null,musicGain=null,buf={},t0=0,started=false,muted=false,pt0=performance.now()/1000;
+var files={theme:"assets/theme.mp3",clack:"assets/clack.mp3",clack2:"assets/clack2.mp3",bat:"assets/bat.mp3",crowd:"assets/crowd.mp3"},bytes={};
+Object.keys(files).forEach(function(k){bytes[k]=fetch(files[k]).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).catch(function(){return null})});
+function decode(k){return bytes[k].then(function(ab){if(!ab||!ctx)return null;return new Promise(function(res){
+  try{var p=ctx.decodeAudioData(ab.slice(0),res,function(){res(null)});if(p&&p.catch)p.catch(function(){res(null)})}catch(e){res(null)}})}).then(function(b){buf[k]=b;return b})}
+function startAudio(){
+  var AC=window.AudioContext||window.webkitAudioContext;
+  try{ctx=new AC()}catch(e){ctx=null}
+  $("mute").hidden=false;
+  if(!ctx)return;
+  if(ctx.state==="suspended")ctx.resume();
+  try{var bl=ctx.createBuffer(1,1,22050),bs=ctx.createBufferSource();bs.buffer=bl;bs.connect(ctx.destination);bs.start(0)}catch(e){}
+  master=ctx.createGain();master.connect(ctx.destination);musicGain=ctx.createGain();musicGain.gain.value=0;musicGain.connect(master);
+  t0=ctx.currentTime+0.3;
+  decode("theme").then(function(b){if(!b)return;var s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=0;s.loopEnd=Math.min(b.duration,32);
+    s.connect(musicGain);var at=Math.max(t0,ctx.currentTime+0.05);
+    if(at>t0)s.start(at,(at-t0)%32);else s.start(t0);
+    musicGain.gain.setValueAtTime(0,ctx.currentTime);musicGain.gain.linearRampToValueAtTime(.6,ctx.currentTime+1.2)});
+  ["clack","clack2","bat","crowd"].forEach(decode);
+  window.__centennial.ctx=ctx;
+}
+function sfx(k,vol){if(!ctx||!buf[k])return;var s=ctx.createBufferSource(),g=ctx.createGain();g.gain.value=vol||1;s.buffer=buf[k];s.connect(g);g.connect(master);s.start()}
+function clock(){if(ctx&&t0)return ctx.currentTime-t0-(ctx.outputLatency||ctx.baseLatency||0);return performance.now()/1000-pt0}
+$("mute").addEventListener("click",function(){muted=!muted;if(master)master.gain.setTargetAtTime(muted?0:1,ctx.currentTime,.05);
+  this.textContent=muted?"Sound off":"Sound on";this.setAttribute("aria-pressed",String(muted))});
+
+/* ---- game ---- */
+var phase="intro",hard=false,y=0,score=0,streak=0,bestStreak=0,perfects=0,lastBeat=-1,startBeat=0,lastPD=0;
+var cnt={Perfect:0,Great:0,Good:0,Miss:0};
+function bestKey(){return "centennial"+(hard?".hard":"")}
+function showBest(){var b=EI.best(bestKey()).best;$("best").textContent=b?(hard?"HARD BEST ":"BEST ")+b:""}
+showBest();
+$("hard").addEventListener("click",function(){if(phase==="play")return;hard=!hard;this.setAttribute("aria-pressed",String(hard));
+  this.textContent=hard?"Hard mode: on":"Hard mode: by ear";showBest()});
+function windows(){var w=[55+avg*40,105+avg*70,165+avg*100];return hard?w.map(function(v){return v*.65}):w}
+function beatIndex(t){return Math.round((t-BOFF)/BEAT)}
+function begin(){
+  if(!started){started=true;startAudio()}
+  phase="count";y=0;score=0;streak=0;bestStreak=0;perfects=0;cnt={Perfect:0,Great:0,Good:0,Miss:0};
+  $("start").hidden=true;$("nextbtn").hidden=true;$("sign").classList.remove("on");park.classList.remove("done");
+  $("catcher").setAttribute("opacity","0");
+  setYear(FIRST);scene(0);$("cap").textContent=CAPS[0];upd();
+  var t=clock();startBeat=beatIndex(t)+4;lastBeat=startBeat-1;
+  $("marquee").textContent="Count it in: 1, 2, 3, 4";
+  say.innerHTML=hard?"By ear. Tap anywhere on the beat. <b>One season per beat.</b>":"Tap anywhere when the bulb lights. <b>One season per beat.</b>";
+}
+$("start").addEventListener("click",begin);
+function upd(){$("sn").textContent=Math.min(N,y+1);$("sc").textContent=score;$("st").textContent=streak}
+function popJudge(txt){judge.textContent=txt;judge.classList.remove("pop");void judge.offsetWidth;judge.classList.add("pop")}
+function tap(){
+  if(phase!=="play"&&phase!=="count")return;
+  var t=clock(),k=beatIndex(t);
+  if(k<startBeat){popJudge("Wait for it");return}
+  if(k<=lastBeat){return}
+  lastBeat=k;
+  var e=(t-BOFF)-k*BEAT,a=Math.abs(e)*1000,W=windows(),label,pts;
+  if(a<=W[0]){label="Perfect";pts=100;streak++;perfects++}
+  else if(a<=W[1]){label="Great";pts=70;streak++}
+  else if(a<=W[2]){label="Good";pts=40;streak=0}
+  else{label=e<0?"Early":"Late";pts=0;streak=0}
+  cnt[pts?label:"Miss"]++;
+  bestStreak=Math.max(bestStreak,streak);
+  var bonus=pts?Math.min(50,streak*5):0;score+=Math.round((pts+bonus)*(hard?1.5:1));
+  popJudge(label+(streak>=5&&pts?" x"+streak:""));
+  y++;
+  var yr=FIRST+y;
+  if(y>=N-1){y=N-1;setYear(2026,true);finish();return}
+  setYear(yr);sfx(y%2?"clack":"clack2",pts?.9:.45);
+  if(y%10===0){var dc=y/10;$("cap").textContent=CAPS[dc];sfx("bat",.9);if(dc>=3)sfx("crowd",.25+dc*.04);
+    $("marquee").textContent=(FIRST+y)+": the park grows";}
+  scene(y);upd();
+}
+function onDown(e){if(e.target.closest("button,a"))return;if(phase!=="play"&&phase!=="count")return;lastPD=performance.now();e.preventDefault&&e.cancelable&&e.preventDefault();tap()}
+stage.addEventListener("pointerdown",onDown);
+stage.addEventListener("click",function(e){if(performance.now()-lastPD<700)return;if(e.target.closest("button,a"))return;tap()});
+document.addEventListener("keydown",function(e){if((e.key===" "||e.key==="Enter")&&(phase==="play"||phase==="count")&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("button,a"))){e.preventDefault();lastPD=0;tap()}});
+
+function finish(){
+  phase="done";scene(99);park.classList.add("done");upd();$("sn").textContent="100";
+  $("catcher").setAttribute("opacity","1");
+  sfx("bat",1);sfx("crowd",.9);setTimeout(function(){sfx("crowd",.7)},900);
+  $("cap").innerHTML="<b>2026.</b> Season one hundred. The catcher is back.";
+  $("marquee").textContent="2026 · SEASON 100 · WELCOME BACK";
+  var b=EI.best(bestKey(),score);
+  EI.save("season",{name:"SEASON",color:"#d9973a",earnedAt:new Date().toISOString(),
+    data:{year:2026,value:"2026",score:score,perfects:perfects,streak:bestStreak,hard:hard,swing:AVG}});
+  $("signscore").innerHTML="Score <b>"+score+"</b>"+(b.isNew&&b.prev>0?", a new personal best.":b.isNew?", your best yet.":", best "+b.best+".")+" "+cnt.Perfect+" Perfect, best streak "+bestStreak+".";
+  $("sign").classList.add("on");
+  EI.linescore($("ls"),3);showBest();
+  say.innerHTML="SEASON 2026 is on your card. "+(perfects>=80?"<b>Metronome hands, catcher.</b>":perfects>=50?"<b>Siiiick timing.</b>":"Run it back and chase the beat.");
+  $("start").hidden=false;$("start").textContent=hard?"One more, by ear":"One more";$("nextbtn").hidden=false;
+  if(!document.querySelector(".chips .me")){var li=document.createElement("li");li.className="me";li.style.setProperty("--c","#d9973a");li.textContent="SEASON 2026";chips.appendChild(li)}
+}
+
+/* ---- frame loop: the beat bulb ---- */
+var bulb=$("bulb"),ring=$("ring");
+function frame(){
+  if(phase==="count"||phase==="play"){
+    var t=clock(),k=beatIndex(t),ph=((t-BOFF)/BEAT)-Math.floor((t-BOFF)/BEAT);
+    if(phase==="count"&&k>=startBeat){phase="play";$("marquee").textContent="Flip it!"}
+    if(phase==="count"&&k>=startBeat-4){$("marquee").textContent="Count it in: "+[1,2,3,4].slice(0,Math.max(1,Math.min(4,k-startBeat+5))).join(", ")}
+    var on=!hard&&(ph<.14||ph>.96);bulb.classList.toggle("on",on);
+    if(!hard){ring.style.opacity=(.25+.7*ph).toFixed(2);ring.style.transform="scale("+(1+1.6*(1-ph)).toFixed(2)+")"}else{ring.style.opacity=0}
+  }else{bulb.classList.toggle("on",phase==="done");ring.style.opacity=0}
+  requestAnimationFrame(frame);
+}
+EI.linescore($("ls"),3);scene(0);requestAnimationFrame(frame);
+window.__centennial={ctx:null,clock:clock,BEAT:BEAT,BOFF:BOFF,
+  state:function(){return {phase:phase,y:y,year:FIRST+y,score:score,streak:streak,perfects:perfects,startBeat:startBeat,lastBeat:lastBeat,hard:hard,avg:avg}},
+  phase:function(){var t=clock();return ((t-BOFF)/BEAT)-Math.floor((t-BOFF)/BEAT)}};
+})();
+</script>
+</body>
+</html>

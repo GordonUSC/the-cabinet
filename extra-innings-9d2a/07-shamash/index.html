@@ -1,0 +1,575 @@
+<!doctype html>
+<!-- STYLE: Blue and gold papercut window (Polish wycinanki and Jewish papercut mizrach tradition, cut gold foil over indigo stock) | WHY: Hanukkah is light in a window on a winter night, and a papercut keeps it handmade, warm and quiet instead of glossy, a different hand from the scorebook, the ballpark and the diner | ALT: Night photograph style with real wax and bokeh, dropped because it reads as stock and loses the handmade reverence -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* iOS sound fix 2026-12-05: play through the silent switch and unlock on a real tap */
+(function(){
+ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+ var A=window.AudioContext||window.webkitAudioContext, list=[];
+ if(A){ var W=function(o){ var c=o?new A(o):new A(); list.push(c); return c; }; W.prototype=A.prototype; window.AudioContext=W; window.webkitAudioContext=W; }
+ var el=null, done=false;
+ function kick(){
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  list.forEach(function(c){ if(c.state!=='running'){ try{c.resume()}catch(e){} } });
+  if(!done){ try{ el=el||new Audio('data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAAFgAACbEAHR0dHSgoKCgoMzMzMz09PT09SEhISFNTU1NTXl5eXmlpaWlpc3Nzc35+fn5+iYmJiZSUlJSUnp6enp6pqamptLS0tLS/v7+/ysrKysrU1NTU39/f39/q6urq9fX19fX/////AAAAAExhdmM2Mi4yOAAAAAAAAAAAAAAAACQELwAAAAAAAAmxyOH5+wAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV'); el.setAttribute('playsinline',''); el.loop=true; el.volume=0.01; var p=el.play(); if(p&&p.then)p.then(function(){done=true},function(){}); else done=true; }catch(e){} }
+ }
+ ['touchend','pointerup','click','keydown'].forEach(function(ev){ document.addEventListener(ev,kick,{capture:true,passive:true}); });
+ document.addEventListener('visibilitychange',function(){ if(!document.hidden) list.forEach(function(c){ if(c.state!=='running'){try{c.resume()}catch(e){}} }); });
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#151a44">
+<title>Eight Nights &middot; Inning 7</title>
+<link rel="preload" href="assets/fonts/FrankRuhlLibre-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/FrankRuhlLibre-normal-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'Frank Ruhl Libre'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/FrankRuhlLibre-normal-400-hebrew.woff2) format('woff2'); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; } @font-face { font-family: 'Frank Ruhl Libre'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/FrankRuhlLibre-normal-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Frank Ruhl Libre'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/FrankRuhlLibre-normal-700-hebrew.woff2) format('woff2'); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; } @font-face { font-family: 'Frank Ruhl Libre'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/FrankRuhlLibre-normal-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Frank Ruhl Libre'; font-style: normal; font-weight: 900; font-display: swap; src: url(assets/fonts/FrankRuhlLibre-normal-900-hebrew.woff2) format('woff2'); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; } @font-face { font-family: 'Frank Ruhl Libre'; font-style: normal; font-weight: 900; font-display: swap; src: url(assets/fonts/FrankRuhlLibre-normal-900-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } 
+:root{
+  --indigo:#151a44; --ink:#0d1030; --navy:#22296a; --gold:#e3b04b; --gold-hi:#ffe08a; --gold-lo:#9a7128;
+  --paper:#f4ead2; --mist:#b9c1ea; --dim:#7a83b8; --wax:#f2ead8;
+  --serif:"Frank Ruhl Libre",Georgia,"Times New Roman",serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--indigo);color:var(--paper)}
+body{font-family:var(--serif);font-size:18px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--gold-hi)}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+
+.stage{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;isolation:isolate}
+.stage picture,.stage .bg{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
+.stage .bg{object-fit:cover;object-position:50% 100%;filter:brightness(.78) saturate(1.05);transition:filter 3s ease}
+.stage.glow .bg{filter:brightness(.95) saturate(1.1)}
+.stage::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(70% 38% at 50% var(--glowy,74%),rgba(255,196,92,var(--glowa,0)),transparent 70%);transition:--glowa 2s}
+#snow{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+.top{position:relative;z-index:3;text-align:center;padding:calc(14px + env(safe-area-inset-top)) 16px 0}
+@media (max-width:560px){html.js .top{padding-top:calc(46px + env(safe-area-inset-top))}}
+.kicker{display:inline-block;margin:0;padding:2px 10px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-hi);background:rgba(13,16,48,.82)}
+h1{margin:.05em 0 0;font-weight:900;font-size:clamp(44px,13vw,86px);line-height:.95;color:var(--gold-hi);
+  text-shadow:0 2px 0 #6b4b14,0 0 26px rgba(255,200,90,.35)}
+.tonight{margin:.35em auto 0;max-width:30ch;font-size:17px;color:var(--paper);text-shadow:0 1px 6px #000;text-wrap:balance}
+.tonight b{color:var(--gold-hi)}
+.chips{list-style:none;margin:10px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:520px}
+.chips li{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px 3px 6px;border-radius:2px;background:rgba(13,16,48,.72);
+  border:1px solid rgba(227,176,75,.45);display:flex;align-items:center;gap:5px;color:var(--paper)}
+.chips li i{width:9px;height:12px;display:inline-block;background:var(--c);clip-path:polygon(50% 0,85% 45%,70% 100%,30% 100%,15% 45%)}
+.chips li.off{color:var(--dim);border-style:dashed}
+.chips li.off i{background:#3a4070}
+.chips .go1{border:0;background:none;padding:0;text-transform:none;letter-spacing:0;font-size:13px}
+.chips .go1 a{color:var(--mist)}
+
+/* menorah */
+.menorah{position:absolute;left:50%;z-index:2;transform:translate(-50%,-100%);width:min(98vw,600px);top:66%}
+html:not(.js) .menorah{top:auto;bottom:14%;transform:translate(-50%,0)}
+.menorah svg{display:block;width:100%;height:auto;overflow:visible}
+.cut{fill:var(--gold)} .cut2{fill:#c4903a} .cutline{fill:none;stroke:#7a5518;stroke-width:1}
+.slot{cursor:pointer}
+.slot .hit{fill:transparent}
+.slot .halo{fill:none;stroke:var(--gold-hi);stroke-width:1.5;stroke-dasharray:3 3;opacity:0;transition:opacity .3s}
+.placing .slot.want .halo{opacity:.9;animation:breathe 1.6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.35}}
+.candle{opacity:1}
+html.js .candle{opacity:0;transform:translateY(-14px);transition:opacity .35s ease,transform .35s cubic-bezier(.2,1.4,.4,1)}
+html.js .slot.has .candle{opacity:1;transform:none}
+.flame{transform-box:fill-box;transform-origin:50% 100%}
+html.js .flame{opacity:0;transform:scale(.2);transition:opacity .25s,transform .45s cubic-bezier(.2,1.6,.4,1)}
+html.js .slot.lit .flame{opacity:1;transform:scale(1)}
+.slot.lit .flame .fo{animation:flick 1.9s ease-in-out infinite}
+.slot.lit:nth-child(2n) .flame .fo{animation-duration:2.3s}
+@keyframes flick{0%,100%{transform:scale(1,1) skewX(0)}30%{transform:scale(.94,1.06) skewX(-3deg)}60%{transform:scale(1.04,.96) skewX(2deg)}}
+.fo{transform-box:fill-box;transform-origin:50% 100%}
+#ring{fill:none;stroke:var(--gold-hi);stroke-width:1.6;opacity:0}
+#ring.on{opacity:.95}
+.spark{fill:none;stroke:var(--gold-hi);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:4 7}
+
+/* HUD */
+.hud{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:0 16px calc(14px + env(safe-area-inset-bottom));text-align:center}
+.say{margin:0 auto 10px;max-width:30ch;min-height:2.9em;font-size:18px;line-height:1.3;color:var(--paper);text-shadow:0 1px 8px #000,0 0 2px #000;text-wrap:balance}
+.say b{color:var(--gold-hi)}
+.judge{font-weight:900;font-size:22px;letter-spacing:.04em;min-height:1.2em;margin:0 0 4px;color:var(--gold-hi);text-shadow:0 0 14px rgba(255,200,90,.6)}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+button.go,a.go{font-family:var(--serif);font-weight:700;font-size:19px;color:#241703;background:var(--gold-hi);border:0;
+  padding:12px 24px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;
+  clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%);
+  box-shadow:inset 0 -3px 0 #c08e2c}
+button.go:active{transform:translateY(1px)}
+button.ghost{font-family:var(--serif);font-size:16px;color:var(--gold-hi);background:rgba(13,16,48,.7);border:1px solid var(--gold-lo);
+  padding:10px 16px;min-height:46px;cursor:pointer}
+button.ghost[aria-pressed="true"]{background:var(--gold-lo);color:#fff}
+.score{display:flex;justify-content:center;gap:16px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);margin:0 0 8px}
+.score b{color:var(--gold-hi);font-size:18px;letter-spacing:0}
+.mute{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:6;font-family:var(--serif);font-size:13px;
+  color:var(--gold-hi);background:rgba(13,16,48,.7);border:1px solid var(--gold-lo);padding:8px 12px;min-height:40px;cursor:pointer}
+
+/* dreidel */
+.dreidel{position:absolute;left:50%;top:38%;z-index:5;transform:translate(-50%,-50%);width:150px;text-align:center}
+.dr{width:110px;height:150px;margin:0 auto;position:relative;transform-origin:50% 80%}
+.dr svg{width:100%;height:100%}
+.dr.spin{animation:spin var(--dur,2s) cubic-bezier(.15,.6,.35,1) forwards}
+@keyframes spin{0%{transform:rotate(0)}70%{transform:rotate(calc(var(--turns,6) * 1turn - 12deg))}85%{transform:rotate(calc(var(--turns,6) * 1turn + 9deg))}100%{transform:rotate(calc(var(--turns,6) * 1turn))}}
+.dr .face{font-family:var(--serif);font-weight:900;font-size:64px;fill:#241703}
+.pot{font-size:14px;color:var(--mist);margin-top:6px;text-shadow:0 1px 6px #000}
+
+/* linescore */
+.ls{border-collapse:collapse;margin:12px auto 0;font-size:12px;background:rgba(13,16,48,.72);border:1px solid rgba(227,176,75,.5)}
+.ls th,.ls td{padding:3px 0;width:24px;text-align:center;border-left:1px solid rgba(227,176,75,.22);font-weight:700}
+.ls thead th{color:var(--gold);font-size:11px}
+.ls th[scope=row]{width:30px;color:var(--gold-hi);border-left:0}
+.ls td a{color:var(--dim);text-decoration:none;display:block}
+.ls td.on a{color:var(--c)}
+.ls .now{background:rgba(227,176,75,.22)}
+.ls td.now a{color:var(--gold-hi)}
+.ls .r{color:var(--gold-hi)}
+
+/* page below */
+.paper{background:var(--ink);padding:44px 16px 52px;border-top:3px double var(--gold-lo)}
+.paper .in{max-width:640px;margin:0 auto}
+.paper h2{font-weight:900;font-size:28px;color:var(--gold-hi);text-align:center;margin:0 0 6px}
+.paper p{color:var(--paper)}
+.paper .lede{text-align:center;color:var(--mist);font-size:17px;max-width:36ch;margin:0 auto 20px;text-wrap:balance}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0 0 26px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.2em 1fr;gap:10px;padding:10px 0;border-bottom:1px solid rgba(227,176,75,.22)}
+.steps li::before{content:counter(s);font-weight:900;font-size:26px;color:var(--gold);line-height:1}
+.letters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}
+.letters div{text-align:center;border:1px solid rgba(227,176,75,.4);padding:10px 4px}
+.letters b{display:block;font-size:40px;line-height:1;color:var(--gold-hi);font-weight:900}
+.letters span{font-size:13px;color:var(--mist);display:block;margin-top:4px}
+.next{text-align:center;margin:30px 0 0;font-size:21px}
+.credits{margin:34px auto 0;font-size:12.5px;line-height:1.7;color:var(--dim);text-align:center;max-width:56ch}
+.credits b{color:var(--mist);font-weight:700}
+.made{font-style:normal;color:var(--mist)}
+noscript p{text-align:center;color:var(--mist)}
+
+@media (min-width:900px){ .say{font-size:20px} .menorah{width:min(46vw,620px)} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<main>
+<section class="stage" id="stage" aria-label="A menorah in a snowy window">
+  <picture>
+    <source media="(min-aspect-ratio: 1/1)" srcset="assets/window-wide.jpg">
+    <img class="bg" id="bg" src="assets/window-tall.jpg" alt="A papercut window at night: snow falling on birch trees, small houses with warm windows and a frozen pond under a crescent moon, above a wide wooden sill" width="1080" height="1910">
+  </picture>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <button class="mute" id="mute" type="button" aria-pressed="false" hidden>Sound on</button>
+
+  <header class="top">
+    <p class="kicker">Extra Innings &middot; Inning 7</p>
+    <h1>Eight Nights</h1>
+    <p class="tonight" id="tonight">Hanukkah, in a window on a snowy night.</p>
+    <ul class="chips" id="chips" aria-label="Stats you have earned so far"></ul>
+  </header>
+
+  <div class="menorah" id="menorah">
+    <svg viewBox="0 0 360 210" role="group" aria-label="A papercut menorah with eight candle cups and the raised shamash in the middle">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/><stop offset=".35" stop-color="#ffc659" stop-opacity=".45"/><stop offset="1" stop-color="#ffc659" stop-opacity="0"/></radialGradient>
+        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2"/></filter>
+      </defs>
+      <!-- papercut body: shadow layer then gold layer -->
+      <g transform="translate(2.5,3)" opacity=".45" fill="#000">
+        <path d="M14 128h332v9H14zM174 92h12v36h-12zM172 137h16v44h-16zM132 181h96l12 14H120z"/>
+      </g>
+      <g>
+        <path class="cut" d="M14 128h332v9H14z"/>
+        <path class="cut" d="M174 92h12v36h-12z"/>
+        <path class="cut" d="M172 137h16v44h-16z"/>
+        <path class="cut" d="M132 181h96l12 14H120z"/>
+        <g class="cut2">
+          <path d="M40 137l-6 10h12zM80 137l-6 10h12zM120 137l-6 10h12zM160 137l-6 10h12zM200 137l-6 10h12zM240 137l-6 10h12zM280 137l-6 10h12zM320 137l-6 10h12z"/>
+          <path d="M180 150l5 8-5 8-5-8zM180 166l5 7-5 7-5-7z" fill="#151a44"/>
+          <path d="M150 188h60v3h-60z" fill="#7a5518"/>
+        </g>
+        <path class="cutline" d="M18 132.5h324"/>
+      </g>
+      <circle id="ring" cx="0" cy="0" r="20"/>
+      <path id="spark" class="spark" d="" />
+      <g id="slots"></g>
+    </svg>
+  </div>
+
+  <div class="dreidel" id="dreidel" hidden>
+    <div class="dr" id="dr">
+      <svg viewBox="0 0 110 150" aria-hidden="true">
+        <path d="M51 0h8v26h-8z" fill="#c4903a"/>
+        <path d="M15 26h80v74L55 148 15 100z" fill="#e3b04b"/>
+        <path d="M15 26h80v6H15z" fill="#ffe08a"/>
+        <path d="M55 148L15 100h80z" fill="#c4903a" opacity=".6"/>
+        <text id="face" class="face" x="55" y="86" text-anchor="middle">&#1504;</text>
+      </svg>
+    </div>
+    <p class="pot" id="pot"></p>
+  </div>
+
+  <div class="hud">
+    <p class="score" id="scorebar" hidden><span>Score <b id="sc">0</b></span><span>Best <b id="bs">0</b></span></p>
+    <p class="judge" id="judge" aria-live="polite"></p>
+    <p class="say" id="say" aria-live="polite">Set the candles right to left. Light the shamash. Then light left to right, newest first, right on the beat.</p>
+    <div class="btns">
+      <button class="go" id="start" type="button">Light tonight</button>
+      <button class="go" id="strike" type="button" hidden>Strike the match</button>
+      <button class="go" id="spin" type="button" hidden>Spin the dreidel</button>
+      <button class="go" id="finish" type="button" hidden>Keep the light</button>
+      <button class="ghost" id="hard" type="button" aria-pressed="false">Hard mode: by ear</button>
+      <button class="ghost" id="alleight" type="button" hidden>Light all eight</button>
+      <a class="go" id="nextbtn" href="../08-pond/" hidden>Next: Inning 8</a>
+    </div>
+    <div id="ls"></div>
+  </div>
+</section>
+
+<section class="paper" aria-labelledby="how">
+  <div class="in">
+    <h2 id="how">Eight Nights, the right way</h2>
+    <p class="lede">Hanukkah lasts eight nights. Each night one more candle joins the window, so the light grows all week.</p>
+    <ol class="steps">
+      <li><span><b>Set the candles right to left.</b> The first night's candle sits at the far right. Each new night adds one to its left.</span></li>
+      <li><span><b>Light the shamash first.</b> The helper candle stands taller in the middle. It does the lighting.</span></li>
+      <li><span><b>Light left to right.</b> Start with the newest candle, the one farthest left, and move right.</span></li>
+      <li><span><b>Spin the dreidel.</b> Four letters for four words: a great miracle happened there.</span></li>
+    </ol>
+    <div class="letters" aria-label="The four dreidel letters">
+      <div><b lang="he">&#1504;</b><span>Nun: nothing</span></div>
+      <div><b lang="he">&#1490;</b><span>Gimel: take it all</span></div>
+      <div><b lang="he">&#1492;</b><span>Hei: take half</span></div>
+      <div><b lang="he">&#1513;</b><span>Shin: put one in</span></div>
+    </div>
+    <p style="text-align:center;color:var(--mist);font-size:16px"><i>Nes gadol hayah sham.</i> A great miracle happened there.</p>
+    <p style="text-align:center;margin-top:24px">This inning scores on rhythm: every flame you light right on the beat is a Perfect. Hard mode hides the ring, so you light by ear.</p>
+    <p style="text-align:center;font-size:20px;color:var(--gold-hi);margin-top:26px">Chag Hanukkah sameach, Matt.</p>
+    <noscript><p>Turn on JavaScript to light the candles yourself. The window is still yours.</p></noscript>
+    <p class="next"><a href="../08-pond/">Next: Inning 8, Pond Hockey</a></p>
+    <p class="credits">
+      <span class="made">Made for you by Darby, Gordon's AI assistant, because Gordon asked.</span><br>
+      <b>Window art</b> generated with Higgsfield (GPT Image 2.6), labeled as AI art.
+      <b>Music</b> ElevenLabs Eleven Music v2.5, G major, 120 BPM.
+      <b>Match and dreidel sounds</b> ElevenLabs sound effects.
+      <b>Type</b> Frank Ruhl Libre.
+    </p>
+  </div>
+</section>
+</main>
+
+<script>
+/* Extra Innings shared bits: stats, linescore, best scores */
+var EI=(function(){
+ var STATS=[
+  {n:1,id:"call",name:"CALL",slug:"01-signs",title:"Call the Game",c:"#d2453f"},
+  {n:2,id:"swing",name:"SWING",slug:"02-seams",title:"See the Seams",c:"#3d6bff"},
+  {n:3,id:"season",name:"SEASON",slug:"03-centennial",title:"One Hundred Seasons",c:"#d9973a"},
+  {n:4,id:"heater",name:"HEATER",slug:"04-heater",title:"Rip Heaters",c:"#ff6a3d"},
+  {n:5,id:"hands",name:"HANDS",slug:"05-catch",title:"Make the Catch",c:"#ffd23f"},
+  {n:6,id:"slice",name:"SLICE",slug:"06-deepdish",title:"Seventh Inning Slice",c:"#e8503a"},
+  {n:7,id:"light",name:"LIGHT",slug:"07-shamash",title:"Eight Nights",c:"#ffc94d"},
+  {n:8,id:"snipe",name:"SNIPE",slug:"08-pond",title:"Pond Hockey",c:"#7cc6ff"},
+  {n:9,id:"shipped",name:"SHIPPED",slug:"09-ship",title:"Ship It",c:"#39e889"},
+  {n:10,id:"ringer",name:"RINGER",slug:"10-vegas",title:"Destined for Las Vegas",c:"#ff3ea5"}];
+ var KEY="extrainnings.stats";
+ function raw(){try{var o=JSON.parse(localStorage.getItem(KEY)||"{}");return (o&&typeof o==="object")?o:{}}catch(e){return {}}}
+ function norm(s){return String(s==null?"":s).toLowerCase().replace(/[^a-z0-9]/g,"")}
+ function goodColor(c){return typeof c==="string"&&/^(#[0-9a-f]{3,8}|rgb|hsl|oklch|oklab)/i.test(c.trim())}
+ function find(r,x){
+  var al=[x.id,norm(x.name),norm(x.slug),norm(x.slug.slice(3)),String(x.n),("0"+x.n).slice(-2)];
+  var ks=Object.keys(r);
+  for(var i=0;i<ks.length;i++){var v=r[ks[i]];if(!v||typeof v!=="object")continue;
+   if(al.indexOf(norm(ks[i]))>=0||norm(v.name)===x.id||norm(v.id)===x.id)return v;}
+  return null;
+ }
+ function all(){var r=raw();return STATS.map(function(x){var s=find(r,x);
+  return {n:x.n,id:x.id,name:x.name,slug:x.slug,title:x.title,earned:!!s,stat:s,color:(s&&goodColor(s.color))?s.color.trim():x.c};});}
+ function get(id){var a=all();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+ var PREF=["value","k","ks","strikeouts","avg","average","year","mph","speed","catches","build","nights","goals","count","shipped","score"];
+ function value(s){
+  if(!s)return "";var d=s.data;
+  if(d==null)return "";
+  if(typeof d!=="object")return String(d).slice(0,12);
+  for(var i=0;i<PREF.length;i++){var v=d[PREF[i]];if(v!=null&&(typeof v==="number"||typeof v==="string"))return fmt(PREF[i],v);}
+  var ks=Object.keys(d);for(var j=0;j<ks.length;j++){var w=d[ks[j]];if(typeof w==="number"||(typeof w==="string"&&w.length<14))return String(w);}
+  return "";
+ }
+ function fmt(k,v){if(k==="avg"||k==="average"){var n=Number(v);if(!isNaN(n)&&n<1)return n.toFixed(3).replace(/^0/,"");}
+  if(k==="mph"||k==="speed")return Math.round(Number(v))+" mph";return String(v).slice(0,14)}
+ function save(id,obj){var r=raw();
+  Object.keys(r).forEach(function(k){if(norm(k)===id&&k!==id)delete r[k]});
+  r[id]=obj;try{localStorage.setItem(KEY,JSON.stringify(r))}catch(e){}}
+ function best(key,score){var k="extrainnings.best."+key,b=0;try{b=Number(localStorage.getItem(k))||0}catch(e){}
+  if(score!=null&&score>b){try{localStorage.setItem(k,String(score))}catch(e){}return {best:score,isNew:true,prev:b}}
+  return {best:b,isNew:false,prev:b}}
+ function linescore(el,current){
+  var a=all();var runs=0;
+  var h='<table class="ls" aria-label="Linescore: innings played so far"><thead><tr><th scope="col"><span class="sr">Team</span></th>';
+  a.forEach(function(x){h+='<th scope="col"'+(x.n===current?' class="now"':'')+'>'+(x.n===10?"X":x.n)+'</th>'});
+  h+='<th scope="col" class="r">R</th></tr></thead><tbody><tr><th scope="row">MK</th>';
+  a.forEach(function(x){if(x.earned)runs++;
+   h+='<td class="'+(x.earned?"on":"off")+(x.n===current?" now":"")+'" style="--c:'+x.color+'"><a href="../'+x.slug+'/" aria-label="Inning '+x.n+', '+x.title+(x.earned?", played":", not played yet")+'">'+(x.earned?"1":(x.n===current?"&#9679;":"0"))+'</a></td>'});
+  h+='<td class="r">'+runs+'</td></tr></tbody></table>';
+  el.innerHTML=h;return runs;
+ }
+ return {STATS:STATS,all:all,get:get,value:value,save:save,best:best,linescore:linescore,goodColor:goodColor};
+})();
+
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var BPM=120,BEAT=60/BPM;
+var NS="http://www.w3.org/2000/svg";
+
+/* ---- which night is it ---- */
+var qs=new URLSearchParams(location.search);
+var now=new Date(); var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+var d=Math.round((today-new Date(2026,11,4))/864e5);
+var mode,nights;
+var qn=parseInt(qs.get("night"),10);
+if(qn>=1&&qn<=8){nights=qn;mode="tonight"}
+else if(d>=0&&d<=7){nights=d+1;mode="tonight"}
+else if(d===8){nights=8;mode="lastday"}
+else {nights=8;mode="all"}
+var ORD=["first","second","third","fourth","fifth","sixth","seventh","eighth"];
+function tonightLine(){
+  if(mode==="tonight")return "Tonight is the <b>"+ORD[nights-1]+" night</b> of Hanukkah. "+(nights===1?"One candle":nights+" candles")+" and the shamash.";
+  if(mode==="lastday")return "The last day of Hanukkah. All <b>eight</b> burned last night. Light them again.";
+  return "Light all <b>eight nights</b> of Hanukkah, any night of the year.";
+}
+$("tonight").innerHTML=tonightLine();
+
+/* ---- stats in, flame colors ---- */
+var S=EI.all(), earlier=S.filter(function(x){return x.n<7});
+var earned=earlier.filter(function(x){return x.earned});
+var chips=$("chips");
+earlier.forEach(function(x){var li=document.createElement("li");if(!x.earned)li.className="off";li.style.setProperty("--c",x.color);
+  var v=x.earned?EI.value(x.stat):"";li.innerHTML="<i></i>"+x.name+(v?" "+v:"");li.title=x.title;chips.appendChild(li)});
+if(!earned.length){var li=document.createElement("li");li.className="go1";li.innerHTML='<a href="../01-signs/">Start at inning 1 to make this yours</a>';chips.appendChild(li)}
+var PAL=earned.map(function(x){return x.color}).concat(["#ffc94d","#ffb36b"]);
+function flameColor(k){return PAL[(k-1)%PAL.length]}
+function statFor(k){var e=earned[(k-1)%Math.max(1,earned.length)];return earned.length&&(k-1)<earned.length?e:null}
+
+/* ---- build menorah slots ---- */
+var XS=[30,70,110,150,180,210,250,290,330];  // left to right, index 4 = shamash
+var slotsEl=$("slots"),slots=[];
+function mk(tag,a){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);return e}
+XS.forEach(function(x,i){
+  var sh=(i===4), cupY=sh?92:128, h=sh?48:44, g=mk("g",{class:"slot"+(sh?" shamash":""),"data-i":i});
+  g.appendChild(mk("rect",{class:"hit",x:x-19,y:cupY-h-34,width:38,height:h+52}));
+  g.appendChild(mk("path",{class:"cut",d:"M"+(x-11)+" "+cupY+"h22l-3-7h-16z"}));
+  g.appendChild(mk("rect",{class:"halo",x:x-12,y:cupY-h-6,width:24,height:h+6,rx:2}));
+  var c=mk("g",{class:"candle"});
+  var wax=mk("rect",{x:x-5.5,y:cupY-7-h,width:11,height:h,fill:"#f2ead8"});c.appendChild(wax);
+  c.appendChild(mk("rect",{x:x-5.5,y:cupY-7-h,width:3,height:h,fill:"#fff","opacity":".55"}));
+  c.appendChild(mk("path",{d:"M"+x+" "+(cupY-7-h)+"v-5",stroke:"#3b2a10","stroke-width":"1.4"}));
+  g.appendChild(c);
+  var fy=cupY-7-h-4, f=mk("g",{class:"flame"});
+  f.appendChild(mk("circle",{cx:x,cy:fy-8,r:22,fill:"url(#glow)"}));
+  var fo=mk("path",{class:"fo",d:"M"+x+" "+(fy-22)+"c6 8 8 13 7 17-1 5-4 6-7 6s-6-1-7-6c-1-4 1-9 7-17z",fill:"#ffc94d"});
+  f.appendChild(fo);
+  f.appendChild(mk("path",{d:"M"+x+" "+(fy-11)+"c3 4 4 6 3.5 8-.5 2-2 2.5-3.5 2.5s-3-.5-3.5-2.5c-.5-2 .5-4 3.5-8z",fill:"#fff8dc"}));
+  g.appendChild(f);
+  slotsEl.appendChild(g);
+  slots.push({i:i,x:x,g:g,fo:fo,wax:wax,wick:{x:x,y:fy-6},sh:sh});
+});
+/* JS-off shows everything lit; with JS, start empty */
+function setNight(n){
+  nights=n; target=[];
+  for(var k=1;k<=n;k++){var pos=8-k;target.push(pos<4?pos:pos+1)} // night k: k-th from right
+  // color flames: candle for night k
+  slots.forEach(function(s){s.g.classList.remove("has","lit","want")});
+  slots.forEach(function(s){s.wax.setAttribute("fill","#f2ead8")});
+  target.forEach(function(si,idx){slots[si].wax.setAttribute("fill",flameColor(idx+1))});
+  slots[4].wax.setAttribute("fill","#f6eedc");
+}
+var target=[]; setNight(nights);
+
+/* ---- layout: sit the menorah on the sill ---- */
+var stage=$("stage"),bg=$("bg"),men=$("menorah");
+function layout(){
+  var r=stage.getBoundingClientRect(),W=r.width,H=r.height,wide=W/H>=1;
+  var iw=wide?1920:1080, ih=wide?1086:1910, sill=wide?.80:.79;
+  var s=Math.max(W/iw,H/ih), offY=(H-ih*s);
+  var y=offY+sill*ih*s;
+  var yy=Math.min(y,H-(W<700?262:250));men.style.top=yy+"px";
+  stage.style.setProperty("--glowy",(yy/H*100-10)+"%");
+  sizeSnow(W,H);
+}
+window.addEventListener("resize",layout);
+
+/* ---- snow ---- */
+var cv=$("snow"),g2=cv.getContext("2d"),flakes=[],SW=0,SH=0,DPR=1;
+function sizeSnow(W,H){SW=W;SH=H;DPR=Math.min(2,devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;
+  flakes=[];var n=reduced?0:Math.round(W*H/9000);for(var i=0;i<n;i++)flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.6,s:Math.random()*.5+.25,p:Math.random()*6})}
+function drawSnow(t){g2.setTransform(DPR,0,0,DPR,0,0);g2.clearRect(0,0,SW,SH);g2.fillStyle="rgba(240,244,255,.75)";
+  for(var i=0;i<flakes.length;i++){var f=flakes[i];f.y+=f.s;f.x+=Math.sin(t/1400+f.p)*.25;if(f.y>SH){f.y=-4;f.x=Math.random()*SW}
+    g2.beginPath();g2.arc(f.x,f.y,f.r,0,6.283);g2.fill()}}
+
+/* ---- audio ---- */
+var ctx=null,master=null,musicGain=null,buf={},t0=0,started=false,muted=false;
+var files={theme:"assets/theme.mp3",match:"assets/match.mp3",dreidel:"assets/dreidel.mp3"},bytes={};
+Object.keys(files).forEach(function(k){bytes[k]=fetch(files[k]).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).catch(function(){return null})});
+function decode(k){return bytes[k].then(function(ab){if(!ab||!ctx)return null;return new Promise(function(res){
+  try{var p=ctx.decodeAudioData(ab.slice(0),res,function(){res(null)});if(p&&p.catch)p.catch(function(){res(null)})}catch(e){res(null)}})}).then(function(b){buf[k]=b;return b})}
+function startAudio(){
+  var AC=window.AudioContext||window.webkitAudioContext;
+  try{ctx=new AC()}catch(e){ctx=null}
+  $("mute").hidden=false;
+  if(!ctx)return;
+  if(ctx.state==="suspended")ctx.resume();
+  try{var bl=ctx.createBuffer(1,1,22050),bs=ctx.createBufferSource();bs.buffer=bl;bs.connect(ctx.destination);bs.start(0)}catch(e){}
+  master=ctx.createGain();master.connect(ctx.destination);musicGain=ctx.createGain();musicGain.gain.value=0;musicGain.connect(master);
+  window.__shamash={ctx:ctx,clock:clock};
+  t0=ctx.currentTime+0.25;
+  decode("theme").then(function(b){if(!b)return;var s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=0;s.loopEnd=Math.min(b.duration,32);
+    s.connect(musicGain);var at=Math.max(t0,ctx.currentTime+0.05);
+    if(at>t0){var el=(at-t0)%32;s.start(at,el)}else s.start(t0);
+    musicGain.gain.setValueAtTime(0,ctx.currentTime);musicGain.gain.linearRampToValueAtTime(.55,ctx.currentTime+2)});
+  decode("match");decode("dreidel");
+}
+function play(k,vol,when){if(!ctx||!buf[k])return;var s=ctx.createBufferSource(),gn=ctx.createGain();gn.gain.value=vol||1;s.buffer=buf[k];s.connect(gn);gn.connect(master);s.start(when||0)}
+var SCALE=[392,440,493.88,523.25,587.33,659.25,739.99,783.99,880];
+function bell(k,vol){if(!ctx)return;var f=SCALE[Math.min(SCALE.length-1,k)],t=ctx.currentTime;
+  [1,2.01,3.02].forEach(function(m,j){var o=ctx.createOscillator(),gn=ctx.createGain();o.type="sine";o.frequency.value=f*m;
+    gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime((vol||.22)/(j*2+1),t+.008);gn.gain.exponentialRampToValueAtTime(.0005,t+1.6/(j+1));
+    o.connect(gn);gn.connect(master);o.start(t);o.stop(t+1.8)})}
+function clock(){if(ctx&&t0)return ctx.currentTime-t0-(ctx.outputLatency||ctx.baseLatency||0);return performance.now()/1000-pt0}
+var pt0=performance.now()/1000;
+$("mute").addEventListener("click",function(){muted=!muted;if(master)master.gain.setTargetAtTime(muted?0:1,ctx.currentTime,.05);
+  this.textContent=muted?"Sound off":"Sound on";this.setAttribute("aria-pressed",String(muted))});
+
+/* ---- game state ---- */
+var phase="intro",placed=0,lit=0,score=0,mistakes=0,hard=false,perfects=0,combo=0;
+var say=$("say"),judge=$("judge");
+function setSay(h){say.innerHTML=h}
+function updScore(){$("sc").textContent=score;$("bs").textContent=Math.max(score,EI.best(bestKey()).best)}
+function bestKey(){return "shamash"+(hard?".hard":"")}
+$("hard").addEventListener("click",function(){if(phase==="light"&&lit>0)return;hard=!hard;this.setAttribute("aria-pressed",String(hard));
+  this.textContent=hard?"Hard mode: on":"Hard mode: by ear";updScore()});
+
+function begin(){
+  if(!started){started=true;startAudio()}
+  $("start").hidden=true;$("alleight").hidden=true;$("nextbtn").hidden=true;$("finish").hidden=true;$("spin").hidden=true;
+  $("dreidel").hidden=true;$("scorebar").hidden=false;
+  setNight(nights);placed=0;lit=0;score=0;mistakes=0;perfects=0;combo=0;judge.textContent="";updScore();
+  stage.style.setProperty("--glowa",0);stage.classList.remove("glow");
+  phase="place";men.classList.add("placing");markWant();
+  setSay("Place <b>"+(nights===1?"one candle":nights+" candles")+"</b>, right to left. Start at the far right.");
+}
+function markWant(){slots.forEach(function(s){s.g.classList.remove("want")});
+  if(phase==="place"&&placed<target.length)slots[target[placed]].g.classList.add("want")}
+$("start").addEventListener("click",begin);
+
+slotsEl.addEventListener("click",function(e){
+  var g=e.target.closest&&e.target.closest(".slot");if(!g)return;var i=+g.getAttribute("data-i");
+  if(phase==="place")tapPlace(i);else if(phase==="light")tapLight();
+});
+function tapPlace(i){
+  if(i===4){judge.textContent="";setSay("The shamash goes in last, after the candles. Right to left first.");return}
+  var want=target[placed];
+  if(i===want){slots[i].g.classList.add("has");placed++;bell(placed-1,.12);
+    if(placed===target.length){slots[4].g.classList.add("has");men.classList.remove("placing");markWant();
+      var bonus=mistakes===0?50:0;score+=bonus;updScore();
+      judge.textContent=bonus?"Clean set +50":"Set";
+      phase="shamash";$("strike").hidden=false;setSay("Candles set. Now the shamash: strike the match.");}
+    else{markWant();setSay(placed+" set. Next one to its left.")}}
+  else{mistakes++;judge.textContent="";
+    var g=slots[i].g;g.animate&&g.animate([{transform:"translateX(0)"},{transform:"translateX(-3px)"},{transform:"translateX(3px)"},{transform:"translateX(0)"}],{duration:240});
+    var has=slots[i].g.classList.contains("has");
+    setSay(has?"That one is already set. Keep moving left.":(target.indexOf(i)<0?"That cup waits for a later night. Tonight is "+nights+".":"Right to left: the glowing cup is next."))}
+}
+$("strike").addEventListener("click",function(){
+  if(phase!=="shamash")return;this.hidden=true;play("match",.9);
+  setTimeout(function(){slots[4].g.classList.add("lit");bell(8,.1);stage.style.setProperty("--glowa",.12)},reduced?0:420);
+  phase="light";lit=0;
+  setTimeout(function(){nextTarget();setSay(hard?"By ear now. Tap on the beat to light the <b>newest candle</b>, far left first.":"Tap anywhere on the beat, when the gold ring closes on the wick. Newest candle first, far left.")},700);
+});
+/* lighting order: left to right = reverse of placing order */
+function lightOrder(){return target.slice().reverse()}
+var ring=$("ring"),spark=$("spark"),PERIOD=1;
+function curTarget(){return slots[lightOrder()[lit]]}
+function nextTarget(){var s=curTarget();if(!s){ring.classList.remove("on");return}
+  ring.setAttribute("cx",s.wick.x);ring.setAttribute("cy",s.wick.y);ring.classList.toggle("on",!hard);
+  var sh=slots[4].wick;spark.setAttribute("d","M"+sh.x+" "+(sh.y-6)+"Q"+((sh.x+s.wick.x)/2)+" "+(Math.min(sh.y,s.wick.y)-38)+" "+s.wick.x+" "+(s.wick.y-4));spark.style.opacity=.55}
+function tapLight(){
+  var s=curTarget();if(!s)return;
+  PERIOD=hard?BEAT:2*BEAT;
+  var t=clock(),e=((t%PERIOD)+PERIOD*1.5)%PERIOD-PERIOD/2,a=Math.abs(e)*1000;
+  var W=hard?[45,95,160]:[70,140,240],pts,label;
+  if(a<=W[0]){pts=100;label="Perfect";perfects++;combo++}
+  else if(a<=W[1]){pts=70;label="Great";combo++}
+  else if(a<=W[2]){pts=40;label="Good";combo=0}
+  else{combo=0;judge.textContent=(e<0?"Early":"Late")+". Breathe, try again.";
+    var gg=slots[4].g;gg.animate&&gg.animate([{transform:"rotate(0)"},{transform:"rotate(-2deg)"},{transform:"rotate(0)"}],{duration:300});score=Math.max(0,score-10);updScore();return}
+  var cb=combo>=3?Math.min(50,(combo-2)*10):0;
+  score+=pts+cb;updScore();judge.textContent=label+(cb?" x"+combo:"");
+  s.g.classList.add("lit");lit++;bell(lit,.2);
+  stage.style.setProperty("--glowa",(.12+.32*lit/target.length).toFixed(2));
+  var st=statFor(target.length-lit+1);
+  if(lit<target.length){nextTarget();setSay(st?"That candle wears <b style=\"color:"+st.color+"\">"+st.name+"</b> color. Next one, to the right.":"Next one, to the right.")}
+  else{ring.classList.remove("on");spark.style.opacity=0;litAll()}
+}
+document.addEventListener("keydown",function(e){if((e.key===" "||e.key==="Enter")&&phase==="light"&&document.activeElement===document.body){e.preventDefault();tapLight()}});
+stage.addEventListener("click",function(e){if(phase==="light"&&!e.target.closest("button,a,.slot"))tapLight()});
+
+function litAll(){
+  phase="lit";stage.classList.add("glow");
+  setSay("All "+(nights===1?"one is":nights+" are")+" burning. "+(perfects===nights?"<b>Every flame on the beat.</b> Steady hands, catcher.":"Beautiful light. Now spin the dreidel."));
+  $("spin").hidden=false;$("dreidel").hidden=false;spinsLeft=3;pot=10;bonus=0;showPot();
+}
+/* ---- dreidel ---- */
+var LET=[{h:"נ",n:"Nun",m:"nothing this time"},{h:"ג",n:"Gimel",m:"take it all"},{h:"ה",n:"Hei",m:"take half"},{h:"ש",n:"Shin",m:"put one in"}];
+var spinsLeft=3,pot=10,bonus=0,spinning=false,turnsSoFar=0;
+function showPot(){$("pot").textContent="Pot "+pot+" · spins left "+spinsLeft}
+$("spin").addEventListener("click",function(){
+  if(spinning||spinsLeft<=0)return;spinning=true;spinsLeft--;
+  var r=LET[Math.floor(Math.random()*4)],dr=$("dr");
+  play("dreidel",.9);
+  var dur=reduced?.2:1.9,turns=5+Math.floor(Math.random()*4);
+  dr.classList.remove("spin");void dr.offsetWidth;dr.style.setProperty("--dur",dur+"s");dr.style.setProperty("--turns",turns);dr.classList.add("spin");
+  var flip=setInterval(function(){$("face").textContent=LET[Math.floor(Math.random()*4)].h},90);
+  setTimeout(function(){clearInterval(flip);$("face").textContent=r.h;spinning=false;
+    var got=0;if(r.n==="Gimel"){got=pot;pot=0}else if(r.n==="Hei"){got=Math.ceil(pot/2);pot-=got}else if(r.n==="Shin"){got=-1;pot+=1}
+    if(pot<2)pot+=6;
+    var pts=got*5;bonus+=pts;score=Math.max(0,score+pts);updScore();
+    judge.textContent=r.n+": "+r.m+(got>0?" +"+pts:got<0?" "+pts:"");
+    setSay(spinsLeft?"<span lang=\"he\">"+r.h+"</span> "+r.n+". Spin again.":"Nes gadol hayah sham. <b>A great miracle happened there.</b>");
+    showPot();
+    if(!spinsLeft){$("spin").hidden=true;$("finish").hidden=false}
+  },dur*1000+60);
+});
+$("finish").addEventListener("click",finish);
+function finish(){
+  phase="done";$("finish").hidden=true;$("dreidel").hidden=true;$("scorebar").hidden=true;
+  var b=EI.best(bestKey(),score);
+  EI.save("light",{name:"LIGHT",color:"#ffc94d",earnedAt:new Date().toISOString(),
+    data:{nights:nights,score:score,perfects:perfects,hard:hard,mode:mode}});
+  EI.linescore($("ls"),7);
+  judge.textContent=b.isNew&&b.prev>0?"New personal best":"";
+  setSay("LIGHT "+nights+" is on your card. Score <b>"+score+"</b>"+(b.isNew?", your best yet.":", best "+b.best+".")+" Chag Hanukkah sameach, Matt.");
+  $("nextbtn").hidden=false;$("start").hidden=false;$("start").textContent=hard?"One more, by ear":"One more";
+  if(nights<8){$("alleight").hidden=false}
+  renderChipsLight();
+}
+function renderChipsLight(){var li=document.createElement("li");li.style.setProperty("--c","#ffc94d");li.innerHTML="<i></i>LIGHT "+nights;chips.appendChild(li)}
+$("alleight").addEventListener("click",function(){nights=8;mode="all";$("tonight").innerHTML=tonightLine();begin()});
+
+/* ---- frame loop: ring follows the beat ---- */
+function frame(ts){
+  drawSnow(ts||0);
+  if(phase==="light"&&!hard&&ring.classList.contains("on")){
+    var P=2*BEAT,t=clock(),ph=((t%P)+P)%P/P;ring.setAttribute("r",(4+24*(1-ph)).toFixed(1));ring.style.opacity=(.35+.6*ph).toFixed(2);
+  }
+  requestAnimationFrame(frame);
+}
+EI.linescore($("ls"),7);
+layout();requestAnimationFrame(frame);
+window.__shamashState=function(){return {phase:phase,placed:placed,lit:lit,score:score,nights:nights,target:target,order:lightOrder()}};
+})();
+</script>
+</body>
+</html>

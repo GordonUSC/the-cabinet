@@ -1,0 +1,309 @@
+<!doctype html>
+<!-- STYLE: Silver Age comic book page (four-color newsprint, Ben-Day halftone dots, heavy black panel gutters, Bangers sound-effect lettering and Comic Neue captions) | WHY: a catch in dodgeball is the hero moment that flips the whole game, and comic panels are built for one frozen instant of soft hands plus a teammate bursting back in | ALT: a slow-motion sports photo sequence with strobe frames (rejected: photographic would echo the deep dish inning next door and loses the loud, playful WHUMP of the catch) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* iOS sound fix 2026-12-05: play through the silent switch and unlock on a real tap */
+(function(){
+ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+ var A=window.AudioContext||window.webkitAudioContext, list=[];
+ if(A){ var W=function(o){ var c=o?new A(o):new A(); list.push(c); return c; }; W.prototype=A.prototype; window.AudioContext=W; window.webkitAudioContext=W; }
+ var el=null, done=false;
+ function kick(){
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  list.forEach(function(c){ if(c.state!=='running'){ try{c.resume()}catch(e){} } });
+  if(!done){ try{ el=el||new Audio('data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAAFgAACbEAHR0dHSgoKCgoMzMzMz09PT09SEhISFNTU1NTXl5eXmlpaWlpc3Nzc35+fn5+iYmJiZSUlJSUnp6enp6pqamptLS0tLS/v7+/ysrKysrU1NTU39/f39/q6urq9fX19fX/////AAAAAExhdmM2Mi4yOAAAAAAAAAAAAAAAACQELwAAAAAAAAmxyOH5+wAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV'); el.setAttribute('playsinline',''); el.loop=true; el.volume=0.01; var p=el.play(); if(p&&p.then)p.then(function(){done=true},function(){}); else done=true; }catch(e){} }
+ }
+ ['touchend','pointerup','click','keydown'].forEach(function(ev){ document.addEventListener(ev,kick,{capture:true,passive:true}); });
+ document.addEventListener('visibilitychange',function(){ if(!document.hidden) list.forEach(function(c){ if(c.state!=='running'){try{c.resume()}catch(e){}} }); });
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4ecd6">
+<title>Make the Catch</title>
+<meta name="description" content="Extra Innings, inning 5: dodgeball catching. Soft hands, read the release, a catch is an out and brings a teammate back.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{--news:#f4ecd6;--ink:#111;--red:#e2231a;--yel:#ffd21f;--cyan:#0099d6;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--news);color:var(--ink)}
+body{font-family:'Comic Neue','Comic Sans MS',system-ui,sans-serif;font-weight:700;font-size:15px;min-height:100svh;overflow-x:hidden;-webkit-text-size-adjust:100%;
+ background-image:radial-gradient(circle,rgba(226,35,26,.13) 1.2px,transparent 1.5px);background-size:7px 7px}
+h1,h2,.fx{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.03em;line-height:.92}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+a{color:var(--ink)}
+.page{max-width:720px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom))}
+.panel{background:#fffdf4;border:4px solid var(--ink);position:relative;overflow:hidden;box-shadow:4px 5px 0 var(--ink)}
+.cap{background:var(--yel);border:3px solid var(--ink);padding:4px 9px;font-size:13px;line-height:1.3;display:inline-block}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top .cap{font-family:Bangers,sans-serif;font-weight:400;font-size:18px;letter-spacing:.06em}
+.mute{background:#fff;border:3px solid var(--ink);padding:3px 9px;font-family:Bangers,sans-serif;font-size:16px;letter-spacing:.06em;box-shadow:2px 2px 0 var(--ink)}
+.ls{margin:9px 0 4px;display:grid;grid-template-columns:auto repeat(10,1fr) 5px repeat(3,auto);border:3px solid var(--ink);background:#fff;font-size:11px;text-align:center}
+.ls span{padding:3px 0;border-left:2px solid var(--ink);min-width:0;overflow:hidden;white-space:nowrap;font-size:10px}
+.ls span:first-child{border-left:0;padding:3px 5px;text-align:left}
+.ls .got{background:var(--c);color:#fff;text-shadow:1px 1px 0 #000}
+.ls .now{background:var(--yel)}
+.ls .gap{background:var(--ink)}
+.ls .hd{background:var(--red);color:#fff;padding:3px 4px}
+.stats{display:flex;flex-wrap:wrap;gap:5px;font-size:11px;margin:4px 0 10px;min-height:18px}
+.stats b{background:#fff;border:2px solid var(--ink);border-left:7px solid var(--c,var(--ink));padding:0 5px;border-radius:2px}
+
+/* intro page */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.splash{grid-column:1/-1;min-height:300px;background:var(--cyan)}
+.splash img{position:absolute;right:-8%;bottom:-24%;width:78%;height:auto}
+.splash h1{position:relative;z-index:2;font-size:clamp(64px,19vw,128px);color:var(--yel);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--ink);padding:14px 12px 0;transform:rotate(-4deg);transform-origin:left top;max-width:70%}
+.splash .cap{position:absolute;left:10px;bottom:10px;z-index:2;max-width:56%}
+.p2{padding:10px;font-size:14px;line-height:1.35}
+.p2 .fx{font-size:26px;color:var(--red);display:block;margin-bottom:4px}
+.p3{padding:10px;font-size:13px;line-height:1.35;background:#fff}
+.p3 a{color:var(--red)}
+.burst{grid-column:1/-1;justify-self:center;margin-top:6px;border:0;background:var(--red);color:var(--yel);font-family:Bangers,sans-serif;font-size:34px;letter-spacing:.05em;padding:22px 40px 18px;
+ clip-path:polygon(50% 0,58% 16%,75% 4%,74% 24%,96% 18%,85% 38%,100% 50%,85% 62%,96% 82%,74% 76%,75% 96%,58% 84%,50% 100%,42% 84%,25% 96%,26% 76%,4% 82%,15% 62%,0 50%,15% 38%,4% 18%,26% 24%,25% 4%,42% 16%);text-shadow:2px 2px 0 var(--ink)}
+.burst:active{transform:scale(.96)}
+.hardrow{grid-column:1/-1;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:13px}
+.tog{background:#fff;border:3px solid var(--ink);padding:5px 10px;font-family:Bangers,sans-serif;font-size:17px;letter-spacing:.05em}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--yel)}
+
+/* game */
+.game{display:none}
+.hud{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}
+.hud .cap{flex:1;text-align:center;font-size:11px;padding:3px 4px}
+.hud .cap b{display:block;font-family:Bangers,sans-serif;font-weight:400;font-size:28px;letter-spacing:.04em;line-height:1}
+.stage{aspect-ratio:3/3.5;max-height:60svh;width:100%;touch-action:none;user-select:none;-webkit-user-select:none;background:#ffe9a8}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.say{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#fff;border:3px solid var(--ink);border-radius:18px;padding:5px 12px;font-size:13px;line-height:1.25;max-width:88%;text-align:center;pointer-events:none}
+.say::after{content:'';position:absolute;left:50%;bottom:-12px;border:8px solid transparent;border-top-color:var(--ink);transform:translateX(-50%)}
+.pop{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.pop span{font-family:Bangers,sans-serif;font-size:clamp(56px,17vw,110px);color:var(--yel);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--ink);transform:scale(0) rotate(-8deg);opacity:0}
+.pop span.go{animation:pow .9s ease-out forwards}
+.pop span.red{color:var(--red)}
+.pop span.cy{color:#fff}
+@keyframes pow{0%{transform:scale(.2) rotate(-14deg);opacity:1}18%{transform:scale(1.12) rotate(-6deg)}30%{transform:scale(1) rotate(-6deg)}75%{opacity:1}100%{opacity:0;transform:scale(1.05) rotate(-6deg)}}
+.bench{margin-top:10px;padding:6px 8px 4px;background:#fff}
+.bench .lab{display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px}
+.mates{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;align-items:end;height:92px}
+.mates div{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.mates img{height:100%;width:auto;max-width:100%;object-fit:contain;transition:filter .4s,transform .4s,opacity .4s;transform-origin:bottom center}
+.mates div.out img{filter:grayscale(1) contrast(.8);opacity:.38;transform:scale(.82)}
+.mates div.out::after{content:'OUT';position:absolute;top:30%;left:50%;transform:translateX(-50%) rotate(-10deg);font-family:Bangers,sans-serif;font-size:15px;background:var(--red);color:#fff;padding:0 4px;border:2px solid var(--ink)}
+.mates div.back img{animation:jump .7s ease-out}
+@keyframes jump{30%{transform:translateY(-16px) scale(1.08)}}
+.coach{margin-top:10px;font-size:13px;line-height:1.35;padding:7px 10px;background:var(--yel)}
+
+/* end */
+.end{display:none}
+.end .splash2{background:var(--red);padding:16px 14px 18px;color:#fff}
+.end h2{font-size:clamp(52px,16vw,100px);color:var(--yel);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--ink);transform:rotate(-3deg)}
+.end .num{font-family:Bangers,sans-serif;font-size:clamp(80px,26vw,170px);line-height:.85;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--ink);margin-top:8px}
+.end .num small{font-size:.3em;letter-spacing:.04em}
+.end .box{margin-top:10px;padding:10px 12px;font-size:14px;line-height:1.45;background:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.next{display:inline-block;background:var(--cyan);color:#fff;text-decoration:none;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:10px 16px 8px;font-family:Bangers,sans-serif;font-size:26px;letter-spacing:.05em;text-shadow:2px 2px 0 var(--ink)}
+.again{background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:8px 12px 6px;font-family:Bangers,sans-serif;font-size:19px;letter-spacing:.05em}
+.credit{font-size:11px;margin-top:16px;line-height:1.45;font-weight:400}
+
+.how{padding:6px 0 30px;font-size:15px;line-height:1.55;font-weight:400}
+.how h2{font-size:40px;color:var(--red);margin:14px 0 8px}
+.how p{margin:0 0 10px;max-width:60ch}
+.js .how{display:none}
+.js .game.on,.js .end.on{display:block}
+.js .intro.off{display:none}
+html:not(.js) .burst,html:not(.js) .mute,html:not(.js) .hardrow{display:none}
+@media (min-width:900px){.stage{max-height:64vh}}
+@media (prefers-reduced-motion:reduce){.pop span.go{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="page">
+  <header class="top">
+    <span class="cap">Extra Innings &middot; Inning 5</span>
+    <button class="mute" id="mute" aria-pressed="false" hidden>Sound on</button>
+  </header>
+  <div class="ls" id="ls" aria-label="Linescore"></div>
+  <div class="stats" id="stats" aria-label="Your stats so far"></div>
+
+  <section class="intro grid" id="intro">
+    <div class="panel splash">
+      <h1>Make the catch!</h1>
+      <img src="assets/catch.webp" alt="Comic art: two hands squeeze a red foam ball to a blue jersey inside a yellow starburst" width="800" height="800">
+      <span class="cap">Meanwhile, at the rec center, one catch can flip the whole game...</span>
+    </div>
+    <div class="panel p2"><span class="fx">Catch = out!</span>A catch puts the thrower out <b>and</b> brings a teammate back off the bench. Drop it and a teammate sits.</div>
+    <div class="panel p3" id="uses">Starter heat: 58 mph. <a href="../01-signs/">Start at inning 1 to make this yours.</a></div>
+    <div class="panel p2" style="grid-column:1/-1"><span class="fx" style="color:var(--cyan)">Soft hands</span>Read his release. Tap the ball as it reaches you, not before. Stab early and it pops out; wait too long and you wear it. Pump fakes happen. Do not flinch.</div>
+    <button class="burst" id="go">Play ball!</button>
+    <div class="hardrow"><button class="tog" id="hard" aria-pressed="false">Hard mode: off</button><span id="pb"></span></div>
+  </section>
+
+  <section class="game" id="game" aria-label="The catching game">
+    <div class="hud">
+      <span class="cap">Catches<b id="hc">0</b></span>
+      <span class="cap" style="background:#fff">Score<b id="hs">0</b></span>
+      <span class="cap" style="background:#fff">Incoming<b id="hm">--</b></span>
+      <span class="cap">Throws left<b id="hl">15</b></span>
+    </div>
+    <div class="panel stage" id="stage">
+      <canvas id="cv" aria-label="The opposing thrower winds up and fires a red foam ball at you. Tap the ball as it arrives to catch it."></canvas>
+      <div class="say" id="say">Read his release point...</div>
+      <div class="pop" aria-hidden="true"><span id="pop">WHUMP!</span></div>
+    </div>
+    <div class="panel bench">
+      <div class="lab"><span>Your squad</span><b id="sq">3 / 6 in</b></div>
+      <div class="mates" id="mates"></div>
+    </div>
+    <div class="panel coach" id="coach" aria-live="polite">Quiet hands. Let the ball come to you.</div>
+  </section>
+
+  <section class="end" id="end" aria-label="Your inning">
+    <div class="panel splash2">
+      <h2 id="endT">Soft hands!</h2>
+      <div class="num"><span id="endN">0</span><small> catches</small></div>
+    </div>
+    <div class="panel box" id="endBox"></div>
+    <div class="btns">
+      <a class="next" href="../06-deepdish/">Next: inning 6</a>
+      <button class="again" id="again">One more inning</button>
+      <button class="again" id="hard2">Try hard mode</button>
+    </div>
+    <p class="credit">Made for you by Darby, Gordon's AI assistant, because Gordon asked. Art: Higgsfield. Theme and sound effects: ElevenLabs.</p>
+  </section>
+
+  <section class="how" aria-label="About this inning">
+    <h2>Inning 5: Make the Catch</h2>
+    <p>A comic book page you can play. Across the gym, the other team's thrower winds up and fires a red no-sting ball at you. Tap the ball right as it reaches you to catch it: early and it pops out of your hands, late and it bonks you. He also pump fakes, so read his release point and do not flinch.</p>
+    <p>A catch is an out and it brings a teammate back off the bench. A drop sends a teammate to sit. Fifteen throws; bring all six back for a full squad bonus.</p>
+    <p>How hard he throws comes from your HEATER in inning 4. They throw your own heat right back at you, and it builds as the inning goes. Your catches become the HANDS stat on your card.</p>
+    <p>This inning needs JavaScript and a tap to start sound.</p>
+    <a class="next" href="../06-deepdish/">Next: inning 6, the deep dish break</a>
+    <p class="credit">Made for you by Darby, Gordon's AI assistant, because Gordon asked.</p>
+  </section>
+</div>
+
+<script>
+(()=>{
+const SK='extrainnings.stats',PBK='extrainnings.pb.hands';
+const ORDER=[['call','01'],['swing','02'],['season','03'],['heater','04'],['hands','05'],['slice','06'],['light','07'],['snipe','08'],['shipped','09'],['ringer','10']];
+const $=s=>document.querySelector(s);
+function readStats(){try{const v=JSON.parse(localStorage.getItem(SK)||'{}');return v&&typeof v==='object'?v:{}}catch(e){return{}}}
+function findStat(s,id){if(s[id])return s[id];for(const k in s){const n=((s[k]&&s[k].name)||k)+'';if(n.toLowerCase()===id)return s[k]}return null}
+function award(id,obj){const s=readStats();s[id]=Object.assign({earnedAt:new Date().toISOString()},obj);try{localStorage.setItem(SK,JSON.stringify(s))}catch(e){}}
+const okC=c=>typeof c==='string'&&/^(#[0-9a-f]{3,8}|rgb|hsl|oklch)/i.test(c.trim());
+function num(d,keys){if(typeof d==='number')return d;if(!d||typeof d!=='object')return null;for(const k of keys){const v=d[k];if(typeof v==='number'&&isFinite(v))return v;if(typeof v==='string'&&v.trim()!==''&&isFinite(parseFloat(v)))return parseFloat(v)}return null}
+let Hc=0,Ec=0;
+function renderLS(){const s=readStats();let r=0;let h='<span>KRAMER</span>';
+ ORDER.forEach(([id],i)=>{const st=findStat(s,id);if(st)r++;const lab=i===9?'X':String(i+1);h+='<span class="'+(st?'got':'')+(id==='hands'&&!st?' now':'')+'" style="--c:'+(st&&okC(st.color)?st.color:'#111')+'" title="'+(st?(st.name||id):'inning '+lab)+'">'+lab+'</span>'});
+ h+='<span class="gap"></span><span class="hd">R '+r+'</span><span class="hd">H '+Hc+'</span><span class="hd">E '+Ec+'</span>';$('#ls').innerHTML=h;
+ const row=$('#stats');row.innerHTML='';ORDER.forEach(([id])=>{const st=findStat(s,id);if(!st)return;const b=document.createElement('b');b.style.setProperty('--c',okC(st.color)?st.color:'#111');b.textContent=(st.name||id.toUpperCase())+(st.data&&st.data.label?' '+st.data.label:'');row.appendChild(b)})}
+renderLS();
+
+/* earlier stat: HEATER from inning 4 */
+const heatS=findStat(readStats(),'heater');let MPH=num(heatS&&heatS.data,['mph','value','velo']);
+const HAS=heatS&&MPH!=null;if(!HAS)MPH=58;MPH=Math.max(45,Math.min(85,MPH));
+$('#uses').innerHTML=HAS?'<span class="fx" style="font-size:24px;color:var(--red);display:block">Your heat, returned!</span>You threw <b>'+MPH+' mph</b> in inning 4. They throw it right back at you, building to the full '+MPH+'.':'<span class="fx" style="font-size:24px;color:var(--red);display:block">Starter heat</span>They throw 58 mph. <a href="../04-heater/">Play inning 4</a> and they throw your own heater back. <a href="../01-signs/">Start at inning 1 to make this yours.</a>';
+
+function getPB(){try{return JSON.parse(localStorage.getItem(PBK)||'{}')||{}}catch(e){return{}}}
+function showPB(){const p=getPB(),t=[];if(p.normal)t.push('Best: '+p.normal);if(p.hard)t.push('Hard best: '+p.hard);if(p.catches)t.push('Most catches: '+p.catches);$('#pb').textContent=t.join(' / ')}
+showPB();let HARD=false;
+$('#hard').onclick=()=>{HARD=!HARD;$('#hard').setAttribute('aria-pressed',HARD);$('#hard').textContent='Hard mode: '+(HARD?'on':'off')};
+
+/* audio */
+let ac,master,music,buf={},muted=false;
+async function load(n){try{const r=await fetch('assets/'+n+'.mp3');buf[n]=await ac.decodeAudioData(await r.arrayBuffer())}catch(e){console.warn('audio',n,e)}}
+function initAudio(){if(ac)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=new AC();window.__ac=ac;master=ac.createGain();master.connect(ac.destination);['incoming','catch','bonk','backin','page'].forEach(load);load('theme').then(startMusic);$('#mute').hidden=false}
+function startMusic(){if(!buf.theme||music)return;music=ac.createBufferSource();music.buffer=buf.theme;music.loop=true;const g=ac.createGain();g.gain.value=.4;music.connect(g).connect(master);music.start(ac.currentTime+.05);window.__musicStarted=true}
+function sfx(n,g=1,rate=1){if(!ac||!buf[n])return;const s=ac.createBufferSource();s.buffer=buf[n];s.playbackRate.value=rate;const gn=ac.createGain();gn.gain.value=g;s.connect(gn).connect(master);s.start()}
+$('#mute').onclick=()=>{muted=!muted;if(master)master.gain.value=muted?0:1;$('#mute').textContent=muted?'Sound off':'Sound on';$('#mute').setAttribute('aria-pressed',muted)};
+
+const IMG={};['gym','t0','t1','t2'].forEach(n=>{const i=new Image();i.src='assets/'+n+'.webp';IMG[n]=i});
+const mates=$('#mates');for(let i=0;i<6;i++){const d=document.createElement('div');d.innerHTML='<img src="assets/m'+i+'.webp" alt="Teammate '+(i+1)+'">';mates.appendChild(d)}
+
+const cv=$('#cv'),cx=cv.getContext('2d');let W=0,Hh=0,DPR=1;
+function size(){const r=cv.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=r.width;Hh=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(Hh*DPR)}
+let playing=false,left=15,catches=0,score=0,streak=0,squad=3,full=false,ph='idle',phT=0,thr={x:.5,tx:.5,pose:'t0'},ball=null,fake=false,flinch=0,throwN=0,curMph=0,popT=0;
+function rnd(a,b){return a+Math.random()*(b-a)}
+function setSquad(back){[...mates.children].forEach((d,i)=>{d.classList.toggle('out',i>=squad);d.classList.toggle('back',back&&i===squad-1)});$('#sq').textContent=squad+' / 6 in'}
+function hud(){$('#hc').textContent=catches;$('#hs').textContent=score;$('#hl').textContent=left;$('#hm').textContent=curMph?curMph:'--'}
+function say(t){$('#say').textContent=t}
+function coach(t){$('#coach').textContent=t}
+function pop(t,cls){const p=$('#pop');p.className='';p.textContent=t;void p.offsetWidth;p.className='go '+(cls||'')}
+function reset(){left=15;catches=0;score=0;streak=0;squad=HARD?2:3;full=false;throwN=0;curMph=0;Hc=0;Ec=0;ball=null;ph='idle';phT=performance.now()/1000+.8;thr={x:.5,tx:.5,pose:'t0'};setSquad();hud();renderLS()}
+function nextThrow(now){if(left<=0||squad<=0){finish();return}
+ thr.tx=[.22,.5,.78][Math.floor(Math.random()*3)]+rnd(-.06,.06);ph='shuffle';phT=now+.45;fake=Math.random()<(HARD?.35:.22);thr.pose='t0';say(['Read his release point...','Eyes on the ball.','Here it comes...','Quiet hands.'][Math.floor(Math.random()*4)])}
+function launch(now){throwN++;left--;const ramp=Math.min(1,.72+throwN*.03);curMph=Math.round(MPH*ramp*(HARD?1.1:1));
+ const T=Math.max(.42,1.05*(55/curMph))*(HARD?.92:1);const win=Math.max(.11,Math.min(.24,.3-(curMph-40)*.0035))*(HARD?.82:1);
+ const ax=Math.max(.2,Math.min(.8,thr.x+rnd(-.22,.22))),curve=rnd(-.12,.12)*(HARD?1.5:1);
+ ball={t0:now,T,win,x0:thr.x+.06,y0:.36,ax,ay:.8,curve,state:'fly'};sfx('incoming',.8,Math.min(1.4,.85+curMph/200));hud()}
+function ballPos(b,now){const k=Math.min(1.25,(now-b.t0)/b.T);const e=Math.pow(Math.min(k,1),1.6);
+ const x=b.x0+(b.ax-b.x0)*e+b.curve*Math.sin(Math.min(k,1)*Math.PI)*.9,y=b.y0+(b.ay-b.y0)*e-.08*Math.sin(Math.min(k,1)*Math.PI);
+ const r=(.018+.11*Math.pow(Math.min(k,1),2.1))*(k>1?1+(k-1)*1.5:1);return{x,y,r,k}}
+
+/* input: tap the ball */
+const stage=$('#stage');
+stage.addEventListener('pointerdown',e=>{if(!playing)return;e.preventDefault();const rc=stage.getBoundingClientRect();const px=(e.clientX-rc.left)/rc.width,py=(e.clientY-rc.top)/rc.height;tap(px,py,performance.now()/1000)});
+function tap(px,py,now){
+ if(!ball||ball.state!=='fly'){if(ph==='windup'||ph==='fake'||ph==='shuffle'){streak=0;flinch=now;say('Flinched! That was a pump fake.');coach('He sold the fake and you bit. Wait for the ball to leave his hand.');pop('FLINCH!','cy')}return}
+ const p=ballPos(ball,now);const dist=Math.hypot((px-p.x)*W,(py-p.y)*Hh)/W;const dt=now-(ball.t0+ball.T);
+ if(dist>p.r*1.9+.03){return} // tapped somewhere else, ignore
+ if(dt<-ball.win){ball.state='fumble';Ec++;drop('Stabbed at it!','Too early. Do not reach for it, receive it. Let it get to you.','POP!');return}
+ // in the window: grade
+ const ideal=-ball.win*.35,err=Math.abs(dt-ideal);const perfect=err<.05+(HARD?0:.015);
+ ball.state='caught';ball.tc=now;catches++;Hc++;streak++;const pts=Math.round((perfect?150:100)*(1+.2*(streak-1))+(curMph-40));score+=pts;
+ sfx('catch',1);pop(perfect?'WHUMP!':'GOT IT!');
+ if(squad<6){squad++;setSquad(true);setTimeout(()=>sfx('backin',.75),180);say((perfect?'Framed it! ':'Caught! ')+'He is out and a teammate is BACK IN!')}else{say('Caught! He is out.')}
+ if(squad===6&&!full){full=true;score+=500;setTimeout(()=>pop('FULL SQUAD!','red'),700);coach('All six back on the floor. Full squad bonus. Epic!!')}
+ else coach(perfect?['Soft hands. Framed like a catcher.','Badass! Quiet glove, clean receive.','Siiiick. You watched it all the way in.'][Math.floor(Math.random()*3)]:'Got it. Next one, let it travel a hair more and absorb it.');
+ hud();renderLS();ph='after';phT=now+1.1}
+function drop(sayT,coachT,word){streak=0;squad=Math.max(0,squad-1);setSquad();sfx('bonk',.9);pop(word,'red');say(sayT);coach(coachT);hud();renderLS();ph='after';phT=performance.now()/1000+1.2}
+
+/* loop */
+let last=performance.now();
+function frame(now){const T=now/1000;
+ if(playing){
+  if(ph==='idle'&&T>phT)nextThrow(T);
+  else if(ph==='shuffle'){thr.x+=(thr.tx-thr.x)*.12;if(T>phT){ph='windup';phT=T+rnd(.45,.85)*(HARD?.8:1);thr.pose='t0'}}
+  else if(ph==='windup'&&T>phT){if(fake){fake=false;ph='fake';phT=T+.5;thr.pose='t1';sfx('page',.25,1.6)}else{ph='throw';thr.pose='t1';phT=T+.12}}
+  else if(ph==='fake'){if(T>phT-.32)thr.pose='t0';if(T>phT){ph='windup';phT=T+rnd(.25,.5)}}
+  else if(ph==='throw'&&T>phT){thr.pose='t2';launch(T);ph='flight'}
+  else if(ph==='flight'&&ball&&ball.state==='fly'&&T>ball.t0+ball.T+ball.win*.45){ball.state='hit';Ec++;drop('Bonk! You wore that one.','Late. Read his release point and get your hands out in front.','BOINK!')}
+  else if(ph==='after'&&T>phT){ball=null;ph='idle';phT=T+.2;thr.pose='t0'}
+ }
+ draw(T);requestAnimationFrame(frame)}
+function dots(x,y,r,col){cx.save();cx.beginPath();cx.arc(x,y,r,0,7);cx.clip();cx.fillStyle=col;const s=Math.max(3,r/5);for(let yy=y-r;yy<y+r;yy+=s)for(let xx=x-r+((yy/s|0)%2)*s/2;xx<x+r;xx+=s){const d=Math.hypot(xx-x+r*.35,yy-y+r*.35)/r;const rad=s*.42*Math.min(1,d*.9);cx.beginPath();cx.arc(xx,yy,rad,0,7);cx.fill()}cx.restore()}
+function draw(T){const w=W,h=Hh;if(!w)return;cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,w,h);
+ const g=IMG.gym;if(g.complete&&g.naturalWidth){let s=Math.max(w/g.naturalWidth,h/g.naturalHeight),iw=g.naturalWidth*s,ih=g.naturalHeight*s;cx.drawImage(g,(w-iw)/2,Math.max(h-ih,-ih*.18),iw,ih)}
+ // thrower
+ const im=IMG[thr.pose];if(im.complete&&im.naturalWidth){const th=h*.36,tw=th*im.naturalWidth/im.naturalHeight;cx.drawImage(im,thr.x*w-tw/2,h*.56-th,tw,th)}
+ // catch zone hint (normal mode only)
+ if(ball&&ball.state==='fly'&&!HARD){const k=(T-ball.t0)/ball.T;if(k>.35){cx.strokeStyle='rgba(17,17,17,'+Math.min(.55,(k-.35)*1.2)+')';cx.lineWidth=3;cx.setLineDash([7,6]);const R=.128*w;cx.beginPath();cx.arc((ball.ax+0)*w,ball.ay*h-.0*h,R,0,7);cx.stroke();cx.setLineDash([])}}
+ if(ball&&(ball.state==='fly'||ball.state==='hit'||ball.state==='fumble'||ball.state==='caught')){let p=ballPos(ball,T);
+  if(ball.state==='caught'){const f=Math.min(1,(T-ball.tc)/.25);p={x:p.x,y:p.y+f*.1,r:p.r*(1-f*.3)};}
+  if(ball.state==='fumble'){const f=T-ball.t0-ball.T;p.y-=Math.max(0,.3*Math.sin(Math.min(1,(f+.3))*3))*.3}
+  const x=p.x*w,y=p.y*h,r=p.r*w;
+  if(ball.state==='fly'){cx.strokeStyle='#111';cx.lineWidth=3;for(let i=0;i<5;i++){const a=Math.atan2(y-ball.y0*h,x-ball.x0*w)+Math.PI+(i-2)*.2;cx.beginPath();cx.moveTo(x+Math.cos(a)*r*1.2,y+Math.sin(a)*r*1.2);cx.lineTo(x+Math.cos(a)*r*(1.8+i%2*.6),y+Math.sin(a)*r*(1.8+i%2*.6));cx.stroke()}}
+  cx.fillStyle='#e2231a';cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();dots(x,y,r,'rgba(110,0,0,.55)');cx.lineWidth=Math.max(2,r*.09);cx.strokeStyle='#111';cx.beginPath();cx.arc(x,y,r,0,7);cx.stroke();
+  cx.fillStyle='rgba(255,255,255,.7)';cx.beginPath();cx.ellipse(x-r*.38,y-r*.42,r*.22,r*.12,-.6,0,7);cx.fill()}
+ if(playing&&!ball&&ph!=='after'){cx.font='700 12px "Comic Neue",sans-serif';cx.fillStyle='rgba(17,17,17,.7)';cx.textAlign='center';cx.fillText('tap the ball as it reaches you',w/2,h-12)}
+}
+
+function finish(){if(!playing)return;playing=false;const p=getPB(),key=HARD?'hard':'normal',isPB=!p[key]||score>p[key];if(isPB)p[key]=score;if(!p.catches||catches>p.catches)p.catches=catches;try{localStorage.setItem(PBK,JSON.stringify(p))}catch(e){}
+ award('hands',{name:'HANDS',color:'#0099d6',data:{catches,label:catches+(catches===1?' catch':' catches'),score,squad,full,mph:MPH,hard:HARD}});
+ sfx('backin',.6);$('#game').classList.remove('on');$('#end').classList.add('on');$('#endN').textContent=catches;
+ $('#endT').textContent=full?'Full squad!':catches>=10?'Soft hands!':catches>=6?'Nice glove!':'Shake it off!';
+ $('#endBox').innerHTML='<b>HANDS '+catches+'</b> is on your card'+(full?' and you brought the whole squad back':'')+'.<br>Score '+score+(isPB?' (new personal best'+(HARD?', hard':'')+')':' (best '+p[key]+')')+'<br>They threw your '+MPH+' mph heater back at you'+(HARD?', hard mode':'')+'.<br>'+(catches>=10?'Catcher hands on a dodgeball court. Badass!':catches>=6?'Receive it, do not stab at it. You are getting there. Siiiick.':'Even the best backstops have off nights. One more, eh?');
+ renderLS();showPB();window.scrollTo({top:0,behavior:'smooth'});window.__catchDone=true}
+function start(){initAudio();if(ac&&ac.state==='suspended')ac.resume();if(ac)startMusic();sfx('page',.7);
+ $('#intro').classList.add('off');$('#end').classList.remove('on');$('#game').classList.add('on');size();reset();playing=true;coach('Quiet hands. Let the ball come to you.')}
+$('#go').addEventListener('click',start);$('#again').addEventListener('click',start);
+$('#hard2').addEventListener('click',()=>{HARD=true;$('#hard').setAttribute('aria-pressed','true');$('#hard').textContent='Hard mode: on';start()});
+window.addEventListener('resize',()=>{if(playing)size()});
+requestAnimationFrame(t=>{last=t;frame(t)});
+/* test hook for QA and the preview recorder */
+window.__catch={state:()=>({playing,left,catches,score,squad,ph}),ball:()=>{if(!ball||ball.state!=='fly')return null;const now=performance.now()/1000;const ideal=ball.t0+ball.T-ball.win*.35;const p=ballPos(ball,ideal);const r=stage.getBoundingClientRect();return{wait:(ideal-now)*1000,x:r.left+p.x*r.width,y:r.top+p.y*r.height}}};
+})();
+</script>
+</body>
+</html>

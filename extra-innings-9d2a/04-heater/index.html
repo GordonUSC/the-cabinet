@@ -1,0 +1,374 @@
+<!doctype html>
+<!-- STYLE: Two-ink risograph gym poster (fluorescent pink over riso blue on warm paper, Big Shoulders condensed caps, JetBrains Mono box-score readouts, misregistered overprint) | WHY: dodgeball lives on a hardwood gym floor and riso is the look of the rec league flyer taped to the gym door, loud and handmade, so the game feels like stepping into the poster | ALT: a glossy ESPN broadcast graphics package (rejected: slick TV chrome fights the scrappy no-sting rec league joy and repeats the night ballpark look of inning 2) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* iOS sound fix 2026-12-05: play through the silent switch and unlock on a real tap */
+(function(){
+ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+ var A=window.AudioContext||window.webkitAudioContext, list=[];
+ if(A){ var W=function(o){ var c=o?new A(o):new A(); list.push(c); return c; }; W.prototype=A.prototype; window.AudioContext=W; window.webkitAudioContext=W; }
+ var el=null, done=false;
+ function kick(){
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  list.forEach(function(c){ if(c.state!=='running'){ try{c.resume()}catch(e){} } });
+  if(!done){ try{ el=el||new Audio('data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAAFgAACbEAHR0dHSgoKCgoMzMzMz09PT09SEhISFNTU1NTXl5eXmlpaWlpc3Nzc35+fn5+iYmJiZSUlJSUnp6enp6pqamptLS0tLS/v7+/ysrKysrU1NTU39/f39/q6urq9fX19fX/////AAAAAExhdmM2Mi4yOAAAAAAAAAAAAAAAACQELwAAAAAAAAmxyOH5+wAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV'); el.setAttribute('playsinline',''); el.loop=true; el.volume=0.01; var p=el.play(); if(p&&p.then)p.then(function(){done=true},function(){}); else done=true; }catch(e){} }
+ }
+ ['touchend','pointerup','click','keydown'].forEach(function(ev){ document.addEventListener(ev,kick,{capture:true,passive:true}); });
+ document.addEventListener('visibilitychange',function(){ if(!document.hidden) list.forEach(function(c){ if(c.state!=='running'){try{c.resume()}catch(e){}} }); });
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3ece0">
+<title>Rip Heaters</title>
+<meta name="description" content="Extra Innings, inning 4: dodgeball throwing in pitcher language. Pick an arm slot, trade velocity for command, hit moving targets with no-sting balls.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{--paper:#f3ece0;--pink:#ff48b0;--blue:#0078bf;--ink:#1d2b6b;--yel:#ffe23a;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink)}
+body{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;min-height:100svh;overflow-x:hidden;-webkit-text-size-adjust:100%}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.38;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .45 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,.big{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.84;letter-spacing:.005em}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+a{color:var(--blue)}
+.wrap{max-width:720px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));position:relative}
+
+/* top strip: linescore */
+.top{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.inn{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);mix-blend-mode:multiply}
+.mute{border:2px solid var(--ink);background:transparent;padding:5px 8px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.ls{margin:8px 0 4px;display:grid;grid-template-columns:auto repeat(10,1fr) 6px repeat(3,auto);border:2px solid var(--ink);font-size:10px;text-align:center;background:#fffaf0}
+.ls span{padding:3px 0;border-left:1px solid #1d2b6b33;line-height:1.25;min-width:0;overflow:hidden;white-space:nowrap}
+.ls span:first-child{border-left:0;padding:3px 5px;text-align:left;font-weight:700}
+.ls .hd{background:var(--ink);color:var(--paper);font-weight:700;padding:3px 4px}
+.ls .got{background:var(--c);color:#fff;font-weight:700}
+.ls .now{outline:2px solid var(--pink);outline-offset:-2px;font-weight:700}
+.ls .gap{border-left:0;background:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;gap:5px;font-size:10px;margin-top:4px;min-height:18px}
+.stats b{border:1.5px solid var(--c,var(--ink));color:var(--c,var(--ink));padding:1px 5px;font-weight:700;letter-spacing:.04em}
+
+/* intro poster */
+.intro{position:relative;padding:14px 0 6px}
+.title{position:relative;font-size:clamp(84px,27vw,190px);margin:4px 0 0}
+.title .a{color:var(--pink);mix-blend-mode:multiply;display:block}
+.title .b{position:absolute;inset:0;color:var(--blue);mix-blend-mode:multiply;transform:translate(4px,3px);opacity:.85}
+.armart{position:absolute;right:-10px;top:-6px;width:min(62%,380px);height:auto;mix-blend-mode:multiply;filter:saturate(1.15);z-index:0;pointer-events:none}
+.title{z-index:1}.deck,.uses,.go,.hardrow{position:relative;z-index:1}
+.intro .deck:first-of-type{margin-top:18px}
+.deck{font-size:15px;line-height:1.5;max-width:36ch}
+.deck em{font-style:normal;background:var(--yel);padding:0 3px}
+.uses{font-size:12px;line-height:1.5;margin-top:10px;border-left:4px solid var(--pink);padding-left:9px}
+.go{margin-top:16px;display:inline-block;background:var(--pink);color:#fff;border:0;padding:15px 24px 13px;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:26px;letter-spacing:.06em;text-transform:uppercase;box-shadow:5px 5px 0 var(--blue)}
+.go:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--blue)}
+.hardrow{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:12px;flex-wrap:wrap}
+.tog{border:2px solid var(--ink);background:transparent;padding:6px 10px;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--yel)}
+.pb{font-size:12px}
+
+/* game */
+.game{display:none;padding-top:6px}
+.hud{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-bottom:6px}
+.hud .score{font-size:44px;color:var(--pink);mix-blend-mode:multiply}
+.hud small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ink)}
+.balls{display:flex;gap:3px;flex-wrap:wrap;max-width:150px;justify-content:flex-end}
+.balls i{width:11px;height:11px;border-radius:50%;background:var(--pink);box-shadow:1.5px 1px 0 var(--blue)}
+.balls i.used{background:transparent;border:1.5px solid #1d2b6b55;box-shadow:none}
+.stage{position:relative;width:100%;aspect-ratio:3/3.6;max-height:62svh;margin:0 auto;border:3px solid var(--ink);overflow:hidden;background:#f6d9e6;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.call{position:absolute;left:8px;right:8px;top:8px;text-align:center;pointer-events:none;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(26px,8vw,44px);text-transform:uppercase;color:var(--ink);opacity:0;transition:opacity .2s;text-shadow:2px 2px 0 var(--paper)}
+.call.on{opacity:1}
+.call small{display:block;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:none;margin-top:4px;background:var(--paper);display:inline-block;padding:2px 6px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.slot{border:2px solid var(--ink);background:#fffaf0;padding:7px 4px 6px;text-align:center;font-weight:700;font-size:11px;letter-spacing:.04em;line-height:1.25}
+.slot b{display:block;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:19px;letter-spacing:.04em;text-transform:uppercase}
+.slot[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:3px 3px 0 var(--pink)}
+.row2{display:flex;gap:8px;margin-top:8px;align-items:stretch}
+.read{flex:1;border:2px dashed var(--ink);background:transparent;padding:9px 6px;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.read[disabled]{opacity:.35}
+.read.live{background:var(--yel);border-style:solid}
+.coach{flex:1.4;font-size:12px;line-height:1.35;border:2px solid var(--ink);padding:6px 8px;background:#fffaf0;min-height:44px}
+
+/* end */
+.end{display:none;padding:14px 0 10px}
+.end h2{font-size:clamp(60px,19vw,120px);color:var(--pink);mix-blend-mode:multiply}
+.end .mph{font-size:clamp(90px,30vw,190px);color:var(--blue);mix-blend-mode:multiply;line-height:.8}
+.end .mph small{font-size:.32em;letter-spacing:.04em}
+.box{border:3px solid var(--ink);background:#fffaf0;padding:10px 12px;margin-top:12px;font-size:13px;line-height:1.6}
+.box b{color:var(--pink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.next{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;padding:14px 20px 12px;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:24px;letter-spacing:.05em;text-transform:uppercase;box-shadow:5px 5px 0 var(--pink)}
+.again{border:2px solid var(--ink);background:transparent;padding:11px 14px;font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.05em}
+.credit{font-size:10px;letter-spacing:.06em;margin-top:18px;line-height:1.5;color:#1d2b6bb0}
+
+/* no-JS page */
+.how{padding:8px 0 30px;font-size:14px;line-height:1.6}
+.how h2{font-size:40px;color:var(--blue);margin:18px 0 8px;mix-blend-mode:multiply}
+.how p{margin:0 0 10px;max-width:60ch}
+.how .next{margin-top:8px}
+.js .how{display:none}
+.js .game.on,.js .end.on{display:block}
+.js .intro.off{display:none}
+html:not(.js) .go,html:not(.js) .mute,html:not(.js) .hardrow{display:none}
+@media (min-width:900px){.stage{max-height:66vh;aspect-ratio:3/3.2}}
+@media (prefers-reduced-motion:reduce){.go:active{transform:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="grain" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <span class="inn">Extra Innings &middot; Inning 4</span>
+    <button class="mute" id="mute" aria-pressed="false" hidden>Sound on</button>
+  </header>
+  <div class="ls" id="ls" aria-label="Linescore"></div>
+  <div class="stats" id="stats" aria-label="Your stats so far"></div>
+
+  <section class="intro" id="intro">
+    <h1 class="title"><span class="a">Rip<br>Heaters</span><span class="b" aria-hidden="true">Rip<br>Heaters</span></h1>
+    <img class="armart" src="assets/arm.webp" alt="A risograph arm snapping a pink foam ball out of an overhand arm slot, speed lines behind it" width="900" height="900">
+    <p class="deck">Same arm, different mound. Pick your <em>arm slot</em>, hold to build velo, release to throw. More heat means less command, so find the release that still hits your spot.</p>
+    <p class="deck" style="margin-top:8px">No-sting balls, real skill. Twelve throws. Lead your target like a runner stealing second.</p>
+    <p class="uses" id="uses">Reads come from the batters you called in inning 1.</p>
+    <button class="go" id="go">Take the mound</button>
+    <div class="hardrow"><button class="tog" id="hard" aria-pressed="false">Hard mode: off</button><span class="pb" id="pb"></span></div>
+  </section>
+
+  <section class="game" id="game" aria-label="The throwing game">
+    <div class="hud">
+      <div><small>Score</small><span class="big score" id="score">0</span></div>
+      <div style="text-align:center"><small>Top velo</small><span class="big" style="font-size:30px" id="top">--</span></div>
+      <div><small style="text-align:right">Balls left</small><div class="balls" id="balls"></div></div>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="cv" aria-label="The gym floor with moving targets. Press and hold to wind up, drag to aim, release to throw."></canvas>
+      <div class="call" id="call"></div>
+    </div>
+    <div class="slots" role="group" aria-label="Arm slot">
+      <button class="slot" data-s="0" aria-pressed="false"><b>Over top</b>62 top &middot; true</button>
+      <button class="slot" data-s="1" aria-pressed="true"><b>3/4</b>70 top &middot; a little run</button>
+      <button class="slot" data-s="2" aria-pressed="false"><b>Sidearm</b>78 top &middot; big tail</button>
+    </div>
+    <div class="row2">
+      <button class="read" id="read">Steal signs</button>
+      <div class="coach" id="coach" aria-live="polite">Press and hold on the floor. Watch the velo climb. Let it go before your arm gets wild.</div>
+    </div>
+  </section>
+
+  <section class="end" id="end" aria-label="Your inning">
+    <h2 id="endT">Heat check</h2>
+    <div class="big mph"><span id="endMph">0</span><small> mph</small></div>
+    <div class="box" id="endBox"></div>
+    <div class="btns">
+      <a class="next" href="../05-catch/">Next: inning 5</a>
+      <button class="again" id="again">One more inning</button>
+      <button class="again" id="hard2">Try hard mode</button>
+    </div>
+    <p class="credit">Made for you by Darby, Gordon's AI assistant, because Gordon asked. Art: Higgsfield. Theme and gym sounds: ElevenLabs.</p>
+  </section>
+
+  <section class="how" aria-label="About this inning">
+    <h2>Inning 4: Rip Heaters</h2>
+    <p>A two-ink gym poster you can throw at. Three opponents shuffle and juke on the far side of the floor. You pick an arm slot: over the top is slower and true, three-quarter runs a little, sidearm is the hardest heat with the biggest tail. Press and hold to wind up, drag to aim, and release to throw a no-sting ball.</p>
+    <p>Velocity versus command is the whole game. The longer you hold, the faster the ball and the wilder the reticle. Hold too long and you are muscling it. The player with arms up is the opposing catcher: anything under 60 mph, he catches it, and that costs you.</p>
+    <p>The strikeouts you called in inning 1 become reads: steal their signs and see which way each target is about to break. Your fastest hit becomes your HEATER stat, and inning 5 throws it right back at you.</p>
+    <p>This inning needs JavaScript and a tap to start sound.</p>
+    <a class="next" href="../05-catch/">Next: inning 5, Make the Catch</a>
+    <p class="credit">Made for you by Darby, Gordon's AI assistant, because Gordon asked.</p>
+  </section>
+</div>
+
+<script>
+(()=>{
+const SK='extrainnings.stats',PBK='extrainnings.pb.heater';
+const ORDER=[['call','01'],['swing','02'],['season','03'],['heater','04'],['hands','05'],['slice','06'],['light','07'],['snipe','08'],['shipped','09'],['ringer','10']];
+const $=s=>document.querySelector(s);
+function readStats(){try{const v=JSON.parse(localStorage.getItem(SK)||'{}');return v&&typeof v==='object'?v:{}}catch(e){return{}}}
+function findStat(s,id){if(s[id])return s[id];for(const k in s){const n=((s[k]&&s[k].name)||k)+'';if(n.toLowerCase()===id)return s[k]}return null}
+function award(id,obj){const s=readStats();s[id]=Object.assign({earnedAt:new Date().toISOString()},obj);try{localStorage.setItem(SK,JSON.stringify(s))}catch(e){}}
+const okC=c=>typeof c==='string'&&/^(#[0-9a-f]{3,8}|rgb|hsl|oklch)/i.test(c.trim());
+function num(d,keys){if(typeof d==='number')return d;if(!d||typeof d!=='object')return null;for(const k of keys){const v=d[k];if(typeof v==='number'&&isFinite(v))return v;if(typeof v==='string'&&v.trim()!==''&&isFinite(+v))return +v}return null}
+let H=0,E=0;
+function renderLS(fresh){const s=readStats();let r=0;
+ let h='<span>KRAMER</span>';ORDER.forEach(([id,n],i)=>{const st=findStat(s,id);if(st)r++;const lab=i===9?'X':String(i+1);
+  h+='<span class="'+(st?'got':'')+(id==='heater'?' now':'')+'" style="--c:'+(st&&okC(st.color)?st.color:'#1d2b6b')+'" title="'+(st?(st.name||id):'inning '+lab)+'">'+lab+'</span>'});
+ h+='<span class="gap"></span><span class="hd">R '+r+'</span><span class="hd">H '+H+'</span><span class="hd">E '+E+'</span>';
+ $('#ls').innerHTML=h;
+ const row=$('#stats');row.innerHTML='';ORDER.forEach(([id])=>{const st=findStat(s,id);if(!st)return;const b=document.createElement('b');b.style.setProperty('--c',okC(st.color)?st.color:'#1d2b6b');b.textContent=(st.name||id.toUpperCase())+(st.data&&st.data.label?' '+st.data.label:'');row.appendChild(b)})}
+renderLS();
+
+/* earlier stat: CALL from inning 1 */
+const S0=readStats(),callS=findStat(S0,'call');
+let K=num(callS&&callS.data,['k','strikeouts','ks','value','score']);if(K==null&&callS)K=num(callS,['k','value']);
+const READS_BASE=callS&&K!=null?Math.max(2,Math.min(9,Math.round(K))):3;
+$('#uses').innerHTML=callS?('You called <b>'+(K!=null?K:'a few')+' strikeouts</b> behind the plate in inning 1. Catchers read hitters, so you get <b>'+READS_BASE+' reads</b>: steal their signs and see which way each target breaks.'):'Starter reads: 3. <a href="../01-signs/">Start at inning 1 to make this yours</a> (your strikeouts there become reads here).';
+
+/* personal best */
+function getPB(){try{return JSON.parse(localStorage.getItem(PBK)||'{}')||{}}catch(e){return{}}}
+function showPB(){const p=getPB();const t=[];if(p.normal)t.push('Best: '+p.normal);if(p.hard)t.push('Hard best: '+p.hard);if(p.mph)t.push('Top hit: '+p.mph+' mph');$('#pb').textContent=t.join(' / ')}
+showPB();
+let HARD=false;
+$('#hard').onclick=()=>{HARD=!HARD;$('#hard').setAttribute('aria-pressed',HARD);$('#hard').textContent='Hard mode: '+(HARD?'on':'off')};
+
+/* audio */
+let ac,master,music,buf={},muted=false;
+async function load(n){try{const r=await fetch('assets/'+n+'.mp3');buf[n]=await ac.decodeAudioData(await r.arrayBuffer())}catch(e){console.warn('audio',n,e)}}
+function initAudio(){if(ac)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=new AC();window.__ac=ac;master=ac.createGain();master.connect(ac.destination);
+ ['throw','hit','bounce','squeak','whistle','cheer'].forEach(load);
+ load('theme').then(startMusic);$('#mute').hidden=false}
+function startMusic(){if(!buf.theme||music)return;music=ac.createBufferSource();music.buffer=buf.theme;music.loop=true;const g=ac.createGain();g.gain.value=.42;music.connect(g).connect(master);music.start(ac.currentTime+.05);window.__musicStarted=true}
+function sfx(n,g=1,rate=1){if(!ac||!buf[n])return;const s=ac.createBufferSource();s.buffer=buf[n];s.playbackRate.value=rate;const gn=ac.createGain();gn.gain.value=g;s.connect(gn).connect(master);s.start()}
+$('#mute').onclick=()=>{muted=!muted;if(master)master.gain.value=muted?0:1;$('#mute').textContent=muted?'Sound off':'Sound on';$('#mute').setAttribute('aria-pressed',muted)};
+
+/* art */
+const IMG={};['gym','p0','p1','p2','p3'].forEach(n=>{const i=new Image();i.src='assets/'+n+(n==='gym'?'.webp':'.webp');IMG[n]=i});
+
+/* game state */
+const SLOTS=[{name:'Over the top',max:62,wob:.026,tail:0,arc:.16},{name:'Three-quarter',max:70,wob:.036,tail:.035,arc:.11},{name:'Sidearm',max:78,wob:.05,tail:.085,arc:.06}];
+let slot=1,score=0,ballsLeft=12,topMph=0,topHit=0,streak=0,hits=0,reads=READS_BASE,readLive=false,playing=false,slotUse=[0,0,0];
+const cv=$('#cv'),cx=cv.getContext('2d');let W=0,Hh=0,DPR=1;
+function size(){const r=cv.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=r.width;Hh=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(Hh*DPR)}
+const NEAR=.66,FAR=.40; // stage y fractions for target feet
+let targets=[],balls=[],pops=[];
+function rnd(a,b){return a+Math.random()*(b-a)}
+function spawn(role,fromSide){const d=rnd(0,1);const sp=(HARD?1.45:1)*(role===1?1.3:role===3?1.15:.9);
+ return{role,img:'p'+role,x:fromSide?(Math.random()<.5?-.1:1.1):rnd(.15,.85),d,vx:(Math.random()<.5?-1:1)*rnd(.12,.2)*sp,sp,next:rnd(.6,1.6),warn:0,nvx:0,out:0,dodge:0,id:Math.random()}}
+function footY(t){return FAR+(NEAR-FAR)*t.d}
+function scale(t){return .55+.6*t.d}
+function resetGame(){score=0;ballsLeft=12;topMph=0;topHit=0;streak=0;hits=0;H=0;E=0;reads=HARD?Math.ceil(READS_BASE/2):READS_BASE;readLive=false;slotUse=[0,0,0];
+ targets=[spawn(0),spawn(1),spawn(2)];if(HARD)targets.push(spawn(3));balls=[];pops=[];drawHUD();renderLS()}
+function drawHUD(){$('#score').textContent=score;$('#top').textContent=topMph?topMph+' mph':'--';
+ $('#balls').innerHTML=Array.from({length:12},(_,i)=>'<i class="'+(i>=ballsLeft?'used':'')+'"></i>').join('');
+ const rb=$('#read');rb.textContent=readLive?'Signs stolen':'Steal signs ('+reads+')';rb.disabled=reads<=0&&!readLive;rb.classList.toggle('live',readLive)}
+document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{slot=+b.dataset.s;document.querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed',x===b));coach(['Over the top: 12 to 6, slower, but it goes where you look.','Three-quarter: your natural slot. A little arm-side run.','Sidearm: max heat, big tail to the arm side. Start it a touch left of your target.'][slot])});
+$('#read').onclick=()=>{if(readLive||reads<=0||!playing)return;reads--;readLive=true;drawHUD();sfx('squeak',.5,1.2);coach('Signs stolen. The arrows show which way each one breaks next. Lead him.')};
+function coach(t){$('#coach').textContent=t}
+let callT=0;function call(t,sub){const c=$('#call');c.innerHTML=t+(sub?'<br><small>'+sub+'</small>':'');c.classList.add('on');clearTimeout(callT);callT=setTimeout(()=>c.classList.remove('on'),1300)}
+
+/* input: hold, drag to aim, release */
+let hold=null;const stage=$('#stage');
+function pt(e){const r=stage.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}}
+function aimFrom(p){return{x:Math.max(.02,Math.min(.98,p.x)),y:Math.max(FAR-.12,Math.min(NEAR+.02,p.y-.13))}}
+stage.addEventListener('pointerdown',e=>{if(!playing||ballsLeft<=0||hold)return;e.preventDefault();try{stage.setPointerCapture(e.pointerId)}catch(_){}
+ hold={t0:performance.now(),p:pt(e),id:e.pointerId}});
+stage.addEventListener('pointermove',e=>{if(hold&&e.pointerId===hold.id)hold.p=pt(e)});
+function charge(h){const t=(performance.now()-h.t0)/1000;const c=Math.min(1,t/.95);const over=Math.max(0,t-1.15);return{c,over}}
+function mphOf(c){const s=SLOTS[slot];return Math.round(34+(s.max-34)*(1-Math.pow(1-c,1.7)))}
+function wobAmp(c,over){const s=SLOTS[slot];return s.wob*(.15+Math.pow(c,2.3))*(HARD?1.25:1)+over*.12}
+function wob(t){return{x:Math.sin(t*7.3)+.55*Math.sin(t*13.1+1.3),y:.6*Math.sin(t*9.1+.7)+.35*Math.sin(t*15.7)}}
+function release(e){if(!hold||(e&&e.pointerId!==hold.id))return;const h=hold;hold=null;
+ const {c,over}=charge(h);if(c<.08){coach('Quick tap. Hold it to build velo, then let it rip.');return}
+ const a=aimFrom(h.p),t=performance.now()/1000,A=wobAmp(c,over),w=wob(t);
+ throwBall(a.x+w.x*A,a.y+w.y*A*.8,mphOf(c),c,over)}
+stage.addEventListener('pointerup',release);stage.addEventListener('pointercancel',e=>{hold=null});
+window.addEventListener('keydown',e=>{if(e.key==='1'||e.key==='2'||e.key==='3')document.querySelectorAll('.slot')[+e.key-1].click()});
+
+function throwBall(x,y,mph,c,over){ballsLeft--;slotUse[slot]++;topMph=Math.max(topMph,mph);
+ const s=SLOTS[slot];const tail=s.tail*(.4+.6*c)*(.85+Math.random()*.3);
+ const T=.36*(60/mph)*(HARD?.95:1)+.06;
+ balls.push({x0:.8,y0:1.04,x1:x+tail,y1:y,t0:performance.now()/1000,T,mph,c,over,arc:s.arc,done:false,slot});
+ sfx('throw',.9,.9+c*.25);armKick=1;drawHUD()}
+let armKick=0;
+
+/* hit resolution */
+function resolve(b){b.done=true;let best=null;
+ for(const t of targets){if(t.out)continue;const sc=scale(t),fy=footY(t),hh=.27*sc,hw=.075*sc;
+  const inX=Math.abs(b.x1-t.x)<hw,inY=b.y1<fy+.01&&b.y1>fy-hh;if(inX&&inY){best=t;break}}
+ const msgs={good:['Painted it.','Heater!','Siiiick.','Badass!','Epic!!','Right on the black.','Blew it by him.'],miss:['Missed your spot.','Ball four. Reset.','Lead him more, like a runner stealing.','Do not aim it. Throw it.','Wide. Stay on top of it.']};
+ if(best){
+  if(best.role===2&&b.mph<60+(HARD?6:0)){ // opposing catcher snags slow ones
+   streak=0;ballsLeft=Math.max(0,ballsLeft-1);E++;best.caught=.9;sfx('hit',.6,.7);sfx('cheer',.35,.8);
+   call('Caught!',b.mph+' mph. Their catcher eats anything under '+(60+(HARD?6:0))+'. That costs a ball.');coach('Their catcher has soft hands. Beat him with a real heater or hit somebody else.');
+  }else{
+   streak++;hits++;H++;const mult=1+.25*(streak-1);const bonus=best.role===2?25:0;const pts=Math.round((b.mph+bonus)*mult);score+=pts;topHit=Math.max(topHit,b.mph);
+   best.out=1;sfx('hit',1);if(streak>=2||b.mph>=68)sfx('cheer',.55);pops.push({x:b.x1,y:b.y1,t:performance.now()/1000,txt:b.mph+''});
+   const m=msgs.good[Math.min(msgs.good.length-1,Math.floor(Math.random()*3)+(b.mph>=66?3:0))];
+   call(m,b.mph+' mph'+(mult>1?' &middot; x'+mult.toFixed(2)+' streak':'')+(bonus?' &middot; beat the catcher +25':''));
+   coach(b.over>.25?'Got him, but you muscled that one. Release a hair earlier and you keep the velo.':b.slot===2?'Sidearm heat with the tail working. Nasty.':'Hit your spot. That is command.');
+  }
+ }else{streak=0;E++;sfx('bounce',.8);const t0=targets.find(t=>!t.out);
+  const wild=b.over>.3?'Overthrow. You held it too long and the arm got wild.':msgs.miss[Math.floor(Math.random()*msgs.miss.length)];
+  call('Ball',b.mph+' mph');coach(wild)}
+ readLive=false;drawHUD();renderLS();
+ if(ballsLeft<=0)setTimeout(finish,900)}
+
+/* loop */
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const T=now/1000;
+ // targets
+ for(const t of targets){
+  if(t.out){t.out+=dt;if(t.out>1.4){Object.assign(t,spawn(t.role,true));}continue}
+  if(t.caught){t.caught-=dt;if(t.caught<=0)t.caught=0}
+  t.next-=dt;
+  if(t.next<.55&&!t.warn){t.warn=1;t.nvx=(Math.random()<.7?-Math.sign(t.vx):Math.sign(t.vx))*rnd(.12,.24)*t.sp;if(Math.random()<.4&&!HARD)t.nvx*=.5}
+  if(t.next<=0){t.vx=t.nvx;t.warn=0;t.next=rnd(HARD?.5:.8,HARD?1.2:1.9);if(Math.random()<.5)sfx('squeak',.16,rnd(.9,1.15))}
+  t.x+=t.vx*dt;if(t.x<.08){t.x=.08;t.vx=Math.abs(t.vx);t.next=Math.min(t.next,.8)}if(t.x>.92){t.x=.92;t.vx=-Math.abs(t.vx);t.next=Math.min(t.next,.8)}
+ }
+ for(const b of balls){if(!b.done&&T-b.t0>=b.T)resolve(b)}
+ balls=balls.filter(b=>!b.done||T-b.t0<b.T+.5);
+ armKick=Math.max(0,armKick-dt*3);
+ draw(T);requestAnimationFrame(frame)}
+function draw(T){const w=W,h=Hh;cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,w,h);
+ const g=IMG.gym;if(g.complete&&g.naturalWidth){let s=w/g.naturalWidth,ih=g.naturalHeight*s,iw=w;if(ih<h){s=h/g.naturalHeight;ih=h;iw=g.naturalWidth*s}const oy=Math.min(0,Math.max(h-ih,-(ih*.30)));cx.globalAlpha=1;cx.drawImage(g,(w-iw)/2,oy,iw,ih)}
+ // targets sorted by depth
+ const ts=targets.slice().sort((a,b)=>a.d-b.d);
+ for(const t of ts){const im=IMG[t.img];if(!im.complete||!im.naturalWidth)continue;const sc=scale(t),fy=footY(t)*h,ph=.27*sc*h,pw=ph*im.naturalWidth/im.naturalHeight;
+  cx.save();cx.globalCompositeOperation='multiply';
+  if(t.out){cx.globalAlpha=Math.max(0,1-t.out/1.2);cx.translate(t.x*w,fy);cx.rotate(Math.min(.9,t.out*2)*(t.vx>0?1:-1));cx.drawImage(im,-pw/2,-ph,pw,ph)}
+  else{cx.drawImage(im,t.x*w-pw/2,fy-ph,pw,ph)}
+  cx.restore();
+  // shadow line
+  if(!t.out){cx.fillStyle='rgba(0,120,191,.25)';cx.beginPath();cx.ellipse(t.x*w,fy,pw*.35,ph*.03,0,0,7);cx.fill()}
+  if(t.out){cx.font='900 '+Math.round(26*sc)+'px "Big Shoulders Display",sans-serif';cx.fillStyle='#ff48b0';cx.textAlign='center';cx.globalAlpha=Math.max(0,1-t.out/1.3);cx.fillText('OUT',t.x*w,fy-ph-6);cx.globalAlpha=1}
+  if(t.caught){cx.font='900 '+Math.round(24*sc)+'px "Big Shoulders Display",sans-serif';cx.fillStyle='#0078bf';cx.textAlign='center';cx.fillText('MINE!',t.x*w,fy-ph-6)}
+  if(t.role===2&&!t.out){cx.font='700 '+Math.round(10+3*sc)+'px "JetBrains Mono",monospace';cx.fillStyle='#1d2b6b';cx.textAlign='center';cx.fillText('CATCHER',t.x*w,fy+14)}
+  // reads: telegraph next break
+  if(readLive&&!t.out){const dir=t.warn?Math.sign(t.nvx):Math.sign(t.vx),y=fy-ph-12,x=t.x*w;cx.fillStyle=t.warn?'#ff48b0':'#0078bf';cx.beginPath();cx.moveTo(x+dir*16,y);cx.lineTo(x-dir*6,y-9);cx.lineTo(x-dir*6,y+9);cx.closePath();cx.fill();
+   if(t.warn){cx.font='700 10px "JetBrains Mono",monospace';cx.textAlign='center';cx.fillText('BREAKS',x,y-12)}}
+ }
+ // balls
+ for(const b of balls){let k=Math.min(1,(T-b.t0)/b.T);const x=(b.x0+(b.x1-b.x0)*k)*w,yy=(b.y0+(b.y1-b.y0)*k)*h-Math.sin(k*Math.PI)*b.arc*h,r=Math.max(5,(22-14*k))*(w/390);
+  if(b.done){const f=(T-b.t0-b.T)/.5;cx.globalAlpha=Math.max(0,1-f)}
+  cx.save();cx.globalCompositeOperation='multiply';cx.fillStyle='#0078bf';cx.beginPath();cx.arc(x+2.5,yy+2,r,0,7);cx.fill();cx.fillStyle='#ff48b0';cx.beginPath();cx.arc(x,yy,r,0,7);cx.fill();cx.restore();
+  if(!b.done){cx.strokeStyle='rgba(255,72,176,.5)';cx.lineWidth=2;for(let i=1;i<4;i++){const kk=Math.max(0,k-i*.06);const px=(b.x0+(b.x1-b.x0)*kk)*w,py=(b.y0+(b.y1-b.y0)*kk)*h-Math.sin(kk*Math.PI)*b.arc*h;cx.beginPath();cx.moveTo(px,py);cx.lineTo(px+(x-px)*.6,py+(yy-py)*.6);cx.stroke()}}
+  cx.globalAlpha=1}
+ // pops
+ pops=pops.filter(p=>T-p.t<1);for(const p of pops){const f=(T-p.t);cx.font='900 '+Math.round(34+f*20)+'px "Big Shoulders Display",sans-serif';cx.textAlign='center';cx.globalAlpha=1-f;cx.fillStyle='#ffe23a';cx.fillText(p.txt,p.x*w+2,p.y*h-20-f*30+2);cx.fillStyle='#1d2b6b';cx.fillText(p.txt,p.x*w,p.y*h-20-f*30);cx.globalAlpha=1}
+ // aiming + meter
+ if(hold&&playing){const {c,over}=charge(hold);const a=aimFrom(hold.p),A=wobAmp(c,over),wv=wob(T);const rx=(a.x+wv.x*A)*w,ry=(a.y+wv.y*A*.8)*h,rr=12+A*w*.9;
+  cx.strokeStyle='#1d2b6b';cx.lineWidth=2;cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(hold.p.x*w,hold.p.y*h);cx.lineTo(rx,ry);cx.stroke();cx.setLineDash([]);
+  cx.strokeStyle=over>0?'#ff48b0':'#1d2b6b';cx.lineWidth=3;cx.beginPath();cx.arc(rx,ry,rr,0,7);cx.stroke();cx.beginPath();cx.moveTo(rx-rr-6,ry);cx.lineTo(rx+rr+6,ry);cx.moveTo(rx,ry-rr-6);cx.lineTo(rx,ry+rr+6);cx.stroke();
+  // velo meter
+  const mx=12,my=h*.2,mh=h*.6,mw=16;cx.fillStyle='rgba(243,236,224,.85)';cx.fillRect(mx-4,my-28,mw+48,mh+40);cx.strokeStyle='#1d2b6b';cx.lineWidth=2;cx.strokeRect(mx,my,mw,mh);
+  const zl=.78,zh=.93;cx.fillStyle='rgba(255,226,58,.9)';cx.fillRect(mx,my+mh*(1-zh),mw,mh*(zh-zl));
+  cx.fillStyle=over>0?'#0078bf':'#ff48b0';cx.fillRect(mx,my+mh*(1-c),mw,mh*c);
+  cx.font='900 30px "Big Shoulders Display",sans-serif';cx.fillStyle='#1d2b6b';cx.textAlign='left';cx.fillText(mphOf(c),mx+mw+5,my+mh*(1-c)+10);cx.font='700 9px "JetBrains Mono",monospace';cx.fillText('MPH',mx,my-8);
+  if(over>.05){cx.font='900 22px "Big Shoulders Display",sans-serif';cx.fillStyle='#ff48b0';cx.textAlign='center';cx.fillText('LET IT GO',w/2,h-18)}
+ }else if(playing&&ballsLeft>0&&!balls.some(b=>!b.done)){cx.font='700 11px "JetBrains Mono",monospace';cx.fillStyle='rgba(29,43,107,.75)';cx.textAlign='center';cx.fillText('hold anywhere, drag to aim, release',w/2,h-14)}
+ // thrower's hand
+ cx.save();cx.globalCompositeOperation='multiply';cx.fillStyle='#ff48b0';const kx=w*.8,ky=h*(1.04-armKick*.06);cx.beginPath();cx.ellipse(kx,ky,w*.07,h*.05,0,0,7);cx.fill();cx.restore()}
+
+function finish(){playing=false;const p=getPB();const key=HARD?'hard':'normal';const isPB=!p[key]||score>p[key];if(isPB)p[key]=score;const heat=topHit||topMph;if(!p.mph||topHit>p.mph)p.mph=topHit;try{localStorage.setItem(PBK,JSON.stringify(p))}catch(e){}
+ const most=slotUse.indexOf(Math.max(...slotUse));
+ award('heater',{name:'HEATER',color:'#ff48b0',data:{mph:heat,label:heat+' mph',score,hits,slot:SLOTS[most].name,hard:HARD}});
+ sfx('whistle',.8);if(hits>=5)setTimeout(()=>sfx('cheer',.7),300);
+ $('#game').classList.remove('on');$('#end').classList.add('on');$('#endMph').textContent=heat;
+ $('#endT').textContent=hits>=8?'Ace stuff':hits>=5?'Heat check':'Shake it off';
+ $('#endBox').innerHTML='<b>HEATER '+heat+' mph</b> is on your card. Inning 5 throws it right back at you.<br>Score '+score+(isPB?' &middot; new personal best'+(HARD?' (hard)':''):' &middot; best '+(p[key]))+'<br>Hits '+hits+' of 12 &middot; favorite slot: '+SLOTS[most].name+(HARD?' &middot; hard mode':'')+'<br>'+(hits>=8?'That is a closer. Badass!':hits>=5?'Velo plays, location wins. Siiiick.':'Every closer has a rough inning. One more, eh?');
+ renderLS(true);showPB();window.scrollTo({top:0,behavior:'smooth'});window.__heaterDone=true}
+function start(){initAudio();if(ac&&ac.state==='suspended')ac.resume();if(ac)startMusic();sfx('whistle',.7);
+ $('#intro').classList.add('off');$('#end').classList.remove('on');$('#game').classList.add('on');size();resetGame();playing=true;coach('Press and hold on the floor. Watch the velo climb. Let it go before your arm gets wild.')}
+$('#go').addEventListener('click',start);
+$('#again').addEventListener('click',start);
+$('#hard2').addEventListener('click',()=>{HARD=true;$('#hard').setAttribute('aria-pressed','true');$('#hard').textContent='Hard mode: on';start()});
+window.addEventListener('resize',()=>{if(playing)size()});
+requestAnimationFrame(t=>{last=t;frame(t)});
+/* test hook for QA and the preview recorder: aims with the right lead at a live target */
+window.__heater={state:()=>({score,ballsLeft,hits,topMph,playing,reads}),aim:(i,c)=>{const t=targets.filter(t=>!t.out)[i||0];if(!t)return null;const mph=Math.round(34+(SLOTS[slot].max-34)*(1-Math.pow(1-c,1.7)));const T=.36*(60/mph)*(HARD?.95:1)+.06;const x=t.x+t.vx*T*.9-SLOTS[slot].tail*(.4+.6*c);const fy=footY(t);const r=stage.getBoundingClientRect();return{x:r.left+x*r.width,y:r.top+(fy-.12*scale(t)+.13)*r.height}}};
+})();
+</script>
+</body>
+</html>
