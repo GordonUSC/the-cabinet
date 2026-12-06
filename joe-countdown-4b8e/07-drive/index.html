@@ -179,7 +179,7 @@ h1{font-family:var(--dsp);font-weight:400;font-size:clamp(34px,10vw,52px);line-h
   <a class="go" href="../08-garden/">Next: 3</a>
   <p class="later" id="later" hidden></p>
   <button class="again" id="again" type="button">Drive again</button>
-  <p class="credits">Made for you by Darby, Gordon's AI assistant, because Gordon asked. Map and skyline art made with Higgsfield. Music and sounds made with ElevenLabs.</p>
+  <p class="credits">Made for you by Darby, Gordon's AI assistant, because Gordon asked. Map and skyline art made with Higgsfield, and the moving sky too. The car is a 3D model made in Blender. Music and sounds made with ElevenLabs.</p>
 </section>
 </main>
 
@@ -279,6 +279,15 @@ $("mute").addEventListener("click",function(){muted=!muted;if(master)master.gain
 /* ---------- the road ---------- */
 var cv=$("road"),g=cv.getContext("2d"),W=0,H=0,DPR=1,HY=0,Y0=0;
 var sky=new Image();sky.src="assets/skyline.jpg";
+/* v2: the skyline breathes (a Higgsfield loop made from the same painting); the still stays as the fallback */
+var skyV=document.createElement("video");skyV.muted=true;skyV.defaultMuted=true;skyV.loop=true;skyV.playsInline=true;
+skyV.setAttribute("playsinline","");skyV.setAttribute("muted","");skyV.setAttribute("aria-hidden","true");skyV.preload="auto";
+skyV.style.cssText="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none";
+skyV.src="assets/sky-loop.mp4";document.body.appendChild(skyV);
+function skyPlay(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;try{var pr=skyV.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
+skyPlay();
+/* v2: the car is a Blender render, three steering poses in one sheet (left, straight, right) */
+var carImg=new Image();carImg.src="assets/car-sheet.webp";
 function size(){W=innerWidth;H=innerHeight;DPR=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);HY=H*.4;Y0=H*.78}
 addEventListener("resize",size);size();
 var SPEED=12,ZFAR=34,lane=1,carX=1,objs=[],caught=0,running=false,endAt=0,startT=0,finished=false,miles=0;
@@ -318,9 +327,10 @@ function draw(){
   g.setTransform(DPR,0,0,DPR,0,0);
   /* sky + skyline */
   var grd=g.createLinearGradient(0,0,0,HY);grd.addColorStop(0,"#0b0a2a");grd.addColorStop(1,"#3a0f4d");g.fillStyle=grd;g.fillRect(0,0,W,HY+2);
-  if(sky.complete&&sky.naturalWidth){
-    var iw=sky.naturalWidth,ih=sky.naturalHeight*.62,sc=Math.max(W/iw,(HY+10)/ih)*1.08,dw=iw*sc,dh=ih*sc,sway=(carX-1)*-14;
-    g.globalAlpha=.95;g.drawImage(sky,0,0,iw,ih,(W-dw)/2+sway,HY+6-dh,dw,dh);g.globalAlpha=1;
+  var src=sky,vOK=skyV.readyState>=2&&!skyV.paused&&skyV.videoWidth>0;if(vOK)src=skyV;
+  if(vOK||(sky.complete&&sky.naturalWidth)){
+    var iw=vOK?skyV.videoWidth:sky.naturalWidth,ih=(vOK?skyV.videoHeight:sky.naturalHeight)*.62,sc=Math.max(W/iw,(HY+10)/ih)*1.08,dw=iw*sc,dh=ih*sc,sway=(carX-1)*-14;
+    g.globalAlpha=.95;g.drawImage(src,0,0,iw,ih,(W-dw)/2+sway,HY+6-dh,dw,dh);g.globalAlpha=1;
   }
   /* ground */
   g.fillStyle="#0d0b24";g.fillRect(0,HY,W,H-HY);
@@ -358,12 +368,20 @@ function draw(){
   carX+=(lane-carX)*(reduced?1:.22);
   var cx=laneX(carX,1),cy=Y0,cw=Math.min(W*.27,150),ch=cw*.62;
   var sh=g.createRadialGradient(cx,cy+ch*.5,0,cx,cy+ch*.5,cw*.8);sh.addColorStop(0,"rgba(255,45,85,.32)");sh.addColorStop(1,"rgba(255,45,85,0)");g.fillStyle=sh;g.beginPath();g.ellipse(cx,cy+ch*.5,cw*.8,ch*.35,0,0,6.3);g.fill();
+  if(carImg.complete&&carImg.naturalWidth){
+    var fw=carImg.naturalWidth/3,fh=carImg.naturalHeight,dd=lane-carX,fi=dd<-.12?0:(dd>.12?2:1);
+    var dw=cw*1.3,dh=dw*fh/fw,dx=cx-dw/2,dy=cy+ch*.5-dh;
+    g.drawImage(carImg,fi*fw,0,fw,fh,dx,dy,dw,dh);
+    g.globalCompositeOperation="lighter";[.25,.75].forEach(function(k){var tx=dx+dw*(fi===0?k-.04:fi===2?k+.04:k),ty=dy+dh*.66,rr=dw*.13;
+      var tg=g.createRadialGradient(tx,ty,0,tx,ty,rr);tg.addColorStop(0,"rgba(255,40,70,.85)");tg.addColorStop(1,"rgba(255,40,70,0)");g.fillStyle=tg;g.beginPath();g.arc(tx,ty,rr,0,6.3);g.fill()});
+    g.globalCompositeOperation="source-over";
+  }else{
   g.fillStyle="#2a1f5e";roundRect(cx-cw/2,cy-ch*.35,cw,ch*.75,ch*.22);g.fill();
   g.fillStyle="#3c2f86";roundRect(cx-cw*.42,cy-ch*.62,cw*.84,ch*.42,ch*.2);g.fill();
   g.fillStyle="#0b0a2a";[-.2,.2].forEach(function(k){roundRect(cx+k*cw-cw*.09,cy-ch*.58,cw*.18,ch*.3,ch*.1);g.fill()});
   g.fillStyle="#ff2d55";g.shadowColor="#ff2d55";g.shadowBlur=18;
   roundRect(cx-cw*.46,cy+ch*.06,cw*.22,ch*.13,4);g.fill();roundRect(cx+cw*.24,cy+ch*.06,cw*.22,ch*.13,4);g.fill();g.shadowBlur=0;
-  g.fillStyle="#e7e1ff";g.font="900 "+Math.round(ch*.16)+"px Overpass, sans-serif";g.textAlign="center";g.fillText("H+B",cx,cy+ch*.2);
+  g.fillStyle="#e7e1ff";g.font="900 "+Math.round(ch*.16)+"px Overpass, sans-serif";g.textAlign="center";g.fillText("H+B",cx,cy+ch*.2);}
   /* pops */
   pops.forEach(function(p){var x=laneX(p.L,1),y=Y0-60;g.strokeStyle=p.c;g.globalAlpha=p.a;g.lineWidth=3;g.beginPath();g.arc(x,y,(1-p.a)*90+10,0,6.3);g.stroke();p.a-=.04});
   g.globalAlpha=1;pops=pops.filter(function(p){return p.a>0});
@@ -389,7 +407,7 @@ function drawExit(s,y){
   g.font="700 "+Math.round(h*.26)+"px Overpass, sans-serif";g.fillText("Home",W/2,yy+h*.8);
 }
 function begin(){
-  document.body.classList.add("on");$("start").hidden=true;
+  skyPlay();document.body.classList.add("on");$("start").hidden=true;
   initAudio();plan();lane=1;carX=1;caught=0;miles=0;finished=false;$("greens").textContent="0";
   startT=performance.now()/1000+.35;running=true;
   if(!ctx)flash("Sound is off here. Still a great drive.");

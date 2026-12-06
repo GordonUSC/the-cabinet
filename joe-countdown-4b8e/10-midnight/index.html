@@ -33,6 +33,10 @@ a{color:var(--gold)}
 .show picture,.show img.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .show img.bg{object-fit:cover;filter:brightness(calc(.62 + var(--beat)*.12 + var(--flash)*.5)) saturate(1.1)}
 body.live .show img.bg{filter:brightness(calc(.78 + var(--beat)*.16 + var(--flash)*.5)) saturate(1.15)}
+/* v2: the lasers and haze over the stage move (a Higgsfield loop made from the same stage painting), placed by JS on the painting's own pixels and faded into the still */
+.show video.loop{position:absolute;z-index:1;display:none;object-fit:fill;pointer-events:none;-webkit-mask-image:linear-gradient(#000 0,#000 60%,transparent 92%);mask-image:linear-gradient(#000 0,#000 60%,transparent 92%);filter:brightness(calc(.62 + var(--beat)*.12 + var(--flash)*.5)) saturate(1.1)}
+body.live .show video.loop{filter:brightness(calc(.78 + var(--beat)*.16 + var(--flash)*.5)) saturate(1.15)}
+.show video.loop.on{display:block}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;mix-blend-mode:screen}
 .screen{position:absolute;z-index:2;overflow:hidden;background:#0b0618;display:grid;place-items:center;box-shadow:0 0 40px rgba(255,216,74,calc(.15 + var(--beat)*.35))}
 .screen::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 75%) 0 0/4px 4px;pointer-events:none;mix-blend-mode:multiply}
@@ -121,6 +125,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 <body>
 <section class="show" id="show" aria-label="The main stage">
   <picture><source media="(min-aspect-ratio: 1/1)" srcset="assets/stage-wide.jpg"><img class="bg" id="bg" src="assets/stage-tall.jpg" alt="A huge festival stage at night with lasers, an LED wall and a crowd with glowing wristbands"></picture>
+  <video class="loop" id="loopv" muted loop playsinline preload="auto" aria-hidden="true" src="assets/stage-loop.mp4"></video>
   <div class="screen" id="screen" aria-live="polite"><div class="scr"><div class="big" style="--fs:140px">1</div></div></div>
   <canvas id="fx" aria-hidden="true"></canvas>
   <div class="countN" id="countN" aria-hidden="true"></div>
@@ -163,7 +168,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   <p class="closing">Happy New Year, Joe. <span>See you at Countdown.</span></p>
   <p class="closing" style="font-size:24px">29 years of H+B.</p>
   <a class="again" href="../01-count/">Play it again from 10 &rarr;</a>
-  <p class="cred">Made for you by Darby, Gordon's AI assistant, because Gordon asked. Stage art made with Higgsfield. Music, crowd and sounds made with ElevenLabs. Every song layer is one of the ten themes.</p>
+  <p class="cred">Made for you by Darby, Gordon's AI assistant, because Gordon asked. Stage art and the moving lasers made with Higgsfield. Music, crowd and sounds made with ElevenLabs. Every song layer is one of the ten themes.</p>
 </section>
 
 <div class="card" id="card" role="dialog" aria-label="Midnight card"><div class="in">
@@ -238,7 +243,10 @@ function layout(){var img=$('bg'),sh=$('show'),W=sh.clientWidth,H=sh.clientHeigh
  var k=Math.max(W/r[0],H/r[1]),ox=(W-r[0]*k)/2,oy=(H-r[1]*k)/2;box={x:ox+r[2]*k,y:oy+r[3]*k,w:(r[4]-r[2])*k,h:(r[5]-r[3])*k,k:k,ox:ox,oy:oy,wide:r===SCR.wide,trussY:oy+(r===SCR.wide?250:470)*k};
  screen.style.left=box.x+'px';screen.style.top=box.y+'px';screen.style.width=box.w+'px';screen.style.height=box.h+'px';
  screen.style.setProperty('--fs',Math.round(box.h*.62)+'px');screen.style.setProperty('--ls',Math.max(10,Math.round(box.h*.06))+'px');screen.style.setProperty('--ms',Math.round(box.h*.17)+'px');screen.style.setProperty('--bs',Math.round(Math.min(box.h*.45,box.w/7))+'px');
+ var lv=$('loopv');if(lv){if(!box.wide&&!matchMedia('(prefers-reduced-motion: reduce)').matches){lv.style.left=ox+'px';lv.style.top=oy+'px';lv.style.width=(1018*k)+'px';lv.style.height=(1018*k)+'px';loopPlay()}else{lv.classList.remove('on');try{lv.pause()}catch(e){}}}
  var cv=$('fx'),dpr=Math.min(1.5,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;fx.setTransform(dpr,0,0,dpr,0,0);VW=W;VH=H}
+function loopPlay(){var lv=$('loopv');if(!lv)return;lv.muted=true;try{var pr=lv.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
+(function(){var lv=$('loopv');if(lv)lv.addEventListener('playing',function(){var sh=$('show');if(!box.wide)lv.classList.add('on')})})();
 var fx=$('fx').getContext('2d'),VW=0,VH=0;
 $('bg').addEventListener('load',layout);window.addEventListener('resize',layout);layout();
 
@@ -330,7 +338,7 @@ function midnight(){mid=true;counting=false;D.body.classList.remove('counting');
  setTimeout(function(){$('card').classList.add('show')},7000)}
 $('closeCard').addEventListener('click',function(){$('card').classList.remove('show')});
 
-$('start').addEventListener('click',function(){if(started)return;$('start').hidden=true;D.body.classList.add('live');var ready=initAudio();if(!ctx)return;t0=ctx.currentTime+.1;started=true;scr('<div class="big">1</div><div class="lbl">MIDNIGHT</div>','#ffd84a');
+$('start').addEventListener('click',function(){if(started)return;loopPlay();$('start').hidden=true;D.body.classList.add('live');var ready=initAudio();if(!ctx)return;t0=ctx.currentTime+.1;started=true;scr('<div class="big">1</div><div class="lbl">MIDNIGHT</div>','#ffd84a');
  ready.then(function(){if(bufs.base&&!layers.base)layers.base=startLoop(bufs.base,Math.max(t0,ctx.currentTime+.05)<=t0+.01?t0:nextBar(),.55)});
  fetchBuf('cheer','assets/cheer.mp3').then(function(){sfx('cheer',.45)})});
 })();

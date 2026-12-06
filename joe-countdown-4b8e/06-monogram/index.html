@@ -114,9 +114,12 @@ a{color:var(--ink)}
 
 .pressRow{display:grid;grid-template-columns:1fr;gap:10px;align-items:center}
 .press{appearance:none;border:0;background:none;padding:0;cursor:pointer;display:block;width:min(100%,300px);margin:0 auto;position:relative}
-.press img{width:100%;display:block;filter:drop-shadow(0 10px 12px rgba(20,26,51,.25));transform-origin:30% 90%}
-.press.go img{animation:pressd .42s cubic-bezier(.3,1.4,.5,1)}
-@keyframes pressd{35%{transform:translateY(5px) scaleY(.97)}}
+.press img{width:100%;height:auto;display:block}
+/* v2: a Blender press whose arm really travels; 10 rendered frames in one sheet */
+.press .spr{position:absolute;inset:0;background:url(assets/press-sheet.webp) 0 0/1000% 100% no-repeat;opacity:0}
+.press.anim .spr{opacity:1}.press.anim img{visibility:hidden}
+.press.go{animation:pressd .5s ease-out}
+@keyframes pressd{40%{transform:translateY(2px)}}
 .pcount{display:flex;justify-content:center;gap:12px}
 .pcount span{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ink)}
 .pcount span.on{background:var(--ink);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--gold)}
@@ -227,7 +230,7 @@ html.js .nojs{display:none}
         <h2><b>4</b>Press it</h2>
         <p class="sub" id="pressSub">Pull the handle. Three times.</p>
         <div class="pressRow">
-          <button class="press" id="press" type="button" aria-label="Pull the press handle"><img src="assets/press.webp" alt="A cast iron embossing press with a brass knob"></button>
+          <button class="press" id="press" type="button" aria-label="Pull the press handle"><img src="assets/press3d.webp" width="600" height="452" alt="A navy cast iron embossing press with a brass knob on its lever"><span class="spr" aria-hidden="true"></span></button>
           <div class="pcount" aria-hidden="true"><span></span><span></span><span></span></div>
         </div>
       </section>
@@ -257,7 +260,7 @@ html.js .nojs{display:none}
   </div></div>
 
   <p class="nojs">An engraver's press. Lock an H into a B, pick Roman, Script or Old letters, pick a laurel, scroll or vine frame, then pull the handle three times to press it into cotton paper. The years tick from 1998 to 2026. That is 29 years. <a href="../07-drive/">Next: 4, Night Drive</a></p>
-  <p class="credit">Made for you by Darby, Gordon's AI assistant, because Gordon asked. Art, music and sound made with AI tools.</p>
+  <p class="credit">Made for you by Darby, Gordon's AI assistant, because Gordon asked. Art, music and sound made with AI tools. The press is a 3D model made in Blender.</p>
 </div>
 
 <script>
@@ -330,10 +333,18 @@ function radios(sel,fn){var bs=[].slice.call(D.querySelectorAll(sel));bs.forEach
 var stB=radios('#s2 .opt',function(b){setStyle(b.dataset.st);mark(2);if(st.presses===0)$('cap').textContent=b.textContent.trim()+' letters. Nice.';unlock(3);if(!$('s3').classList.contains('ok'))go(3)});
 var flB=radios('#s3 .opt',function(b){setFl(b.dataset.fl);mark(3);if(st.presses===0)$('cap').textContent='A '+b.textContent.trim().toLowerCase()+' frame. Ready to press.';unlock(4);if(!$('s4').classList.contains('ok'))go(4)});
 
+/* v2: step the rendered frames down and back up (0 to 9 to 0) */
+var sprEl=null,pullT=0;try{var pi=new Image();pi.src='assets/press-sheet.webp'}catch(e){}
+function pull(){sprEl=sprEl||D.querySelector('#press .spr');if(!sprEl)return;var pb=$('press');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){return}
+ var t0=performance.now(),DN=230,HOLD=90,UP=320,id=++pullT;pb.classList.add('anim');
+ (function step(now){if(id!==pullT)return;var t=now-t0,f;
+  if(t<DN)f=t/DN;else if(t<DN+HOLD)f=1;else if(t<DN+HOLD+UP)f=1-(t-DN-HOLD)/UP;else{pb.classList.remove('anim');sprEl.style.backgroundPosition='0 0';return}
+  var i=Math.round(f*9);sprEl.style.backgroundPosition=(i*100/9)+'% 0';requestAnimationFrame(step)})(t0)}
 /* 4. the press: three pulls, each one deeper */
 var press=$('press'),dots=[].slice.call(D.querySelectorAll('.pcount span'));
 press.addEventListener('click',function(){if($('s4').classList.contains('wait')||st.presses>=3)return;st.presses++;
- press.classList.remove('go');void press.offsetWidth;press.classList.add('go');card.classList.remove('thump');void card.offsetWidth;card.classList.add('thump');
+ press.classList.remove('go');void press.offsetWidth;press.classList.add('go');pull();card.classList.remove('thump');void card.offsetWidth;card.classList.add('thump');
  play('thunk',1,1-.04*st.presses);duck(.25,.05);setTimeout(function(){duck(.5,.6)},500);
  card.dataset.emb=st.presses;card.style.setProperty('--emb',st.presses);dots[st.presses-1].classList.add('on');
  var lines=['One. The ink takes.','Two. Deeper now.','Three. It is pressed.'];$('pressSub').textContent=lines[st.presses-1];$('cap').textContent=st.presses+' of 3 pressed.';
