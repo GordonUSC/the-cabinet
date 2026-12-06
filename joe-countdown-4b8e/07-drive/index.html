@@ -1,0 +1,416 @@
+<!doctype html>
+<!-- STYLE: Mid-century fold-out road map that turns into a synthwave neon night drive (Highway Gothic type, map halftone, magenta and cyan light trails) | WHY: Joe is the steady driver, so the piece starts as the paper map a careful driver keeps in the glovebox and becomes the city at night with his tape on the radio | ALT: Top-down 8-bit arcade racer with a pixel odometer -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* iOS sound fix 2026-12-05: play through the silent switch and unlock on a real tap */
+(function(){
+ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+ var A=window.AudioContext||window.webkitAudioContext, list=[];
+ if(A){ var W=function(o){ var c=o?new A(o):new A(); list.push(c); return c; }; W.prototype=A.prototype; window.AudioContext=W; window.webkitAudioContext=W; }
+ var el=null, done=false;
+ function kick(){
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  list.forEach(function(c){ if(c.state!=='running'){ try{c.resume()}catch(e){} } });
+  if(!done){ try{ el=el||new Audio('data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAAFgAACbEAHR0dHSgoKCgoMzMzMz09PT09SEhISFNTU1NTXl5eXmlpaWlpc3Nzc35+fn5+iYmJiZSUlJSUnp6enp6pqamptLS0tLS/v7+/ysrKysrU1NTU39/f39/q6urq9fX19fX/////AAAAAExhdmM2Mi4yOAAAAAAAAAAAAAAAACQELwAAAAAAAAmxyOH5+wAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV'); el.setAttribute('playsinline',''); el.loop=true; el.volume=0.01; var p=el.play(); if(p&&p.then)p.then(function(){done=true},function(){}); else done=true; }catch(e){} }
+ }
+ ['touchend','pointerup','click','keydown'].forEach(function(ev){ document.addEventListener(ev,kick,{capture:true,passive:true}); });
+ document.addEventListener('visibilitychange',function(){ if(!document.hidden) list.forEach(function(c){ if(c.state!=='running'){try{c.resume()}catch(e){}} }); });
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0a2a">
+<title>4: Night Drive</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="preload" href="assets/fonts/Overpass-normal-400-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Bungee-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+:root{
+  --paper:#f3e6c8; --ink:#2b2118; --route:#d7322b; --park:#9bbf7a; --sea:#5d9cc4;
+  --night:#0b0a2a; --magenta:#ff3ea5; --cyan:#2de2e6; --amber:#ffb347; --green:#3dff8a;
+  --tape:#e94f8a;
+  --sign:"Overpass",system-ui,sans-serif; --dsp:"Bungee","Overpass",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--night);color:var(--paper)}
+body{font-family:var(--sign);font-size:18px;line-height:1.4;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* ---------- the map (readable with no script) ---------- */
+.map{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;isolation:isolate;color:var(--ink);
+  display:flex;flex-direction:column;justify-content:space-between}
+.map .paper{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform-origin:56% 46%}
+.map::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(80% 60% at 50% 40%,transparent 50%,rgba(60,40,20,.28))}
+.top{padding:calc(18px + env(safe-area-inset-top)) 16px 0;display:flex;align-items:flex-start;gap:14px}
+.shield{flex:none;width:96px;height:108px;display:grid;place-items:center;color:#fff;background:#1f6b3d;
+  clip-path:path("M48 2 C70 12 88 8 94 6 C96 40 92 80 48 106 C4 80 0 40 2 6 C8 8 26 12 48 2Z");
+  font-family:var(--dsp);font-size:64px;line-height:1;padding-top:6px;box-shadow:inset 0 0 0 4px #fff;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+.shield span{display:block;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.legend{background:rgba(243,230,200,.93);border:2px solid var(--ink);padding:10px 12px 12px;max-width:290px;box-shadow:4px 4px 0 rgba(43,33,24,.35)}
+.legend .k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;margin:0;color:var(--route)}
+h1{font-family:var(--dsp);font-weight:400;font-size:clamp(34px,10vw,52px);line-height:.95;margin:.08em 0 .12em;color:var(--ink)}
+.legend p{margin:0;font-weight:600}
+.pins{list-style:none;display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 0;padding:0;align-items:center}
+.pins li{width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c,#c9b996);border:1.5px solid var(--ink)}
+.pins li.off{background:transparent;border-style:dashed;opacity:.55}
+.pins .cnt{width:auto;height:auto;transform:none;border:0;border-radius:0;background:none;font-weight:800;font-size:14px;margin-left:4px}
+.bottom{padding:0 16px calc(20px + env(safe-area-inset-bottom))}
+.radio-card{background:rgba(20,16,40,.92);color:var(--paper);border-radius:14px;padding:12px 14px;max-width:420px;margin:0 auto 12px;
+  border:2px solid #000;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.radio-card .k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:800;margin:0 0 4px}
+.cass{display:flex;gap:10px;align-items:center}
+.cass i{flex:none;width:46px;height:30px;border-radius:5px;background:var(--tape);position:relative;box-shadow:inset 0 0 0 3px rgba(0,0,0,.25)}
+.cass i::before,.cass i::after{content:"";position:absolute;top:9px;width:11px;height:11px;border-radius:50%;background:#1b1430;box-shadow:0 0 0 2px #fff}
+.cass i::before{left:8px}.cass i::after{right:8px}
+.cass b{display:block;font-weight:800}
+.cass small{display:block;font-size:14px;opacity:.85}
+.go{display:block;width:100%;max-width:420px;margin:0 auto;font-family:var(--dsp);font-size:22px;letter-spacing:.02em;color:#120a1e;
+  background:linear-gradient(180deg,#fff27a,var(--amber));border:3px solid #120a1e;border-radius:12px;padding:14px 18px;min-height:56px;cursor:pointer;
+  box-shadow:0 6px 0 #120a1e;text-align:center;text-decoration:none}
+.go:active{transform:translateY(3px);box-shadow:0 3px 0 #120a1e}
+.howto{text-align:center;font-weight:700;margin:10px 0 0;color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.nojs{max-width:420px;margin:12px auto 0;background:rgba(243,230,200,.95);border:2px solid var(--ink);padding:10px 12px;font-weight:600;text-align:center}
+
+/* ---------- the drive ---------- */
+.drive{position:fixed;inset:0;z-index:5;background:var(--night);opacity:0;pointer-events:none;transition:opacity 1.1s ease .5s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.on .drive{opacity:1;pointer-events:auto}
+.on .map .paper{animation:dive 1.8s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes dive{to{transform:scale(3.2) rotate(-8deg);filter:brightness(.25) saturate(2) hue-rotate(250deg)}}
+#road{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top)) 12px 0;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.odo{font-family:var(--sign);font-weight:900;font-size:13px;letter-spacing:.18em;color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
+.odo .digits{display:flex;gap:3px;margin-top:3px}
+.odo .digits b{display:block;width:26px;height:36px;line-height:36px;text-align:center;font-size:26px;letter-spacing:0;color:#fff;background:#141033;border:1px solid #3b3480;border-radius:4px;text-shadow:0 0 10px var(--cyan)}
+.greens{text-align:right;font-weight:900;font-size:13px;letter-spacing:.18em;color:var(--green);text-shadow:0 0 8px var(--green)}
+.greens b{display:block;font-size:40px;line-height:1;letter-spacing:0;color:#eafff2}
+.mute{pointer-events:auto;position:absolute;top:calc(56px + env(safe-area-inset-top));right:12px;font-family:var(--sign);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:#fff;background:rgba(20,16,51,.75);border:1px solid #5a4fc0;border-radius:999px;padding:9px 12px;min-height:40px;cursor:pointer}
+.mute{top:calc(104px + env(safe-area-inset-top))}
+.callout{position:absolute;left:0;right:0;top:30%;text-align:center;font-family:var(--dsp);font-size:clamp(28px,9vw,54px);color:#fff;
+  text-shadow:0 0 18px var(--magenta),0 0 2px #000;pointer-events:none;opacity:0;transition:opacity .25s}
+.callout.show{opacity:1}
+.dash{position:absolute;left:0;right:0;bottom:0;padding:0 12px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:64px 1fr 64px;gap:10px;align-items:end}
+.lane{height:64px;border-radius:14px;border:2px solid #5a4fc0;background:rgba(20,16,51,.7);color:#fff;font-family:var(--dsp);font-size:26px;cursor:pointer}
+.lane:active{background:#2a2170}
+.radio{background:linear-gradient(#1a1440,#100c2b);border:2px solid #5a4fc0;border-radius:14px;padding:8px 10px;min-height:64px;display:flex;align-items:center;gap:10px;cursor:pointer;color:#fff;font-family:var(--sign);text-align:left;width:100%}
+.radio .led{font-family:var(--sign);font-weight:900;font-size:12px;letter-spacing:.14em;color:var(--amber);text-shadow:0 0 6px var(--amber);display:block}
+.radio .now{font-weight:700;font-size:15px;line-height:1.2;display:block}
+.radio .tip{font-size:12px;opacity:.7;display:block}
+.radio i{flex:none;width:34px;height:22px;border-radius:4px;background:var(--tape);position:relative}
+.radio i::before,.radio i::after{content:"";position:absolute;top:6px;width:9px;height:9px;border-radius:50%;background:#100c2b;animation:spin 1s linear infinite}
+.radio i::before{left:5px}.radio i::after{right:5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- the result ---------- */
+.done{position:fixed;inset:auto 0 0 0;z-index:8;padding:20px 16px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(11,10,42,0),rgba(11,10,42,.96) 22%);text-align:center;
+  transform:translateY(105%);transition:transform .7s cubic-bezier(.2,.9,.2,1)}
+.done.show{transform:none}
+.done .k{font-weight:900;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin:0}
+.done h2{font-family:var(--dsp);font-weight:400;font-size:clamp(30px,9vw,46px);margin:.1em 0;color:#fff;text-shadow:0 0 16px var(--magenta)}
+.done ol{list-style:none;padding:0;margin:8px auto 14px;max-width:340px;font-weight:700;font-size:19px}
+.done ol li{display:flex;justify-content:space-between;border-bottom:1px dashed #4a4290;padding:6px 2px}
+.done ol b{color:var(--cyan)}
+.again{background:none;border:0;color:var(--cyan);font-family:var(--sign);font-weight:800;font-size:16px;margin-top:12px;cursor:pointer;text-decoration:underline;min-height:44px}
+.credits{font-size:12px;line-height:1.6;opacity:.75;max-width:52ch;margin:14px auto 0}
+.later{font-size:14px;margin:6px 0 0}
+@media (min-width:900px){
+  .top{padding-left:40px}
+  .dash{max-width:640px;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){.on .map .paper{animation:none}*{transition:none!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<main id="app">
+<section class="map" aria-label="The road map">
+  <img class="paper" src="assets/map.jpg" alt="A worn fold-out road map of a sunny coastal city, one red freeway running up the page" width="1520" height="2688">
+  <div class="top">
+    <div class="shield" aria-hidden="true"><span>4</span></div>
+    <div class="legend">
+      <p class="k">Joe's Countdown &middot; 4</p>
+      <h1>Night Drive</h1>
+      <p>Joe drives. The city glows.</p>
+      <ul class="pins" id="pins" aria-label="Sparks so far"></ul>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="radio-card">
+      <p class="k">On the radio</p>
+      <div class="cass"><i id="cassIcon" aria-hidden="true"></i><div><b id="tapeName">Your tape, side A</b><small id="tapeMoods">Play 6 first to make this yours.</small></div></div>
+    </div>
+    <button class="go" id="start" type="button" hidden>Start the car</button>
+    <p class="howto" id="howto" hidden>Tap left or right. Catch the green lights.</p>
+    <noscript><p class="nojs">Turn on JavaScript to drive. The map is yours either way. <a href="../08-garden/">Next: 3</a></p></noscript>
+  </div>
+</section>
+
+<section class="drive" id="drive" aria-label="The night drive">
+  <canvas id="road" aria-hidden="true"></canvas>
+  <div class="hud">
+    <div class="odo">MILES<div class="digits" id="odo"><b>0</b><b>0</b><b>0</b></div></div>
+    <div class="greens">GREENS<b id="greens">0</b></div>
+  </div>
+  <button class="mute" id="mute" type="button" aria-pressed="false">Sound on</button>
+  <div class="callout" id="callout" aria-live="polite"></div>
+  <div class="dash">
+    <button class="lane" id="left" type="button" aria-label="Change lane left">&larr;</button>
+    <button class="radio" id="radio" type="button" aria-label="Change the radio station">
+      <i aria-hidden="true"></i>
+      <span><span class="led" id="station">TAPE</span><span class="now" id="nowPlaying">Your tape, side A</span><span class="tip">Tap to change</span></span>
+    </button>
+    <button class="lane" id="right" type="button" aria-label="Change lane right">&rarr;</button>
+  </div>
+</section>
+
+<section class="done" id="done" aria-live="polite">
+  <p class="k">Exit reached &middot; 4 of 10</p>
+  <h2>Home, Joe.</h2>
+  <ol>
+    <li><span>Green lights</span><b id="rGreens">0</b></li>
+    <li><span>Miles</span><b id="rMiles">0</b></li>
+    <li><span>Spark</span><b>MILES</b></li>
+  </ol>
+  <a class="go" href="../08-garden/">Next: 3</a>
+  <p class="later" id="later" hidden></p>
+  <button class="again" id="again" type="button">Drive again</button>
+  <p class="credits">Made for you by Darby, Gordon's AI assistant, because Gordon asked. Map and skyline art made with Higgsfield. Music and sounds made with ElevenLabs.</p>
+</section>
+</main>
+
+<script>
+(function(){
+"use strict";
+var BPM=124,BEAT=60/BPM,BAR=BEAT*4,BARS=16;
+var KEY="joecountdown.sparks";
+var IDS=["number","tile","paint","treasure","tape","monogram","miles","garden","glow","midnight"];
+var DEF={number:"#ffc93c",tile:"#2fa7a0",paint:"#e8734a",treasure:"#c9a14a",tape:"#e94f8a",monogram:"#2f3e8f",miles:"#2de2e6",garden:"#7cc46a",glow:"#c04dff",midnight:"#ffd84a"};
+var $=function(id){return document.getElementById(id)};
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return {}}}
+var S=load();
+function get(id){if(S[id]&&typeof S[id]==="object")return S[id];for(var k in S){var v=S[k];if(v&&typeof v==="object"&&(String(k).toLowerCase()===id||String(v.name||"").toLowerCase()===id))return v}return null}
+function okc(c){return typeof c==="string"&&/^(#[0-9a-f]{3,8}|rgb|hsl)/i.test(c.trim())}
+function col(id){var s=get(id);return s&&okc(s.color)?s.color.trim():DEF[id]}
+function data(id){var s=get(id);return (s&&s.data&&typeof s.data==="object")?s.data:{}}
+
+/* spark pins */
+var pins=$("pins"),have=0;
+IDS.forEach(function(id){var li=document.createElement("li");if(get(id)){li.style.setProperty("--c",col(id));have++}else li.className="off";li.title=id.toUpperCase();pins.appendChild(li)});
+var cnt=document.createElement("li");cnt.className="cnt";cnt.textContent=have+" of 10";pins.appendChild(cnt);
+
+/* TAPE on the radio */
+var tape=get("tape"),td=data("tape"),moods=[];
+var m=td.moods||td.mood||td.sideA||td.tracks;
+if(typeof m==="string")moods=m.split(/[,;\/]+/);else if(Array.isArray(m))moods=m.map(function(x){return typeof x==="string"?x:(x&&(x.name||x.label||x.mood))||""});
+moods=moods.map(function(s){return String(s).trim()}).filter(Boolean).slice(0,4);
+var tapeColor=tape?col("tape"):"#8a7fb0";
+document.documentElement.style.setProperty("--tape",tapeColor);
+if(tape){
+  $("tapeName").textContent="Your 1998 tape, side A";
+  $("tapeMoods").textContent=moods.length?moods.join(", "):"Ready to play.";
+}else{
+  $("tapeName").textContent="Night FM";
+  var a=document.createElement("a");a.href="../01-count/";a.textContent="Start at 10 to make this yours.";
+  $("tapeMoods").textContent="";$("tapeMoods").appendChild(a);
+}
+/* lucky NUMBER is the exit */
+var nd=data("number"),lucky=parseInt(nd.n!=null?nd.n:(nd.number!=null?nd.number:nd.value),10);
+if(!(lucky>=1&&lucky<=99))lucky=0;
+var exitNum=lucky||4;
+
+$("start").hidden=false;$("howto").hidden=false;
+
+/* ---------- audio ---------- */
+var ctx=null,master=null,bus=null,fm=null,tp=null,t0=0,muted=false,buf={},station=tape?"tape":"fm",tapeOK=false;
+var bytes={};
+["assets/theme.mp3","assets/whoosh.mp3","assets/green.mp3","../05-1998/assets/theme.mp3"].forEach(function(u){
+  bytes[u]=fetch(u).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).catch(function(){return null})});
+function dec(u){return bytes[u].then(function(ab){if(!ab||!ctx)return null;return new Promise(function(res){try{var p=ctx.decodeAudioData(ab.slice(0),res,function(){res(null)});if(p&&p.catch)p.catch(function(){res(null)})}catch(e){res(null)}})})}
+function loopSrc(b,g){var s=ctx.createBufferSource();s.buffer=b;s.loop=true;var bars=Math.max(1,Math.round(b.duration/BAR));s.loopEnd=Math.min(b.duration,bars*BAR);s.connect(g);
+  var now=ctx.currentTime+.05;if(now<=t0)s.start(t0);else s.start(now,(now-t0)%s.loopEnd);return s}
+function initAudio(){
+  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  try{ctx=new AC()}catch(e){ctx=null;return}
+  if(ctx.state==="suspended")ctx.resume();
+  try{var bl=ctx.createBuffer(1,1,22050),bs=ctx.createBufferSource();bs.buffer=bl;bs.connect(ctx.destination);bs.start(0)}catch(e){}
+  master=ctx.createGain();master.connect(ctx.destination);
+  bus=ctx.createBiquadFilter();bus.type="lowpass";bus.frequency.value=11000;bus.connect(master);
+  fm=ctx.createGain();fm.gain.value=station==="fm"?.9:0;fm.connect(bus);
+  /* the cassette: a little narrower, like a car tape deck */
+  var hp=ctx.createBiquadFilter();hp.type="highpass";hp.frequency.value=140;
+  var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=6200;
+  tp=ctx.createGain();tp.gain.value=0;tp.connect(hp);hp.connect(lp);lp.connect(bus);
+  t0=ctx.currentTime+.35;
+  window.__drive={ctx:ctx,master:master};
+  dec("assets/theme.mp3").then(function(b){if(b)loopSrc(b,fm)});
+  dec("../05-1998/assets/theme.mp3").then(function(b){
+    if(b){tapeOK=true;loopSrc(b,tp);setStation(station,true)}
+    else{if(station==="tape"){station="fm";setStation("fm",true)}}
+  });
+  dec("assets/whoosh.mp3").then(function(b){buf.whoosh=b});
+  dec("assets/green.mp3").then(function(b){buf.green=b});
+}
+function setStation(s,quiet){
+  station=s;
+  $("station").textContent=s==="tape"?"TAPE":"NIGHT FM";
+  $("nowPlaying").textContent=s==="tape"?(moods.length?moods.slice(0,2).join(", ")+"...":"Your tape, side A"):"Night FM, 124";
+  if(!ctx)return;
+  var at=ctx.currentTime;
+  var useTape=s==="tape"&&tapeOK;
+  fm.gain.cancelScheduledValues(at);tp.gain.cancelScheduledValues(at);
+  fm.gain.setTargetAtTime(useTape?.0:.9,at,quiet?.01:.25);
+  tp.gain.setTargetAtTime(useTape?1:0,at,quiet?.01:.25);
+}
+$("radio").addEventListener("click",function(){
+  if(station==="fm"){if(tapeOK||!ctx)setStation("tape");else flash("Play 6 for the tape")}else setStation("fm");
+});
+function sfx(name,rate,pan,g){if(!ctx||!buf[name])return;var s=ctx.createBufferSource();s.buffer=buf[name];s.playbackRate.value=rate||1;
+  var gn=ctx.createGain();gn.gain.value=g==null?1:g;var node=gn;
+  if(ctx.createStereoPanner){var p=ctx.createStereoPanner();p.pan.value=pan||0;gn.connect(p);p.connect(master)}else gn.connect(master);
+  s.connect(gn);s.start()}
+$("mute").addEventListener("click",function(){muted=!muted;if(master)master.gain.setTargetAtTime(muted?0:1,ctx.currentTime,.05);
+  this.textContent=muted?"Sound off":"Sound on";this.setAttribute("aria-pressed",String(muted))});
+
+/* ---------- the road ---------- */
+var cv=$("road"),g=cv.getContext("2d"),W=0,H=0,DPR=1,HY=0,Y0=0;
+var sky=new Image();sky.src="assets/skyline.jpg";
+function size(){W=innerWidth;H=innerHeight;DPR=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);HY=H*.4;Y0=H*.78}
+addEventListener("resize",size);size();
+var SPEED=12,ZFAR=34,lane=1,carX=1,objs=[],caught=0,running=false,endAt=0,startT=0,finished=false,miles=0;
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function clock(){return ctx?ctx.currentTime-t0:(performance.now()/1000-startT)}
+function plan(){
+  objs=[];var lanes=[1,0,2,1,2,0,1,1,0,2,2,1,0,1,2,0];
+  for(var b=1;b<BARS;b++){
+    for(var k=0;k<4;k+=2){
+      var i=(b*2+k/2), L=lanes[(i*7+3)%16];
+      objs.push({t:b*BAR+k*BEAT,lane:L,kind:"green",got:false,gone:false});
+      if((i%3)===1)objs.push({t:b*BAR+(k+1)*BEAT,lane:(L+1+(i%2))%3,kind:"glow",got:false,gone:false});
+    }
+  }
+  objs.push({t:BARS*BAR-BEAT*2,lane:1,kind:"exit",got:false,gone:false});
+}
+function zOf(o,t){return (o.t-t)*SPEED}
+function sOf(z){return 1/(1+z*.32)}
+function laneX(L,s){return W/2+(L-1)*(W*.30)*s}
+function move(d){if(!running)return;var n=Math.max(0,Math.min(2,lane+d));if(n!==lane){lane=n;sfx("whoosh",1.05,d*.6,.55)}}
+$("left").addEventListener("click",function(e){e.stopPropagation();move(-1)});
+$("right").addEventListener("click",function(e){e.stopPropagation();move(1)});
+cv.addEventListener("click",function(e){move(e.clientX<W/2?-1:1)});
+addEventListener("keydown",function(e){if(e.key==="ArrowLeft")move(-1);if(e.key==="ArrowRight")move(1)});
+var NOTES=[0,2,4,7,9,12,14,16];
+function catchIt(o){
+  o.got=true;
+  if(o.kind==="green"){caught++;$("greens").textContent=caught;sfx("green",Math.pow(2,NOTES[caught%8]/12),(o.lane-1)*.5,.9);pop(o.lane,"#3dff8a")}
+  else{miles+=1;sfx("green",Math.pow(2,(NOTES[(caught+3)%8]-12)/12),(o.lane-1)*.5,.5);pop(o.lane,"#ffb347")}
+}
+var pops=[];function pop(L,c){pops.push({L:L,c:c,a:1})}
+var calloutT=0;function flash(s){$("callout").textContent=s;$("callout").classList.add("show");calloutT=performance.now()+1300}
+var LINES=["Green, green, green.","Smooth, Joe.","City glow.","That's the drive.","Windows down."];
+
+function draw(){
+  var t=clock();
+  g.setTransform(DPR,0,0,DPR,0,0);
+  /* sky + skyline */
+  var grd=g.createLinearGradient(0,0,0,HY);grd.addColorStop(0,"#0b0a2a");grd.addColorStop(1,"#3a0f4d");g.fillStyle=grd;g.fillRect(0,0,W,HY+2);
+  if(sky.complete&&sky.naturalWidth){
+    var iw=sky.naturalWidth,ih=sky.naturalHeight*.62,sc=Math.max(W/iw,(HY+10)/ih)*1.08,dw=iw*sc,dh=ih*sc,sway=(carX-1)*-14;
+    g.globalAlpha=.95;g.drawImage(sky,0,0,iw,ih,(W-dw)/2+sway,HY+6-dh,dw,dh);g.globalAlpha=1;
+  }
+  /* ground */
+  g.fillStyle="#0d0b24";g.fillRect(0,HY,W,H-HY);
+  var hz=g.createLinearGradient(0,HY-30,0,HY+40);hz.addColorStop(0,"rgba(255,62,165,0)");hz.addColorStop(.5,"rgba(255,62,165,.55)");hz.addColorStop(1,"rgba(255,62,165,0)");g.fillStyle=hz;g.fillRect(0,HY-30,W,70);
+  /* road surface */
+  var sN=1,sF=sOf(ZFAR);
+  g.beginPath();g.moveTo(laneX(-.62,sF),HY+(Y0-HY)*sF);g.lineTo(laneX(2.62,sF),HY+(Y0-HY)*sF);
+  var sB=sOf(-1.6);g.lineTo(laneX(2.62,sB),HY+(Y0-HY)*sB);g.lineTo(laneX(-.62,sB),HY+(Y0-HY)*sB);g.closePath();
+  var rg=g.createLinearGradient(0,HY,0,H);rg.addColorStop(0,"#1a1440");rg.addColorStop(1,"#241b55");g.fillStyle=rg;g.fill();
+  /* edge lines + dashes */
+  var off=(t*SPEED)%3;
+  g.lineCap="round";
+  [-.5,2.5].forEach(function(L){g.strokeStyle="#2de2e6";g.shadowColor="#2de2e6";g.shadowBlur=10;g.lineWidth=2;g.beginPath();
+    for(var z=ZFAR;z>=-1.6;z-=1){var s=sOf(z),x=laneX(L,s),y=HY+(Y0-HY)*s;if(z===ZFAR)g.moveTo(x,y);else g.lineTo(x,y)}g.stroke()});
+  g.shadowBlur=0;
+  [.5,1.5].forEach(function(L){for(var z=ZFAR-off;z>-1.6;z-=3){var s1=sOf(z),s2=sOf(Math.max(-1.6,z-1.3));
+    g.strokeStyle="rgba(255,62,165,"+Math.min(1,.25+s1*1.2)+")";g.lineWidth=Math.max(1,6*s1);g.beginPath();g.moveTo(laneX(L,s1),HY+(Y0-HY)*s1);g.lineTo(laneX(L,s2),HY+(Y0-HY)*s2);g.stroke()}});
+  /* streetlights */
+  var offL=(t*SPEED)%6;
+  for(var z=ZFAR-offL;z>-1.6;z-=6){var s=sOf(z),y=HY+(Y0-HY)*s,hgt=150*s;
+    [-1.15,3.15].forEach(function(L){var x=laneX(L,s);g.strokeStyle="rgba(150,140,255,"+(.3+s*.6)+")";g.lineWidth=Math.max(1,3*s);g.beginPath();g.moveTo(x,y);g.lineTo(x,y-hgt);g.stroke();
+      var gl=g.createRadialGradient(x,y-hgt,0,x,y-hgt,26*s+2);gl.addColorStop(0,"rgba(255,179,71,.95)");gl.addColorStop(1,"rgba(255,179,71,0)");g.fillStyle=gl;g.beginPath();g.arc(x,y-hgt,26*s+2,0,6.3);g.fill()})}
+  /* objects, far to near */
+  objs.slice().sort(function(a,b){return b.t-a.t}).forEach(function(o){
+    if(o.got||o.gone)return;var z=zOf(o,t);if(z>ZFAR||z<-1.6)return;var s=sOf(z),x=laneX(o.lane,s),y=HY+(Y0-HY)*s;
+    if(o.kind==="exit"){drawExit(s,y);return}
+    var r=(o.kind==="green"?30:18)*s+1.5,c=o.kind==="green"?"61,255,138":"255,179,71";
+    var yy=y-70*s;
+    if(o.kind==="green"){g.fillStyle="#0d0b24";g.fillRect(x-r*.75,yy-r*2.9,r*1.5,r*3.8);g.strokeStyle="rgba(150,140,255,.5)";g.lineWidth=1;g.strokeRect(x-r*.75,yy-r*2.9,r*1.5,r*3.8);
+      g.fillStyle="rgba(120,20,30,.7)";g.beginPath();g.arc(x,yy-r*1.9,r*.5,0,6.3);g.fill();}
+    var gl=g.createRadialGradient(x,yy,0,x,yy,r*2.2);gl.addColorStop(0,"rgba(255,255,255,.95)");gl.addColorStop(.25,"rgba("+c+",.95)");gl.addColorStop(1,"rgba("+c+",0)");
+    g.fillStyle=gl;g.beginPath();g.arc(x,yy,r*2.2,0,6.3);g.fill();
+  });
+  /* the car: two seats, top down, taillights */
+  carX+=(lane-carX)*(reduced?1:.22);
+  var cx=laneX(carX,1),cy=Y0,cw=Math.min(W*.27,150),ch=cw*.62;
+  var sh=g.createRadialGradient(cx,cy+ch*.5,0,cx,cy+ch*.5,cw*.8);sh.addColorStop(0,"rgba(255,45,85,.32)");sh.addColorStop(1,"rgba(255,45,85,0)");g.fillStyle=sh;g.beginPath();g.ellipse(cx,cy+ch*.5,cw*.8,ch*.35,0,0,6.3);g.fill();
+  g.fillStyle="#2a1f5e";roundRect(cx-cw/2,cy-ch*.35,cw,ch*.75,ch*.22);g.fill();
+  g.fillStyle="#3c2f86";roundRect(cx-cw*.42,cy-ch*.62,cw*.84,ch*.42,ch*.2);g.fill();
+  g.fillStyle="#0b0a2a";[-.2,.2].forEach(function(k){roundRect(cx+k*cw-cw*.09,cy-ch*.58,cw*.18,ch*.3,ch*.1);g.fill()});
+  g.fillStyle="#ff2d55";g.shadowColor="#ff2d55";g.shadowBlur=18;
+  roundRect(cx-cw*.46,cy+ch*.06,cw*.22,ch*.13,4);g.fill();roundRect(cx+cw*.24,cy+ch*.06,cw*.22,ch*.13,4);g.fill();g.shadowBlur=0;
+  g.fillStyle="#e7e1ff";g.font="900 "+Math.round(ch*.16)+"px Overpass, sans-serif";g.textAlign="center";g.fillText("H+B",cx,cy+ch*.2);
+  /* pops */
+  pops.forEach(function(p){var x=laneX(p.L,1),y=Y0-60;g.strokeStyle=p.c;g.globalAlpha=p.a;g.lineWidth=3;g.beginPath();g.arc(x,y,(1-p.a)*90+10,0,6.3);g.stroke();p.a-=.04});
+  g.globalAlpha=1;pops=pops.filter(function(p){return p.a>0});
+  /* logic */
+  if(running){
+    objs.forEach(function(o){if(o.got||o.gone)return;var z=zOf(o,t);
+      if(o.kind==="exit"){if(z<.2){o.gone=true;finish()}return}
+      if(z<.9&&z>-1.2&&o.lane===lane)catchIt(o);else if(z<-1.2)o.gone=true});
+    var mi=Math.max(0,Math.floor(Math.max(0,t)*SPEED/14)+miles);setOdo(mi);
+    if(Math.floor(t/BAR)!==lastBar){lastBar=Math.floor(t/BAR);if(lastBar>0&&lastBar%4===0&&lastBar<BARS)flash(LINES[(lastBar/4-1)%LINES.length])}
+  }
+  if(calloutT&&performance.now()>calloutT){$("callout").classList.remove("show");calloutT=0}
+  requestAnimationFrame(draw);
+}
+var lastBar=-1,odoV=-1;
+function setOdo(v){if(v===odoV)return;odoV=v;var s=("000"+v).slice(-3),b=$("odo").children;for(var i=0;i<3;i++)b[i].textContent=s[i]}
+function roundRect(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function drawExit(s,y){
+  var w=Math.max(40,W*.62*s),h=w*.42,x=W/2-w/2,yy=y-170*s-h;
+  g.strokeStyle="rgba(150,140,255,.6)";g.lineWidth=Math.max(1,3*s);g.beginPath();g.moveTo(x+w*.1,yy+h);g.lineTo(x+w*.1,y);g.moveTo(x+w*.9,yy+h);g.lineTo(x+w*.9,y);g.stroke();
+  g.fillStyle="#1f6b3d";roundRect(x,yy,w,h,6*s+1);g.fill();g.strokeStyle="#fff";g.lineWidth=Math.max(1,3*s);roundRect(x+4*s,yy+4*s,w-8*s,h-8*s,4*s+1);g.stroke();
+  g.fillStyle="#fff";g.textAlign="center";g.font="900 "+Math.round(h*.34)+"px Overpass, sans-serif";g.fillText("EXIT "+exitNum,W/2,yy+h*.45);
+  g.font="700 "+Math.round(h*.26)+"px Overpass, sans-serif";g.fillText("Home",W/2,yy+h*.8);
+}
+function begin(){
+  document.body.classList.add("on");$("start").hidden=true;
+  initAudio();plan();lane=1;carX=1;caught=0;miles=0;finished=false;$("greens").textContent="0";
+  startT=performance.now()/1000+.35;running=true;
+  if(!ctx)flash("Sound is off here. Still a great drive.");
+  setTimeout(function(){flash(lucky?"Exit "+lucky+". Your number.":"Next exit: home.")},1600);
+}
+$("start").addEventListener("click",begin);
+function finish(){
+  if(finished)return;finished=true;running=false;
+  var mi=odoV;$("rGreens").textContent=caught;$("rMiles").textContent=mi;
+  try{var all=load();all.miles={name:"MILES",color:"#2de2e6",earnedAt:new Date().toISOString(),data:{score:caught,greens:caught,miles:mi,exit:exitNum}};localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}
+  if(!lucky){$("later").hidden=false;$("later").innerHTML='Exit 4 for now. <a href="../01-count/">Start at 10 to make this yours.</a>'}
+  setTimeout(function(){$("done").classList.add("show")},500);
+}
+$("again").addEventListener("click",function(){
+  /* keep the music playing; the new road starts on the next bar */
+  $("done").classList.remove("show");plan();
+  var base=Math.ceil(clock()/BAR)*BAR+BAR;objs.forEach(function(o){o.t+=base});
+  caught=0;finished=false;lane=1;$("greens").textContent="0";miles=-Math.floor(base*SPEED/14);odoV=-1;running=true;lastBar=Math.floor(clock()/BAR);
+});
+requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

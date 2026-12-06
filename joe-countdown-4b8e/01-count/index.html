@@ -1,0 +1,386 @@
+<!doctype html>
+<!-- STYLE: Split-flap departures board (1960s terminal Solari-style flaps in warm amber on black, Antonio condensed caps, IBM Plex Mono labels) set over a Higgsfield night-terminal photograph | WHY: Joe loves to count and keep lists, and a flap board is a list that counts out loud, clack by clack, and it says "departures" the way a countdown does | ALT: a chunky mechanical tally counter in chrome, rejected because one counter cannot hold the ten-stop list that ties the whole countdown together -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* iOS sound fix 2026-12-05: play through the silent switch and unlock on a real tap */
+(function(){
+ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+ var A=window.AudioContext||window.webkitAudioContext, list=[];
+ if(A){ var W=function(o){ var c=o?new A(o):new A(); list.push(c); return c; }; W.prototype=A.prototype; window.AudioContext=W; window.webkitAudioContext=W; }
+ var el=null, done=false;
+ function kick(){
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  list.forEach(function(c){ if(c.state!=='running'){ try{c.resume()}catch(e){} } });
+  if(!done){ try{ el=el||new Audio('data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAAFgAACbEAHR0dHSgoKCgoMzMzMz09PT09SEhISFNTU1NTXl5eXmlpaWlpc3Nzc35+fn5+iYmJiZSUlJSUnp6enp6pqamptLS0tLS/v7+/ysrKysrU1NTU39/f39/q6urq9fX19fX/////AAAAAExhdmM2Mi4yOAAAAAAAAAAAAAAAACQELwAAAAAAAAmxyOH5+wAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV'); el.setAttribute('playsinline',''); el.loop=true; el.volume=0.01; var p=el.play(); if(p&&p.then)p.then(function(){done=true},function(){}); else done=true; }catch(e){} }
+ }
+ ['touchend','pointerup','click','keydown'].forEach(function(ev){ document.addEventListener(ev,kick,{capture:true,passive:true}); });
+ document.addEventListener('visibilitychange',function(){ if(!document.hidden) list.forEach(function(c){ if(c.state!=='running'){try{c.resume()}catch(e){}} }); });
+})();
+</script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a08">
+<title>10: Count With Me</title>
+<meta name="description" content="Joe's Countdown, number 10. A split-flap board you count on, tap by tap.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{
+  --amber:#ffbf2e; --amber2:#e9a10f; --amberDim:#7a5a14; --ink:#0b0a08; --face:#1c1b18; --face2:#141311;
+  --line:#000; --paper:#f3ead6; --mono:"IBM Plex Mono",ui-monospace,monospace; --cond:"Antonio","Arial Narrow",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink);color:var(--paper)}
+body{font-family:var(--mono);font-weight:500;min-height:100svh;overflow-x:hidden;-webkit-text-size-adjust:100%}
+.bg{position:fixed;inset:0;background:url(assets/terminal.webp) center 30%/cover no-repeat;z-index:0}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,8,.55),rgba(11,10,8,.78) 45%,rgba(11,10,8,.92))}
+a{color:var(--amber)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 12px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.tag{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+.tag b{display:inline-block;background:var(--amber);color:var(--ink);padding:2px 6px;margin-right:6px;letter-spacing:.1em}
+.mute{background:var(--face);border:1px solid #3a372f;color:var(--amber);font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:9px 12px;min-height:40px;border-radius:4px}
+.mute[aria-pressed="true"]{color:#8b8576}
+
+/* the board housing */
+.board{background:linear-gradient(180deg,#24221d,#161511);border-radius:10px;padding:14px 12px 16px;
+  box-shadow:inset 0 1px 0 #3d3a32,0 0 0 2px #0a0907,0 0 0 6px #2b2822,0 0 0 7px #0a0907,0 30px 60px rgba(0,0,0,.7);position:relative}
+.board::before,.board::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8a8170,#2b2822);top:8px}
+.board::before{left:8px}.board::after{right:8px}
+.lbl{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#a79c80;display:flex;justify-content:space-between;margin:2px 4px 6px}
+
+/* ===== split flap ===== */
+.flap{position:relative;display:inline-block;width:var(--w,26px);height:var(--h,38px);perspective:300px;border-radius:3px;
+  background:var(--face2);box-shadow:0 2px 0 #000,inset 0 0 0 1px #000;vertical-align:top;color:var(--paper)}
+.flap .h{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:linear-gradient(180deg,#26241f,var(--face));border-radius:3px 3px 0 0}
+.flap .h.b{top:50%;background:linear-gradient(180deg,#1a1916,#121110);border-radius:0 0 3px 3px}
+.flap .h.t{top:0}
+.flap .h i{position:absolute;left:0;right:0;top:0;height:var(--h,38px);display:grid;place-items:center;font-style:normal;
+  font-family:var(--cond);font-weight:700;font-size:calc(var(--h,38px) * .78);line-height:1;text-transform:uppercase}
+.flap .h.b i{top:calc(var(--h,38px) * -.5)}
+.flap .h i svg{width:62%;height:62%}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000;box-shadow:0 1px 0 rgba(255,255,255,.04);z-index:5}
+.flap .l{transform-origin:50% 100%;z-index:3;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flap .l.b{transform-origin:50% 0;z-index:3}
+.flap.am .h i{color:var(--amber)}
+.flap.lit{background:var(--amber)}
+.flap.lit .h{background:linear-gradient(180deg,#ffd35c,var(--amber))}
+.flap.lit .h.b{background:linear-gradient(180deg,#f2b120,#e9a10f)}
+.flap.lit .h i{color:var(--ink)}
+
+/* big countdown number */
+.bignum{display:flex;gap:6px;justify-content:center;margin:4px 0 12px}
+.bignum .flap{--w:min(28vw,128px);--h:min(38vw,170px);border-radius:6px}
+.bignum .flap .h i{color:var(--amber);font-size:calc(var(--h) * .86)}
+.row{display:flex;gap:3px;justify-content:center;flex-wrap:nowrap}
+.title .flap{--w:min(6.6vw,30px);--h:min(10vw,44px)}
+.title{margin-bottom:10px}
+.fb{font-family:var(--cond);font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.04em}
+.fb.big{font-size:min(40vw,180px);line-height:1}
+.fb.ttl{font-size:clamp(30px,9vw,44px);letter-spacing:.12em}
+.msg{min-height:44px;display:grid;place-items:center;text-align:center;font-size:clamp(14px,4vw,17px);line-height:1.3;color:var(--paper);padding:4px 8px;letter-spacing:.02em}
+.msg b{color:var(--amber);font-weight:600}
+
+/* play grid */
+.gridwrap{position:relative;margin:8px auto 6px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;touch-action:manipulation}
+.grid .flap{--w:100%;--h:min(14vw,62px);width:100%}
+.grid .flap.cell{cursor:pointer}
+.grid .flap.hit{animation:hit .35s ease-out}
+@keyframes hit{40%{transform:scale(.9)}100%{transform:scale(1)}}
+.tapall{position:absolute;inset:0;background:transparent;border:0;z-index:8;display:none}
+.rushing .tapall{display:block}
+
+.stats{display:flex;justify-content:space-between;align-items:center;margin:10px 2px 2px;gap:8px}
+.ctr{display:flex;align-items:center;gap:8px}
+.ctr .row .flap{--w:min(10vw,42px);--h:min(14vw,60px)}
+.ctr .row .flap .h i{color:var(--amber)}
+.ctr>span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#a79c80;writing-mode:vertical-rl;transform:rotate(180deg)}
+.btn{background:var(--amber);color:var(--ink);border:0;border-radius:4px;font-family:var(--cond);font-weight:700;font-size:clamp(20px,6vw,26px);letter-spacing:.08em;text-transform:uppercase;
+  padding:12px 22px 11px;min-height:52px;box-shadow:0 4px 0 #8a6110,0 10px 20px rgba(0,0,0,.45)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #8a6110}
+.btn.ghost{background:transparent;color:var(--amber);box-shadow:inset 0 0 0 2px var(--amber)}
+.actions{display:flex;justify-content:center;gap:10px;margin:10px 0 4px;flex-wrap:wrap}
+
+/* lucky number picker */
+.picker{display:none;flex-direction:column;align-items:center;gap:8px;margin:6px 0}
+.picking .picker{display:flex}
+.picking .gridwrap,.picking .stats{display:none}
+.pick{display:flex;gap:14px}
+.dial{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dial .flap{--w:min(24vw,104px);--h:min(32vw,140px);border-radius:6px}
+.dial .flap .h i{color:var(--amber);font-size:calc(var(--h) * .86)}
+.arrow{width:min(24vw,104px);height:46px;background:var(--face);border:1px solid #3a372f;border-radius:4px;color:var(--amber);font-size:18px;display:grid;place-items:center}
+.arrow:active{background:#2e2b24}
+
+/* departures list = spark row */
+.deps{margin-top:16px;background:#0f0e0c;border-radius:8px;padding:10px 8px 8px;box-shadow:inset 0 0 0 1px #2b2822}
+.deps h2{font-family:var(--cond);font-weight:700;color:var(--amber);font-size:22px;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 8px}
+.deps h2 small{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--paper)}
+.dep{display:grid;grid-template-columns:34px 1fr 74px;gap:6px;align-items:center;padding:5px 4px;border-top:1px solid #23211c;font-size:clamp(11px,3.2vw,13px);letter-spacing:.08em;text-transform:uppercase}
+.dep .n{font-family:var(--cond);font-weight:700;font-size:18px;color:var(--amber);text-align:center;background:var(--face2);border-radius:3px;padding:1px 0}
+.dep .s{text-align:center;border-radius:3px;padding:3px 0;font-weight:600;font-size:11px;letter-spacing:.14em;color:#8b8576;background:var(--face2)}
+.dep.done .s{background:var(--amber);color:var(--ink)}
+.dep.now .s{color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber);animation:blink 1.2s steps(2) infinite}
+.dep.done .t{color:var(--paper)}
+.dep .t{color:#b9b09a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes blink{50%{opacity:.35}}
+
+.next{display:none;margin:16px auto 0;text-decoration:none;text-align:center}
+.ended .next{display:block}
+.next .btn{display:inline-flex;align-items:center;gap:12px}
+.end{display:none;text-align:center;margin-top:12px}
+.ended .end{display:block}
+.end p{font-size:15px;line-height:1.45;color:var(--paper)}
+.end p b{color:var(--amber)}
+.credit{font-size:12px;line-height:1.5;color:#a79c80;text-align:center;margin:22px 8px 0}
+.nojs{font-size:15px;line-height:1.5;margin:14px 6px 0;color:var(--paper)}
+.nojs a{display:inline-block;margin-top:10px}
+html.js .nojs{display:none}
+html:not(.js) .grid,html:not(.js) .stats,html:not(.js) .actions,html:not(.js) .mute,html:not(.js) .picker,html:not(.js) .deps{display:none}
+@media (min-width:900px){ .wrap{padding-top:40px} }
+@media (prefers-reduced-motion:reduce){ .dep.now .s{animation:none} .grid .flap.hit{animation:none} }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="bg" aria-hidden="true"></div>
+<main class="wrap" id="app">
+  <div class="top">
+    <span class="tag"><b>JOE</b>Countdown board</span>
+    <button class="mute" id="mute" type="button" aria-pressed="false">Sound on</button>
+  </div>
+
+  <section class="board" aria-label="Count With Me board">
+    <div class="lbl"><span>Now showing</span><span id="clock">Gate 10</span></div>
+    <div class="bignum" id="big" role="img" aria-label="Number 10"><span class="fb big">10</span></div>
+    <div class="row title" id="title" role="heading" aria-level="1" aria-label="Count With Me"><span class="fb ttl">Count With Me</span></div>
+    <p class="msg" id="msg" aria-live="polite">Hi Joe. Ten small games. One big night.</p>
+
+    <div class="gridwrap" id="gw">
+      <div class="grid" id="grid" aria-label="Counting board"></div>
+      <button class="tapall" id="tapall" type="button" aria-label="Tap to count"></button>
+    </div>
+
+    <div class="picker" id="picker" aria-label="Pick your lucky number">
+      <div class="pick">
+        <div class="dial"><button class="arrow" type="button" data-d="t" data-v="1" aria-label="Tens up">&#9650;</button><div class="row" id="dT"></div><button class="arrow" type="button" data-d="t" data-v="-1" aria-label="Tens down">&#9660;</button></div>
+        <div class="dial"><button class="arrow" type="button" data-d="o" data-v="1" aria-label="Ones up">&#9650;</button><div class="row" id="dO"></div><button class="arrow" type="button" data-d="o" data-v="-1" aria-label="Ones down">&#9660;</button></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="ctr"><span>Count</span><div class="row" id="ctr"></div></div>
+      <div class="ctr"><span id="sideLbl">Round</span><div class="row" id="rnd"></div></div>
+    </div>
+    <div class="actions" id="actions"><button class="btn" id="go" type="button">Start</button></div>
+    <p class="nojs">This is a split-flap board for Joe. With JavaScript on, you count stars, catch lights, tap as fast as you can, and pick a lucky number from 1 to 99. That number travels with you to the next nine games. <a href="../02-tile/">Next: 9, Tile by Tile</a></p>
+  </section>
+
+  <div class="end" id="end">
+    <p id="endline">You counted <b>0</b> things today.</p>
+  </div>
+  <a class="next" href="../02-tile/"><span class="btn">Next: 9 &nbsp;Tile by Tile <span aria-hidden="true">&rarr;</span></span></a>
+
+  <section class="deps" aria-label="Your countdown, ten stops">
+    <h2>Departures <small id="sparkCount">0 of 10</small></h2>
+    <div id="deplist"></div>
+  </section>
+  <p class="credit">Made for you by Darby, Gordon's AI assistant, because Gordon asked.<br>Art made with Higgsfield. Music and sound made with ElevenLabs.</p>
+</main>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var app=$('#app'), reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- sparks ---------- */
+  var KEY='joecountdown.sparks';
+  var STOPS=[['number','10','Count With Me','01-count'],['tile','9','Tile by Tile','02-tile'],['paint','8','The Wall','03-wall'],['treasure','7','The Collection','04-shelf'],['tape','6','1998','05-1998'],['monogram','5','H+B','06-monogram'],['miles','4','Night Drive','07-drive'],['garden','3','Twenty Nine','08-garden'],['glow','2','Get Ready','09-glow'],['midnight','1','Midnight','10-midnight']];
+  function readSparks(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+  function saveSpark(id,obj){try{var s=readSparks();s[id]=obj;localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  function drawDeps(){
+    var s=readSparks(), n=0, box=$('#deplist'); box.innerHTML='';
+    STOPS.forEach(function(st,i){
+      var got=!!s[st[0]]; if(got)n++;
+      var d=document.createElement('div'); d.className='dep'+(got?' done':(i===0?' now':''));
+      d.innerHTML='<span class="n">'+st[1]+'</span><span class="t">'+st[2]+'</span><span class="s">'+(got?'Done':(i===0?'Now':(i===1?'Next':'Later')))+'</span>';
+      box.appendChild(d);
+    });
+    $('#sparkCount').textContent=n+' of 10';
+  }
+  drawDeps();
+
+  /* ---------- audio ---------- */
+  var AC=window.AudioContext||window.webkitAudioContext, ctx=null, master=null, bufs={}, muted=false, started=false, theme=null, themeGain=null;
+  function load(n){return fetch('assets/'+n+'.mp3').then(function(r){return r.arrayBuffer()}).then(function(b){return new Promise(function(res,rej){ctx.decodeAudioData(b,res,rej)})}).then(function(x){bufs[n]=x}).catch(function(){})}
+  function startAudio(){
+    if(started||!AC)return; started=true;
+    ctx=new AC(); master=ctx.createGain(); master.gain.value=muted?0:1; master.connect(ctx.destination);
+    if(ctx.state!=='running'){try{ctx.resume()}catch(e){}}
+    ['flap','flap2','roll','chime'].forEach(load);
+    load('theme').then(function(){ if(!bufs.theme)return; theme=ctx.createBufferSource(); theme.buffer=bufs.theme; theme.loop=true;
+      themeGain=ctx.createGain(); themeGain.gain.setValueAtTime(0,ctx.currentTime); themeGain.gain.linearRampToValueAtTime(.55,ctx.currentTime+1.5);
+      theme.connect(themeGain); themeGain.connect(master); theme.start(); });
+  }
+  var SCALE=[1,1.122,1.26,1.335,1.498,1.682,1.888,2]; /* F major steps for the clacks */
+  function sfx(n,vol,rate){ if(!ctx||!bufs[n])return; var s=ctx.createBufferSource(); s.buffer=bufs[n]; s.playbackRate.value=rate||1; var g=ctx.createGain(); g.gain.value=vol==null?1:vol; s.connect(g); g.connect(master); s.start(); }
+  var clackN=0;
+  function clack(step){ clackN++; sfx(clackN%2?'flap':'flap2',.8,step==null?(0.9+Math.random()*.25):SCALE[step%8]*(step>=8?2:1)*.75); }
+  $('#mute').addEventListener('click',function(){ muted=!muted; this.setAttribute('aria-pressed',muted); this.textContent=muted?'Sound off':'Sound on'; if(master)master.gain.setTargetAtTime(muted?0:1,ctx.currentTime,.05); if(!muted)startAudio(); });
+
+  /* ---------- flaps ---------- */
+  var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z"/></svg>';
+  var BULB='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6.2" fill="currentColor"/><rect x="9" y="16.5" width="6" height="4.5" rx="1" fill="currentColor" opacity=".7"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".8"><path d="M12 .8v1.6M3 10H1.4M22.6 10H21M5.4 3.4l1.1 1.1M18.6 3.4l-1.1 1.1"/></g></svg>';
+  var BLOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor"/></svg>';
+  var CHARS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  function mkFlap(cls){
+    var f=document.createElement('span'); f.className='flap'+(cls?' '+cls:'');
+    f.innerHTML='<span class="h t"><i></i></span><span class="h b"><i></i></span>'; f._v=''; return f;
+  }
+  function paint(f,v){ f.querySelector('.h.t i').innerHTML=v; f.querySelector('.h.b i').innerHTML=v; f._v=v; }
+  function flipTo(f,v,ms){
+    ms=ms||70; if(f._v===v)return Promise.resolve();
+    if(reduce){ paint(f,v); return Promise.resolve(); }
+    var old=f._v; var lt=document.createElement('span'); lt.className='h t l'; lt.innerHTML='<i>'+old+'</i>';
+    var lb=document.createElement('span'); lb.className='h b l'; lb.innerHTML='<i>'+v+'</i>'; lb.style.transform='rotateX(90deg)';
+    f.querySelector('.h.t i').innerHTML=v; f.appendChild(lt); f.appendChild(lb); f._v=v;
+    return new Promise(function(res){
+      var a=lt.animate([{transform:'rotateX(0deg)'},{transform:'rotateX(-90deg)'}],{duration:ms,easing:'ease-in'});
+      a.onfinish=function(){ lt.remove(); var b=lb.animate([{transform:'rotateX(90deg)'},{transform:'rotateX(0deg)'}],{duration:ms,easing:'cubic-bezier(.3,1.6,.6,1)'});
+        b.onfinish=function(){ f.querySelector('.h.b i').innerHTML=v; lb.remove(); res(); }; };
+    });
+  }
+  function roll(f,v,steps,ms){ /* flip through a few random letters, then land */
+    var seq=[]; for(var i=0;i<(steps||3);i++)seq.push(CHARS[Math.floor(Math.random()*CHARS.length)]); seq.push(v);
+    return seq.reduce(function(p,ch){return p.then(function(){return flipTo(f,ch,ms||45)})},Promise.resolve());
+  }
+  function rowOf(el,len,cls){ el.innerHTML=''; var a=[]; for(var i=0;i<len;i++){var f=mkFlap(cls);paint(f,'');el.appendChild(f);a.push(f)} return a; }
+  function rollText(arr,txt,stag){ txt=txt.toUpperCase(); return Promise.all(arr.map(function(f,i){ var ch=txt[i]||''; if(ch===' ')ch='';
+    return new Promise(function(r){setTimeout(function(){ roll(f,ch,2+Math.floor(Math.random()*3)).then(r); if(i%3===0)clack(); },i*(stag||40))}); })); }
+
+  var big=rowOf($('#big'),2), title=rowOf($('#title'),13,'am');
+  var ctr=rowOf($('#ctr'),3), rnd=rowOf($('#rnd'),1);
+  paint(big[0],'1'); paint(big[1],'0');
+  [ 'COUNT WITH ME' ].forEach(function(t){ t.split('').forEach(function(ch,i){ paint(title[i],ch===' '?'':ch) }) });
+  function setCount(n){ var s=('00'+n).slice(-3); var p=[]; for(var i=0;i<3;i++){ if(ctr[i]._v!==s[i]) p.push(flipTo(ctr[i],s[i],55)); } return Promise.all(p); }
+  paint(ctr[0],'0');paint(ctr[1],'0');paint(ctr[2],'0'); paint(rnd[0],'1');
+
+  /* grid */
+  var COLS=6, ROWS=5, cells=[];
+  (function(){ var g=$('#grid'); for(var i=0;i<COLS*ROWS;i++){ var f=mkFlap('cell'); f.setAttribute('role','button'); f.setAttribute('tabindex','-1'); f.dataset.i=i; paint(f,''); g.appendChild(f); cells.push(f);} })();
+  function say(h){ $('#msg').innerHTML=h; }
+
+  /* ---------- game ---------- */
+  var state={round:0,count:0,total:0,stars:0,lights:0,lightsOf:16,taps:0,n:null,done:false};
+  var handler=null;
+  $('#grid').addEventListener('click',function(e){ var f=e.target.closest('.flap'); if(f&&handler)handler(f); });
+
+  function clearGrid(){ return Promise.all(cells.map(function(f,i){ f.classList.remove('lit','hot'); return new Promise(function(r){setTimeout(function(){flipTo(f,'',40).then(r)},i*8)}) })); }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t} return a; }
+  function actions(html){ $('#actions').innerHTML=html; }
+
+  /* round 1: count the stars */
+  function round1(){
+    state.round=1; state.count=0; setCount(0); flipTo(rnd[0],'1');
+    say('Count the stars. <b>Tap each one.</b>'); actions('');
+    var pick=shuffle(cells.slice()).slice(0,12);
+    pick.forEach(function(f,i){ f._star=true; setTimeout(function(){ f.classList.add('hot'); roll(f,STAR,2,40); if(i%2===0)clack(); },200+i*90); });
+    handler=function(f){
+      if(!f._star)return; f._star=false; f.classList.add('lit'); f.classList.remove('hit'); void f.offsetWidth; f.classList.add('hit');
+      state.count++; state.total++; clack(state.count-1); setCount(state.count);
+      if(state.count===12){ handler=null; state.stars=12; setTimeout(function(){ sfx('chime',.7); say('<b>12 stars.</b> Nice counting.'); actions('<button class="btn" id="n2" type="button">Next round</button>'); $('#n2').addEventListener('click',round2); },350); }
+    };
+  }
+
+  /* round 2: catch the lights */
+  function round2(){
+    handler=null; actions(''); clearGrid().then(function(){
+      state.round=2; state.count=0; setCount(0); flipTo(rnd[0],'2');
+      say('Lights blink on. <b>Catch them.</b>');
+      var spawned=0, open=0, total=state.lightsOf, beat=60/124*2*1000;
+      handler=function(f){ if(!f._on)return; f._on=false; clearTimeout(f._t); f.classList.add('lit'); f.classList.remove('hit'); void f.offsetWidth; f.classList.add('hit');
+        state.count++; state.total++; clack(state.count+1); setCount(state.count);
+        setTimeout(function(){ f.classList.remove('lit','hot'); flipTo(f,'',50); },420); };
+      function spawn(){
+        if(spawned>=total){ setTimeout(finish,2400); return; }
+        var free=cells.filter(function(c){return !c._on&&!c.classList.contains('lit')}); var f=free[Math.floor(Math.random()*free.length)];
+        spawned++; f._on=true; f.classList.add('hot'); roll(f,BULB,1,40); clack();
+        f._t=setTimeout(function(){ if(f._on){ f._on=false; f.classList.remove('hot'); flipTo(f,'',50); } },2300);
+        setTimeout(spawn,spawned<6?beat:beat*0.75);
+      }
+      setTimeout(spawn,700);
+      function finish(){ handler=null; state.lights=state.count; sfx('chime',.7);
+        say(state.count===total?'<b>All 16 lights.</b> Perfect.':'You caught <b>'+state.count+' of '+total+'.</b> Good eye.');
+        actions('<button class="btn" id="n3" type="button">Last round</button>'); $('#n3').addEventListener('click',round3); }
+    });
+  }
+
+  /* round 3: tap rush */
+  function round3(){
+    handler=null; actions(''); clearGrid().then(function(){
+      state.round=3; state.count=0; setCount(0); flipTo(rnd[0],'3');
+      say('Tap fast. <b>Ten seconds.</b> Tap to start.');
+      app.classList.add('rushing'); var t0=0, timer=null, left=10;
+      var tap=$('#tapall');
+      function onTap(){
+        if(!t0){ t0=Date.now(); say('Go! <b>10</b>'); timer=setInterval(function(){ left--; if(left>0){ say('Go! <b>'+left+'</b>'); clack(left); } else end(); },1000); }
+        state.count++; state.total++; setCount(state.count); clack(state.count);
+        var f=cells[Math.floor(Math.random()*cells.length)]; f.classList.add('lit'); flipTo(f,BLOCK,35).then(function(){ setTimeout(function(){ f.classList.remove('lit'); flipTo(f,'',35); },180) });
+      }
+      tap.onclick=onTap;
+      function end(){ clearInterval(timer); tap.onclick=null; app.classList.remove('rushing'); state.taps=state.count; sfx('roll',.8); sfx('chime',.6);
+        say('<b>'+state.taps+' taps.</b> Fast hands.'); actions('<button class="btn" id="n4" type="button">Pick your number</button>'); $('#n4').addEventListener('click',pickNumber); }
+      state._endRush=end;
+    });
+  }
+
+  /* lucky number */
+  var dT=rowOf($('#dT'),1), dO=rowOf($('#dO'),1);
+  function showN(){ var n=state.n; var s=('0'+n).slice(-2); flipTo(dT[0],s[0],50); flipTo(dO[0],s[1],50); }
+  function bump(d,v){ var t=Math.floor(state.n/10), o=state.n%10; if(d==='t')t=(t+v+10)%10; else o=(o+v+10)%10; var n=t*10+o; if(n===0)n=(v>0?1:99); state.n=n; showN(); clack(o); say('Lucky number: <b>'+state.n+'</b>'); }
+  $$('.arrow').forEach(function(b){ b.addEventListener('click',function(){ bump(b.dataset.d,+b.dataset.v); }); });
+  function pickNumber(){
+    handler=null; actions(''); app.classList.add('picking'); flipTo(rnd[0],'4');
+    var prev=readSparks().number; state.n=(prev&&prev.data&&prev.data.n)||((state.taps%99)||7);
+    paint(dT[0],'0'); paint(dO[0],'0'); showN();
+    say(prev?'Welcome back. Your number was <b>'+state.n+'</b>.':'Pick your lucky number. <b>1 to 99.</b>');
+    actions('<button class="btn" id="lock" type="button">Lock it in</button>'); $('#lock').addEventListener('click',lockIn);
+  }
+  function lockIn(){
+    if(state.done)return; state.done=true; actions(''); sfx('roll',1);
+    saveSpark('number',{name:'NUMBER',color:'#ffbf2e',earnedAt:new Date().toISOString(),data:{n:state.n,stars:state.stars,lights:state.lights,taps:state.taps}});
+    var s=('0'+state.n).slice(-2);
+    rollText(title,('NUMBER '+state.n).padEnd(13,' '),45);
+    say('Your number is <b>'+state.n+'</b>. It comes with you.');
+    setTimeout(function(){
+      sfx('chime',.8); drawDeps(); app.classList.add('ended');
+      $('#endline').innerHTML='You counted <b>'+state.total+'</b> things today.<br>Your <b>'+state.n+'</b> sets the tile pattern in 9.';
+      actions('<button class="btn ghost" id="again" type="button">Count again</button>'); $('#again').addEventListener('click',again);
+      setTimeout(function(){ $('.next').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); },600);
+    },1400);
+  }
+  function again(){ app.classList.remove('picking','ended'); state.done=false; state.total=0; rollText(title,'COUNT WITH ME',35); roll(big[0],'1',3); roll(big[1],'0',3); round1(); }
+
+  $('#go').addEventListener('click',function(){
+    startAudio(); sfx('roll',.9);
+    rollText(title,'COUNT WITH ME',35); roll(big[0],'1',5,50); roll(big[1],'0',6,50);
+    setTimeout(round1,500);
+  });
+
+  /* idle board shimmer on load: flip the title in once */
+  rowOf($('#title'),0); title=rowOf($('#title'),13,'am');
+  setTimeout(function(){ rollText(title,'COUNT WITH ME',60); },250);
+  $('#clock').textContent='Gate 10';
+
+  /* QA hook */
+  window.__joe={state:state,rushEnd:function(){ if(state._endRush) state._endRush(); }, ctx:function(){return ctx}};
+})();
+</script>
+</body>
+</html>

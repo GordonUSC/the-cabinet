@@ -1,0 +1,328 @@
+<!doctype html>
+<!-- STYLE: 1958 home catalog page (cream stock, DM Serif Display italic over Jost, spot-color plates, airbrushed gouache bathroom from Higgsfield) with glossy CSS ceramic tiles under a real Higgsfield glaze sheen | WHY: Joe runs the bathroom remodel and likes to watch a plan become a finished room, and a mid-century catalog is exactly where a plan turns into a room you can point at | ALT: a top-down photoreal tile-setting simulator, rejected because it reads like a work task instead of a gift -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* iOS sound fix 2026-12-05: play through the silent switch and unlock on a real tap */
+(function(){
+ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+ var A=window.AudioContext||window.webkitAudioContext, list=[];
+ if(A){ var W=function(o){ var c=o?new A(o):new A(); list.push(c); return c; }; W.prototype=A.prototype; window.AudioContext=W; window.webkitAudioContext=W; }
+ var el=null, done=false;
+ function kick(){
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  list.forEach(function(c){ if(c.state!=='running'){ try{c.resume()}catch(e){} } });
+  if(!done){ try{ el=el||new Audio('data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAAFgAACbEAHR0dHSgoKCgoMzMzMz09PT09SEhISFNTU1NTXl5eXmlpaWlpc3Nzc35+fn5+iYmJiZSUlJSUnp6enp6pqamptLS0tLS/v7+/ysrKysrU1NTU39/f39/q6urq9fX19fX/////AAAAAExhdmM2Mi4yOAAAAAAAAAAAAAAAACQELwAAAAAAAAmxyOH5+wAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV'); el.setAttribute('playsinline',''); el.loop=true; el.volume=0.01; var p=el.play(); if(p&&p.then)p.then(function(){done=true},function(){}); else done=true; }catch(e){} }
+ }
+ ['touchend','pointerup','click','keydown'].forEach(function(ev){ document.addEventListener(ev,kick,{capture:true,passive:true}); });
+ document.addEventListener('visibilitychange',function(){ if(!document.hidden) list.forEach(function(c){ if(c.state!=='running'){try{c.resume()}catch(e){}} }); });
+})();
+</script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4ecdc">
+<title>9: Tile by Tile</title>
+<meta name="description" content="Joe's Countdown, number 9. Lay a bathroom floor, one tile at a time.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{
+  --cream:#f4ecdc; --paper:#fbf6ea; --ink:#2b2a33; --soft:#6d6a72; --coral:#e8735a; --teal:#2f8f83; --mustard:#e2b13c; --mortar:#b9b2a4; --grout:#f3eee3;
+  --serif:"DM Serif Display",Georgia,serif; --sans:"Jost","Futura","Avenir Next",system-ui,sans-serif;
+  --gA:#2f8f83; --gB:#f2c6c2;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--cream);color:var(--ink)}
+body{font-family:var(--sans);font-weight:400;min-height:100svh;overflow-x:hidden;-webkit-text-size-adjust:100%;
+  background-image:radial-gradient(rgba(60,40,20,.05) 1px,transparent 1.2px);background-size:5px 5px}
+a{color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.wrap{max-width:560px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 16px 48px}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.top .cat{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
+.mute{background:transparent;border:1.5px solid var(--ink);border-radius:999px;padding:7px 14px;min-height:40px;font-size:13px;font-weight:600;letter-spacing:.08em}
+.mute[aria-pressed="true"]{opacity:.55}
+
+/* masthead */
+.mast{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin:18px 0 6px}
+.num{position:relative;width:clamp(120px,36vw,170px);aspect-ratio:1;border-radius:50%;background:var(--coral);display:grid;place-items:center;color:var(--paper);
+  box-shadow:6px 6px 0 var(--teal)}
+.num b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(108px,33vw,156px);line-height:1;transform:translate(-3%,2%)}
+.num small{position:absolute;top:18%;left:16%;font-family:var(--serif);font-style:italic;font-size:clamp(16px,4.6vw,22px)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,11vw,58px);line-height:.95;letter-spacing:-.01em}
+h1 em{display:block;color:var(--teal)}
+.sub{font-size:15px;color:var(--soft);margin-top:8px;letter-spacing:.02em}
+
+/* spark chips */
+.chips{display:flex;align-items:center;gap:4px;margin:14px 0 4px;flex-wrap:nowrap}
+.chips .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-right:4px}
+.chip{width:clamp(16px,5vw,24px);height:clamp(16px,5vw,24px);flex:none;border-radius:4px;background:var(--c);position:relative;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15),0 1px 0 rgba(0,0,0,.2);font-size:9px;font-weight:600;display:grid;place-items:center;color:rgba(0,0,0,.55)}
+.chip::after{content:"";position:absolute;inset:2px 2px auto auto;width:9px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(1px)}
+.chip.empty{background:transparent;border:1.5px dashed #b6ab95;box-shadow:none;color:#b6ab95}
+.chip.empty::after{display:none}
+.chips .ct{font-family:var(--serif);font-style:italic;font-size:17px;margin-right:6px;white-space:nowrap}
+
+.lead{font-size:clamp(17px,4.8vw,20px);line-height:1.35;margin:12px 0 0;min-height:2.7em}
+.lead b{font-weight:600;color:var(--teal)}
+.back{font-size:14px;margin-top:4px;color:var(--soft)} .back a{color:var(--coral);font-weight:600}
+
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border:0;border-radius:999px;font-family:var(--sans);font-weight:600;font-size:18px;letter-spacing:.04em;
+  padding:14px 26px;min-height:54px;box-shadow:0 4px 0 #000}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.btn.alt{background:var(--coral)} .btn.teal{background:var(--teal)}
+.actions{margin:16px 0 0;display:flex;gap:10px;flex-wrap:wrap}
+
+/* plates (catalog panels) */
+.plate{background:var(--paper);border:2px solid var(--ink);border-radius:4px;padding:14px;margin-top:16px;position:relative;box-shadow:5px 5px 0 rgba(43,42,51,.15)}
+.plate .tab{position:absolute;top:-13px;left:14px;background:var(--mustard);border:2px solid var(--ink);border-radius:3px;padding:1px 10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.opts{display:flex;gap:10px;margin:10px 0 4px}
+.shape{flex:1;background:var(--cream);border:2px solid var(--ink);border-radius:6px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;font-weight:600;min-height:92px}
+.shape svg{width:44px;height:44px}
+.shape[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.glazes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 6px}
+.glaze{aspect-ratio:1;border-radius:8px;border:0;background:var(--c);position:relative;box-shadow:inset 0 -5px 0 rgba(0,0,0,.14),0 2px 0 rgba(0,0,0,.25);overflow:hidden}
+.glaze::before{content:"";position:absolute;inset:0;background:url(assets/glaze.webp) center/cover;mix-blend-mode:soft-light;opacity:.9}
+.glaze span{position:absolute;left:0;right:0;bottom:4px;font-size:11px;font-weight:600;color:rgba(0,0,0,.6)}
+.glaze[data-k="A"]{outline:4px solid var(--ink);outline-offset:2px}
+.glaze[data-k="B"]{outline:4px dashed var(--ink);outline-offset:2px}
+.glaze i{position:absolute;top:5px;left:6px;font-style:normal;font-family:var(--serif);font-size:18px;color:var(--ink)}
+.patt{display:flex;align-items:center;gap:12px;font-size:15px;margin-top:8px}
+.patt .mini{width:72px;height:48px;flex:none;border:2px solid var(--ink);border-radius:3px;display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--grout);padding:1px}
+.patt .mini i{display:block}
+.patt b{font-weight:600}
+
+/* the floor */
+.floorwrap{margin-top:16px}
+.counter{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 8px}
+.counter b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:34px;line-height:1}
+.counter span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+#floor{position:relative;width:100%;border:3px solid var(--ink);border-radius:3px;background:var(--mortar);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#floor::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(0,0,0,.12) 1px,transparent 1.5px) 0 0/6px 6px,radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.5px) 3px 3px/7px 7px}
+.band{position:absolute;left:0;right:0;background:var(--grout);opacity:0;transition:opacity .5s}
+.band.on{opacity:1}
+.slot{position:absolute;display:block}
+.slot::before{content:"";position:absolute;inset:8%;background:rgba(255,255,255,.16);border-radius:3px}
+.square .slot::before{border:1.5px dashed rgba(255,255,255,.55);background:none}
+.tile{position:absolute;inset:4.5%;border-radius:3px;background:var(--g);box-shadow:inset 0 -3px 0 rgba(0,0,0,.14),inset 0 2px 0 rgba(255,255,255,.35),0 2px 3px rgba(0,0,0,.25);overflow:hidden;
+  transform:translateY(-40%) scale(1.25);opacity:0;transition:transform .32s cubic-bezier(.3,1.6,.5,1),opacity .12s}
+.tile::before{content:"";position:absolute;inset:0;background:url(assets/glaze.webp) var(--gp,center)/220% auto;mix-blend-mode:soft-light;opacity:.95}
+.tile::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);transform:translateX(-120%)}
+.shined .tile::after{animation:shine 1.3s ease-in-out var(--sd,0s) both}
+@keyframes shine{to{transform:translateX(120%)}}
+.slot.set .tile{transform:none;opacity:1}
+.slot.set::before{display:none}
+.hex .slot,.hex .tile{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.hex .tile{inset:3%;border-radius:0}
+.penny .tile{border-radius:50%;inset:7%}
+.penny .slot::before{border-radius:50%}
+.hex .slot::before{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.squeegee{position:absolute;top:0;left:0;width:64px;height:20px;margin:-10px 0 0 -32px;border-radius:5px;background:linear-gradient(#f6c94a,#d99c1c);box-shadow:0 3px 0 #8a6010,0 6px 10px rgba(0,0,0,.3);pointer-events:none;opacity:0;z-index:5}
+.grouting .squeegee{opacity:1}
+.grouting #floor{cursor:grab}
+
+/* room reveal */
+.room{display:none;margin-top:18px}
+.revealed .room{display:block}
+.js .revealed .floorwrap.step{display:none}
+.roomart{position:relative;border:3px solid var(--ink);border-radius:3px;overflow:hidden;background:#efe2c9}
+.roomart img{display:block;width:100%;height:auto}
+.roomfloor{position:relative;height:clamp(120px,34vw,200px);perspective:420px;perspective-origin:50% -40%;overflow:hidden;background:var(--grout)}
+.roomfloor .plane{position:absolute;left:-30%;width:160%;top:0;transform-origin:50% 0;transform:rotateX(62deg)}
+.roomfloor .plane #floorClone{border:0;border-radius:0}
+.roomfloor::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(80,50,20,.25),transparent 40%,rgba(255,255,255,.12));pointer-events:none}
+.caption{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-top:12px}
+.caption .pl{font-family:var(--serif);font-style:italic;font-size:44px;line-height:1;color:var(--coral)}
+.caption p{font-size:15px;line-height:1.4}
+.caption p b{font-weight:600}
+.done-line{font-family:var(--serif);font-size:clamp(28px,8vw,38px);line-height:1.05;margin-top:14px}
+.done-line em{color:var(--teal)}
+.next{display:none;margin-top:18px;text-decoration:none}
+.ended .next{display:inline-flex}
+
+.credit{font-size:12px;line-height:1.5;color:var(--soft);margin-top:26px;border-top:1px solid #d8ccb3;padding-top:10px}
+.nojs{font-size:16px;line-height:1.5;margin-top:14px}
+html.js .nojs{display:none}
+.js .step{display:none}
+.js .step.on{display:block}
+html:not(.js) .step,html:not(.js) .mute,html:not(.js) .chips,html:not(.js) .actions{display:none}
+html:not(.js) .room{display:block}
+@media (prefers-reduced-motion:reduce){ .tile{transition:none} .shined .tile::after{animation:none} }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<main class="wrap" id="app">
+  <div class="top"><span class="cat">Joe's Countdown catalog</span><button class="mute" id="mute" type="button" aria-pressed="false">Sound on</button></div>
+
+  <header class="mast">
+    <div class="num" role="img" aria-label="Number 9"><small>No.</small><b>9</b></div>
+    <div><h1>Tile <em>by Tile</em></h1><p class="sub">A new bathroom floor, laid by Joe.</p></div>
+  </header>
+
+  <div class="chips" id="chips" aria-label="Sparks you have earned"></div>
+  <p class="lead" id="lead" aria-live="polite">Hi Joe. Let's lay a floor.</p>
+  <p class="back" id="back" hidden><a href="../01-count/">Start at 10 to make this yours.</a></p>
+  <div class="actions" id="actions"><button class="btn" id="go" type="button">Open the catalog</button></div>
+
+  <section class="plate step" id="pick" aria-label="Choose your tile">
+    <span class="tab">Choose</span>
+    <div class="opts" role="group" aria-label="Tile shape">
+      <button class="shape" type="button" data-s="square" aria-pressed="true"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="6" width="28" height="28" rx="2" fill="currentColor"/></svg>Square</button>
+      <button class="shape" type="button" data-s="hex" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l14 8v16l-14 8-14-8V12z" fill="currentColor"/></svg>Hex</button>
+      <button class="shape" type="button" data-s="penny" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="13" r="7" fill="currentColor"/><circle cx="27" cy="13" r="7" fill="currentColor"/><circle cx="20" cy="27" r="7" fill="currentColor"/></svg>Penny</button>
+    </div>
+    <p class="sub" style="margin-top:10px">Pick two glazes. Tap one, then another.</p>
+    <div class="glazes" id="glazes"></div>
+    <div class="patt"><div class="mini" id="mini" aria-hidden="true"></div><p id="pattTxt">Your number sets the pattern.</p></div>
+  </section>
+
+  <section class="floorwrap step" id="lay" aria-label="The floor">
+    <div class="counter"><span id="cLbl">Tiles set</span><b id="cNum">0 of 0</b></div>
+    <div id="floor" role="application" aria-label="Bathroom floor. Tap a spot to set a tile."><div class="squeegee" id="sq"></div></div>
+  </section>
+
+  <section class="room" id="room" aria-label="The finished bathroom">
+    <div class="roomart"><img src="assets/room.webp" alt="A mid-century bathroom: cream wall, round brass mirror, walnut vanity, a snake plant and a folded towel." width="1600" height="1194"><div class="roomfloor"><div class="plane" id="plane"></div></div></div>
+    <div class="caption"><span class="pl" id="plateNo">No. 9</span><p id="capTxt">Plate 9. The Joe floor.</p></div>
+    <p class="done-line" id="doneLine">Tile by tile. <em>Done.</em></p>
+    <p class="nojs">This page is a catalog where Joe lays a bathroom floor. With JavaScript on, he picks a tile shape and two glazes, his lucky number sets the pattern, and he sets every tile by hand, grouts it, and polishes it. <a href="../03-wall/">Next: 8, The Wall</a></p>
+  </section>
+
+  <a class="next btn teal" href="../03-wall/">Next: 8 &nbsp;The Wall <span aria-hidden="true">&rarr;</span></a>
+  <p class="credit">Made for you by Darby, Gordon's AI assistant, because Gordon asked.<br>Art made with Higgsfield. Music and sound made with ElevenLabs.</p>
+</main>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var app=$('#app'), reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var KEY='joecountdown.sparks', ORDER=['number','tile','paint','treasure','tape','monogram','miles','garden','glow','midnight'];
+  function readSparks(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+  function saveSpark(id,o){try{var s=readSparks();s[id]=o;localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  function drawChips(){ var s=readSparks(),n=0,h='';
+    ORDER.forEach(function(id,i){ if(s[id]){n++; h+='<span class="chip" style="--c:'+(s[id].color||'#ccc')+'" title="'+(s[id].name||id)+'">'+(10-i)+'</span>';} else h+='<span class="chip empty" title="Not yet">'+(10-i)+'</span>'; });
+    $('#chips').innerHTML='<span class="ct">'+n+' of 10</span>'+h; }
+  drawChips();
+
+  /* NUMBER spark */
+  var sp=readSparks(), N=(sp.number&&sp.number.data&&sp.number.data.n)||null;
+  if(!N){ $('#back').hidden=false; }
+  var n=N||7;
+  var TYPES=['diagonal','stripe','checker'], ptype=TYPES[n%3], rep=(n%4)+2;
+  function glazeOf(c,r){ /* 0 = glaze A, 1 = glaze B */
+    if(ptype==='stripe') return r%rep===0?1:0;
+    if(ptype==='diagonal') return (c+r)%rep===0?1:0;
+    var k=rep>3?2:1; return (Math.floor(c/k)+Math.floor(r/k))%2;
+  }
+  var pattWords={diagonal:'a diagonal, every '+rep+' tiles',stripe:'a stripe every '+rep+' rows',checker:(rep>3?'big checks':'checks')};
+
+  /* audio */
+  var AC=window.AudioContext||window.webkitAudioContext, ctx=null, master=null, bufs={}, muted=false, started=false;
+  function load(x){return fetch('assets/'+x+'.mp3').then(function(r){return r.arrayBuffer()}).then(function(b){return new Promise(function(res,rej){ctx.decodeAudioData(b,res,rej)})}).then(function(v){bufs[x]=v}).catch(function(){})}
+  function startAudio(){ if(started||!AC)return; started=true; ctx=new AC(); master=ctx.createGain(); master.gain.value=muted?0:1; master.connect(ctx.destination);
+    if(ctx.state!=='running'){try{ctx.resume()}catch(e){}}
+    ['set','grout','shine','ding'].forEach(load);
+    load('theme').then(function(){ if(!bufs.theme)return; var s=ctx.createBufferSource(); s.buffer=bufs.theme; s.loop=true; var g=ctx.createGain(); g.gain.setValueAtTime(0,ctx.currentTime); g.gain.linearRampToValueAtTime(.5,ctx.currentTime+1.2); s.connect(g); g.connect(master); s.start(); }); }
+  function sfx(x,v,r){ if(!ctx||!bufs[x])return; var s=ctx.createBufferSource(); s.buffer=bufs[x]; s.playbackRate.value=r||1; var g=ctx.createGain(); g.gain.value=v==null?1:v; s.connect(g); g.connect(master); s.start(); }
+  var MEL=[0,2,4,5,7,5,4,2, 0,4,7,9,7,4,2,0]; function semi(k){return Math.pow(2,k/12)}
+  $('#mute').addEventListener('click',function(){ muted=!muted; this.setAttribute('aria-pressed',muted); this.textContent=muted?'Sound off':'Sound on'; if(master)master.gain.setTargetAtTime(muted?0:1,ctx.currentTime,.05); if(!muted)startAudio(); });
+
+  function say(h){ $('#lead').innerHTML=h; }
+  function actions(h){ $('#actions').innerHTML=h; }
+  function show(id){ $$('.step').forEach(function(s){s.classList.toggle('on',s.id===id)}); }
+
+  /* glazes */
+  var GLAZES=[['#2f8f83','Seafoam'],['#f2c6c2','Blush'],['#f3d27a','Butter'],['#8fb9e0','Sky'],['#b9d8b0','Mint'],['#e8735a','Coral'],['#2e3f6e','Navy'],['#f6f0e2','Cream']];
+  var pick={shape:'square',A:null,B:null};
+  (function(){ var g=$('#glazes'); GLAZES.forEach(function(x,i){ var b=document.createElement('button'); b.type='button'; b.className='glaze'; b.style.setProperty('--c',x[0]); b.dataset.i=i; b.setAttribute('aria-label',x[1]); b.innerHTML='<span>'+x[1]+'</span><i></i>'; g.appendChild(b); }); })();
+  function drawMini(){ var m=$('#mini'); m.innerHTML=''; var a=pick.A!=null?GLAZES[pick.A][0]:'#2f8f83', b=pick.B!=null?GLAZES[pick.B][0]:'#f2c6c2';
+    for(var r=0;r<4;r++)for(var c=0;c<6;c++){ var i=document.createElement('i'); i.style.background=glazeOf(c,r)?b:a; m.appendChild(i); } }
+  function refreshPick(){
+    $$('.glaze').forEach(function(b){ var i=+b.dataset.i; b.dataset.k=(i===pick.A?'A':(i===pick.B?'B':'')); b.querySelector('i').textContent=(i===pick.A?'1':(i===pick.B?'2':'')); });
+    drawMini();
+    $('#pattTxt').innerHTML='Your <b>'+n+'</b> makes '+pattWords[ptype]+'.';
+    var ok=pick.A!=null&&pick.B!=null; actions(ok?'<button class="btn alt" id="layBtn" type="button">Start laying</button>':''); if(ok)$('#layBtn').addEventListener('click',startLay);
+  }
+  $$('.shape').forEach(function(b){ b.addEventListener('click',function(){ pick.shape=b.dataset.s; $$('.shape').forEach(function(x){x.setAttribute('aria-pressed',x===b)}); sfx('set',.6,semi(7)); }); });
+  $('#glazes').addEventListener('click',function(e){ var b=e.target.closest('.glaze'); if(!b)return; var i=+b.dataset.i;
+    if(pick.A===i){pick.A=pick.B;pick.B=null} else if(pick.B===i){pick.B=null} else if(pick.A==null){pick.A=i} else if(pick.B==null){pick.B=i} else {pick.A=pick.B;pick.B=i}
+    sfx('set',.7,semi(pick.B!=null?4:0)); say(pick.A!=null&&pick.B!=null?'<b>'+GLAZES[pick.A][1]+'</b> and <b>'+GLAZES[pick.B][1]+'</b>. Nice pair.':'Pick two glazes.'); refreshPick(); });
+
+  /* floor build */
+  var slots=[], setCount=0;
+  function buildFloor(){
+    var fl=$('#floor'); fl.className=pick.shape; $$('#floor .slot,#floor .band').forEach(function(x){x.remove()}); slots=[]; setCount=0;
+    var W=fl.clientWidth||340, cols=6, pos=[], H;
+    if(pick.shape==='square'){ var s=W/cols, rows=7; H=s*rows; for(var r=0;r<rows;r++)for(var c=0;c<cols;c++)pos.push([c*s,r*s,s,s,c,r]); }
+    else { var w=W/(cols+.5), h=pick.shape==='hex'?w*1.1547:w, step=pick.shape==='hex'?h*.75:w*.866, rows2=pick.shape==='hex'?8:8; H=step*(rows2-1)+h;
+      for(var r2=0;r2<rows2;r2++)for(var c2=0;c2<cols;c2++){ var x=c2*w+(r2%2?w/2:0); pos.push([x,r2*step,w,h,c2,r2]); } }
+    fl.style.height=H+'px';
+    var bands=7; for(var b=0;b<bands;b++){ var d=document.createElement('div'); d.className='band'; d.style.top=(b*H/bands)+'px'; d.style.height=(H/bands+1)+'px'; fl.appendChild(d); }
+    pos.forEach(function(p,i){ var d=document.createElement('span'); d.className='slot'; d.style.cssText='left:'+p[0]+'px;top:'+p[1]+'px;width:'+p[2]+'px;height:'+p[3]+'px';
+      var g=glazeOf(p[4],p[5]); d.dataset.g=g; var t=document.createElement('span'); t.className='tile'; t.style.setProperty('--g',g?GLAZES[pick.B][0]:GLAZES[pick.A][0]);
+      t.style.setProperty('--gp',(Math.random()*100)+'% '+(Math.random()*100)+'%'); t.style.setProperty('--sd',((p[4]+p[5])*0.06)+'s'); d.appendChild(t); fl.appendChild(d); slots.push(d); });
+    $('#cNum').textContent='0 of '+slots.length;
+  }
+  function setTile(d){ if(!d||d.classList.contains('set'))return; d.classList.add('set'); setCount++;
+    sfx('set',.85,semi(MEL[(setCount-1)%MEL.length])); $('#cNum').textContent=setCount+' of '+slots.length;
+    if(setCount===Math.floor(slots.length/2)) say('Halfway. <b>'+setCount+' tiles.</b>');
+    if(setCount===slots.length){ layDone(); } }
+  var laying=false, down=false;
+  function slotAt(x,y){ var el=document.elementFromPoint(x,y); return el&&el.closest?el.closest('.slot'):null; }
+  var fl=$('#floor');
+  fl.addEventListener('pointerdown',function(e){ down=true; if(laying){ setTile(slotAt(e.clientX,e.clientY)); } if(grouting) groutAt(e); });
+  fl.addEventListener('pointermove',function(e){ if(!down)return; if(laying) setTile(slotAt(e.clientX,e.clientY)); if(grouting) groutAt(e); });
+  window.addEventListener('pointerup',function(){ down=false; lastBand=-1; });
+  fl.addEventListener('click',function(e){ if(laying) setTile(e.target.closest&&e.target.closest('.slot')); });
+
+  function startLay(){ show('lay'); actions(''); buildFloor(); laying=true; sfx('ding',.5);
+    say('Tap a spot to set a tile. <b>Or drag.</b>'); setTimeout(function(){ $('#lay').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); },80); }
+  function layDone(){ laying=false; sfx('ding',.8); say('<b>'+slots.length+' tiles.</b> All set. Now the grout.');
+    actions('<button class="btn" id="grout" type="button">Grout it</button>'); $('#grout').addEventListener('click',startGrout); }
+
+  /* grout */
+  var grouting=false, bandsOn=0, lastBand=-1;
+  function startGrout(){ grouting=true; app.classList.add('grouting'); actions(''); $('#cLbl').textContent='Grout'; $('#cNum').textContent='0 of 7';
+    say('Swipe across the floor. <b>Row by row.</b>'); }
+  function groutAt(e){
+    var r=fl.getBoundingClientRect(), y=e.clientY-r.top, x=e.clientX-r.left; var sq=$('#sq'); sq.style.transform='translate('+x+'px,'+y+'px)';
+    var bands=$$('#floor .band'), i=Math.max(0,Math.min(bands.length-1,Math.floor(y/(r.height/bands.length))));
+    if(i!==lastBand){ lastBand=i; if(!bands[i].classList.contains('on')){ bands[i].classList.add('on'); bandsOn++; sfx('grout',.9,0.9+Math.random()*.2); $('#cNum').textContent=bandsOn+' of 7';
+      if(bandsOn===bands.length) groutDone(); } }
+  }
+  function groutDone(){ grouting=false; app.classList.remove('grouting'); sfx('ding',.7,semi(5)); say('Clean lines. <b>Now make it shine.</b>');
+    actions('<button class="btn alt" id="shine" type="button">Polish</button>'); $('#shine').addEventListener('click',polish); }
+
+  /* polish and reveal */
+  function polish(){
+    actions(''); app.classList.add('shined'); sfx('shine',1); say('Look at that <b>gloss.</b>');
+    var save={name:'TILE',color:GLAZES[pick.A][0],earnedAt:new Date().toISOString(),data:{shape:pick.shape,colors:[GLAZES[pick.A][0],GLAZES[pick.B][0]],names:[GLAZES[pick.A][1],GLAZES[pick.B][1]],pattern:ptype,repeat:rep,n:n,tiles:slots.length}};
+    saveSpark('tile',save);
+    setTimeout(function(){
+      var clone=fl.cloneNode(true); clone.id='floorClone'; clone.classList.remove('grouting'); clone.querySelector('.squeegee').remove();
+      var plane=$('#plane'); plane.innerHTML=''; plane.appendChild(clone);
+      /* tile the floor clone twice so the room floor reaches the edges */
+      var c2=clone.cloneNode(true); c2.id=''; plane.appendChild(c2);
+      app.classList.add('revealed'); sfx('ding',.9);
+      $('#capTxt').innerHTML='<b>The Joe Floor.</b> '+slots.length+' '+({square:'square',hex:'hex',penny:'penny'}[pick.shape])+' tiles in '+GLAZES[pick.A][1]+' and '+GLAZES[pick.B][1]+'. Pattern by number '+n+'.';
+      $('#plateNo').textContent='No. '+n;
+      say('Your floor is in the catalog. <b>Plate '+n+'.</b>'); drawChips(); app.classList.add('ended');
+      actions('<button class="btn" id="again" type="button">Lay another</button>'); $('#again').addEventListener('click',again);
+      setTimeout(function(){ $('#room').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); },120);
+    },1700);
+  }
+  function again(){ app.classList.remove('revealed','shined','ended'); bandsOn=0; show('pick'); actions(''); refreshPick(); say('Pick a new shape or new glazes.'); }
+
+  $('#go').addEventListener('click',function(){ startAudio(); sfx('ding',.7); show('pick');
+    var prev=readSparks().tile; if(prev&&prev.data){ pick.shape=prev.data.shape||'square'; GLAZES.forEach(function(g,i){ if(prev.data.colors&&g[0]===prev.data.colors[0])pick.A=i; if(prev.data.colors&&g[0]===prev.data.colors[1])pick.B=i; });
+      $$('.shape').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.s===pick.shape)}); }
+    say(N?'Your number is <b>'+n+'</b>. It sets the pattern.':'Pick a shape. Then two glazes.'); refreshPick(); });
+
+  window.__joe={pick:pick,ctx:function(){return ctx}};
+})();
+</script>
+</body>
+</html>

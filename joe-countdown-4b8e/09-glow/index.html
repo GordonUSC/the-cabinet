@@ -1,0 +1,272 @@
+<!doctype html>
+<!-- STYLE: UV blacklight bedroom-floor craft session, fluorescent beads on black, neon tube type | WHY: getting ready is its own party, the bracelet is made by hand bead by bead, and the bass leaking down the hall is the countdown starting | ALT: Kandi-cuff catalog page, flat bright beads on white with chunky outlines -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* iOS sound fix 2026-12-05: play through the silent switch and unlock on a real tap */
+(function(){
+ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+ var A=window.AudioContext||window.webkitAudioContext, list=[];
+ if(A){ var W=function(o){ var c=o?new A(o):new A(); list.push(c); return c; }; W.prototype=A.prototype; window.AudioContext=W; window.webkitAudioContext=W; }
+ var el=null, done=false;
+ function kick(){
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  list.forEach(function(c){ if(c.state!=='running'){ try{c.resume()}catch(e){} } });
+  if(!done){ try{ el=el||new Audio('data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAAFgAACbEAHR0dHSgoKCgoMzMzMz09PT09SEhISFNTU1NTXl5eXmlpaWlpc3Nzc35+fn5+iYmJiZSUlJSUnp6enp6pqamptLS0tLS/v7+/ysrKysrU1NTU39/f39/q6urq9fX19fX/////AAAAAExhdmM2Mi4yOAAAAAAAAAAAAAAAACQELwAAAAAAAAmxyOH5+wAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV'); el.setAttribute('playsinline',''); el.loop=true; el.volume=0.01; var p=el.play(); if(p&&p.then)p.then(function(){done=true},function(){}); else done=true; }catch(e){} }
+ }
+ ['touchend','pointerup','click','keydown'].forEach(function(ev){ document.addEventListener(ev,kick,{capture:true,passive:true}); });
+ document.addEventListener('visibilitychange',function(){ if(!document.hidden) list.forEach(function(c){ if(c.state!=='running'){try{c.resume()}catch(e){}} }); });
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07031a">
+<title>2: Get Ready</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="preload" href="assets/fonts/Monoton-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+:root{
+  --black:#07031a; --uv:#6a2cff; --pink:#ff2bd6; --lime:#b6ff2e; --cyan:#22f2ff; --white:#f4ecff;
+  --neon:"Monoton","Rubik",sans-serif; --sans:"Rubik",system-ui,sans-serif;
+  --glow:0; --thump:0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--black);color:var(--white)}
+body{font-family:var(--sans);font-size:18px;line-height:1.4;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--lime)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+[hidden]{display:none!important}
+.room{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;isolation:isolate;display:flex;flex-direction:column}
+.room .hall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;z-index:-3;
+  filter:brightness(calc(.42 + var(--glow) * .45 + var(--thump) * .08)) saturate(1.2)}
+.room::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,3,26,.55),rgba(7,3,26,.15) 35%,rgba(7,3,26,.75) 70%,rgba(7,3,26,.95))}
+.door{position:absolute;left:52%;top:14%;width:40%;height:44%;z-index:-1;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(50% 55% at 60% 55%,rgba(255,43,214,.75),rgba(34,242,255,.25) 45%,transparent 70%);
+  opacity:calc(.08 + var(--thump) * .22 + var(--glow) * .7)}
+.top{padding:calc(14px + env(safe-area-inset-top)) 92px 0 16px;display:flex;gap:14px;align-items:center}
+.big{font-family:var(--neon);font-size:96px;line-height:.8;margin:0;color:#fff;
+  text-shadow:0 0 6px #fff,0 0 18px var(--pink),0 0 42px var(--pink),0 0 80px var(--uv)}
+h1{font-family:var(--neon);font-weight:400;font-size:clamp(26px,7.4vw,46px);line-height:1;margin:0;color:var(--white);letter-spacing:.02em;
+  text-shadow:0 0 4px #fff,0 0 14px var(--cyan),0 0 32px var(--cyan)}
+.sub{margin:6px 0 0;font-weight:600}
+.dots{list-style:none;display:flex;gap:5px;margin:8px 0 0;padding:0;align-items:center;flex-wrap:wrap}
+.dots li{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.dots li.off{background:none;border:1.5px dashed rgba(244,236,255,.4);box-shadow:none}
+.dots .cnt{width:auto;height:auto;background:none;box-shadow:none;font-size:13px;font-weight:700;margin-left:4px}
+.stage{position:relative;flex:1;min-height:250px;display:grid;place-items:center;touch-action:none}
+#wrist{width:min(92vw,440px);height:auto;overflow:visible;display:block}
+.lit #wrist{filter:drop-shadow(0 0 10px rgba(255,43,214,.7))}
+.bd{transition:transform .35s cubic-bezier(.2,1.4,.3,1)}
+.bd.new{animation:snap .35s cubic-bezier(.2,1.6,.3,1)}
+@keyframes snap{from{transform:scale(.2)}}
+.lt{font-family:var(--sans);font-weight:800;font-size:20px;fill:#100828;text-anchor:middle;dominant-baseline:central}
+.hint{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-weight:700;margin:0;text-shadow:0 0 10px #000}
+.meter{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:min(70vw,300px);height:12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);overflow:hidden}
+.meter i{display:block;height:100%;width:calc(var(--glow) * 100%);background:linear-gradient(90deg,var(--uv),var(--pink),var(--lime));box-shadow:0 0 12px var(--pink)}
+.tray{background:linear-gradient(180deg,rgba(20,8,50,.82),rgba(10,4,30,.95));border-top:2px solid rgba(182,255,46,.55);box-shadow:0 -10px 40px rgba(182,255,46,.15);
+  padding:12px 14px calc(16px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0}
+.tray h2{margin:0 0 8px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);font-weight:800;display:flex;justify-content:space-between}
+.beads{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:0 0 10px}
+.bead{aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#fff 0 10%,var(--c) 38%,color-mix(in srgb,var(--c) 60%,#000) 100%);
+  box-shadow:0 0 10px var(--c),inset 0 -3px 6px rgba(0,0,0,.35);color:#100828;font-family:var(--sans);font-weight:800;font-size:17px;min-height:44px;position:relative}
+.bead.letter{border-radius:10px;background:linear-gradient(#fdfbff,#d9cff5);box-shadow:0 0 10px rgba(255,255,255,.5)}
+.bead small{position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);font-size:9px;letter-spacing:.06em;color:var(--white);font-weight:700;white-space:nowrap}
+.bead:active{transform:scale(.92)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.chip{font-family:var(--sans);font-weight:700;font-size:15px;color:var(--white);background:rgba(106,44,255,.25);border:1.5px solid var(--uv);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
+.go{display:block;width:100%;margin:12px 0 0;font-family:var(--neon);font-size:22px;color:#100828;background:var(--lime);border:0;border-radius:14px;padding:14px;min-height:56px;cursor:pointer;
+  box-shadow:0 0 22px rgba(182,255,46,.65);text-align:center;text-decoration:none;letter-spacing:.04em}
+.go[disabled]{opacity:.35;box-shadow:none;cursor:default}
+.mute{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:5;font-family:var(--sans);font-weight:700;font-size:13px;color:var(--white);background:rgba(7,3,26,.6);border:1.5px solid var(--pink);border-radius:99px;padding:8px 12px;min-height:40px;cursor:pointer}
+.done{text-align:center}
+.done h2{font-family:var(--neon);font-weight:400;font-size:clamp(32px,10vw,48px);margin:4px 0;color:#fff;letter-spacing:.02em;text-shadow:0 0 6px #fff,0 0 20px var(--pink),0 0 40px var(--pink);text-transform:none;display:block}
+.done p{margin:6px 0}
+.credits{font-size:12px;line-height:1.55;opacity:.7;margin:14px auto 0;max-width:50ch;text-align:center}
+.nojs{padding:16px;text-align:center}
+@media (min-width:900px){
+  .room{display:grid;grid-template-columns:1fr 440px;grid-template-rows:auto 1fr;column-gap:24px}
+  .top{grid-column:1/3;padding-left:40px}
+  .stage{grid-column:1}
+  .tray{grid-column:2;align-self:end;border-radius:22px 22px 0 0;margin-right:24px}
+}
+@media (prefers-reduced-motion:reduce){.bd,.bd.new{animation:none;transition:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<main class="room" id="room">
+  <img class="hall" src="assets/hall.jpg" alt="A dark hallway under blacklight, party light spilling from a door left open at the end" width="1520" height="2688">
+  <div class="door" aria-hidden="true"></div>
+  <button class="mute" id="mute" type="button" aria-pressed="false" hidden>Sound on</button>
+  <header class="top">
+    <p class="big" aria-hidden="true">2</p>
+    <div>
+      <h1>Get Ready</h1>
+      <p class="sub">Countdown night. Make the bracelet.</p>
+      <ul class="dots" id="dots" aria-label="Sparks so far"></ul>
+    </div>
+  </header>
+
+  <section class="stage" id="stage" aria-label="Your bracelet">
+    <div class="meter" id="meter" hidden><i></i></div>
+    <svg id="wrist" viewBox="-220 -130 440 260" role="img" aria-label="A stretch bracelet with your beads">
+      <ellipse cx="0" cy="0" rx="170" ry="70" fill="none" stroke="rgba(244,236,255,.35)" stroke-width="2.5" stroke-dasharray="2 5"/>
+      <g id="back"></g><g id="front"></g>
+    </svg>
+    <p class="hint" id="hint">Tap beads to add them. Up to 12.</p>
+  </section>
+
+  <section class="tray" id="tray" aria-label="Bead tray">
+    <h2><span>Bead tray</span><span id="count">0 of 12</span></h2>
+    <div class="beads" id="beads"></div>
+    <div class="row">
+      <button class="chip" id="spellJoe" type="button">Spell JOE</button>
+      <button class="chip" id="spellHB" type="button">Spell H+B</button>
+      <button class="chip" id="clear" type="button">Clear</button>
+    </div>
+    <button class="go" id="start" type="button" hidden>Turn on the blacklight</button>
+    <button class="go" id="light" type="button" hidden disabled>Light it up</button>
+    <noscript><p class="nojs">Getting ready for Countdown night. Build a light up bracelet bead by bead. Every spark you earned is a bead color. Letters spell JOE or H+B. Wave the phone and it glows. The bass thumps from down the hall. <a href="../10-midnight/">Next: 1</a></p></noscript>
+  </section>
+
+  <section class="tray done" id="done" hidden aria-live="polite">
+    <h2>Ready, Joe.</h2>
+    <p>Bracelet on. Bass on. Let's go.</p>
+    <p id="later"></p>
+    <a class="go" href="../10-midnight/">Next: 1</a>
+    <p class="credits">Made for you by Darby, Gordon's AI assistant, because Gordon asked. Hallway art made with Higgsfield. Music and sounds made with ElevenLabs.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+"use strict";
+var BPM=124,BEAT=60/BPM,BAR=4*BEAT,MAX=12;
+var KEY="joecountdown.sparks";
+var IDS=["number","tile","paint","treasure","tape","monogram","miles","garden","glow","midnight"];
+var DEF={number:"#ffc93c",tile:"#2fa7a0",paint:"#e8734a",treasure:"#c9a14a",tape:"#e94f8a",monogram:"#2f3e8f",miles:"#2de2e6",garden:"#7cc46a",glow:"#c04dff",midnight:"#ffd84a"};
+var $=function(id){return document.getElementById(id)};
+var root=document.documentElement;
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return {}}}
+var S=load();
+function get(id){if(S[id]&&typeof S[id]==="object")return S[id];for(var k in S){var v=S[k];if(v&&typeof v==="object"&&(String(k).toLowerCase()===id||String(v.name||"").toLowerCase()===id))return v}return null}
+function okc(c){return typeof c==="string"&&/^(#[0-9a-f]{3,8}|rgb|hsl)/i.test(c.trim())}
+function col(id){var s=get(id);return s&&okc(s.color)?s.color.trim():DEF[id]}
+
+/* UV boost: spark colors pushed brighter so they read under blacklight */
+function uv(c){var m=/^#([0-9a-f]{6})$/i.exec(c);if(!m)return c;var n=parseInt(m[1],16),r=n>>16,g=n>>8&255,b=n&255,mx=Math.max(r,g,b,1),k=255/mx;
+  r=Math.round(Math.min(255,r*k*.95+20));g=Math.round(Math.min(255,g*k*.95+20));b=Math.round(Math.min(255,b*k*.95+20));return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
+
+var dots=$("dots"),have=0,palette=[];
+IDS.forEach(function(id){var li=document.createElement("li");if(get(id)){var c=uv(col(id));li.style.setProperty("--c",c);have++;palette.push({id:id,c:c})}else li.className="off";li.title=id.toUpperCase();dots.appendChild(li)});
+var cn=document.createElement("li");cn.className="cnt";cn.textContent=have+" of 10";dots.appendChild(cn);
+
+/* the tray: one bead per spark, letters, and three UV basics */
+var TRAY=palette.map(function(p){return {c:p.c,label:p.id}});
+[{t:"J"},{t:"O"},{t:"E"},{t:"H"},{t:"+"},{t:"B"}].forEach(function(x){TRAY.push(x)});
+["#ff2bd6","#b6ff2e","#22f2ff"].forEach(function(c){if(TRAY.length<18)TRAY.push({c:c})});
+var beadsEl=$("beads");
+TRAY.forEach(function(b){var e=document.createElement("button");e.type="button";e.className="bead"+(b.t?" letter":"");
+  if(b.c)e.style.setProperty("--c",b.c);
+  if(b.t)e.textContent=b.t;
+  if(b.label)e.title=b.label.toUpperCase();
+  e.setAttribute("aria-label",b.t?"Letter bead "+b.t:((b.label?b.label+" spark":"UV")+" bead"));
+  e.addEventListener("click",function(){add(b)});beadsEl.appendChild(e)});
+if(!palette.length){var hp=$("hint");hp.innerHTML='Tap beads to add them. <a href="../01-count/">Start at 10 to make this yours.</a>'}
+
+/* ---------- the bracelet ---------- */
+var strand=[],NS="http://www.w3.org/2000/svg",spin=0;
+function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+function render(newest){
+  var F=$("front"),B=$("back");F.innerHTML="";B.innerHTML="";
+  var n=strand.length;
+  strand.forEach(function(b,i){
+    var a=(i/Math.max(n,1))*Math.PI*2+Math.PI/2+spin,x=Math.cos(a)*170,y=Math.sin(a)*70,front=Math.sin(a)>-0.05,sc=.78+.32*(Math.sin(a)+1)/2;
+    var g=el("g",{"class":"bd"+(i===newest?" new":""),transform:"translate("+x.toFixed(1)+","+y.toFixed(1)+") scale("+sc.toFixed(3)+")",opacity:front?1:.55});
+    var hc=b.t?"#ffffff":b.c;
+    if(glowOn){g.appendChild(el("circle",{r:40,fill:hc,"fill-opacity":(.12+shown*.3).toFixed(3)}));g.appendChild(el("circle",{r:28,fill:hc,"fill-opacity":(.15+shown*.4).toFixed(3)}))}
+    if(b.t){g.appendChild(el("rect",{x:-19,y:-19,width:38,height:38,rx:9,fill:"#f8f4ff",stroke:"rgba(255,255,255,.9)"}));
+      var t=el("text",{"class":"lt"});t.textContent=b.t;g.appendChild(t)}
+    else{g.appendChild(el("circle",{r:20,fill:b.c}));g.appendChild(el("circle",{cx:-6,cy:-7,r:5,fill:"rgba(255,255,255,.75)"}))}
+    (front?F:B).appendChild(g)});
+  $("count").textContent=n+" of "+MAX;
+  $("light").disabled=n<3;
+}
+function add(b,quiet){
+  if(!started)begin();
+  if(strand.length>=MAX){$("hint").textContent="Full. 12 beads. Light it up.";return}
+  strand.push(b);render(strand.length-1);
+  if(!quiet)play("bead",Math.pow(2,([0,2,4,5,7,9,11,12][strand.length%8]-2)/12),.9);
+  if(strand.length>=3&&!glowPhase)$("hint").textContent=strand.length+" beads. Add more, or light it up.";
+}
+function spell(word){var keep=strand.filter(function(b){return !b.t});strand=keep.slice(0,Math.max(0,MAX-word.length));
+  word.split("").forEach(function(ch,i){var col=palette[i%Math.max(1,palette.length)];if(col&&strand.length<MAX-word.length+i)strand.push({c:col.c});strand.push({t:ch})});
+  strand=strand.slice(0,MAX);render(-1);play("bead",1,.9);if(!started)begin()}
+$("spellJoe").addEventListener("click",function(){spell("JOE")});
+$("spellHB").addEventListener("click",function(){spell("H+B")});
+$("clear").addEventListener("click",function(){strand=[];render(-1)});
+
+/* ---------- audio: the bass down the hall ---------- */
+var ctx=null,master=null,lp=null,buf={},muted=false,t0=0,started=false;
+var bytes={};["assets/theme.mp3","assets/bead.mp3","assets/glow.mp3"].forEach(function(u){bytes[u]=fetch(u).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).catch(function(){return null})});
+function dec(u){return bytes[u].then(function(ab){if(!ab||!ctx)return null;return new Promise(function(res){try{var p=ctx.decodeAudioData(ab.slice(0),res,function(){res(null)});if(p&&p.catch)p.catch(function(){res(null)})}catch(e){res(null)}})})}
+function begin(){
+  if(started)return;started=true;$("start").hidden=true;$("light").hidden=false;$("mute").hidden=false;
+  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{ctx=new AC()}catch(e){return}
+  if(ctx.state==="suspended")ctx.resume();
+  try{var bl=ctx.createBuffer(1,1,22050),bs=ctx.createBufferSource();bs.buffer=bl;bs.connect(ctx.destination);bs.start(0)}catch(e){}
+  master=ctx.createGain();master.connect(ctx.destination);
+  lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=170;lp.Q.value=1.2;
+  var wall=ctx.createGain();wall.gain.value=1.4;lp.connect(wall);wall.connect(master);
+  t0=ctx.currentTime+.3;window.__glow={ctx:ctx,master:master,lp:lp};
+  dec("assets/theme.mp3").then(function(b){if(!b)return;var s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.loopEnd=Math.min(b.duration,Math.round(b.duration/BAR)*BAR);s.connect(lp);s.start(Math.max(t0,ctx.currentTime+.05))});
+  dec("assets/bead.mp3").then(function(b){buf.bead=b});dec("assets/glow.mp3").then(function(b){buf.glow=b});
+}
+function play(name,rate,g){if(!ctx||!buf[name])return;var s=ctx.createBufferSource(),gn=ctx.createGain();s.buffer=buf[name];s.playbackRate.value=rate||1;gn.gain.value=g==null?1:g;s.connect(gn);gn.connect(master);s.start()}
+$("start").addEventListener("click",begin);
+$("mute").addEventListener("click",function(){muted=!muted;if(master)master.gain.setTargetAtTime(muted?0:1,ctx.currentTime,.05);this.textContent=muted?"Sound off":"Sound on";this.setAttribute("aria-pressed",String(muted))});
+
+/* ---------- light it up: wave the phone or rub the bracelet ---------- */
+var glow=0,glowOn=false,glowPhase=false,finished=false,lastA=null;
+function addGlow(v){if(!glowPhase||finished)return;glow=Math.min(1,glow+v);if(glow>=1)finish()}
+function onMotion(e){var a=e.accelerationIncludingGravity||e.acceleration;if(!a)return;
+  if(lastA){var d=Math.abs((a.x||0)-lastA.x)+Math.abs((a.y||0)-lastA.y)+Math.abs((a.z||0)-lastA.z);if(d>2.5)addGlow(Math.min(.03,d/900))}
+  lastA={x:a.x||0,y:a.y||0,z:a.z||0}}
+$("light").addEventListener("click",function(){
+  if(strand.length<3)return;glowPhase=true;glowOn=true;$("room").classList.add("lit");render(-1);
+  $("light").hidden=true;$("meter").hidden=false;$("hint").textContent="Wave your phone. Or rub the bracelet.";
+  try{if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==="function"){DeviceMotionEvent.requestPermission().then(function(s){if(s==="granted")addEventListener("devicemotion",onMotion)}).catch(function(){})}
+    else if(window.DeviceMotionEvent)addEventListener("devicemotion",onMotion)}catch(e){}
+  play("glow",1,.8);
+});
+var rub=$("stage"),lastP=null;
+rub.id="stage";rub.setAttribute("data-rub","1");
+rub.addEventListener("pointerdown",function(e){lastP=[e.clientX,e.clientY]});
+rub.addEventListener("pointermove",function(e){if(!glowPhase)return;if(!lastP){lastP=[e.clientX,e.clientY];return}
+  var d=Math.hypot(e.clientX-lastP[0],e.clientY-lastP[1]);lastP=[e.clientX,e.clientY];addGlow(d/2600)});
+rub.addEventListener("pointerup",function(){lastP=null});
+function finish(){
+  finished=true;glow=1;play("glow",1.12,1);
+  $("hint").textContent="Glowing. The door is open.";
+  $("tray").hidden=true;$("done").hidden=false;
+  var word=strand.filter(function(b){return b.t}).map(function(b){return b.t}).join("");
+  try{var all=load();all.glow={name:"GLOW",color:"#c04dff",earnedAt:new Date().toISOString(),data:{word:word,beads:strand.map(function(b){return b.t?{t:b.t}:{c:b.c}})}};localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}
+  if(!palette.length)$("later").innerHTML='<a href="../01-count/">Start at 10 for spark beads.</a>';
+}
+/* frame loop: bass thump on the beat, door light, filter opening */
+var shown=0;
+function frame(){
+  var th=0;if(ctx&&started){var ph=((ctx.currentTime-t0)/BEAT)%1;if(ph<0)ph+=1;th=Math.max(0,1-ph*3.2)}
+  shown+=(glow-shown)*.12;
+  root.style.setProperty("--thump",th.toFixed(3));root.style.setProperty("--glow",shown.toFixed(3));
+  if(lp&&ctx)lp.frequency.setTargetAtTime(170*Math.pow(18000/170,shown),ctx.currentTime,.08);
+  if(glowPhase&&!finished&&glow>0)glow=Math.max(0,glow-.0006);
+  if(glowOn){spin+=.004+shown*.02;render(-1)}
+  requestAnimationFrame(frame);
+}
+$("start").hidden=false;render(-1);requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
