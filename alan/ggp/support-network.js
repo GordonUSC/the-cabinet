@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sources={
- t2:'https://ir.take2games.com/static-files/b5863f86-fadd-4232-9712-8b813817e444',
+ t2:'https://web.archive.org/web/20250707221340/https://ir.take2games.com/static-files/b5863f86-fadd-4232-9712-8b813817e444',
  t23:'https://assets.ctfassets.net/wn7ipiv9ue5v/5TyspVTlLFdPvHctrie8n7/ad5a4299bee672b007e94b962b356f4c/Take-Two_Interactive_2023_Impact_Report_Final.pdf',
  dream:'https://www.dreamhaven.com/news/applications-open-for-dreamhaven-ggp-scholarship-program-2025',
  fun:'https://funplus.com/partnership/funplus-announces-a-year-long-partnership-with-gay-gaming-professionals/',

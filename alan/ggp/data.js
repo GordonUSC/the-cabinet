@@ -305,7 +305,7 @@ window.GGP={
         "work"
       ],
       "kind": "Paid internship",
-      "status": "No openings shown",
+      "status": "Summer 2027 openings shown",
       "color": "pink",
       "summary": "Paid internships with mentorship. The US summer program is remote with a Los Angeles visit.",
       "eligibility": "US summer program: 18+, enrolled in eligible learning at application, eligible to work where you reside; role details govern.",
@@ -313,10 +313,10 @@ window.GGP={
       "format": "Remote US program + Los Angeles visit",
       "time": "10–12 weeks · full time",
       "action": "Review the portfolio guidance and check the official role board before applying.",
-      "url": "https://www.riotgames.com/en/student-internships",
+      "url": "https://www.riotgames.com/en/emerging-talent/student-internships",
       "date": null,
-      "note": "The official page showed zero open internships when checked September 6. General September recruiting language does not prove a live role.",
-      "checked": "2026-09-09",
+      "note": "The official page showed 13 open Summer 2027 internships, all in Los Angeles, when checked December 6, 2026. Openings change; confirm each role on the official board.",
+      "checked": "2026-12-06",
       "educationLevels": [
         "Multiple levels / check program"
       ],
@@ -336,6 +336,10 @@ window.GGP={
         [
           "Public records / identity: Riot Games (organization scope)",
           "https://www.riotgames.com/en"
+        ],
+        [
+          "Official program page · checked December 6, 2026",
+          "https://www.riotgames.com/en/emerging-talent/student-internships"
         ]
       ]
     },
@@ -1334,16 +1338,16 @@ window.GGP={
       "kind": "Degree program",
       "status": "Program checked",
       "color": "yellow",
-      "summary": "Undergraduate game-design and technical study across USC’s cinematic arts and engineering schools.",
+      "summary": "USC Games lists four undergraduate games degrees across the School of Cinematic Arts and the Viterbi School of Engineering: a BS in Computer Science (Games), a BFA in Game Development and Interaction Design, a BFA in Game Art and a BFA in Themed Entertainment. Students across degrees work on shared projects, and games minors are offered for other majors.",
       "eligibility": "Applicants who meet the degree’s academic, language and portfolio requirements. Confirm the requirements for your intended entry term.",
       "cost": "Tuition and other attendance costs apply. Consult the university for current costs and aid; listing the degree does not establish a scholarship.",
       "format": "In person, Los Angeles, CA.",
       "time": "Admissions deadlines differ by degree and school; confirm the year on the official application page.",
-      "action": "Choose the degree first, then check its admissions, portfolio and financial-aid requirements.",
-      "url": "https://games.usc.edu/",
+      "action": "Pick the degree by goal: design and production (BFA Game Development and Interaction Design), art (BFA Game Art), engineering (BS Computer Science, Games) or themed entertainment (BFA Themed Entertainment). Then check that school's admissions and portfolio requirements.",
+      "url": "https://games.usc.edu/degrees",
       "date": null,
-      "note": "Program information reviewed September 9, 2026. A listed program may have a closed or unconfirmed intake. A program listing is not a verified charitable donation route.",
-      "checked": "2026-09-09",
+      "note": "Program information read on the provider's own page on December 6, 2026. A listed program may have a closed or unconfirmed intake. A program listing is not a verified charitable donation route.",
+      "checked": "2026-12-06",
       "educationLevels": [
         "Undergraduate"
       ],
@@ -1362,8 +1366,8 @@ window.GGP={
       ],
       "sources": [
         [
-          "Official program information · reviewed September 9, 2026",
-          "https://games.usc.edu/"
+          "USC Games degrees · read December 6, 2026",
+          "https://games.usc.edu/degrees"
         ]
       ],
       "ai": false,
@@ -1726,16 +1730,16 @@ window.GGP={
       "kind": "Degree program",
       "status": "Program checked",
       "color": "yellow",
-      "summary": "Graduate pathways in interactive media and game development across USC’s schools.",
+      "summary": "USC Games lists four graduate games degrees: an MFA in Interactive Media and Games, an MA in Cinematic Arts (Media Arts, Games, and Health), an MS in Game Design and Development (an intensive two-year program), and an MS in Computer Science (Games) in the Viterbi School of Engineering.",
       "eligibility": "Applicants who meet the degree’s academic, language and portfolio requirements. Confirm the requirements for your intended entry term.",
       "cost": "Tuition and other attendance costs apply. Consult the university for current costs and aid; listing the degree does not establish a scholarship.",
       "format": "In person, Los Angeles.",
       "time": "Deadlines vary by graduate degree; confirm with the admitting school.",
-      "action": "Select the graduate degree and check the school’s application and portfolio requirements.",
+      "action": "Choose between the MFA (Interactive Media and Games), the MS in Game Design and Development, the MA (Media Arts, Games, and Health) and the MS in Computer Science (Games), then check the admitting school's deadline and portfolio requirements.",
       "url": "https://games.usc.edu/degrees",
       "date": null,
-      "note": "Program information reviewed September 9, 2026. A listed program may have a closed or unconfirmed intake. A program listing is not a verified charitable donation route.",
-      "checked": "2026-09-09",
+      "note": "Program information read on the provider's own page on December 6, 2026. A listed program may have a closed or unconfirmed intake. A program listing is not a verified charitable donation route.",
+      "checked": "2026-12-06",
       "educationLevels": [
         "Graduate"
       ],
@@ -1754,7 +1758,7 @@ window.GGP={
       ],
       "sources": [
         [
-          "Official program information · reviewed September 9, 2026",
+          "USC Games degrees · read December 6, 2026",
           "https://games.usc.edu/degrees"
         ]
       ],
@@ -1775,16 +1779,16 @@ window.GGP={
       "kind": "Degree program",
       "status": "Next cycle to confirm",
       "color": "yellow",
-      "summary": "Graduate study in game design, with an emphasis on creating and critically examining games.",
-      "eligibility": "Applicants who meet the degree’s academic, language and portfolio requirements. Confirm the requirements for your intended entry term.",
+      "summary": "A two-year, full-time MFA in Game Design at the NYU Game Center (Tisch School of the Arts) for applicants from a wide range of backgrounds; professional game experience is not required.",
+      "eligibility": "A bachelor's degree from an accredited college. Two letters of recommendation and a creative portfolio (resume, a personal statement of up to 2 pages, a 1-page critical analysis of a game, selected work with a design statement for each) through Slate. The GRE is not required. International applicants submit English proficiency scores.",
       "cost": "Tuition and other attendance costs apply. Consult the university for current costs and aid; listing the degree does not establish a scholarship.",
       "format": "In person, Brooklyn NY.",
       "time": "NYU pages disagree on the next MFA deadline. Contact admissions before planning around a date.",
       "action": "Ask Tisch to confirm the current MFA deadline and portfolio requirements.",
       "url": "https://gamecenter.nyu.edu/academics/game-design-mfa/apply/",
       "date": null,
-      "note": "Program information reviewed September 9, 2026. A listed program may have a closed or unconfirmed intake. A program listing is not a verified charitable donation route.",
-      "checked": "2026-09-09",
+      "note": "Program information read on the provider's own page on December 6, 2026. A listed program may have a closed or unconfirmed intake. A program listing is not a verified charitable donation route.",
+      "checked": "2026-12-06",
       "educationLevels": [
         "Graduate"
       ],
@@ -1803,7 +1807,7 @@ window.GGP={
       ],
       "sources": [
         [
-          "Official program information · reviewed September 9, 2026",
+          "NYU Game Center MFA application · read December 6, 2026",
           "https://gamecenter.nyu.edu/academics/game-design-mfa/apply/"
         ]
       ],
@@ -2479,7 +2483,7 @@ window.GGP={
         "work"
       ],
       "kind": "Research fellowship",
-      "status": "Next cycle to confirm",
+      "status": "Program page now generic · confirm",
       "color": "lime",
       "summary": "A remote-first research program for people developing publishable work in machine learning.",
       "eligibility": "Full-time availability; Demonstrated AI/ML curiosity; FAQ: no prior research experience required (we are particularly interested in identifying candidates with strong engineering skills and demonstrated creativ[ity]); no degree or geography requirement stated; work permit sponsorship not needed because remote.",
@@ -2489,8 +2493,8 @@ window.GGP={
       "action": "Check the current Scholars page for the revised program and application terms.",
       "url": "https://cohere.com/research/scholars-program",
       "date": null,
-      "note": "Program information reviewed September 9, 2026. A listed program may have a closed or unconfirmed intake. A program listing is not a verified charitable donation route.",
-      "checked": "2026-09-09",
+      "note": "As of December 6, 2026, the Scholars Program address redirects to Cohere's general internships page, which does not mention the Scholars Program. Treat this link as generic until Cohere publishes a current Scholars page. Program information reviewed September 9, 2026. A program listing is not a verified charitable donation route.",
+      "checked": "2026-12-06",
       "educationLevels": [
         "Graduate",
         "Doctoral",
@@ -3024,25 +3028,25 @@ window.GGP={
     },
     {
       "id": "legacy-47",
-      "name": "2K Early Careers",
+      "name": "2K Graduate Programs",
       "provider": "2K",
       "stages": [
         "prepare",
         "work"
       ],
       "kind": "Early-career employment",
-      "status": "No openings shown",
+      "status": "Program checked",
       "color": "yellow",
-      "summary": "Graduate pathways into game publishing and engineering, with location-specific programs.",
-      "eligibility": "Enrollment, graduation date, experience and work-authorization requirements depend on the current job posting.",
-      "cost": "Pay and benefits depend on the current role; verify the compensation in its job posting.",
-      "format": "Programs described in Novato, Dublin and Vancouver; confirm the location by discipline.",
-      "time": "The September 9 review found no openings on the early-careers board. The program page describes a September reopening for Summer 2027.",
-      "action": "Recheck the early-careers board and set a job alert if relevant.",
-      "url": "https://2k.com/careers/",
+      "summary": "Three 2K graduate tracks: Publishing, Game Engineering and Technical Art. All three run 21 months and begin each July with a 3-month Foundation Training period, followed by rotations.",
+      "eligibility": "Candidates who have graduated within the last 2 years. Track-specific requirements: confirm in the job posting.",
+      "cost": "Pay is not stated on the program page; confirm compensation in the job posting.",
+      "format": "North America and Europe, including Novato, Vancouver, Dublin, London and Cary, North Carolina. Foundation Training is on-site; confirm the location per program in the job posting.",
+      "time": "21 months, starting each July. No application dates are printed on the program page.",
+      "action": "Read the three track pages and apply through the official link on the 2K Graduate Programs page.",
+      "url": "https://2k.com/careers/graduates/",
       "date": null,
-      "note": "Program information reviewed September 9, 2026. A listed program may have a closed or unconfirmed intake. A program listing is not a verified charitable donation route.",
-      "checked": "2026-09-09",
+      "note": "Program information read on the provider's own page on December 6, 2026. A listed program may have a closed or unconfirmed intake. A program listing is not a verified charitable donation route.",
+      "checked": "2026-12-06",
       "educationLevels": [
         "Undergraduate",
         "Graduate"
@@ -3062,7 +3066,11 @@ window.GGP={
       ],
       "sources": [
         [
-          "Official program information · reviewed September 9, 2026",
+          "2K Graduate Programs · read December 6, 2026",
+          "https://2k.com/careers/graduates/"
+        ],
+        [
+          "2K Careers",
           "https://2k.com/careers/"
         ]
       ],
@@ -4041,11 +4049,11 @@ window.GGP={
         "prepare",
         "work"
       ],
-      "status": "Program checked",
+      "status": "Published cycle closed",
       "color": "lime",
-      "time": "Applications October 15 to November 30, 2026; recipients announced January 2027; GDC runs March 1 to 4, 2027.",
+      "time": "Applications closed November 30, 2026; recipients announced January 2027; GDC runs March 1 to 4, 2027.",
       "date": null,
-      "checked": "2026-11-17",
+      "checked": "2026-12-02",
       "identityChecked": "Not separately checked",
       "owned": false,
       "action": "Open the official source and confirm eligibility, location, schedule and costs before making a plan.",
@@ -4358,11 +4366,11 @@ window.GGP={
         "prepare",
         "work"
       ],
-      "status": "Program checked",
+      "status": "2026 applications closed",
       "color": "lime",
-      "time": "Applications open until November 20, 2026 (closing days after this check). Next cycle: Confirm with provider.",
+      "time": "Applications closed November 20, 2026. Next cycle: Confirm with provider.",
       "date": null,
-      "checked": "2026-11-17",
+      "checked": "2026-12-06",
       "identityChecked": "Not separately checked",
       "owned": false,
       "action": "Open the official source and confirm eligibility, location, schedule and costs before making a plan.",
@@ -4731,7 +4739,7 @@ window.GGP={
       "eligibility": "The student category is for student-founded ventures. General eligibility rules: Confirm with provider.",
       "cost": "Confirm with provider. Prizes stated: Top Student Startup $25,000 cash and $250,000 in startup credits; Champion $250,000 USD cash and $1,000,000 in startup credits.",
       "format": "Online application; World Championship format: Confirm with provider",
-      "url": "https://imaginecup.microsoft.com/",
+      "url": "https://imaginecup.microsoft.com/en-us",
       "communityFocus": [
         "No demographic focus verified"
       ],
@@ -4746,9 +4754,9 @@ window.GGP={
       ],
       "status": "Program checked",
       "color": "pink",
-      "time": "Open when checked: applications close February 28, 2027.",
+      "time": "Applications close February 28, 2027 (rechecked December 6, 2026).",
       "date": null,
-      "checked": "2026-11-17",
+      "checked": "2026-12-06",
       "identityChecked": "Not separately checked",
       "owned": false,
       "action": "Open the official source and confirm eligibility, location, schedule and costs before making a plan.",
@@ -4757,7 +4765,7 @@ window.GGP={
       "sources": [
         [
           "Imagine Cup",
-          "https://imaginecup.microsoft.com/"
+          "https://imaginecup.microsoft.com/en-us"
         ]
       ]
     },
@@ -4767,7 +4775,7 @@ window.GGP={
       "provider": "Apple",
       "kind": "Student competition",
       "summary": "Apple's challenge for students to showcase creativity and app development skills by submitting an app. Winners receive a year of Apple Developer Program membership and a gift, and Distinguished Winners are invited to Apple in Cupertino.",
-      "eligibility": "Confirm with provider (see Apple's Eligibility page)",
+      "eligibility": "Age 13 or older in most countries (14 to 16 in some). Must be enrolled in, or graduated within 90 days from, an accredited institution, homeschool equivalent or Apple Developer Academy; or enrolled in a STEM organization's curriculum; or a recent high school graduate awaiting college acceptance. See Apple's Eligibility page.",
       "cost": "Confirm with provider",
       "format": "Online submission",
       "url": "https://developer.apple.com/swift-student-challenge/",
@@ -4783,9 +4791,9 @@ window.GGP={
       ],
       "status": "Program checked",
       "color": "pink",
-      "time": "Submissions open February 8 to 28, 2027.",
+      "time": "Submissions open February 8 to 28, 2027 (rechecked December 6, 2026).",
       "date": null,
-      "checked": "2026-11-17",
+      "checked": "2026-12-06",
       "identityChecked": "Not separately checked",
       "owned": false,
       "action": "Open the official source and confirm eligibility, location, schedule and costs before making a plan.",
@@ -4795,6 +4803,10 @@ window.GGP={
         [
           "Swift Student Challenge",
           "https://developer.apple.com/swift-student-challenge/"
+        ],
+        [
+          "Swift Student Challenge eligibility",
+          "https://developer.apple.com/swift-student-challenge/eligibility/"
         ]
       ]
     },
@@ -5254,6 +5266,203 @@ window.GGP={
           "https://about.roblox.com/education"
         ]
       ]
+    },
+    {
+      "communityFocus": [
+        "No demographic focus verified"
+      ],
+      "date": null,
+      "checked": "2026-12-06",
+      "identityChecked": "Not separately checked",
+      "owned": false,
+      "action": "Open the official source and confirm eligibility, location, schedule and costs before making a plan.",
+      "sourceLabel": "Official provider information",
+      "id": "hasbro-wizards-2027-summer-it-software-internships",
+      "name": "Hasbro and Wizards of the Coast 2027 Summer IT & Software Internships",
+      "provider": "Hasbro (Wizards of the Coast)",
+      "kind": "Internship",
+      "summary": "A general application for anticipated 2027 summer IT and software internships in Renton, Washington. Placements may support Hasbro or Wizards of the Coast teams, depending on confirmed projects.",
+      "eligibility": "Currently enrolled in an accredited university degree program and enrolled for at least one academic term after the internship. Students entering their final year are generally prioritized; students with about two years left are encouraged to apply. US work authorization required; no immigration sponsorship.",
+      "cost": "Paid: $44 to $46 an hour, varying by degree level and year in school",
+      "format": "In person, Renton, Washington; full time, 40 hours a week",
+      "url": "https://job-boards.greenhouse.io/hasbro/jobs/4439483009",
+      "educationLevels": [
+        "Undergraduate",
+        "Graduate"
+      ],
+      "stages": [
+        "prepare",
+        "work"
+      ],
+      "status": "Current intake · rolling review",
+      "color": "lime",
+      "time": "June to August 2027, 10 to 12 weeks. Applications reviewed on a rolling basis October to March.",
+      "note": "Research addition, read on the provider's official job board on December 6, 2026. A listing does not imply a GGP placement or a current opening for any specific person. Formal entity/filing and donation-route review remain separate.",
+      "sources": [
+        [
+          "2027 Summer IT & Software Internships at Hasbro (official job board)",
+          "https://job-boards.greenhouse.io/hasbro/jobs/4439483009"
+        ]
+      ]
+    },
+    {
+      "communityFocus": [
+        "LGBTQ+ and allies"
+      ],
+      "date": null,
+      "checked": "2026-12-06",
+      "identityChecked": "Not separately checked",
+      "owned": false,
+      "action": "Open the official source and confirm eligibility, location, schedule and costs before making a plan.",
+      "sourceLabel": "Official provider information",
+      "id": "out-to-innovate-scholarship",
+      "name": "Out to Innovate Scholarship",
+      "provider": "Out to Innovate (National Organization of Gay and Lesbian Scientists and Technical Professionals)",
+      "kind": "Scholarship",
+      "summary": "Scholarships for undergraduate STEM students who are members or allies of the LGBTQ+ community and active in LGBTQ+ inclusion or visibility work.",
+      "eligibility": "Identify as a member or ally of the LGBTQ+ community; active in LGBTQ+ inclusion or visibility programs or organizations; declared major in an accredited STEM or STEM-related teaching field; at least two years of post-high school education; eligible for fall registration at an accredited US college or university; minimum 2.75 GPA. Undergraduates only beginning 2025.",
+      "cost": "Award: $2,500 general STEM scholarship (at least one awarded); Amy A. Ross Scholarship in Bioscience $2,000; Motorola Solutions Foundation funds 2027-28 technology and engineering awards (amount not stated).",
+      "format": "United States · online application with profile, personal statement (1,000 words max) and two references",
+      "url": "https://outtoinnovate.org/scholarships/",
+      "educationLevels": [
+        "Undergraduate"
+      ],
+      "stages": [
+        "learn",
+        "prepare"
+      ],
+      "status": "Next cycle to confirm",
+      "color": "lime",
+      "time": "The 2026-27 deadline was June 30. The provider says the next application cycle will begin Spring 2027.",
+      "note": "Research addition, read on the provider's own page on December 6, 2026. No confirmed GGP partnership is implied. Formal entity/filing and donation-route review remain separate.",
+      "sources": [
+        [
+          "Out to Innovate Scholarships",
+          "https://outtoinnovate.org/scholarships/"
+        ]
+      ]
+    },
+    {
+      "communityFocus": [
+        "LGBTQ+ and allies"
+      ],
+      "date": null,
+      "checked": "2026-12-03",
+      "identityChecked": "Not separately checked",
+      "owned": false,
+      "action": "Open the official source and confirm eligibility, location, schedule and costs before making a plan.",
+      "sourceLabel": "Official provider information",
+      "id": "glaad-gaming-gdc-2027-scholarship",
+      "name": "GLAAD Gaming x GDC 2027 Scholarship",
+      "provider": "GLAAD Gaming",
+      "kind": "Career development",
+      "summary": "A GDC 2027 pass scholarship from GLAAD Gaming, a GDC 2027 scholarship partner, for game developers creating or advocating for LGBTQ representation in video games.",
+      "eligibility": "Game developers creating or advocating for LGBTQ representation in video games. Other criteria: Confirm with provider (see the form).",
+      "cost": "GDC pass (see the form for details). Travel and housing: Confirm with provider",
+      "format": "In person, San Francisco (GDC Festival of Gaming, March 1 to 4, 2027)",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSdp-rIZPha4Qi0VvvXzJCyka-eLkOWdvpO_fbsuAGM7pAINJA/viewform",
+      "educationLevels": [
+        "Adult / career transition",
+        "Multiple levels / check program"
+      ],
+      "stages": [
+        "prepare",
+        "work"
+      ],
+      "status": "Current intake · apply by January 8, 2027",
+      "color": "lime",
+      "time": "Apply by January 8, 2027.",
+      "note": "Research addition from the Active GDC Pass Scholarships sheet; the form link was opened and checked December 3, 2026. No confirmed GGP partnership is implied. Formal entity/filing and donation-route review remain separate.",
+      "sources": [
+        [
+          "GLAAD Gaming x GDC 2027 Scholarship form",
+          "https://docs.google.com/forms/d/e/1FAIpQLSdp-rIZPha4Qi0VvvXzJCyka-eLkOWdvpO_fbsuAGM7pAINJA/viewform"
+        ]
+      ]
+    },
+    {
+      "id": "depaul-games-undergraduate",
+      "name": "DePaul Games · Undergraduate Degrees",
+      "provider": "DePaul University",
+      "status": "Program checked",
+      "summary": "DePaul's Jarvis College of Computing and Digital Media houses its game programs under one roof (DePaul Games): a BS in Game Design, a BS in Game Programming, a BS in Computer Science and Animation (game art technical director), and a BS in Computer Science with a Game Systems concentration. Students work in cross-disciplinary teams; the college runs the DePaul Originals game studio and game labs. The game design and game programming degrees are STEM-designated for international students.",
+      "eligibility": "Applicants who meet DePaul's undergraduate admission requirements. Confirm portfolio and program requirements for your entry term.",
+      "time": "Admission deadlines: Confirm with provider.",
+      "action": "Compare the BS Game Design and BS Game Programming pages, then check DePaul undergraduate admission requirements and aid.",
+      "url": "https://cdm.depaul.edu/academics/depaul-games",
+      "note": "Program information read on the provider's own page on December 6, 2026. A listed program may have a closed or unconfirmed intake. A program listing is not a verified charitable donation route.",
+      "checked": "2026-12-06",
+      "educationLevels": [
+        "Undergraduate"
+      ],
+      "sources": [
+        [
+          "DePaul Games · read December 6, 2026",
+          "https://cdm.depaul.edu/academics/depaul-games"
+        ],
+        [
+          "BS in Game Design",
+          "https://www.depaul.edu/academics/programs/bs-in-game-design"
+        ],
+        [
+          "BS in Game Programming",
+          "https://www.depaul.edu/academics/programs/bs-in-game-programming"
+        ]
+      ],
+      "stages": [
+        "learn",
+        "prepare"
+      ],
+      "kind": "Degree program",
+      "color": "yellow",
+      "cost": "Tuition and other attendance costs apply. Consult the university for current costs and aid; listing the degree does not establish a scholarship.",
+      "format": "In person, Chicago, IL (Loop campus).",
+      "date": null,
+      "communityFocus": [
+        "No demographic focus verified"
+      ],
+      "publicRecords": [],
+      "ai": false,
+      "identityChecked": "2026-12-06",
+      "sourceLabel": "Check the current program details"
+    },
+    {
+      "id": "depaul-games-graduate",
+      "name": "DePaul Games · Graduate Degrees",
+      "provider": "DePaul University",
+      "status": "Next cycle to confirm",
+      "summary": "DePaul's Jarvis College of Computing and Digital Media lists graduate game study including an MFA in Game Design and an MS in Game Programming (real-time game engines, advanced rendering and large-scale software systems).",
+      "eligibility": "A bachelor's degree and the program's admission requirements. Confirm with provider.",
+      "time": "Admission deadlines: Confirm with provider.",
+      "action": "Confirm the current graduate game degrees, requirements and deadlines on DePaul's catalog and admission pages.",
+      "url": "https://catalog.depaul.edu/colleges-schools/computing-digital-media/",
+      "note": "Program information read on the provider's own page on December 6, 2026. A listed program may have a closed or unconfirmed intake. A program listing is not a verified charitable donation route. The graduate degree list comes from DePaul's catalog via search; the program pages were not opened.",
+      "checked": "2026-12-06",
+      "educationLevels": [
+        "Graduate"
+      ],
+      "sources": [
+        [
+          "DePaul catalog, Jarvis College of Computing and Digital Media",
+          "https://catalog.depaul.edu/colleges-schools/computing-digital-media/"
+        ]
+      ],
+      "stages": [
+        "learn",
+        "prepare"
+      ],
+      "kind": "Degree program",
+      "color": "yellow",
+      "cost": "Tuition and other attendance costs apply. Consult the university for current costs and aid; listing the degree does not establish a scholarship.",
+      "format": "In person, Chicago, IL (Loop campus).",
+      "date": null,
+      "communityFocus": [
+        "No demographic focus verified"
+      ],
+      "publicRecords": [],
+      "ai": false,
+      "identityChecked": "2026-12-06",
+      "sourceLabel": "Check the current program details"
     }
   ],
   "queue": [
