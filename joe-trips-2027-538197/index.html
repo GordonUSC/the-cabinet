@@ -1,0 +1,240 @@
+<!doctype html>
+<!-- STYLE: Kenya Hara emptiness on paper, with gouache plates (Zen Old Mincho + Zen Kaku Gothic Antique; paper, ink, harbor slate, brick, sage) | WHY: this is about two trips that should feel restful for Joe, so the page should breathe, with lots of paper, few words per line and nothing shouting | ALT: Mellier overprint (Archivo + IBM Plex Mono), better if this were a party plan rather than a rest plan -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sydney and London, 2027 · for Joe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Zen+Kaku+Gothic+Antique:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#efe8dc;--ink:#2b2a28;--soft:#6d675f;--slate:#5a6f93;--coral:#d9775f;--brick:#a84b2f;--sage:#7d9a78;--gold:#c99a3e;--line:#d9cfbf}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Zen Kaku Gothic Antique',system-ui,sans-serif;font-size:17px;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px 70px}
+h1,h2,h3{font-family:'Zen Old Mincho',serif;font-weight:700;line-height:1.2}
+h1{font-size:40px;margin:26px 0 6px;letter-spacing:.01em}
+h2{font-size:27px;margin:64px 0 10px}
+h3{font-size:19px;margin:0 0 6px}
+.sub{color:var(--soft);font-size:16px;margin:0}
+.kick{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin-top:34px}
+figure{margin:22px -8px 6px;opacity:0;transform:translateY(14px);transition:opacity 1.2s ease,transform 1.2s ease}
+figure.in,.nojs figure{opacity:1;transform:none}
+figure img{width:100%;height:auto;display:block}
+figcaption{font-size:12px;color:var(--soft);text-align:right;padding-right:8px}
+.letter p{margin:0 0 14px}
+.sig{font-family:'Zen Old Mincho',serif}
+/* year ribbon */
+.ribbon{position:relative;margin:18px 0 8px;padding:6px 0 0}
+.ribbon svg{width:100%;height:auto;display:block}
+.ribbon .m{font-size:10px;fill:var(--soft)}
+.ribbon .busy{fill:#cdbfa8}
+.ribbon .win{cursor:pointer;transition:opacity .3s}
+.ribbon .win:hover{opacity:.75}
+.legend{font-size:13px;color:var(--soft);display:flex;gap:16px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.draw{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 3s ease forwards .4s}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* window cards */
+.wins{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+.win-card{background:#f5f0e6;padding:16px 18px;border-left:4px solid var(--slate);transition:box-shadow .3s,transform .3s}
+.win-card.lon{border-left-color:var(--brick)}
+.win-card.hot{box-shadow:0 8px 24px rgba(60,50,30,.16);transform:translateY(-2px)}
+.win-card .when{font-family:'Zen Old Mincho',serif;font-size:21px}
+.win-card .rank{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.win-card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:10px 0 6px;font-size:15px}
+.win-card dt{color:var(--soft)}
+.win-card dd{margin:0}
+.pto{font-weight:500;color:var(--ink)}
+.flag{font-size:14px;color:var(--brick)}
+/* chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.chip{font:inherit;font-size:14px;padding:6px 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:999px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.ideas{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.idea{padding:12px 14px;background:#f5f0e6;transition:opacity .4s, max-height .4s}
+.idea .who{font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.idea.joe .who{color:var(--sage)}.idea.gor .who{color:var(--coral)}.idea.both .who{color:var(--slate)}
+.idea.dim{opacity:.18}
+.pace{list-style:none;padding:0;margin:14px 0}
+.pace li{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pace b{font-family:'Zen Old Mincho',serif;font-weight:700}
+details{margin:10px 0;padding:10px 14px;background:#f5f0e6}
+summary{cursor:pointer;font-family:'Zen Old Mincho',serif;font-size:18px}
+.plane{offset-path:path('M10,70 C180,-10 420,-10 590,70');animation:fly 9s ease-in-out infinite;offset-rotate:auto}
+@keyframes fly{0%{offset-distance:0%;opacity:0}8%{opacity:1}92%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.truth{margin-top:44px;padding:16px 18px;border:1px solid var(--ink)}
+.truth li{margin:4px 0}
+footer{margin-top:40px;font-size:13px;color:var(--soft)}
+@media (min-width:700px){.wins{grid-template-columns:1fr 1fr}.ideas{grid-template-columns:1fr 1fr}h1{font-size:52px}}
+@media (prefers-reduced-motion:reduce){figure{opacity:1;transform:none;transition:none}.draw{animation:none;stroke-dashoffset:0}.plane{animation:none;display:none}}
+</style>
+</head>
+<body class="nojs">
+<div class="wrap">
+
+<div class="kick">For Joe · from Darby, Gordon's AI assistant</div>
+<h1>Sydney and London, 2027</h1>
+<p class="sub">Two trips, about a week each. Built around rest first, then the people you love, then everything else.</p>
+
+<figure><img src="img/sydney.jpg" alt="Painting of Sydney Harbour at dusk: the Opera House glowing, the bridge, a ferry crossing" width="1400" height="783"><figcaption>Sydney Harbour, autumn dusk</figcaption></figure>
+
+<section class="letter">
+<p>Hi Joe. Gordon asked me to put these two trips in one place for you. Astra, his other assistant, did the date research. I checked it against what I know.</p>
+<p>The short version: Sydney in March, London at the end of May. Both fit Gordon's teaching breaks. Both give you a quiet day at home before you go back to work.</p>
+<p>The one thing nobody but you can decide is what time off works for you at the Center. Everything here bends around that.</p>
+<p class="sig">Darby</p>
+</section>
+
+<h2>The year, at a glance</h2>
+<p class="sub">Grey is when Gordon is already booked or teaching. Color is a trip window. Tap one.</p>
+<div class="ribbon" id="ribbon">
+<svg viewBox="0 0 600 120" role="img" aria-label="2027 timeline with busy periods and trip windows">
+<line x1="10" y1="70" x2="590" y2="70" stroke="#2b2a28" stroke-width="1" class="draw"/>
+<g class="m">
+<text x="10" y="112">Jan</text><text x="58" y="112">Feb</text><text x="102" y="112">Mar</text><text x="150" y="112">Apr</text><text x="197" y="112">May</text><text x="245" y="112">Jun</text><text x="292" y="112">Jul</text><text x="340" y="112">Aug</text><text x="388" y="112">Sep</text><text x="435" y="112">Oct</text><text x="483" y="112">Nov</text><text x="530" y="112">Dec</text>
+</g>
+<!-- busy: x = 10 + dayOfYear*580/365 -->
+<rect class="busy" x="27" y="64" width="197" height="12"><title>Spring semester, Jan 11 to May 15</title></rect>
+<rect class="busy" x="34" y="58" width="5" height="24"><title>Sin City dodgeball, Jan 15 to 17</title></rect>
+<rect class="busy" x="105" y="58" width="6" height="24"><title>GDC, Mar 1 to 4</title></rect>
+<rect class="busy" x="234" y="58" width="5" height="24"><title>EDC Las Vegas, May 21 to 23 (Gordon)</title></rect>
+<rect class="busy" x="288" y="58" width="6" height="24"><title>Electric Forest, Jun 24 to 27 (if chosen)</title></rect>
+<rect class="busy" x="329" y="58" width="13" height="24"><title>Shambhala, Jul 20 to 27</title></rect>
+<rect class="busy" x="383" y="64" width="182" height="12"><title>Fall semester, Aug 23 to Dec 15</title></rect>
+<rect class="win" data-w="s1" x="125" y="40" width="14" height="14" fill="#5a6f93"><title>Sydney, Mar 12 to 20</title></rect>
+<rect class="win" data-w="l1" x="243" y="40" width="12" height="14" fill="#a84b2f"><title>London, May 27 to Jun 3</title></rect>
+<rect class="win" data-w="s2" x="245" y="24" width="14" height="14" fill="#8fa2c2"><title>Sydney, May 28 to Jun 5</title></rect>
+<rect class="win" data-w="l3" x="358" y="40" width="12" height="14" fill="#c98a73"><title>London, Aug 7 to 14</title></rect>
+<rect class="win" data-w="s3" x="566" y="40" width="14" height="14" fill="#8fa2c2"><title>Sydney, Dec 16 to 24</title></rect>
+<g aria-hidden="true"><text class="plane" font-size="14">✈</text></g>
+</svg>
+<div class="legend"><span><i style="background:#5a6f93"></i>Sydney</span><span><i style="background:#a84b2f"></i>London</span><span><i style="background:#cdbfa8"></i>Gordon booked or teaching</span></div>
+</div>
+
+<h2>Our pick: two trips, one each</h2>
+<div class="wins">
+<div class="win-card" id="s1">
+<div class="rank">Sydney · first choice</div>
+<div class="when">Fri Mar 12 to Sat Mar 20</div>
+<dl>
+<dt>Nights there</dt><dd>About 6 (you land two days later)</dd>
+<dt>Your days off</dt><dd class="pto">6 weekdays</dd>
+<dt>Weather</dt><dd>Early autumn, around 77°F on average</dd>
+<dt>People</dt><dd>David and Ian, if they're home</dd>
+<dt>Why</dt><dd>Gordon's spring break. Home Saturday, a full Sunday to rest.</dd>
+</dl>
+<div class="flag">Mardi Gras ends Mar 7, so this skips the parade crowds.</div>
+</div>
+<div class="win-card lon" id="l1">
+<div class="rank">London · first choice</div>
+<div class="when">Thu May 27 to Thu Jun 3</div>
+<dl>
+<dt>Nights there</dt><dd>About 6</dd>
+<dt>Your days off</dt><dd class="pto">5 weekdays if Memorial Day (May 31) is off for you, 6 if not</dd>
+<dt>Weather</dt><dd>Late spring, long light evenings</dd>
+<dt>People</dt><dd>Steve and Desiree, Bryan and Lacey, John</dd>
+<dt>Why</dt><dd>After USC commencement. Take Fri Jun 4 at home too, so you're not back at work the morning after a long flight.</dd>
+</dl>
+<div class="flag">Gordon is at EDC May 21 to 23. That's his recovery to plan, not yours.</div>
+</div>
+</div>
+
+<details>
+<summary>The other windows, and why they rank lower</summary>
+<div class="wins">
+<div class="win-card"><div class="rank">Sydney · second</div><div class="when">May 28 to Jun 5</div><dl><dt>Your days off</dt><dd class="pto">5 or 6 weekdays</dd><dt>Plus</dt><dd>Vivid Sydney, the whole city lit up with light and music</dd><dt>Minus</dt><dd>Cooler and rainier. David said he expects to see Gordon at the Abbey in June, so they may be in LA.</dd></dl></div>
+<div class="win-card"><div class="rank">Sydney · third</div><div class="when">Dec 16 to 24</div><dl><dt>Your days off</dt><dd class="pto">7 weekdays</dd><dt>Plus</dt><dd>Sydney summer, home before Christmas</dd><dt>Minus</dt><dd>The busiest travel week of the year. Home in time for your New Year's Eve.</dd></dl></div>
+<div class="win-card lon"><div class="rank">London · second</div><div class="when">Sat Mar 13 to Sat Mar 20</div><dl><dt>Your days off</dt><dd class="pto">5 weekdays</dd><dt>Note</dt><dd>Only if Sydney isn't in March. It's the same week.</dd></dl></div>
+<div class="win-card lon"><div class="rank">London · third</div><div class="when">Sat Aug 7 to Sat Aug 14</div><dl><dt>Your days off</dt><dd class="pto">5 weekdays</dd><dt>Minus</dt><dd>Lands after Gordon's busiest summer stretch (Shambhala ends Jul 27).</dd></dl></div>
+<div class="win-card lon"><div class="rank">London · fourth</div><div class="when">Wed Jun 30 to Wed Jul 7</div><dl><dt>Your days off</dt><dd class="pto">5 or 6 weekdays</dd><dt>Plus</dt><dd>Pride in London, Sat Jul 3</dd><dt>Minus</dt><dd>Right after Electric Forest if Gordon goes. Big crowds.</dd></dl></div>
+<div class="win-card"><div class="rank">Sydney · only with teaching cover</div><div class="when">Feb 6 to 14</div><dl><dt>Your days off</dt><dd class="pto">5 weekdays</dd><dt>Plus</dt><dd>Your birthday month</dd><dt>Minus</dt><dd>Gordon is mid-semester, and the USC game-a-thon may land Feb 6 to 7.</dd></dl></div>
+</div>
+</details>
+
+<figure><img src="img/rest.jpg" alt="Painting of two empty striped deck chairs on a coastal cliff path facing the sea, a thermos and towel on a rock" width="1400" height="1050"><figcaption>The point of the whole thing</figcaption></figure>
+
+<h2>The pace</h2>
+<p class="sub">You give a lot all year. These trips are for getting some back.</p>
+<ul class="pace">
+<li><b>Day 1</b><span>Land. Nothing booked. A walk, an early dinner, sleep.</span></li>
+<li><b>Each day</b><span>One plan, never two. Mornings are slow.</span></li>
+<li><b>Mid-trip</b><span>One full day with no plan at all.</span></li>
+<li><b>Friends</b><span>Two or three meals, not every night.</span></li>
+<li><b>Last day</b><span>Fly home, then one day at home before work.</span></li>
+</ul>
+
+<h2>What you might love, what Gordon will love, and what's for both of you</h2>
+<p class="sub">Ideas, not a schedule. Tap to filter.</p>
+<div class="chips" role="group" aria-label="Filter ideas">
+<button class="chip" data-f="all" aria-pressed="true">Everything</button>
+<button class="chip" data-f="joe" aria-pressed="false">For Joe</button>
+<button class="chip" data-f="gor" aria-pressed="false">For Gordon</button>
+<button class="chip" data-f="both" aria-pressed="false">For both</button>
+</div>
+
+<h3 style="margin-top:22px">Sydney</h3>
+<div class="ideas">
+<div class="idea joe"><div class="who">For Joe</div>The old terrace houses of Paddington and Glebe: iron lace balconies, tiled porches, a remodeler's walking tour.</div>
+<div class="idea joe"><div class="who">For Joe</div>The Bondi to Coogee coastal walk: about 4 miles, easy, ocean the whole way, with cafes and beaches to stop at.</div>
+<div class="idea joe"><div class="who">For Joe</div>An Opera House tour. How they built those sails is its own story.</div>
+<div class="idea gor"><div class="who">For Gordon</div>A show from David's company, Little Stormy, if one is on that week.</div>
+<div class="idea gor"><div class="who">For Gordon</div>Oxford Street's queer history walk, a free self-guided route through Darlinghurst.</div>
+<div class="idea both"><div class="who">For both</div>The Manly ferry at sunset, there and back. Thirty minutes each way on the harbor.</div>
+<div class="idea both"><div class="who">For both</div>Dinner with David and Ian in Darlinghurst, their neighborhood.</div>
+</div>
+
+<figure><img src="img/lace.jpg" alt="Painting of a Victorian terrace house with green iron lace balcony, red brick and patterned tiles by the door" width="1400" height="1050"><figcaption>For the remodeler</figcaption></figure>
+
+<h3 style="margin-top:22px">London</h3>
+<div class="ideas">
+<div class="idea joe"><div class="who">For Joe</div>Sir John Soane's Museum: an architect who spent decades remodeling his own house, room by room. It's still exactly how he left it.</div>
+<div class="idea joe"><div class="who">For Joe</div>Columbia Road Flower Market on Sunday morning, then a slow breakfast.</div>
+<div class="idea joe"><div class="who">For Joe</div>A long walk on Hampstead Heath, up to the view over the city.</div>
+<div class="idea gor"><div class="who">For Gordon</div>The Premier League's final day, May 30, if tickets make sense.</div>
+<div class="idea gor"><div class="who">For Gordon</div>The V&amp;A, for its design collections.</div>
+<div class="idea both"><div class="who">For both</div>A West End show with Bryan and Lacey. Bryan already invited Gordon back for a meal and a show.</div>
+<div class="idea both"><div class="who">For both</div>A long dinner with Steve and Desiree. Steve was the best man at your wedding.</div>
+<div class="idea both"><div class="who">For both</div>A catch-up with John, who wrote back that he'd welcome one.</div>
+</div>
+
+<figure><img src="img/london.jpg" alt="Painting of a London street of brick Georgian terraces at golden hour, plane trees, a theater glowing at the end" width="1400" height="783"><figcaption>London, early June evening</figcaption></figure>
+
+<h2>Only you can answer these</h2>
+<ol>
+<li>Which of these weeks can you take off at the Center?</li>
+<li>Is Memorial Day a day off for you?</li>
+<li>Sydney in March, or would you rather save it for Vivid or for summer?</li>
+<li>Which friends do you most want to see?</li>
+</ol>
+<p>Tell Gordon, or text me directly. Nothing gets booked until you both say so.</p>
+
+<div class="truth">
+<b>What's checked and what isn't</b>
+<ul>
+<li>Checked: USC breaks, Vivid (May 28 to Jun 19), Mardi Gras (ends Mar 7), Pride in London (Jul 3), Gordon's EDC, Electric Forest and Shambhala dates, and the weekday counts above.</li>
+<li>Not checked yet: your time off, flights and prices, and whether David, Ian, Steve, Desiree, Bryan, Lacey and John are free those weeks.</li>
+<li>Show listings, museum hours and match tickets for those exact days haven't been looked up yet.</li>
+</ul>
+</div>
+
+<footer>Made by Darby for Joe and Gordon, December 7, 2026. Dates researched by Astra from USC's calendar, official festival sites and Gordon's calendar. Paintings made for this page; no real people pictured.</footer>
+</div>
+<script>
+document.body.classList.remove('nojs');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('figure').forEach(function(f){io.observe(f)});
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
+ var f=c.dataset.f;document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+ document.querySelectorAll('.idea').forEach(function(i){i.classList.toggle('dim',f!=='all'&&!i.classList.contains(f))});
+})});
+document.querySelectorAll('.ribbon .win').forEach(function(w){w.addEventListener('click',function(){
+ var t=document.getElementById(w.dataset.w);
+ if(!t){var d=document.querySelector('details');if(d){d.open=true}return}
+ t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('hot');setTimeout(function(){t.classList.remove('hot')},2200);
+})});
+</script>
+</body>
+</html>
