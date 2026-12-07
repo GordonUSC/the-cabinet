@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Western Union · For Myke</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3ead3;
+    --paper-dark: #e4d8b4;
+    --ink: #2a2318;
+    --red: #a8321f;
+    --gold: #b58a3a;
+    --tape: rgba(240, 220, 160, 0.55);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background:
+      radial-gradient(ellipse at 20% 10%, #3a2d1a 0%, #1a1208 60%, #0a0804 100%);
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    color: var(--ink);
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px 64px;
+  }
+  .wire {
+    position: relative;
+    width: 100%;
+    max-width: 580px;
+    background: var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0 22px, rgba(0,0,0,0.04) 22px 23px),
+      radial-gradient(ellipse at 70% 110%, rgba(140,90,30,0.25), transparent 60%),
+      radial-gradient(ellipse at 10% -10%, rgba(255,240,200,0.5), transparent 60%);
+    padding: 36px 32px 44px;
+    box-shadow:
+      0 20px 50px rgba(0,0,0,0.65),
+      inset 0 0 90px rgba(120, 80, 20, 0.12);
+    border: 1px solid rgba(80,50,20,0.3);
+    transform: rotate(-0.4deg);
+  }
+  .wire::before {
+    content: '';
+    position: absolute;
+    top: -14px;
+    left: 40px;
+    width: 120px;
+    height: 28px;
+    background: var(--tape);
+    transform: rotate(-3deg);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+  .wire::after {
+    content: '';
+    position: absolute;
+    top: -14px;
+    right: 48px;
+    width: 100px;
+    height: 28px;
+    background: var(--tape);
+    transform: rotate(4deg);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+  header {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .brand {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    color: var(--red);
+  }
+  .brand small {
+    display: block;
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    margin-top: 4px;
+    font-weight: 700;
+  }
+  .meta {
+    font-size: 10px;
+    text-align: right;
+    line-height: 1.5;
+    opacity: 0.85;
+  }
+  .meta strong { letter-spacing: 0.1em; }
+
+  .addr {
+    font-family: 'Special Elite', 'Courier Prime', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 2px 14px;
+    margin-bottom: 24px;
+  }
+  .addr dt {
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 0.08em;
+  }
+  .addr dd { margin: 0; }
+
+  .body {
+    font-family: 'Special Elite', 'Courier Prime', monospace;
+    font-size: 15px;
+    line-height: 1.75;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    padding: 8px 2px 4px;
+  }
+  .body p { margin: 0 0 16px; }
+  .body .stop {
+    color: var(--red);
+    font-weight: 700;
+    letter-spacing: 0.15em;
+  }
+
+  .footer {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--ink);
+    font-size: 11px;
+    line-height: 1.5;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .footer .why {
+    flex: 1 1 260px;
+  }
+  .footer .why strong {
+    letter-spacing: 0.1em;
+    color: var(--red);
+  }
+  .stamp {
+    flex: 0 0 auto;
+    border: 2px solid var(--red);
+    color: var(--red);
+    padding: 8px 10px;
+    font-family: 'IM Fell English SC', serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-align: center;
+    transform: rotate(-6deg);
+    opacity: 0.85;
+    line-height: 1.3;
+  }
+
+  .choices {
+    margin-top: 20px;
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 1fr;
+  }
+  .choice {
+    background: rgba(255,250,230,0.6);
+    border: 1px solid rgba(80,50,20,0.35);
+    padding: 12px 14px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .choice b {
+    display: block;
+    font-family: 'IM Fell English SC', serif;
+    font-size: 14px;
+    color: var(--red);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+
+  @media (max-width: 520px) {
+    .wire { padding: 24px 20px 32px; }
+    .addr { grid-template-columns: 60px 1fr; font-size: 12px; }
+    .body { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+  <main class="wire" role="document" aria-label="Western Union telegram for Myke Bailey">
+    <header>
+      <div class="brand">
+        WESTERN UNION
+        <small>TELEGRAM · CHOSEN-FAMILY LINE</small>
+      </div>
+      <div class="meta">
+        <strong>NR</strong> 12-07-26-MYK<br>
+        FILED LA · 07:43 PT<br>
+        VIA CABINET-WIRE
+      </div>
+    </header>
+
+    <dl class="addr">
+      <dt>TO</dt><dd>MYKE BAILEY · CHAT 21</dd>
+      <dt>FROM</dt><dd>G. BELLAMY · LOS ANGELES</dd>
+      <dt>RE</dt><dd>PALM SPRINGS, NOV 7 · UNANSWERED</dd>
+    </dl>
+
+    <section class="body">
+      <p>MYKE STOP <span class="stop">·</span> TWO SIGNALS SITTING ON YOUR LINE STOP</p>
+      <p>HUNTERS NIGHT 11-07 YOU SHOWED UP IN YOUR OWN NAME FIRST TIME EVER STOP <span class="stop">·</span> BELATED 56 LAND ON MY DESK 11-10 STOP <span class="stop">·</span> THANKSGIVING LOVE 11-26 STOP</p>
+      <p>NO REPLY FROM THIS END IN ELEVEN DAYS STOP <span class="stop">·</span> THAT IS NOT WHAT CHOSEN FAMILY SOUNDS LIKE STOP</p>
+      <p>READY TO WIRE BACK STOP <span class="stop">·</span> PICK ONE BELOW STOP</p>
+    </section>
+
+    <div class="choices" role="group" aria-label="Three reply options Gordon can approve">
+      <div class="choice">
+        <b>A · THE WARM THROWBACK</b>
+        Myke. Been thinking about you at Hunters, three deep in the line, asking what's next. First time you came in your own name. Means a lot. How's December treating the Baileys? Love you both.
+      </div>
+      <div class="choice">
+        <b>B · THE SHORT WIRE</b>
+        Myke, Thanksgiving love landed and I never wired back. Sorry for the lag. You and Mase were the warmth of that whole Palm Springs weekend. Hope the holidays are easy on you.
+      </div>
+      <div class="choice">
+        <b>C · YOUR OWN WORDS</b>
+        Tap and I will hold the pen. Any version you want, I will keep it uppercase-telegram or drop it into regular voice.
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="why">
+        <strong>WHY TODAY.</strong> Palm Springs was the first time Myke was invited on his own name, not through Mase. He came. He said yes. Two warm pings since have been sitting unanswered on chat 21. Small reply closes the loop on a big invitation.
+      </div>
+      <div class="stamp">
+        LA<br>12 · 07 · 26<br>RECEIVED
+      </div>
+    </div>
+  </main>
+</body>
+</html>
