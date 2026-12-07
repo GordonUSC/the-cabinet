@@ -1,5 +1,20 @@
 <!doctype html>
 <html lang="en" class="no-js"><head><meta charset="utf-8">
+<script>/* iOS sound fix 2026-12-05: play through the silent switch and unlock on a real tap */
+(function(){
+ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+ var A=window.AudioContext||window.webkitAudioContext, list=[];
+ if(A){ var W=function(o){ var c=o?new A(o):new A(); list.push(c); return c; }; W.prototype=A.prototype; window.AudioContext=W; window.webkitAudioContext=W; }
+ var el=null, done=false;
+ function kick(){
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  list.forEach(function(c){ if(c.state!=='running'){ try{c.resume()}catch(e){} } });
+  if(!done){ try{ el=el||new Audio('data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAAFgAACbEAHR0dHSgoKCgoMzMzMz09PT09SEhISFNTU1NTXl5eXmlpaWlpc3Nzc35+fn5+iYmJiZSUlJSUnp6enp6pqamptLS0tLS/v7+/ysrKysrU1NTU39/f39/q6urq9fX19fX/////AAAAAExhdmM2Mi4yOAAAAAAAAAAAAAAAACQELwAAAAAAAAmxyOH5+wAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV'); el.setAttribute('playsinline',''); el.loop=true; el.volume=0.01; var p=el.play(); if(p&&p.then)p.then(function(){done=true},function(){}); else done=true; }catch(e){} }
+ }
+ ['touchend','pointerup','click','keydown'].forEach(function(ev){ document.addEventListener(ev,kick,{capture:true,passive:true}); });
+ document.addEventListener('visibilitychange',function(){ if(!document.hidden) list.forEach(function(c){ if(c.state!=='running'){try{c.resume()}catch(e){}} }); });
+})();
+</script>
 <!-- STYLE: Holographic trading-card album. A 1990s premium insert set in a padded red binder: cream card stock, die-cut photo windows, team-ink nameplates, silver, rainbow-holo and gold foils that follow the pointer or the phone's tilt, tap to flip for his words on the back, foil achievement stickers that peel onto a sticker sheet, and FINAL BOSS #4 as the gold legendary chase card. Type: Big Shoulders Display (heavy condensed sports face), Archivo (text, condensed widths for stat lines), Instrument Serif italic (his quotes). Palette: binder red #A51F1B, warm black #171310, card cream #F4ECDC, ink #1B1612, foil gold #E2B84B, plus each card's ink taken from that year's shirts and posters. FORBIDS: monospace, scanlines, pill buttons, neon on navy, purple gradients, mono kicker labels. WHY: most of his photos are phone selfies and IG crops that look weak full-bleed and strong at card size; a game designer's career as a collectible set. ALT considered: a Swiss sports almanac of big numerals (reads as a report, not as play). -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -330,18 +345,13 @@ footer{padding:26px 16px 60px;max-width:900px;margin:0 auto;color:var(--muted);f
 .yourcard .slot b{font:900 40cqw/.8 var(--disp);color:var(--binder)}
 .yourcard .slot span{font:900 8cqw/1 var(--disp);text-transform:uppercase}
 .yourcard .b{margin:3cqw 0 0;font:500 3.9cqw/1.3 var(--text)}
-/* credits card */
-.credcard ul{margin:0;padding:0;list-style:none;flex:1;display:flex;flex-direction:column;justify-content:space-around}
-.credcard li{position:relative;padding-left:4cqw;font:500 3.9cqw/1.3 var(--text)}
-.credcard li::before{content:"";position:absolute;left:0;top:1.4cqw;width:1.8cqw;height:1.8cqw;background:var(--binder);transform:rotate(45deg)}
-.credcard .tag{font-size:5.4cqw;color:var(--binder)}
 /* checklist 2 */
 .ck2 ol{justify-content:flex-start;gap:.5cqw}
 .ck2 li a{font-size:3.7cqw}
 .ck2 li.hd{margin:1.6cqw 0 .6cqw;font:900 5.2cqw/1 var(--disp);text-transform:uppercase;color:var(--binder)}
 .ck2 li.hd:first-child{margin-top:0}
 .setcard li.more a{color:var(--binder);font-weight:800}
-.no-js .sectcard,.no-js .yourcard,.no-js .credcard,.no-js .ck2{aspect-ratio:5/7}
+.no-js .sectcard,.no-js .yourcard,.no-js .ck2{aspect-ratio:5/7}
 
 /* ---------- no JavaScript: show every back below its front, nothing hidden ---------- */
 .no-js .card{aspect-ratio:auto;perspective:none;cursor:default}
@@ -402,8 +412,8 @@ footer{padding:26px 16px 60px;max-width:900px;margin:0 auto;color:var(--muted);f
 <div class="glare"></div></div></div></div></div>
 </div></header>
 <main>
-<div class="howto"><p>Tap a card to flip it. Tilt to catch the foil.</p><button type="button" class="tab" id="gyro" hidden>Use phone tilt</button><button type="button" class="tab snd" id="snd" aria-pressed="false" hidden>Sound: off</button></div>
-<audio id="sfx-flip" preload="none" src="m/flip.mp3"></audio><audio id="sfx-pack" preload="none" src="m/pack.mp3"></audio>
+<div class="howto"><p>Tap a card to flip it. Tilt to catch the foil.</p><button type="button" class="tab" id="gyro" hidden>Use phone tilt</button><button type="button" class="tab snd" id="snd" aria-pressed="true" hidden>Sound: on</button></div>
+<audio id="sfx-flip" preload="auto" playsinline src="m/flip.mp3"></audio><audio id="sfx-pack" preload="auto" playsinline src="m/pack.mp3"></audio>
 <section class="binder-wrap" aria-label="Card binder">
 <div class="binder" id="binder">
 <div class="page p1"><div class="pocket"><div class="card r-common" id="c0" data-o="0" style="--ink:#C8372D" tabindex="0" role="button" aria-label="2010 Rookie year, Common card. Press to flip.">
@@ -643,7 +653,7 @@ footer{padding:26px 16px 60px;max-width:900px;margin:0 auto;color:var(--muted);f
 <div class="glare"></div></div></div></div></div><div class="pocket"><div class="card r-rare pc" id="p-werten" data-o="23" style="--ink:#7A1F3D" tabindex="0" role="button" aria-label="Werten Bellamy III, BELLAMY III #5, Rare card. Press to flip.">
 <div class="inner"><div class="face front">
 <div class="foil"></div>
-<div class="win win-art"><img src="m/p_werten.jpg" alt="Card art: an infielder&#x27;s glove holding a blue dodgeball" loading="lazy" decoding="async"></div>
+<div class="win"><img src="m/p_werten_photo.jpg" alt="Photo of Werten Bellamy III with Gordon and Joe, 2023" loading="lazy" decoding="async"></div>
 <div class="yr"><span>#5</span></div>
 <div class="mark" title="Rare"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l8 8-8 8-8-8z"/></svg></div>
 <div class="plate"><h3>Werten Bellamy III</h3><p>BELLAMY III #5</p></div>
@@ -651,7 +661,7 @@ footer{padding:26px 16px 60px;max-width:900px;margin:0 auto;color:var(--muted);f
 <div class="glare"></div></div>
 <div class="face back" data-n="#5">
 <header><b>#5</b><span>Werten Bellamy III</span></header>
-<div class="bx"><blockquote>&ldquo;other families do xmas, we do dodgeball, it&#x27;s our family holiday.&rdquo;<cite>Gordon, on playing with his nephew, Dec 2024</cite></blockquote><ul><li>Gordon&#x27;s nephew. December 2021: Gordon recruited &ldquo;my nephew from Atlanta&rdquo; for Sin City 2022, and he flew in for Literally Smurfing.</li><li>A middle infielder for Morehouse College baseball, #7, 2017 to 2020.</li><li>Gordon to WeHo Dodgeball, Oct 2026: &ldquo;infinitely excited that he is coming back to Sin City.&rdquo;</li></ul><p class="credit">Card art: an AI illustration made with Higgsfield. No faces.</p><p class="src">Source: Gordon&#x27;s texts (Dec 2021, Dec 2024) and email (Oct 2026); Morehouse baseball rosters; FINAL BOSS roster</p></div>
+<div class="bx"><blockquote>&ldquo;other families do xmas, we do dodgeball, it&#x27;s our family holiday.&rdquo;<cite>Gordon, on playing with his nephew, Dec 2024</cite></blockquote><ul><li>Gordon&#x27;s nephew. December 2021: Gordon recruited &ldquo;my nephew from Atlanta&rdquo; for Sin City 2022, and he flew in for Literally Smurfing.</li><li>A middle infielder for Morehouse College baseball, #7, 2017 to 2020.</li><li>Gordon to WeHo Dodgeball, Oct 2026: &ldquo;infinitely excited that he is coming back to Sin City.&rdquo;</li></ul><p class="credit">Photo: Gordon&#x27;s Instagram, Aug 2023. Werten (right) with Gordon and Joe.</p><p class="src">Source: Gordon&#x27;s texts (Dec 2021, Dec 2024) and email (Oct 2026); Morehouse baseball rosters; FINAL BOSS roster</p></div>
 <div class="glare"></div></div></div></div></div><div class="pocket"><div class="card r-rare pc" id="p-casey" data-o="24" style="--ink:#6A3FA0" tabindex="0" role="button" aria-label="Casey Reed, REED #6, Rare card. Press to flip.">
 <div class="inner"><div class="face front">
 <div class="foil"></div>
@@ -706,7 +716,7 @@ footer{padding:26px 16px 60px;max-width:900px;margin:0 auto;color:var(--muted);f
 <div class="inner"><div class="face front setcard sectcard"><p class="k">Hall of Fame, front office, fan section</p><h3>Friends of the<br>Program</h3><p class="b">Co-captains, jersey designers, refs, the commissioner and the mascot: the people who made the game what it is for Gordon.</p><p class="tag">6 cards</p><div class="glare"></div></div></div></div></div><div class="pocket"><div class="card r-holo pc" id="p-joe" data-o="31" style="--ink:#B0283F" tabindex="0" role="button" aria-label="Joe Heally, HEALLY #24, pre-tournament MVP, Holo card. Press to flip.">
 <div class="inner"><div class="face front">
 <div class="foil"></div>
-<div class="win win-art"><img src="m/p_joe.jpg" alt="Card art: an overpacked duffel bag of jerseys, knee pads and dodgeballs" loading="lazy" decoding="async"></div>
+<div class="win"><img src="m/p_joe_photo.jpg" alt="Photo of Joe Heally and Gordon in matching BEAREA 51 jerseys" loading="lazy" decoding="async"></div>
 <div class="yr"><span>#24</span></div>
 <div class="mark" title="Holo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></div>
 <div class="plate"><h3>Joe Heally</h3><p>HEALLY #24, pre-tournament MVP</p></div>
@@ -714,11 +724,11 @@ footer{padding:26px 16px 60px;max-width:900px;margin:0 auto;color:var(--muted);f
 <div class="glare"></div></div>
 <div class="face back" data-n="#24">
 <header><b>#24</b><span>Joe Heally</span></header>
-<div class="bx"><blockquote>&ldquo;…low key pre-tournament MVP, Joe Heally, who is going to figure out how on earth to pack all this every year&rdquo;<cite>Gordon, to the team, Jan 2025</cite></blockquote><ul><li>Gordon&#x27;s husband. They met in San Francisco on February 8, 1998. At Gordathlon, Gordon&#x27;s 40th birthday charity game in 2010, Joe was &ldquo;bringing the heat in warmups.&rdquo;</li><li>Gordon, Dec 2016: &ldquo;Dodgeball really is family. And Joe Heally is getting in on the act.&rdquo;</li><li>Sin City 2026: &ldquo;Joe is making his Sin City Debut.&rdquo; He played his first Sin City playoffs at UNLV.</li></ul><p class="credit">Card art: an AI illustration made with Higgsfield. No faces.</p><p class="src">Source: Gordon&#x27;s Facebook (2010, 2016), Instagram (2018, 2021) and texts (Jan 2025, Jan 2026); FINAL BOSS kit list</p></div>
+<div class="bx"><blockquote>&ldquo;…low key pre-tournament MVP, Joe Heally, who is going to figure out how on earth to pack all this every year&rdquo;<cite>Gordon, to the team, Jan 2025</cite></blockquote><ul><li>Gordon&#x27;s husband. They met in San Francisco on February 8, 1998. At Gordathlon, Gordon&#x27;s 40th birthday charity game in 2010, Joe was &ldquo;bringing the heat in warmups.&rdquo;</li><li>Gordon, Dec 2016: &ldquo;Dodgeball really is family. And Joe Heally is getting in on the act.&rdquo;</li><li>Sin City 2026: &ldquo;Joe is making his Sin City Debut.&rdquo; He played his first Sin City playoffs at UNLV.</li></ul><p class="credit">Photo: Gordon&#x27;s Instagram, New Year 2020, with @joeheally. Both in BEAREA 51 jerseys; the back of his reads HEALLY 32.</p><p class="src">Source: Gordon&#x27;s Facebook (2010, 2016), Instagram (2018, 2021) and texts (Jan 2025, Jan 2026); FINAL BOSS kit list</p></div>
 <div class="glare"></div></div></div></div></div><div class="pocket"><div class="card r-rare pc" id="p-rea" data-o="32" style="--ink:#D6457F" tabindex="0" role="button" aria-label="Robert Rea, The REA in BEAREA 51, Rare card. Press to flip.">
 <div class="inner"><div class="face front">
 <div class="foil"></div>
-<div class="win win-art"><img src="m/p_rea.jpg" alt="Card art: a flying saucer beaming up a pink dodgeball over the desert" loading="lazy" decoding="async"></div>
+<div class="win"><img src="m/p_rea_photo.jpg" alt="Photo of Robert Rea and Mason Bailey from behind, walking in BEAREA 51 jerseys" loading="lazy" decoding="async"></div>
 <div class="yr yr-w"><span>CO-CAP</span></div>
 <div class="mark" title="Rare"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l8 8-8 8-8-8z"/></svg></div>
 <div class="plate"><h3>Robert Rea</h3><p>The REA in BEAREA 51</p></div>
@@ -726,11 +736,11 @@ footer{padding:26px 16px 60px;max-width:900px;margin:0 auto;color:var(--muted);f
 <div class="glare"></div></div>
 <div class="face back wm-long" data-n="CO-CAP">
 <header><b>CO-CAP</b><span>Robert Rea</span></header>
-<div class="bx"><blockquote>&ldquo;Robert Rea, my domestic cocaptain is a bundle of love and talent. I am proud and inspired to lead teams with him.&rdquo;<cite>Gordon, Feb 2017</cite></blockquote><ul><li>August 2015: Gordon formed a Sin City Shootout coed team with Robert. It became BEAREA 51, bears plus Area 51 aliens, the REA a pun on his name.</li><li>Sin City 2016: &ldquo;officially the peak of my lifelong athletic career. So proud of my cocaptain Robert Rea.&rdquo;</li><li>December 2016, WeHo playoffs: co-captains again, and a 5-4 win in overtime.</li></ul><p class="credit">Card art: an AI illustration made with Higgsfield. No faces.</p><p class="src">Source: Gordon&#x27;s Facebook posts, 2015 to 2017</p></div>
+<div class="bx"><blockquote>&ldquo;Robert Rea, my domestic cocaptain is a bundle of love and talent. I am proud and inspired to lead teams with him.&rdquo;<cite>Gordon, Feb 2017</cite></blockquote><ul><li>August 2015: Gordon formed a Sin City Shootout coed team with Robert. It became BEAREA 51, bears plus Area 51 aliens, the REA a pun on his name.</li><li>Sin City 2016: &ldquo;officially the peak of my lifelong athletic career. So proud of my cocaptain Robert Rea.&rdquo;</li><li>December 2016, WeHo playoffs: co-captains again, and a 5-4 win in overtime.</li></ul><p class="credit">Photo: Gordon&#x27;s Facebook, Sin City 2017: &quot;And walk! Robert Rea and MaseFace Powell,&quot; in BEAREA 51 jerseys.</p><p class="src">Source: Gordon&#x27;s Facebook posts, 2015 to 2017</p></div>
 <div class="glare"></div></div></div></div></div><div class="pocket"><div class="card r-rare pc" id="p-mason" data-o="33" style="--ink:#0F8F8C" tabindex="0" role="button" aria-label="Mason Bailey, MASEFACE #13, Baison Couture, Rare card. Press to flip.">
 <div class="inner"><div class="face front">
 <div class="foil"></div>
-<div class="win win-art"><img src="m/p_mason.jpg" alt="Card art: jersey design sketches and fabric swatches" loading="lazy" decoding="async"></div>
+<div class="win"><img src="m/p_mason_photo.jpg" alt="Photo of Mason Bailey and Gordon courtside at Sin City 2017" loading="lazy" decoding="async"></div>
 <div class="yr"><span>#13</span></div>
 <div class="mark" title="Rare"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l8 8-8 8-8-8z"/></svg></div>
 <div class="plate"><h3>Mason Bailey</h3><p>MASEFACE #13, Baison Couture</p></div>
@@ -738,11 +748,11 @@ footer{padding:26px 16px 60px;max-width:900px;margin:0 auto;color:var(--muted);f
 <div class="glare"></div></div>
 <div class="face back" data-n="#13">
 <header><b>#13</b><span>Mason Bailey</span></header>
-<div class="bx"><blockquote>&ldquo;Thank you CCO Michelangelo Bailey and CVO MaseFace Powell&rdquo;<cite>Gordon, on the 2018 BEAREA 51 shirts</cite></blockquote><ul><li>Gordon&#x27;s best friend. Played on BEAREA 51; Gordon, Feb 2017: &ldquo;our team threw like 8 2-for-1s.&rdquo;</li><li>May 2017, after the Los Angeles Dodgers Dodgeball championship, in Gordon&#x27;s words: &ldquo;MaseFace Powell ! You&#x27;re not heavy, you&#x27;re the trophy!!&rdquo;</li><li>With Myke Bailey, designed BEAREA 51&#x27;s Sin City kits (#BaisonCouture). On Gordon&#x27;s Sin City squads 2022 to 2024 as MASEFACE #13.</li></ul><p class="credit">Card art: an AI illustration made with Higgsfield. No faces.</p><p class="src">Source: Gordon&#x27;s Facebook (2017, 2018); Gordon&#x27;s team texts and jersey list (2022 to 2024)</p></div>
+<div class="bx"><blockquote>&ldquo;Thank you CCO Michelangelo Bailey and CVO MaseFace Powell&rdquo;<cite>Gordon, on the 2018 BEAREA 51 shirts</cite></blockquote><ul><li>Gordon&#x27;s best friend. Played on BEAREA 51; Gordon, Feb 2017: &ldquo;our team threw like 8 2-for-1s.&rdquo;</li><li>May 2017, after the Los Angeles Dodgers Dodgeball championship, in Gordon&#x27;s words: &ldquo;MaseFace Powell ! You&#x27;re not heavy, you&#x27;re the trophy!!&rdquo;</li><li>With Myke Bailey, designed BEAREA 51&#x27;s Sin City kits (#BaisonCouture). On Gordon&#x27;s Sin City squads 2022 to 2024 as MASEFACE #13.</li></ul><p class="credit">Photo: Gordon&#x27;s Facebook, Sin City 2017: &quot;West Coast game faces with MaseFace Powell.&quot; Mason is beside Gordon.</p><p class="src">Source: Gordon&#x27;s Facebook (2017, 2018); Gordon&#x27;s team texts and jersey list (2022 to 2024)</p></div>
 <div class="glare"></div></div></div></div></div><div class="pocket"><div class="card r-rare pc" id="p-eric" data-o="34" style="--ink:#2F6B3A" tabindex="0" role="button" aria-label="Eric Francksen, Season one, Tuesday Night Lights, Rare card. Press to flip.">
 <div class="inner"><div class="face front">
 <div class="foil"></div>
-<div class="win win-art"><img src="m/p_eric.jpg" alt="Card art: a referee whistle and striped lanyard around a green dodgeball" loading="lazy" decoding="async"></div>
+<div class="win"><img src="m/p_eric_photo.jpg" alt="Photo of Eric Francksen in a gym in team colors, 2012" loading="lazy" decoding="async"></div>
 <div class="yr"><span>REF</span></div>
 <div class="mark" title="Rare"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l8 8-8 8-8-8z"/></svg></div>
 <div class="plate"><h3>Eric Francksen</h3><p>Season one, Tuesday Night Lights</p></div>
@@ -750,11 +760,11 @@ footer{padding:26px 16px 60px;max-width:900px;margin:0 auto;color:var(--muted);f
 <div class="glare"></div></div>
 <div class="face back" data-n="REF">
 <header><b>REF</b><span>Eric Francksen</span></header>
-<div class="bx"><blockquote>&ldquo;Eric is an original WeHo Dodgeballer and frmr Sin City ref, now living his best life in Wisconsin, and ready to throw with purpose&rdquo;<cite>Gordon, to the team, Oct 2025</cite></blockquote><ul><li>Season one: Gordon&#x27;s teammate on Tuesday Night Lights, the fall 2012 Tuesday champions in WeHo Dodgeball&#x27;s first season.</li><li>Gordon to WeHo Dodgeball, Oct 2025: &ldquo;a season 1 dodgeballer making his return.&rdquo; Back on Gordon&#x27;s Sin City roster for 2026 with Atrevida Beer Company Dodgeball.</li><li>Gordon, Jan 2026: &ldquo;Eric on our team went on a pilgrimage there&rdquo;: he visited the Atrevida brewery in person during a 2025 trip to Colorado.</li></ul><p class="credit">Card art: an AI illustration made with Higgsfield. No faces.</p><p class="src">Source: Gordon, Dec 2026 (Tuesday Night Lights); Gordon&#x27;s texts (Oct 1, 2025; Jan 16, 2026); WeHo Dodgeball Hall of Fame</p></div>
+<div class="bx"><blockquote>&ldquo;Eric is an original WeHo Dodgeballer and frmr Sin City ref, now living his best life in Wisconsin, and ready to throw with purpose&rdquo;<cite>Gordon, to the team, Oct 2025</cite></blockquote><ul><li>Season one: Gordon&#x27;s teammate on Tuesday Night Lights, the fall 2012 Tuesday champions in WeHo Dodgeball&#x27;s first season.</li><li>Gordon to WeHo Dodgeball, Oct 2025: &ldquo;a season 1 dodgeballer making his return.&rdquo; Back on Gordon&#x27;s Sin City roster for 2026 with Atrevida Beer Company Dodgeball.</li><li>Gordon, Jan 2026: &ldquo;Eric on our team went on a pilgrimage there&rdquo;: he visited the Atrevida brewery in person during a 2025 trip to Colorado.</li></ul><p class="credit">Photo: Gordon&#x27;s Facebook, Nov 2012, captioned &quot;The Pride of Wisconsin Dodgeball!!&quot;</p><p class="src">Source: Gordon, Dec 2026 (Tuesday Night Lights); Gordon&#x27;s texts (Oct 1, 2025; Jan 16, 2026); WeHo Dodgeball Hall of Fame</p></div>
 <div class="glare"></div></div></div></div></div><div class="pocket"><div class="card r-common pc" id="p-arrigo" data-o="35" style="--ink:#5A2A82" tabindex="0" role="button" aria-label="Adam Arrigo, The Harry Potter of Hogwarts, Common card. Press to flip.">
 <div class="inner"><div class="face front">
 <div class="foil"></div>
-<div class="win win-art"><img src="m/p_arrigo.jpg" alt="Card art: a wizard hat and striped scarf on a red dodgeball" loading="lazy" decoding="async"></div>
+<div class="win"><img src="m/p_arrigo_photo.jpg" alt="Photo of Adam Arrigo driving, with Gordon" loading="lazy" decoding="async"></div>
 <div class="yr yr-w"><span>MASCOT</span></div>
 <div class="mark" title="Common"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/></svg></div>
 <div class="plate"><h3>Adam Arrigo</h3><p>The Harry Potter of Hogwarts</p></div>
@@ -762,7 +772,7 @@ footer{padding:26px 16px 60px;max-width:900px;margin:0 auto;color:var(--muted);f
 <div class="glare"></div></div>
 <div class="face back wm-long" data-n="MASCOT">
 <header><b>MASCOT</b><span>Adam Arrigo</span></header>
-<div class="bx"><blockquote>&ldquo;An amazing team game and even better birthday celebration w Adam Arrigo and #Hogwarts tonight.&rdquo;<cite>Gordon, Oct 2015</cite></blockquote><ul><li>In Gordon&#x27;s telling, they met at a GamesBeat conference when Adam was new to LA, and Gordon invited him to be the Harry Potter on his WeHo team, Hogwarts.</li><li>March 2016: a &ldquo;#Hogwarts4Life road trip to #GDC16 w Adam Arrigo.&rdquo;</li><li>By Adam&#x27;s own account, his real position was team mascot. This card makes it official.</li></ul><p class="credit">Card art: an AI illustration made with Higgsfield. No faces.</p><p class="src">Source: Gordon&#x27;s Facebook (2015, 2016) and his account to Darby (Apr 2026)</p></div>
+<div class="bx"><blockquote>&ldquo;An amazing team game and even better birthday celebration w Adam Arrigo and #Hogwarts tonight.&rdquo;<cite>Gordon, Oct 2015</cite></blockquote><ul><li>In Gordon&#x27;s telling, they met at a GamesBeat conference when Adam was new to LA, and Gordon invited him to be the Harry Potter on his WeHo team, Hogwarts.</li><li>March 2016: a &ldquo;#Hogwarts4Life road trip to #GDC16 w Adam Arrigo.&rdquo;</li><li>By Adam&#x27;s own account, his real position was team mascot. This card makes it official.</li></ul><p class="credit">Photo: Gordon&#x27;s Facebook, Mar 2016: &quot;#Hogwarts4Life road trip to #GDC16 w Adam Arrigo.&quot; Adam is driving.</p><p class="src">Source: Gordon&#x27;s Facebook (2015, 2016) and his account to Darby (Apr 2026)</p></div>
 <div class="glare"></div></div></div></div></div><div class="pocket"><div class="card r-holo pc" id="p-jake" data-o="36" style="--ink:#5E8C12" tabindex="0" role="button" aria-label="Jake Mason, The Commissioner, WeHo Dodgeball, Holo card. Press to flip.">
 <div class="inner"><div class="face front">
 <div class="foil"></div>
@@ -775,13 +785,7 @@ footer{padding:26px 16px 60px;max-width:900px;margin:0 auto;color:var(--muted);f
 <div class="face back wm-long" data-n="FOUNDER">
 <header><b>FOUNDER</b><span>Jake Mason</span></header>
 <div class="bx"><blockquote>&ldquo;My 6 year dodgeball anniversary. Thank you Jake Mason and community!&rdquo;<cite>Gordon, June 2016</cite></blockquote><ul><li>Started WeHo Dodgeball, then launched it as a city league on Oct 2, 2012 with a City of West Hollywood proclamation. Gordon was there: &ldquo;our fearless leader Jake Mason.&rdquo;</li><li>2012, as WEHOonline told it: after a match he jogged across the court to congratulate the winning team. The same story quotes Gordon: the league &ldquo;will be a very positive institution for our community.&rdquo;</li><li>Coordinated the first Sin City Shootout dodgeball in 2013, with 28 teams. Gordon has thanked him in his Sin City posts from 2015 on.</li><li>President of USA Dodgeball. August 2024: commentating dodgeball on ESPN while Andrew Ketchum played. He also choreographed Gordon and Joe&#x27;s wedding dance.</li></ul><p class="credit">Photo: shared by Gordon.</p><p class="src">Source: Patch (Oct 2012); WEHOonline (Oct 22, 2012); Outsports (Jan 2013); The Pride LA (Jan 2020); Gordon&#x27;s Facebook (2012 to 2016) and Instagram (2024)</p></div>
-<div class="glare"></div></div></div></div></div><div class="pocket"><div class="card r-set" id="p-credits" data-o="37" tabindex="0" role="button" aria-label="How these cards were made">
-<div class="inner"><div class="face front setcard credcard"><h3>How these were made</h3>
-<ul><li>Every fact on a card back comes from Gordon's own posts, texts and team records, or from a public page. Each back names its source.</li>
-<li>Photos appear only where Gordon's records name the person. Everyone else gets object art.</li>
-<li>Object art is AI illustration made with Higgsfield, with no faces of real people.</li>
-<li>Quotes are each person's own words, credited on the card.</li></ul>
-<p class="tag">Made by Darby, Gordon's AI agent</p><div class="glare"></div></div></div></div></div><div class="pocket"><div class="card r-set" id="ck2" data-o="38" tabindex="0" role="button" aria-label="Checklist card two, the Squad and Friends">
+<div class="glare"></div></div></div></div></div><div class="pocket"><div class="card r-set" id="ck2" data-o="38" tabindex="0" role="button" aria-label="Checklist card two, the Squad and Friends">
 <div class="inner"><div class="face front setcard ck2"><h3>Checklist 2</h3><ol><li class="hd">The Squad</li><li><a href="#p-fiore"><i>S1</i><span>Nina Fiore, #1</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></a></li><li><a href="#p-hawkins"><i>S2</i><span>Mark Hawkins, #3</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l8 8-8 8-8-8z"/></svg></a></li><li><a href="#c16"><i>17</i><span>Gordon Bellamy, #4, captain</span><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 6l5 4 5-8 5 8 5-4-2 12H4z"/></svg></a></li><li><a href="#p-werten"><i>S3</i><span>Werten Bellamy III, #5</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l8 8-8 8-8-8z"/></svg></a></li><li><a href="#p-casey"><i>S4</i><span>Casey Reed, #6</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l8 8-8 8-8-8z"/></svg></a></li><li><a href="#p-kramer"><i>S5</i><span>Matt Kramer, #36</span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/></svg></a></li><li><a href="#p-benedetto"><i>S6</i><span>David Benedetto, #67</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l8 8-8 8-8-8z"/></svg></a></li><li><a href="#p-ketchum"><i>S7</i><span>Andrew Ketchum, #83</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></a></li><li class="hd">Friends of the Program</li><li><a href="#p-joe"><i>F1</i><span>Joe Heally, #24</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></a></li><li><a href="#p-rea"><i>F2</i><span>Robert Rea, CO-CAP</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l8 8-8 8-8-8z"/></svg></a></li><li><a href="#p-mason"><i>F3</i><span>Mason Bailey, #13</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l8 8-8 8-8-8z"/></svg></a></li><li><a href="#p-eric"><i>F4</i><span>Eric Francksen, REF</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l8 8-8 8-8-8z"/></svg></a></li><li><a href="#p-arrigo"><i>F5</i><span>Adam Arrigo, MASCOT</span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/></svg></a></li><li><a href="#p-jake"><i>F6</i><span>Jake Mason, FOUNDER</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></a></li></ol><div class="glare"></div></div></div></div></div></div>
 </div>
 <div class="nav" aria-hidden="false"><button type="button" class="tab" id="prev" aria-label="Previous card">Prev</button><span id="pos">1 / 15</span><button type="button" class="tab" id="next" aria-label="Next card">Next</button></div>
@@ -913,12 +917,15 @@ if(!RM&&DOE){
   }
 }
 
-/* optional card sounds (ElevenLabs): off by default, only after the viewer turns them on */
-var soundOn=false,sb=d.getElementById('snd');
+/* card sounds (ElevenLabs): ON by default, played only on a tap (flip, sound toggle), so nothing autoplays.
+   The viewer's "off" choice is remembered. Reduced motion affects animation only, not sound. iOS unlock shim is in <head>. */
+var soundOn=true,sb=d.getElementById('snd');
+try{if(localStorage.getItem('dbSound')==='off')soundOn=false}catch(e){}
 function sfx(id){if(!soundOn)return;var a=d.getElementById(id);if(!a)return;try{a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function sndUI(){if(!sb)return;sb.setAttribute('aria-pressed',soundOn?'true':'false');sb.textContent=soundOn?'Sound: on':'Sound: off'}
 if(sb&&window.HTMLAudioElement){
-  sb.hidden=false;
-  sb.addEventListener('click',function(){soundOn=!soundOn;sb.setAttribute('aria-pressed',soundOn?'true':'false');sb.textContent=soundOn?'Sound: on':'Sound: off';sfx('sfx-pack')});
+  sb.hidden=false;sndUI();
+  sb.addEventListener('click',function(){soundOn=!soundOn;try{localStorage.setItem('dbSound',soundOn?'on':'off')}catch(e){}sndUI();sfx('sfx-pack')});
 }
 
 /* stickers peel onto the sheet when it scrolls into view */
