@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Three-Beat Open, Lesson Plan 12/08</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Architects+Daughter&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --slate: #1f3b2d;
+    --slate-dark: #15271e;
+    --slate-light: #2a4a39;
+    --chalk: #f3efe4;
+    --chalk-soft: #d6cfbd;
+    --chalk-warm: #e8c78a;
+    --chalk-pink: #e89caa;
+    --chalk-blue: #9fc6d6;
+    --rule: rgba(243,239,228,0.18);
+    --dust: rgba(243,239,228,0.04);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 20% 10%, var(--slate-light), transparent 70%),
+      radial-gradient(900px 500px at 80% 90%, var(--slate-dark), transparent 60%),
+      var(--slate);
+    color: var(--chalk);
+    font-family: 'Patrick Hand', 'Architects Daughter', Georgia, serif;
+    min-height: 100vh;
+    padding: 36px 20px 80px;
+    line-height: 1.5;
+  }
+  /* chalk dust noise */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(circle at 12% 18%, var(--dust) 0.6px, transparent 1px),
+      radial-gradient(circle at 70% 42%, var(--dust) 0.6px, transparent 1px),
+      radial-gradient(circle at 38% 78%, var(--dust) 0.6px, transparent 1px),
+      radial-gradient(circle at 88% 12%, var(--dust) 0.6px, transparent 1px),
+      radial-gradient(circle at 18% 60%, var(--dust) 0.4px, transparent 1px);
+    background-size: 160px 160px, 220px 220px, 180px 180px, 240px 240px, 140px 140px;
+    pointer-events: none;
+    opacity: 0.9;
+    mix-blend-mode: screen;
+  }
+  .wrap {
+    max-width: 780px; margin: 0 auto;
+    position: relative;
+  }
+  /* wood frame hint */
+  .wrap::before {
+    content: "";
+    position: absolute;
+    inset: -14px -10px;
+    border: 10px solid #4a2f1c;
+    border-radius: 8px;
+    box-shadow:
+      inset 0 0 24px rgba(0,0,0,0.5),
+      0 10px 30px rgba(0,0,0,0.35);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .eyebrow {
+    font-family: 'Architects Daughter', monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--chalk-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px dashed var(--rule);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+  .eyebrow .right { color: var(--chalk-warm); }
+  h1 {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(42px, 7vw, 68px);
+    line-height: 1;
+    margin: 6px 0 4px;
+    color: var(--chalk);
+    font-weight: 700;
+    text-shadow: 0 1px 0 rgba(0,0,0,0.3);
+  }
+  .sub {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 19px;
+    color: var(--chalk-soft);
+    margin: 0 0 24px;
+  }
+  .underline {
+    display: inline-block;
+    border-bottom: 3px solid var(--chalk-pink);
+    padding-bottom: 2px;
+  }
+  .time-pill {
+    display: inline-block;
+    font-family: 'Architects Daughter', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border: 1.5px solid var(--chalk-warm);
+    border-radius: 20px;
+    color: var(--chalk-warm);
+    margin-bottom: 10px;
+  }
+  .beat {
+    border-top: 1px dashed var(--rule);
+    padding: 18px 0 10px;
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .num {
+    font-family: 'Caveat', cursive;
+    font-size: 52px;
+    line-height: 0.9;
+    color: var(--chalk-warm);
+    text-align: center;
+  }
+  .beat h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 30px;
+    margin: 0 0 4px;
+    color: var(--chalk);
+    font-weight: 700;
+  }
+  .beat h2 .accent { color: var(--chalk-blue); }
+  .beat p {
+    margin: 2px 0 6px;
+    font-size: 19px;
+  }
+  .beat .ex {
+    font-family: 'Architects Daughter', cursive;
+    font-size: 16px;
+    color: var(--chalk-soft);
+    border-left: 2px solid var(--chalk-pink);
+    padding-left: 10px;
+    margin-top: 6px;
+  }
+  .principle {
+    margin: 26px 0 10px;
+    padding: 14px 16px;
+    border: 2px solid var(--chalk-warm);
+    border-radius: 4px;
+    background: rgba(232,199,138,0.05);
+  }
+  .principle .label {
+    font-family: 'Architects Daughter', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--chalk-warm);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .principle p { margin: 0; font-size: 20px; }
+  .principle b { color: var(--chalk); }
+  .lever {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--rule);
+  }
+  .lever h3 {
+    font-family: 'Architects Daughter', monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--chalk-pink);
+    margin: 0 0 10px;
+  }
+  .lever p { margin: 0 0 6px; font-size: 19px; }
+  .pick {
+    margin-top: 26px;
+    padding: 16px 0 0;
+    border-top: 2px solid var(--chalk-pink);
+  }
+  .pick h3 {
+    font-family: 'Caveat', cursive;
+    font-size: 30px;
+    margin: 0 0 10px;
+    color: var(--chalk);
+  }
+  .pick ul {
+    list-style: none; padding: 0; margin: 0;
+  }
+  .pick li {
+    padding: 8px 0;
+    font-size: 19px;
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .pick .letter {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    color: var(--chalk-blue);
+    font-size: 24px;
+  }
+  .foot {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--rule);
+    font-family: 'Architects Daughter', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--chalk-soft);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .foot .sig { color: var(--chalk-warm); }
+  /* tiny chalk marks */
+  .star {
+    display: inline-block;
+    color: var(--chalk-pink);
+    margin: 0 4px;
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow">
+    <span>DAILY DARBY COUNCIL<span class="star">✦</span>LENS: PEDAGOGY</span>
+    <span class="right">TUE 12.08.2026</span>
+  </div>
+
+  <div class="time-pill">90 SECONDS</div>
+  <h1>The <span class="underline">three-beat open</span>.</h1>
+  <p class="sub">How to walk into a room and have everyone lean forward on beat one. One lever, three tries.</p>
+
+  <section class="beat">
+    <div class="num">1</div>
+    <div>
+      <h2>Name a <span class="accent">person</span>, not a topic.</h2>
+      <p>The first sentence has a human in it. Not the subject of the talk. A person the room knows or wants to.</p>
+      <p class="ex">Not "today we're talking about live service." Try "last week Dylan sat in that chair and told us what he wishes he'd known at twenty-two."</p>
+    </div>
+  </section>
+
+  <section class="beat">
+    <div class="num">2</div>
+    <div>
+      <h2>Make a <span class="accent">small promise</span>.</h2>
+      <p>Not the agenda. One thing they will walk out knowing they did not walk in knowing. Keep it human-scaled.</p>
+      <p class="ex">"By the end of the hour you will know one question to ask a CEO that will not waste their time."</p>
+    </div>
+  </section>
+
+  <section class="beat">
+    <div class="num">3</div>
+    <div>
+      <h2>Hand the room a <span class="accent">seat</span>.</h2>
+      <p>Tell them where in the story they sit. Students are not audience. Board members are not auditors. Name the chair.</p>
+      <p class="ex">"You are the next person who has to make the call Dylan made at twenty-two. I am in that chair with you."</p>
+    </div>
+  </section>
+
+  <div class="principle">
+    <span class="label">The principle underneath</span>
+    <p>You already know this as an <b>emcee</b> and an <b>officiant</b>. Rooms warm up when a human name lands first, a small promise lands second, and a seat is offered third. You do this at weddings. You do it less in the intros you give guests. <b>The lever is sequence</b>, not content.</p>
+  </div>
+
+  <div class="lever">
+    <h3>The lever you control</h3>
+    <p>Write the first three sentences before you walk in. Not the whole intro. Just one human, one promise, one seat. Everything after that can be live.</p>
+  </div>
+
+  <div class="pick">
+    <h3>Pick one to try this week.</h3>
+    <ul>
+      <li><span class="letter">A</span><span>Qoral board, Thu 12.11. Open by naming <b>Adam</b> (not the company), promise one call you now know how to make, seat the board as the next hands on it.</span></li>
+      <li><span class="letter">B</span><span>CTIN 463 Spring 27 kickoff. Open by naming <b>one alum</b> in the room's path, promise the one question that unlocks a guest, seat the students in the chair that alum once sat in.</span></li>
+      <li><span class="letter">C</span><span>Your own. Reply D with the room you are walking into first, and I will draft the three sentences.</span></li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <span>Reply A, B, C, or D to this thread.</span>
+    <span class="sig">from the council<span class="star">✦</span>pedagogy</span>
+  </div>
+</main>
+</body>
+</html>
