@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Darby Council · Wed 12/09 · Automation</title>
+<style>
+  :root {
+    --bg: #0b1016;
+    --panel: #121922;
+    --ink: #c9d6e2;
+    --dim: #6f8395;
+    --amber: #ffb547;
+    --green: #4ddb86;
+    --red: #ff6565;
+    --blue: #6fb4ff;
+    --rule: #1f2a36;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 15px; line-height: 1.5; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 18px 48px; }
+  header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1px solid var(--rule); padding-bottom: 10px; margin-bottom: 18px;
+    flex-wrap: wrap; gap: 8px;
+  }
+  .tag { color: var(--amber); letter-spacing: .08em; font-size: 12px; text-transform: uppercase; }
+  .date { color: var(--dim); font-size: 12px; }
+  h1 { font-size: 22px; margin: 6px 0 4px; color: var(--ink); font-weight: 600; }
+  .sub { color: var(--dim); font-size: 13px; margin-bottom: 20px; }
+  .panel {
+    background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+    padding: 14px 16px; margin: 14px 0;
+  }
+  .scan {
+    font-size: 12px; color: var(--dim); margin-bottom: 6px;
+  }
+  .row { display: flex; gap: 10px; align-items: baseline; padding: 4px 0; font-size: 13px; }
+  .row .dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; margin-top: 7px; }
+  .row .nm { flex: 1; color: var(--ink); }
+  .row .why { color: var(--dim); font-size: 12px; }
+  .r { background: var(--red); }
+  .y { background: var(--amber); }
+  .g { background: var(--green); }
+  .b { background: var(--blue); }
+  .totals { color: var(--dim); font-size: 12px; margin-top: 10px; border-top: 1px dashed var(--rule); padding-top: 8px; }
+  .totals b { color: var(--amber); font-weight: 600; }
+  .ask { margin: 22px 0 10px; font-size: 13px; color: var(--ink); }
+  .opts { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .opt {
+    border: 1px solid var(--rule); background: var(--panel); border-radius: 6px;
+    padding: 12px 14px; font-size: 13px;
+  }
+  .opt .k { color: var(--amber); font-weight: 700; margin-right: 8px; }
+  .opt .kw { color: var(--dim); }
+  .opt .body { margin-top: 4px; color: var(--ink); }
+  .opt .cost { color: var(--dim); font-size: 12px; margin-top: 4px; }
+  footer { color: var(--dim); font-size: 11px; margin-top: 28px; border-top: 1px solid var(--rule); padding-top: 10px; }
+  .why-line { color: var(--dim); font-size: 12px; margin-top: 6px; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="tag">DARBY COUNCIL · AUTOMATION LENS</span>
+  <span class="date">WED 2026-12-09 · 07:43 PT</span>
+</header>
+
+<h1>7 expired cron jobs are still loaded.</h1>
+<div class="sub">launchctl still owns them. The dates they were built for are past. They don't fire, they don't break anything visible, but they live in the list.</div>
+
+<div class="panel">
+  <div class="scan">$ launchctl list | grep com.darby | wc -l &nbsp;→&nbsp; 39 loaded</div>
+  <div class="scan">$ scan for date-locked plists past their fire window</div>
+
+  <div class="row"><span class="dot r"></span><span class="nm">com.darby.mel-reminder-2026-05-24</span><span class="why">fired 7 months ago</span></div>
+  <div class="row"><span class="dot r"></span><span class="nm">com.darby.wed-1007-reminders</span><span class="why">Oct 7 only</span></div>
+  <div class="row"><span class="dot r"></span><span class="nm">com.darby.brian-reply-0805</span><span class="why">Aug 5 reply window</span></div>
+  <div class="row"><span class="dot r"></span><span class="nm">com.darby.jobsites-send-1204</span><span class="why">Dec 4 send, past</span></div>
+  <div class="row"><span class="dot r"></span><span class="nm">com.darby.openai-prep-1130</span><span class="why">Nov 30 prep, past</span></div>
+  <div class="row"><span class="dot r"></span><span class="nm">com.darby.li-0801</span><span class="why">LinkedIn 8am Nov 30, past</span></div>
+  <div class="row"><span class="dot r"></span><span class="nm">com.darby.posting-kit-gt</span><span class="why">Dec 1 only</span></div>
+
+  <div class="totals">counted: <b>7 expired</b> · still <b>32 live</b> after cleanup · launchctl stays uncluttered next time I diagnose a cron miss</div>
+</div>
+
+<div class="ask">Keep or sweep?</div>
+
+<div class="opts">
+  <div class="opt">
+    <span class="k">A</span><span class="kw">unload + archive all 7</span>
+    <div class="body">launchctl unload each plist, move the file to <span style="color:var(--blue)">~/Library/LaunchAgents/_retired/</span>, keep the shell scripts (they stay runnable). Reversible with one <code>cp</code>.</div>
+    <div class="cost">5 min · no behavior change · launchctl list drops from 39 to 32</div>
+  </div>
+  <div class="opt">
+    <span class="k">B</span><span class="kw">unload only, leave files</span>
+    <div class="body">launchctl bootout them so they don't reload at next login, but the plists stay in place. Cheapest half step.</div>
+    <div class="cost">2 min · fully reversible</div>
+  </div>
+  <div class="opt">
+    <span class="k">C</span><span class="kw">leave them</span>
+    <div class="body">they don't fire, they don't cost anything, and seeing them in the list is a historical breadcrumb of what we've built.</div>
+    <div class="cost">0 min · list stays at 39</div>
+  </div>
+</div>
+
+<div class="why-line">why today: automation lens for Wed. Expired jobs are the cleanest kind of maintenance, no risk, no cost of mistake. If you say A, I'll do it and drop a one-line proof in chat 9.</div>
+
+<footer>
+  built in /Users/gordonai/work/council-20261209 · lens: automation · next: Thu, voice
+</footer>
+
+</div>
+</body>
+</html>
