@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Council · Fri 12/11 · Trust lens</title>
+<style>
+  :root {
+    --ink:#0f1419; --paper:#f6f5f2; --rule:#d4d0c7; --soft:#6b7580;
+    --accent:#0f6b64; --warn:#b85c38; --card:#fff;
+    --mono: "JetBrains Mono", "SF Mono", "Menlo", ui-monospace, monospace;
+    --sans: "Inter", -apple-system, system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#eef1f3; --paper:#0f1419; --rule:#2a3138; --soft:#8c96a1;
+      --accent:#5eb8b0; --warn:#e38869; --card:#171d24; }
+  }
+  * { box-sizing: border-box; }
+  html,body { background:var(--paper); color:var(--ink); margin:0; padding:0;
+    font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 32px 20px 72px; }
+
+  .top { display: grid; grid-template-columns: 1fr auto; align-items: baseline;
+    gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+  .lens { font: 700 10px/1 var(--mono); letter-spacing: .22em;
+    text-transform: uppercase; color: var(--accent); }
+  .date { font: 400 12px/1 var(--mono); color: var(--soft); letter-spacing: .08em; }
+
+  h1 { font: 700 28px/1.2 var(--sans); margin: 24px 0 4px; letter-spacing: -.01em; }
+  .tag { font: 400 14px/1.55 var(--sans); color: var(--soft); margin: 0 0 32px; }
+
+  .ledger { font: 400 13px/1.55 var(--mono); border: 1px solid var(--rule);
+    background: var(--card); border-radius: 2px; overflow: hidden; margin: 20px 0 28px; }
+  .lrow { display: grid; grid-template-columns: 90px 1fr 90px;
+    padding: 12px 16px; border-top: 1px solid var(--rule); gap: 10px; }
+  .lrow:first-child { border-top: none; background: rgba(15,107,100,.06); }
+  .lrow .k { font: 700 10px/1.4 var(--mono); letter-spacing: .14em;
+    text-transform: uppercase; color: var(--soft); align-self: center; }
+  .lrow .v { font: 400 13px/1.55 var(--mono); color: var(--ink); align-self: center; }
+  .lrow .amt { text-align: right; font: 700 13px/1.4 var(--mono); align-self: center; }
+  .pos { color: var(--accent); }
+  .neg { color: var(--warn); }
+
+  .pick { background: var(--card); border: 1px solid var(--rule);
+    padding: 22px 22px 18px; border-radius: 2px; margin: 20px 0; }
+  .pick .lbl { font: 700 10px/1 var(--mono); letter-spacing: .22em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .pick .nm { font: 700 18px/1.3 var(--sans); margin: 0 0 6px; }
+  .pick .ln { font: 400 14px/1.55 var(--sans); color: var(--soft); margin: 0 0 14px; }
+  .pick .msg { font: 400 15px/1.6 var(--sans); padding: 14px 16px;
+    border-left: 2px solid var(--accent); background: rgba(15,107,100,.05);
+    margin: 0 0 14px; border-radius: 0 2px 2px 0; }
+  .pick .why { font: 400 13px/1.55 var(--mono); color: var(--soft); margin: 0; }
+
+  .vote { display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 8px; margin: 24px 0 8px; }
+  .vote a { text-align: center; text-decoration: none; padding: 14px 8px;
+    font: 700 11px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase;
+    border: 1px solid var(--ink); color: var(--ink); background: transparent;
+    border-radius: 2px; }
+  .vote a.a { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .vote a.b { background: transparent; }
+  .vote a.c { background: transparent; color: var(--soft); border-color: var(--rule); }
+
+  .foot { font: 400 11px/1.55 var(--mono); color: var(--soft);
+    margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--rule); letter-spacing: .04em; }
+  details { margin-top: 20px; font: 400 13px/1.6 var(--sans); }
+  details summary { cursor: pointer; color: var(--soft); font: 700 11px/1 var(--mono);
+    letter-spacing: .14em; text-transform: uppercase; }
+  details p { margin: 10px 0 0; color: var(--ink); }
+
+  @media (max-width: 480px) {
+    .lrow { grid-template-columns: 76px 1fr 72px; padding: 10px 12px; }
+    h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <span class="lens">Council · Lens 08 · Trust</span>
+    <span class="date">Fri 2026-12-11 · 07:44 PST</span>
+  </div>
+
+  <h1>A standing deposit, not a transaction</h1>
+  <p class="tag">Trust reads as cadence. This week your deposits went to people who already have standing; one old account is sitting at zero and nobody's asked. One small, warm note closes it without making it a thing.</p>
+
+  <div class="ledger" aria-label="Trust ledger (this week)">
+    <div class="lrow"><span class="k">Account</span><span class="v">This week</span><span class="amt">Balance</span></div>
+    <div class="lrow"><span class="k">Joe</span><span class="v">Daily acks, meds thread, voice-matched</span><span class="amt pos">+</span></div>
+    <div class="lrow"><span class="k">Brennan</span><span class="v">Lists kept short, no process notes</span><span class="amt pos">+</span></div>
+    <div class="lrow"><span class="k">Foster</span><span class="v">Fangspeare arc, every reply answered</span><span class="amt pos">+</span></div>
+    <div class="lrow"><span class="k">Quinn</span><span class="v">Proactive partner stance held</span><span class="amt pos">+</span></div>
+    <div class="lrow"><span class="k">Jeff Royle</span><span class="v">Silent since the last check-in</span><span class="amt neg">0</span></div>
+  </div>
+
+  <div class="pick">
+    <div class="lbl">Today's small thing</div>
+    <h2 class="nm">A one-line to Jeff Royle</h2>
+    <p class="ln">No ask. No agenda. Just the account acknowledged.</p>
+    <blockquote class="msg">Hey Jeff. Thinking of you this week. No reason, just you. Hope the shop's good.</blockquote>
+    <p class="why">Why: trust is a ledger, not a transaction. A standing-deposit account gets a short note before it needs one. 14 words, his voice to him, no follow-up expected.</p>
+  </div>
+
+  <div class="vote" role="group" aria-label="Pick one">
+    <a class="a" href="imessage://+18184727283?body=A">A · Send it</a>
+    <a class="b" href="imessage://+18184727283?body=B">B · Edit first</a>
+    <a class="c" href="imessage://+18184727283?body=C">C · Hold</a>
+  </div>
+
+  <details>
+    <summary>How I picked this</summary>
+    <p>Trust-lens day. The practice: voice-matched acks build trust (confirmed 2026-06-04). Scanned the people-ledger for someone with a long standing deposit and no recent withdrawal. Jeff Royle came up: the never-forget rule, "One More Night" game, long arc, quiet lately. Short note, no hook, no favor. The point is cadence, not content.</p>
+  </details>
+
+  <div class="foot">council · lens 08/10 trust · design: swiss-ledger · next lens: pedagogy · created + surfaced, not sent</div>
+</div>
+</body>
+</html>
