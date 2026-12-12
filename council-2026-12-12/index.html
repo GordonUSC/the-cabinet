@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Council · Sat 12/12 · Pedagogy lens</title>
+<style>
+  :root {
+    --slate:#1f2a2a;
+    --slate-2:#2a3837;
+    --chalk:#f1ecd8;
+    --chalk-soft:#cfc6a8;
+    --chalk-ghost:#8a8470;
+    --pink:#ffb8c7;
+    --yellow:#ffe27a;
+    --mint:#b8f1c6;
+    --coral:#ff9a7a;
+    --rule:rgba(241,236,216,.22);
+    --card:#faf7ea;
+    --ink:#1b1b1b;
+    --accent:#c23b22;
+    --mono: "JetBrains Mono","SF Mono","Menlo",ui-monospace,monospace;
+    --sans: "Inter",-apple-system,system-ui,sans-serif;
+    --hand: "Caveat","Patrick Hand","Comic Sans MS",cursive;
+    --marker: "Permanent Marker","Caveat","Patrick Hand",cursive;
+  }
+  @media (prefers-color-scheme: light) {
+    /* chalkboard stays dark even in light mode on purpose; the card inside is cream */
+  }
+  * { box-sizing: border-box; }
+  html,body {
+    margin:0; padding:0;
+    background:
+      radial-gradient(1200px 700px at 15% -10%, rgba(255,226,122,.05), transparent 60%),
+      radial-gradient(900px 600px at 95% 110%, rgba(184,241,198,.05), transparent 55%),
+      linear-gradient(180deg, #1a2524 0%, #253333 100%);
+    color: var(--chalk);
+    font: 16px/1.55 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  /* chalk dust noise */
+  body::before {
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      radial-gradient(1px 1px at 12% 22%, rgba(241,236,216,.18), transparent 50%),
+      radial-gradient(1px 1px at 48% 78%, rgba(241,236,216,.14), transparent 50%),
+      radial-gradient(1px 1px at 72% 34%, rgba(241,236,216,.18), transparent 50%),
+      radial-gradient(1px 1px at 88% 88%, rgba(241,236,216,.12), transparent 50%),
+      radial-gradient(1px 1px at 22% 62%, rgba(241,236,216,.15), transparent 50%),
+      radial-gradient(1px 1px at 62% 12%, rgba(241,236,216,.16), transparent 50%),
+      radial-gradient(1px 1px at 34% 44%, rgba(241,236,216,.13), transparent 50%);
+    opacity: .9;
+    mix-blend-mode: screen;
+  }
+
+  .board { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 36px 24px 96px; }
+
+  .tophdr {
+    display: grid; grid-template-columns: 1fr auto; align-items: end;
+    border-bottom: 1px dashed var(--rule);
+    padding-bottom: 14px; margin-bottom: 26px;
+  }
+  .lens {
+    font: 700 11px/1 var(--mono);
+    letter-spacing: .24em; text-transform: uppercase;
+    color: var(--yellow);
+  }
+  .date { font: 400 12px/1 var(--mono); color: var(--chalk-ghost); letter-spacing: .1em; }
+  .rot {
+    font: 400 11px/1.4 var(--mono); color: var(--chalk-soft);
+    letter-spacing: .08em; margin-top: 8px;
+  }
+
+  h1 {
+    font: 400 44px/1.1 var(--marker);
+    color: var(--chalk);
+    margin: 8px 0 2px;
+    letter-spacing: .5px;
+    text-shadow: 0 1px 0 rgba(0,0,0,.25);
+  }
+  .tag {
+    font: 400 20px/1.4 var(--hand);
+    color: var(--mint);
+    margin: 2px 0 28px;
+  }
+
+  /* chalk strokes — the "lesson plan" field notes to the side */
+  .notes { display: grid; gap: 10px; margin: 18px 0 26px; }
+  .nrow { display: grid; grid-template-columns: 140px 1fr; gap: 14px; align-items: baseline; }
+  .nk {
+    font: 400 18px/1.2 var(--hand);
+    color: var(--yellow);
+    letter-spacing: .5px;
+  }
+  .nv {
+    font: 400 17px/1.4 var(--hand);
+    color: var(--chalk);
+  }
+  .nv em { color: var(--pink); font-style: normal; }
+  .nv b { color: var(--mint); font-weight: 400; }
+
+  /* the pinned index card on top of the chalkboard */
+  .card {
+    margin: 10px 0 20px;
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 2px;
+    padding: 26px 28px 24px;
+    box-shadow:
+      0 1px 0 rgba(0,0,0,.2),
+      0 24px 48px -20px rgba(0,0,0,.55),
+      0 2px 0 rgba(0,0,0,.12) inset;
+    transform: rotate(-.6deg);
+    position: relative;
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0 28px, rgba(27,27,27,.06) 28px 29px);
+  }
+  .card::before {
+    content:""; position:absolute; top:-10px; left: 42%;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #d04a2a, #7a1a0f);
+    box-shadow: 0 2px 4px rgba(0,0,0,.4);
+  }
+  .card::after {
+    content:""; position:absolute; top:-2px; left: calc(42% + 11px);
+    width: 4px; height: 20px; background: rgba(0,0,0,.25); border-radius: 2px;
+    transform: rotate(8deg);
+  }
+  .clabel {
+    font: 700 10px/1 var(--mono);
+    letter-spacing: .22em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .q {
+    font: 400 26px/1.3 "Iowan Old Style","Palatino","Georgia",serif;
+    color: var(--ink);
+    margin: 4px 0 14px;
+  }
+  .q em { color: var(--accent); font-style: italic; }
+  .why {
+    font: 400 14px/1.55 var(--sans);
+    color: #3a3a3a;
+    border-top: 1px solid rgba(27,27,27,.12);
+    padding-top: 12px;
+    margin-top: 10px;
+  }
+  .why b { color: var(--ink); font-weight: 600; }
+
+  /* the three react-to options (A/B/C) under the question */
+  .opts { display: grid; gap: 10px; margin-top: 16px; }
+  .opt {
+    display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: baseline;
+    font: 400 15px/1.45 var(--sans);
+    color: var(--ink);
+  }
+  .opt .tag2 {
+    font: 700 11px/1 var(--mono);
+    letter-spacing: .16em;
+    color: #fff;
+    background: var(--ink);
+    padding: 4px 6px; border-radius: 2px;
+    text-align: center;
+    align-self: center;
+  }
+  .opt b { color: var(--accent); font-weight: 600; }
+
+  /* the chalk-drawn meta line below */
+  .meta {
+    font: 400 15px/1.5 var(--hand);
+    color: var(--chalk-soft);
+    margin-top: 6px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--rule);
+  }
+  .meta b { color: var(--pink); font-weight: 400; }
+
+  /* chalk-drawn arrows + marginalia */
+  .chalk-arrow {
+    font: 400 22px/1 var(--marker);
+    color: var(--coral);
+    margin-left: 6px;
+  }
+  .margin-note {
+    font: 400 16px/1.3 var(--hand);
+    color: var(--chalk-ghost);
+    text-align: right;
+    margin: -4px 0 10px;
+    letter-spacing: .4px;
+  }
+
+  .footstamp {
+    display: flex; justify-content: space-between; align-items: center;
+    font: 400 12px/1.4 var(--mono); color: var(--chalk-ghost);
+    letter-spacing: .08em; margin-top: 28px;
+    padding-top: 14px; border-top: 1px dashed var(--rule);
+  }
+  .footstamp b { color: var(--chalk); font-weight: 400; }
+
+  @media (max-width: 560px) {
+    h1 { font-size: 36px; }
+    .q { font-size: 22px; }
+    .nrow { grid-template-columns: 100px 1fr; }
+    .nk { font-size: 16px; }
+    .nv { font-size: 15px; }
+    .card { transform: none; }
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Permanent+Marker&family=Patrick+Hand&family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<main class="board">
+
+  <header class="tophdr">
+    <div>
+      <div class="lens">Pedagogy · 09/10</div>
+      <h1>field notes.</h1>
+      <div class="tag">one react-to card. 90 seconds. then back to Saturday.</div>
+    </div>
+    <div style="text-align:right">
+      <div class="date">SAT · 12 DEC 2026</div>
+      <div class="rot">rot: voice → trust → pedagogy → network</div>
+    </div>
+  </header>
+
+  <section class="notes">
+    <div class="nrow">
+      <div class="nk">the spine →</div>
+      <div class="nv">one object, zero-cost access, two-half night, <b>empower</b>, Critical Distance.</div>
+    </div>
+    <div class="nrow">
+      <div class="nk">the stack →</div>
+      <div class="nv">463 F26 closes. Spring 27 carries <b>Switch 2</b> + revived <em>GTA VI</em>. 499 still open.</div>
+    </div>
+    <div class="nrow">
+      <div class="nk">the first yes →</div>
+      <div class="nv">Jeremy Crawford, Daggerheart, <b>Wed 20 Jan 2027, 7:00 PM</b>. Spring 27 already has a face.</div>
+    </div>
+    <div class="nrow">
+      <div class="nk">the open door →</div>
+      <div class="nv">Gary Conti pitch (Alan said ask), Ted Regulski draft (Nintendo indie), Gini for 499.</div>
+    </div>
+  </section>
+
+  <div class="margin-note">// react to the question below, not the notes above</div>
+
+  <article class="card">
+    <div class="clabel">Saturday react-to · pedagogy lens</div>
+    <p class="q">If Spring 2027 has to pick <em>one</em> spine in the next two weeks — Switch 2, GTA VI, or run them as <em>halves</em> — which answer does your room play best?</p>
+
+    <div class="opts">
+      <div class="opt"><span class="tag2">A</span><span><b>Switch 2 all 15.</b> Ted's door, indie remit, free-to-reach (Switch Online). Clean "every craft" story. Risk: Alan's revived GTA VI pitch to Gary sits for a year.</span></div>
+      <div class="opt"><span class="tag2">B</span><span><b>GTA VI all 15.</b> Alan live, Gary live, the dream you wrote 9/4. Risk: $79.99 game breaks equity-at-zero-cost unless codes come through.</span></div>
+      <div class="opt"><span class="tag2">C</span><span><b>Two halves.</b> Weeks 1-8 Switch 2 / indie-on-platform, weeks 9-15 GTA VI / open-world-at-scale. Both doors open, Crawford night still lands in half one. Risk: the "one object" rule reads as "one system per half" and the memo has to be re-sold.</span></div>
+    </div>
+
+    <p class="why"><b>Why today:</b> you have about <b>30 class days</b> until Jan 11. Both doors are open right now. Picking the shape before the shape gets picked for you is the pedagogical move: <em>a plan is not proof of practice</em>, the room decides what works, and the earliest the room can decide is the shape you walk in with on day one.</p>
+  </article>
+
+  <div class="margin-note">// reply A, B, C, or your own frame <span class="chalk-arrow">↩</span></div>
+
+  <p class="meta">source material pulled from your own files: <b>project_ctin463_spring_2027_gta_vi</b>, <b>project_ctin499_spring_2027</b>, <b>feedback_463_guests_empower_students</b>. nothing invented. no quote put in your mouth.</p>
+
+  <footer class="footstamp">
+    <span>council · sat · pedagogy · 09/10</span>
+    <span>lens tomorrow: <b>network</b> (10/10, cycle closes)</span>
+  </footer>
+
+</main>
+</body>
+</html>
