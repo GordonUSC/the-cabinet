@@ -145,10 +145,10 @@ footer{margin-top:40px;font-size:13px;color:var(--soft)}
 <details>
 <summary>The other windows, and why they rank lower</summary>
 <div class="wins">
-<div class="win-card"><div class="rank">Sydney · second</div><div class="when">May 28 to Jun 5</div><dl><dt>Your days off</dt><dd class="pto">5 or 6 weekdays</dd><dt>Plus</dt><dd>Vivid Sydney, the whole city lit up with light and music</dd><dt>Minus</dt><dd>Cooler and rainier. David said he expects to see Gordon at the Abbey in June, so they may be in LA.</dd></dl></div>
-<div class="win-card"><div class="rank">Sydney · third</div><div class="when">Dec 16 to 24</div><dl><dt>Your days off</dt><dd class="pto">7 weekdays</dd><dt>Plus</dt><dd>Sydney summer, home before Christmas</dd><dt>Minus</dt><dd>The busiest travel week of the year. Home in time for your New Year's Eve.</dd></dl></div>
+<div class="win-card" id="s2"><div class="rank">Sydney · second</div><div class="when">May 28 to Jun 5</div><dl><dt>Your days off</dt><dd class="pto">5 or 6 weekdays</dd><dt>Plus</dt><dd>Vivid Sydney, the whole city lit up with light and music</dd><dt>Minus</dt><dd>Cooler and rainier. David said he expects to see Gordon at the Abbey in June, so they may be in LA.</dd></dl></div>
+<div class="win-card" id="s3"><div class="rank">Sydney · third</div><div class="when">Dec 16 to 24</div><dl><dt>Your days off</dt><dd class="pto">7 weekdays</dd><dt>Plus</dt><dd>Sydney summer, home before Christmas</dd><dt>Minus</dt><dd>The busiest travel week of the year. Home in time for your New Year's Eve.</dd></dl></div>
 <div class="win-card lon"><div class="rank">London · second</div><div class="when">Sat Mar 13 to Sat Mar 20</div><dl><dt>Your days off</dt><dd class="pto">5 weekdays</dd><dt>Note</dt><dd>Only if Sydney isn't in March. It's the same week.</dd></dl></div>
-<div class="win-card lon"><div class="rank">London · third</div><div class="when">Sat Aug 7 to Sat Aug 14</div><dl><dt>Your days off</dt><dd class="pto">5 weekdays</dd><dt>Minus</dt><dd>Lands after Gordon's busiest summer stretch (Shambhala ends Jul 27).</dd></dl></div>
+<div class="win-card lon" id="l3"><div class="rank">London · third</div><div class="when">Sat Aug 7 to Sat Aug 14</div><dl><dt>Your days off</dt><dd class="pto">5 weekdays</dd><dt>Minus</dt><dd>Lands after Gordon's busiest summer stretch (Shambhala ends Jul 27).</dd></dl></div>
 <div class="win-card lon"><div class="rank">London · fourth</div><div class="when">Wed Jun 30 to Wed Jul 7</div><dl><dt>Your days off</dt><dd class="pto">5 or 6 weekdays</dd><dt>Plus</dt><dd>Pride in London, Sat Jul 3</dd><dt>Minus</dt><dd>Right after Electric Forest if Gordon goes. Big crowds.</dd></dl></div>
 <div class="win-card"><div class="rank">Sydney · only with teaching cover</div><div class="when">Feb 6 to 14</div><dl><dt>Your days off</dt><dd class="pto">5 weekdays</dd><dt>Plus</dt><dd>Your birthday month</dd><dt>Minus</dt><dd>Gordon is mid-semester, and the USC game-a-thon may land Feb 6 to 7.</dd></dl></div>
 </div>
@@ -233,6 +233,7 @@ document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click
 document.querySelectorAll('.ribbon .win').forEach(function(w){w.addEventListener('click',function(){
  var t=document.getElementById(w.dataset.w);
  if(!t){var d=document.querySelector('details');if(d){d.open=true}return}
+ var p=t.closest('details');if(p){p.open=true}
  t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('hot');setTimeout(function(){t.classList.remove('hot')},2200);
 })});
 </script>
