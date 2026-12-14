@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The shelf, Dec 14</title>
+<style>
+  :root{
+    --paper:#f4ecd8;
+    --card:#fffbf0;
+    --ink:#2a2419;
+    --ink-soft:#6b5d47;
+    --rule:#b8a67d;
+    --red:#b23a2a;
+    --tab:#d4a853;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--paper);color:var(--ink);font-family:"Georgia",ui-serif,serif;min-height:100vh;-webkit-text-size-adjust:100%}
+  body{
+    background:
+      repeating-linear-gradient(0deg, transparent 0 39px, rgba(107,93,71,0.08) 39px 40px),
+      var(--paper);
+    padding:28px 20px 60px;
+  }
+  .masthead{
+    text-align:center;
+    padding:10px 0 24px;
+    border-bottom:1px solid var(--rule);
+    margin-bottom:28px;
+  }
+  .masthead h1{
+    font-family:"Baskerville","Hoefler Text",Georgia,serif;
+    font-weight:400;
+    font-size:28px;
+    letter-spacing:0.02em;
+  }
+  .masthead .sub{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin-top:6px;
+    font-style:italic;
+  }
+  .lede{
+    max-width:640px;
+    margin:0 auto 32px;
+    font-size:16px;
+    line-height:1.55;
+    color:var(--ink);
+  }
+  .lede b{color:var(--red)}
+  .shelf{
+    max-width:720px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--rule);
+    border-radius:3px;
+    padding:18px 20px 20px;
+    position:relative;
+    box-shadow:0 1px 0 rgba(107,93,71,0.2), 0 3px 8px rgba(42,36,25,0.08);
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    left:0;top:0;bottom:0;
+    width:4px;
+    background:var(--tab);
+  }
+  .card .row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:12px;
+    margin-bottom:6px;
+  }
+  .card .name{
+    font-size:19px;
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+  .card .age{
+    font-size:12px;
+    color:var(--red);
+    font-variant:small-caps;
+    letter-spacing:0.08em;
+    white-space:nowrap;
+  }
+  .card .what{
+    font-size:14.5px;
+    color:var(--ink);
+    line-height:1.5;
+    margin-bottom:10px;
+  }
+  .card .move{
+    font-size:13px;
+    color:var(--ink-soft);
+    border-top:1px dotted var(--rule);
+    padding-top:8px;
+    font-style:italic;
+  }
+  .card .move b{
+    font-style:normal;
+    color:var(--ink);
+  }
+  .foot{
+    max-width:640px;
+    margin:36px auto 0;
+    padding-top:18px;
+    border-top:1px solid var(--rule);
+    font-size:13px;
+    color:var(--ink-soft);
+    text-align:center;
+    line-height:1.55;
+  }
+  .foot .mark{
+    display:inline-block;
+    width:10px;height:10px;
+    background:var(--tab);
+    border-radius:50%;
+    vertical-align:middle;
+    margin-right:6px;
+  }
+  @media (max-width:540px){
+    body{padding:18px 14px 40px}
+    .masthead h1{font-size:23px}
+    .card .name{font-size:17px}
+  }
+</style>
+</head>
+<body>
+
+  <header class="masthead">
+    <h1>The Shelf</h1>
+    <div class="sub">Monday, December 14 &middot; four cards your system kept warm</div>
+  </header>
+
+  <p class="lede">
+    Your ask-log is a slow memory. It has been holding <b>four things since early November</b>, quietly, without nagging you. They are all forty plus days old, and each one just needs the smallest move from you. Nothing is on fire. The shelf is just showing itself.
+  </p>
+
+  <div class="shelf">
+
+    <article class="card">
+      <div class="row">
+        <div class="name">Walt Zink</div>
+        <div class="age">42 days warm</div>
+      </div>
+      <div class="what">Farm call, two windows offered on Nov 2: Mon 7:30 CT or Thu 3:30 CT. Never landed on a date.</div>
+      <div class="move"><b>One-move:</b> pick a new week, say yes to one window, Darby puts it on the calendar.</div>
+    </article>
+
+    <article class="card">
+      <div class="row">
+        <div class="name">GDC 2027 Community Partner</div>
+        <div class="age">41 days warm</div>
+      </div>
+      <div class="what">DocuSign plus logo were due Nov 12 for GGP. Riot ask was slated the same week.</div>
+      <div class="move"><b>One-move:</b> tell me the current status, Darby sweeps the thread and reports what still needs your signature.</div>
+    </article>
+
+    <article class="card">
+      <div class="row">
+        <div class="name">Stephen Peacock</div>
+        <div class="age">41 days warm</div>
+      </div>
+      <div class="what">Call plus AI update plus GGP AI hopes. A Gmail draft with two time slots has been sitting since Nov 2.</div>
+      <div class="move"><b>One-move:</b> fresh windows for this week or next, Darby pulls the draft forward and sends.</div>
+    </article>
+
+    <article class="card">
+      <div class="row">
+        <div class="name">Matthew Barzun</div>
+        <div class="age">41 days warm</div>
+      </div>
+      <div class="what">You sent a rekindle on Nov 2. The follow-up plan was call plus a one-page AI-meltdown war-game sketch on reply.</div>
+      <div class="move"><b>One-move:</b> check whether he answered. If not, Darby can send a warm bump before the holidays close the window.</div>
+    </article>
+
+  </div>
+
+  <footer class="foot">
+    <span class="mark"></span>
+    Memory lens, Monday Council. Each card is a thing your system remembered for you so you did not have to. Close one and the shelf gets lighter.
+  </footer>
+
+</body>
+</html>
