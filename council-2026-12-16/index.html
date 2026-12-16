@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A quiet breath for Wednesday, Dec 16</title>
+<style>
+  :root{
+    --bg:#f6efe4;
+    --bg-2:#efe5d4;
+    --ink:#2b2420;
+    --ink-soft:#6b5a4d;
+    --warm:#c9743a;
+    --warm-ink:#7a3f17;
+    --sage:#7a8a6b;
+    --cream:#fbf7ef;
+    --rule:#dcc9ac;
+    --sans:-apple-system,BlinkMacSystemFont,"Iowan Old Style","Georgia",serif;
+    --mono:"SF Mono","Menlo","Consolas",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh;-webkit-text-size-adjust:100%}
+  body{
+    background:
+      radial-gradient(circle at 20% 10%, #faf1e0 0%, var(--bg) 55%),
+      var(--bg);
+    padding:28px 18px 64px;
+  }
+  .wrap{max-width:680px;margin:0 auto}
+  .frame{
+    background:var(--cream);
+    border:1px solid var(--rule);
+    border-radius:10px;
+    padding:28px 24px 24px;
+    box-shadow:0 1px 0 rgba(0,0,0,0.03), 0 20px 48px rgba(122,63,23,0.06);
+    position:relative;
+    overflow:hidden;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;letter-spacing:0.18em;
+    color:var(--warm-ink);text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow .dot{
+    width:7px;height:7px;border-radius:50%;background:var(--warm);
+    animation:breathe 5.5s ease-in-out infinite;
+  }
+  @keyframes breathe{
+    0%,100%{transform:scale(1);opacity:0.55}
+    50%{transform:scale(1.35);opacity:1}
+  }
+  h1{
+    font-family:"Iowan Old Style","Georgia",serif;
+    font-size:28px;letter-spacing:-0.01em;font-weight:500;
+    line-height:1.22;margin-bottom:12px;
+    font-style:italic;
+  }
+  h1 em{color:var(--warm-ink);font-style:italic}
+  .lede{
+    color:var(--ink-soft);font-size:15px;line-height:1.55;
+    padding-bottom:22px;border-bottom:1px solid var(--rule);
+    margin-bottom:22px;
+  }
+  .lede b{color:var(--ink);font-weight:600;font-style:normal}
+
+  .block{
+    display:grid;grid-template-columns:28px 1fr;gap:14px;
+    padding:14px 0;
+    border-bottom:1px dashed var(--rule);
+  }
+  .block:last-of-type{border-bottom:none}
+  .num{
+    font-family:var(--mono);font-size:13px;
+    color:var(--warm);font-weight:600;
+    padding-top:3px;letter-spacing:0.02em;
+  }
+  .body h3{
+    font-size:16px;font-weight:600;letter-spacing:-0.005em;
+    margin-bottom:5px;color:var(--ink);
+  }
+  .body p{
+    color:var(--ink-soft);font-size:14.5px;line-height:1.55;
+  }
+  .body p .warm{color:var(--warm-ink);font-weight:600}
+  .time{
+    display:inline-block;margin-top:7px;
+    font-family:var(--mono);font-size:11px;letter-spacing:0.14em;
+    color:var(--sage);text-transform:uppercase;
+  }
+
+  .ask{
+    margin-top:26px;
+    background:var(--bg-2);
+    border-left:3px solid var(--warm);
+    padding:16px 18px;
+    border-radius:0 6px 6px 0;
+  }
+  .ask-label{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:0.18em;
+    color:var(--warm-ink);text-transform:uppercase;margin-bottom:6px;
+  }
+  .ask p{
+    color:var(--ink);font-size:15px;line-height:1.55;
+  }
+
+  .foot{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-top:22px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:0.14em;
+    color:var(--ink-soft);text-transform:uppercase;
+  }
+
+  @media (max-width:420px){
+    body{padding:18px 12px 48px}
+    .frame{padding:22px 18px 20px}
+    h1{font-size:23px}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="frame">
+      <div class="eyebrow">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Daily council / wellbeing lens / Dec 16</span>
+      </div>
+
+      <h1>Three <em>small warmths</em> sized to a Wednesday in December.</h1>
+
+      <p class="lede">
+        You are two weeks from the end of a long year. Not a crisis. Just a slope. These are three things that take <b>under five minutes each</b>, and would leave you a little more rested than you are right now. You pick none, one, or all three.
+      </p>
+
+      <div class="block">
+        <div class="num">01</div>
+        <div class="body">
+          <h3>Put the phone across the room for one tea.</h3>
+          <p>Not a whole evening. Not a detox. One kettle, one cup, phone face-down in the next room. <span class="warm">You still get the reply.</span> It just waits eight minutes. Short enough your shoulders can drop before it pings back.</p>
+          <span class="time">cost: 8 min · reversible</span>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="num">02</div>
+        <div class="body">
+          <h3>Say the thing out loud to Joe.</h3>
+          <p>Not the task list. The feeling. One sentence. Something like <span class="warm">"I'm a little tired this week"</span> or <span class="warm">"Bob's been on my mind."</span> You carry a lot without naming it. Naming it to him, even briefly, is how he gets to hold some.</p>
+          <span class="time">cost: 1 sentence · with the person who can</span>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="num">03</div>
+        <div class="body">
+          <h3>One song, loud, no second screen.</h3>
+          <p>Pick a track from the EDM shelf. Play it on the real speakers. Don't text about it, don't tag anyone, don't put it in a set list. <span class="warm">Three minutes of being inside the sound, not managing it.</span> That is a muscle this life does not train enough.</p>
+          <span class="time">cost: 3 min · just for you</span>
+        </div>
+      </div>
+
+      <div class="ask">
+        <div class="ask-label">React to one, I will set the rest aside</div>
+        <p>Which of these three would actually land today, and which one is a beautiful idea that is not for a Wednesday? You can just reply with a number.</p>
+      </div>
+
+      <div class="foot">
+        <span>wellbeing / small / warm</span>
+        <span>cabinet 12.16</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
