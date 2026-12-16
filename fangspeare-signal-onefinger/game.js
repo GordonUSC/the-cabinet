@@ -403,6 +403,7 @@
 
       this.refreshAll();
       if (ONEF) this.fgCreate();
+      this.stakesInit();
       this.intro();
       window.__FS = { scene: 'play', run: RUN, ch: CH, play: this };
     }
@@ -444,6 +445,7 @@
       g.fillStyle(CH.C.boss ? HEX.gold : HEX.violet, 0.95); g.fillRect(x, y, w * p, h);
       g.lineStyle(1, HEX.ice, 0.6); g.strokeRect(x, y, w, h);
       this.dreadT.setText('DREAD ' + fmt(CH.dread) + ' / ' + fmt(CH.maxDread));
+      if (!CH.done && CH.drop < F.dropsFor(CH)) { const tx = x + w * (1 - this.paceFrac(CH.drop + 1)); g.fillStyle(HEX.gold, 1); g.fillRect(tx - 2, y - 7, 4, h + 14); g.fillTriangle(tx - 7, y - 12, tx + 7, y - 12, tx, y - 4); }
     }
 
     drawGrid() {
@@ -512,6 +514,7 @@
       }
       if (this.sigil && !RM) this.drawSigil(t);
       if (this.fg) this.fgUpdate(time, dt);
+      if (this.stk) this.stakesUpdate(time, dt);
     }
 
     // ---------- refresh ----------
@@ -566,6 +569,7 @@
       if (!any) { this.setMath(0, 1, 0, true); return; }
       const r = F.scoreDrop(RUN, clone);
       this.setMath(r.bass, r.res, r.total, true);
+      if (this.stk) { const need = F.dropsFor(CH) - CH.drop <= 1 ? CH.dread : this.paceNeed(); this.totT.setColor(r.total >= need ? C.teal : r.total >= 0.6 * need ? C.gold : C.red); this.totL.setText('IF YOU DROP  NEED ' + fmt(need)); }
       if (r.bass === 0 && r.res > 1) this.info('Res multiplies Bass. With no Bass on the plate, the drop is silent: add a Sub or Pulse.', C.ember);
     }
     setMath(b, r, t, isPreview) {
@@ -603,6 +607,75 @@
       if (ONEF) return 'Flick up to carve. Hold the plate, let go to DROP. Swipe down twice to Breathe.';
       if (CH.idx === 0 && CH.drop === 0) return 'Carve 3 runes. Try a Node on a sand line, and Pulses touching each other.';
       return 'Carve up to ' + F.carveLimit(RUN) + ' runes, then DROP.';
+    }
+
+    // ---------- pace + stakes (Gordon 12/16: "clearer audiovisual feedback that you are succeeding or failing", "the stakes need to be more horrific") ----------
+    // pace follows an accumulating board: by drop k of n you should have dealt (k/n)^2.3 of the Dread (bot sim, ch1: 12% / 65% / clear by drop 3)
+    paceFrac(k) { const n = F.dropsFor(CH); return Math.min(1, Math.pow(Math.max(0, k) / n, 2.3)); }
+    paceNeed() { const dealt = CH.maxDread - CH.dread; return Math.max(1, Math.ceil(CH.maxDread * this.paceFrac(CH.drop + 1) - dealt)); }
+    stakesInit() {
+      this.stk = { lvl: 0, shown: 0, g: this.add.graphics().setDepth(62), beatT: 0, pulse: 0, eyes: [[40, 470], [680, 540], [34, 700], [686, 770], [40, 900], [680, 930], [150, 330], [570, 320]].map((p, i) => ({ x: p[0], y: p[1], open: 0, blinkT: 0, seed: i })) };
+      this.thingBase = this.thing.scaleX || 1;
+      window.__STAKES = { verdicts: [], lvl: 0 };
+    }
+    stakesSet(lvl) {
+      const s = this.stk; s.lvl = lvl; window.__STAKES.lvl = lvl;
+      if (this.thing) this.tweens.add({ targets: this.thing, scaleX: this.thingBase * (1 + 0.09 * lvl), scaleY: this.thingBase * (1 + 0.09 * lvl), duration: RM ? 1 : 900, ease: 'Cubic.inOut' });
+    }
+    chord(freqs, type, vol, gap) { freqs.forEach((f, i) => this.time.delayedCall(i * (gap || 0), () => AU.tone(f, 1.1, vol || 0.12, type || 'triangle'))); }
+    flash(col, a) { if (RM) return; const fl = this.add.rectangle(W / 2, H / 2, W, H, col, a).setDepth(64).setBlendMode('ADD'); this.tweens.add({ targets: fl, alpha: 0, duration: 420, onComplete: () => fl.destroy() }); }
+    recoil(k) { if (!this.thing || RM) return; this.tweens.add({ targets: this.thing, alpha: 0.35, duration: 70, yoyo: true, repeat: 2 }); this.tweens.add({ targets: this.thing, x: this.thingX + 24 * k, duration: 90, yoyo: true, ease: 'Quad.out', onComplete: () => this.thing.setX(this.thingX) }); }
+    stakesVerdict(res) {
+      if (CH.done) return;
+      const dealt = CH.maxDread - CH.dread, target = CH.maxDread * this.paceFrac(CH.drop), r = target > 0 ? dealt / target : 1;
+      const left = F.dropsFor(CH) - CH.drop, was = this.stk.lvl;
+      let v;
+      if (r >= 1.5) { v = 'CRUSHING'; this.banner('CRUSHING IT', C.teal); this.chord([523, 659, 784, 1047], 'triangle', 0.13, 70); this.flash(HEX.teal, 0.28); this.recoil(1.6); this.stakesSet(0); }
+      else if (r >= 1) { v = 'ON PACE'; this.banner('ON PACE', C.gold); this.chord([392, 494, 587], 'triangle', 0.12, 80); this.flash(HEX.gold, 0.18); this.recoil(1); this.stakesSet(0); }
+      else if (r >= 0.5) { v = 'SLIPPING'; this.banner('SLIPPING BEHIND', C.ember); this.chord([110, 116.5], 'sawtooth', 0.07, 0); this.stakesSet(left <= 1 ? 3 : 1); }
+      else { v = 'BEHIND'; this.banner('FALLING BEHIND', C.red); this.chord([98, 104, 147], 'sawtooth', 0.08, 0); AU.sfx('roar', 0.5, 0.8); this.flash(HEX.red, 0.22); if (!RM) this.cameras.main.shake(260, 0.006); this.stakesSet(left <= 1 ? 3 : 2); }
+      const L = this.stk.lvl;
+      if (L === 3) this.time.delayedCall(700, () => { AU.sfx('tekeli', 0.75); this.banner('LAST DROP. IT IS COMING.', C.red); });
+      const need = left <= 1 ? CH.dread : this.paceNeed();
+      this.time.delayedCall(L === 3 ? 1400 : 700, () => this.info((was > 0 && L === 0 ? 'The eyes close. ' : L > 0 ? 'The eyes are open. ' : '') + (left <= 1 ? 'Final drop: you need ' + fmt(CH.dread) + '.' : 'Next drop needs ' + fmt(need) + ' to stay ahead of the gold tick.'), L > 0 ? C.red : C.teal));
+      window.__STAKES.verdicts.push({ drop: CH.drop, r: Math.round(r * 100) / 100, v, lvl: L });
+    }
+    stakesUpdate(time, dt) {
+      const s = this.stk, g = s.g; g.clear();
+      s.shown += (s.lvl - s.shown) * Math.min(1, dt / 700);
+      const lv = s.shown; if (lv < 0.02 && s.pulse < 0.02) return;
+      // the dark closes in from the edges
+      const a = Math.min(0.85, 0.16 * lv + s.pulse * 0.25);
+      for (let i = 0; i < 9; i++) { g.lineStyle(16, 0x14000a, a * (1 - i / 9)); g.strokeRect(i * 15 + 8, i * 15 + 8, W - (i * 15 + 8) * 2, H - (i * 15 + 8) * 2); }
+      s.pulse = Math.max(0, s.pulse - dt / 400);
+      // heartbeat from level 2
+      if (s.lvl >= 2 && !AU.muted && time > s.beatT) { s.beatT = time + (s.lvl >= 3 ? 640 : 980); AU.tone(55, 0.28, 0.34, 'sine'); this.time.delayedCall(170, () => AU.tone(47, 0.3, 0.26, 'sine')); s.pulse = 1; }
+      // shoggoth eyes open around the edges: 3 per level
+      const want = Math.round(lv * 3), fx = this.fg && this.fg.down ? this.fg.x : W / 2, fy = this.fg && this.fg.down ? this.fg.y : PY + CELL * 2.5;
+      s.eyes.forEach((e, i) => {
+        e.open += ((i < want ? 1 : 0) - e.open) * Math.min(1, dt / 500); if (e.open < 0.03) return;
+        let blink = 1; if (!RM && time > e.blinkT) { const bt = time - e.blinkT; blink = bt < 140 ? Math.abs(1 - bt / 70) : 1; if (bt >= 140) e.blinkT = time + 1600 + ((e.seed * 977) % 2400); }
+        const o = e.open * blink, la = Math.atan2(fy - e.y, fx - e.x), Z = 1.1;
+        g.fillStyle(0x0b1a14, 0.85 * e.open); g.fillCircle(e.x, e.y, 46);
+        g.fillStyle(0x05100c, 0.92 * e.open); g.fillEllipse(e.x, e.y, 58 * Z, (32 * o + 2) * Z);
+        g.fillStyle(0x9fe8c8, 0.92 * e.open); g.fillEllipse(e.x, e.y, 46 * Z, (24 * o + 1) * Z);
+        if (o > 0.2) { const ix = e.x + Math.cos(la) * 9, iy = e.y + Math.sin(la) * 4; g.fillStyle(0x3ff2a0, 1); g.fillCircle(ix, iy, 13 * Math.min(1, o)); g.fillStyle(0x000000, 1); g.fillEllipse(ix, iy, 4, 22 * Math.min(1, o)); }
+      });
+    }
+    stakesSwallow() { // the chamber is lost: the shoggoth takes the screen
+      const g = this.add.graphics().setDepth(90), blobs = [];
+      for (let i = 0; i < 16; i++) { const side = i % 4; blobs.push({ x: side === 0 ? 0 : side === 1 ? W : Math.random() * W, y: side === 2 ? 0 : side === 3 ? H : Math.random() * H, r: 0, to: 260 + Math.random() * 260 }); }
+      const eyes = []; for (let i = 0; i < 9; i++) eyes.push({ x: 80 + Math.random() * (W - 160), y: 140 + Math.random() * (H - 280), at: 500 + i * 130 });
+      AU.sfx('roar', 0.8, 0.7); this.time.delayedCall(450, () => AU.sfx('tekeli', 0.9)); if (!RM) this.cameras.main.shake(900, 0.008);
+      const t0 = this.time.now;
+      const ev = this.time.addEvent({ delay: 16, loop: true, callback: () => {
+        const t = this.time.now - t0, p = RM ? 1 : Math.min(1, t / 1500); g.clear();
+        g.fillStyle(0x040a07, RM ? Math.min(0.92, t / 600) : 0.96); blobs.forEach((b) => g.fillCircle(b.x, b.y, b.to * p * (1 + 0.04 * Math.sin(t / 90 + b.to))));
+        if (RM) g.fillRect(0, 0, W, H);
+        eyes.forEach((e) => { if (t < e.at) return; const o = Math.min(1, (t - e.at) / 220); g.fillStyle(0x9fe8c8, 0.9); g.fillEllipse(e.x, e.y, 50, 26 * o + 1); g.fillStyle(0x000000, 1); g.fillEllipse(e.x, e.y, 4, 22 * o); });
+        if (t > 2600) ev.remove();
+      } });
+      this.time.delayedCall(1300, () => { const t = txt(this, W / 2, H / 2, 'TEKELI-LI', 54, '#9fe8c8', { fontFamily: FD, stroke: '#000000', strokeThickness: 6 }).setOrigin(0.5).setDepth(96).setLetterSpacing(8); t.setAlpha(0); this.tweens.add({ targets: t, alpha: 1, duration: 300 }); });
     }
 
     // ---------- guided first turn (Gordon 12/16: "i don't understand the game") ----------
@@ -662,7 +735,7 @@
         this.guideFocus([dropRect, mathRect]);
       } else if (n === 5) {
         const d = F.dropsFor(CH) - CH.drop;
-        this.guideCard(5, T, '-' + fmt(extra) + ' Dread. ' + d + (d === 1 ? ' drop' : ' drops') + ' left. Your runes stay and fire again, so every drop gets bigger. Carve, drop, repeat.');
+        this.guideCard(5, T, '-' + fmt(extra) + ' Dread. ' + d + (d === 1 ? ' drop' : ' drops') + ' left. Stay ahead of the GOLD TICK on the Dread bar. Fall behind and the eyes open.');
         this.guideFocus([dreadRect]);
         SAVE.guided = 1; persist();
         gd.timer = this.time.delayedCall(6500, () => this.guideEnd());
@@ -1029,6 +1102,7 @@
         if (CH.done) return this.chamberOver();
         if (!events.some((e) => ['frost', 'frostblocked', 'swallow', 'rotate', 'regrow'].indexOf(e.k) >= 0)) this.info('Bar ' + (CH.drop + 1) + '. Your runes stay on the plate and fire again. Carve up to ' + F.carveLimit(RUN) + ' more.');
         this.busy = false; this.refreshAll();
+        this.stakesVerdict(res);
         this.guideAfterDrop(res);
       });
     }
@@ -1039,7 +1113,7 @@
       SAVE.best.score = Math.max(SAVE.best.score, RUN.score);
       persist();
       if (CH.won) {
-        AU.sfx('ice', 1); AU.sfx('fail', 0.25, 1.6);
+        AU.sfx('ice', 1); AU.sfx('fail', 0.25, 1.6); this.chord([523, 659, 784, 1047, 1319], 'triangle', 0.13, 90); this.flash(HEX.teal, 0.35); if (this.stk) this.stakesSet(0);
         this.banner(CH.C.thing + ' is silent', C.teal);
         if (this.thing) this.tweens.add({ targets: this.thing, alpha: 0.15, scale: (this.thing.scale || 1) * 0.9, duration: RM ? 1 : 700 });
         this.time.delayedCall(1300, () => {
@@ -1052,8 +1126,8 @@
           this.banner('The sage breathes and walks on', C.ice);
           this.time.delayedCall(1500, () => { if (last) { this.scene.start('end'); } else this.scene.start('reward'); });
         } else {
-          this.banner('The signal fades', C.red);
-          this.time.delayedCall(1500, () => { RUN.over = true; this.scene.start('end'); });
+          this.stakesSwallow();
+          this.time.delayedCall(2900, () => { RUN.over = true; this.scene.start('end'); });
         }
       }
     }
