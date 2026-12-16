@@ -592,7 +592,7 @@
       if (Cc.boss) { AU.sfx('roar', 0.9); if (Cc.boss === 'shoggoth') this.time.delayedCall(900, () => AU.sfx('tekeli', 0.7)); if (!RM) this.cameras.main.shake(500, 0.006); }
       const close = () => {
         if (!o.active) return;
-        this.tweens.add({ targets: o, alpha: 0, duration: RM ? 1 : 300, onComplete: () => { o.destroy(); this.busy = false; this.info(this.firstHint(), C.ice); } });
+        this.tweens.add({ targets: o, alpha: 0, duration: RM ? 1 : 300, onComplete: () => { o.destroy(); this.busy = false; this.info(this.firstHint(), C.ice); this.guideStart(); } });
       };
       const z = this.add.zone(W / 2, H / 2, W, H).setInteractive().setDepth(81);
       z.once('pointerup', () => { AU.resume(); z.destroy(); close(); });
@@ -604,6 +604,78 @@
       if (CH.idx === 0 && CH.drop === 0) return 'Carve 3 runes. Try a Node on a sand line, and Pulses touching each other.';
       return 'Carve up to ' + F.carveLimit(RUN) + ' runes, then DROP.';
     }
+
+    // ---------- guided first turn (Gordon 12/16: "i don't understand the game") ----------
+    guideWanted() {
+      let force = null; try { const v = new URLSearchParams(location.search).get('guide'); force = v === '1' ? true : v === '0' ? false : null; } catch (e) { /* */ }
+      if (force !== null) return force;
+      return !SAVE.guided && CH.idx === 0 && CH.drop === 0 && !RUN.deeper;
+    }
+    guideStart() {
+      if (!this.guideWanted()) return;
+      this.gd = { step: 0, layer: this.add.container(0, 0).setDepth(76) };
+      window.__GUIDE = { steps: [] };
+      this.guideShow(1);
+    }
+    guideCard(step, total, text) {
+      const L = this.gd.layer; L.removeAll(true);
+      const x = 20, y = 204, w = W - 40, h = 134;
+      const g = this.add.graphics();
+      g.fillStyle(0x03060c, 0.93); g.fillRect(x, y, w, h);
+      g.lineStyle(2, HEX.teal, 0.95); g.strokeRect(x, y, w, h);
+      L.add(g);
+      L.add(txt(this, x + 16, y + 10, 'HOW TO PLAY  ' + step + ' / ' + total, 13, C.teal, { fontFamily: FM }).setLetterSpacing(3));
+      L.add(txt(this, x + 14, y + 34, text, 26, C.ink, { wordWrap: { width: w - 28 }, lineSpacing: 0 }));
+      if (!RM) { L.setAlpha(0); this.tweens.add({ targets: L, alpha: 1, duration: 220 }); }
+    }
+    guideFocus(rects) {
+      const L = this.gd.layer;
+      rects.forEach((r) => {
+        const g = this.add.graphics();
+        g.lineStyle(4, HEX.gold, 1); g.strokeRoundedRect(r[0], r[1], r[2], r[3], 10);
+        L.add(g);
+        if (!RM) this.tweens.add({ targets: g, alpha: 0.25, duration: 520, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      });
+    }
+    guideShow(n, extra) {
+      const gd = this.gd; if (!gd) return;
+      gd.step = n; window.__GUIDE.steps.push(n);
+      if (gd.timer) { gd.timer.remove(); gd.timer = null; }
+      const T = 5, left = F.carveLimit(RUN) - CH.placedThisBar.length;
+      const sand = F.sandCells(CH).filter((c) => !CH.board[c] && !CH.frozen[c]);
+      const handRect = [HAND_X0 - 60, HAND_Y - 62, HAND_DX * (CH.hand.length - 1) + 120, 140];
+      const dreadRect = [W / 2 + 8 - 162, 140, 324, 62];
+      const mathRect = [16, PY - 74, W - 32, 66];
+      const dropRect = [W / 2 + 34 - 142, 1218 - 49, 284, 98];
+      if (n === 1) {
+        this.guideCard(1, T, 'Something is waking. Silence ' + CH.C.thing + ': drain its DREAD bar to zero in ' + F.dropsFor(CH) + ' drops.');
+        this.guideFocus([dreadRect]);
+        gd.timer = this.time.delayedCall(4200, () => this.guideShow(2));
+      } else if (n === 2) {
+        this.guideCard(2, T, (ONEF ? 'FLICK a rune up from your hand onto the plate (or tap it, then tap a cell).' : 'Tap a rune in your hand, then tap a cell on the plate.') + ' Gold cells sit on the sand lines and score more.');
+        this.guideFocus([handRect].concat(sand.map((c) => [this.cx(c) - CELL / 2 + 4, this.cy(c) - CELL / 2 + 4, CELL - 8, CELL - 8])));
+      } else if (n === 3) {
+        this.guideCard(3, T, (extra ? 'On a sand line: it adds RES. ' : 'Carved. Sand cells add RES. ') + 'Your hit is BASS x RES, shown here. Carve ' + left + ' more.');
+        this.guideFocus([mathRect, handRect]);
+      } else if (n === 4) {
+        this.guideCard(4, T, 'Now DROP. Every rune on the plate fires, in order, and the total hits ' + CH.C.thing + '.' + (ONEF ? ' (Or hold the plate and let go.)' : ''));
+        this.guideFocus([dropRect, mathRect]);
+      } else if (n === 5) {
+        const d = F.dropsFor(CH) - CH.drop;
+        this.guideCard(5, T, '-' + fmt(extra) + ' Dread. ' + d + (d === 1 ? ' drop' : ' drops') + ' left. Your runes stay and fire again, so every drop gets bigger. Carve, drop, repeat.');
+        this.guideFocus([dreadRect]);
+        SAVE.guided = 1; persist();
+        gd.timer = this.time.delayedCall(6500, () => this.guideEnd());
+      }
+    }
+    guideOnCarve(i) {
+      const gd = this.gd; if (!gd || gd.step >= 5) return;
+      if (CH.placedThisBar.length >= F.carveLimit(RUN)) return this.guideShow(4);
+      this.guideShow(3, F.isSand(CH, i));
+    }
+    guideOnDrop() { const gd = this.gd; if (!gd) return; if (gd.timer) { gd.timer.remove(); gd.timer = null; } gd.layer.removeAll(true); }
+    guideAfterDrop(res) { const gd = this.gd; if (!gd || gd.step >= 5) return; this.guideShow(5, res.total); }
+    guideEnd() { const gd = this.gd; if (!gd) return; if (gd.timer) gd.timer.remove(); gd.layer.destroy(); this.gd = null; if (window.__GUIDE) window.__GUIDE.done = true; }
 
     // ---------- input ----------
     startDrag(h, p) {
@@ -648,6 +720,7 @@
         if (ONEF) this.fgOnCarve(i);
         const R = F.RUNES[t];
         this.info(R.name + ' carved' + (F.isSand(CH, i) ? ' on a sand line.' : '.') + ' ' + (F.carveLimit(RUN) - CH.placedThisBar.length) + ' carves left.');
+        this.guideOnCarve(i);
       }
     }
     doBreath() {
@@ -886,6 +959,7 @@
       const anyLive = CH.board.some((b, i) => b && !CH.frozen[i]);
       if (!anyLive) { this.info('Carve at least one rune first.', C.ember); return; }
       this.busy = true; this.sel = -1; this.refreshHand();
+      this.guideOnDrop();
       const Cc = CH.C;
       const res = F.scoreDrop(RUN, CH);
       AU.drop(Cc.track, Cc.drop, CH.drop);
@@ -955,6 +1029,7 @@
         if (CH.done) return this.chamberOver();
         if (!events.some((e) => ['frost', 'frostblocked', 'swallow', 'rotate', 'regrow'].indexOf(e.k) >= 0)) this.info('Bar ' + (CH.drop + 1) + '. Your runes stay on the plate and fire again. Carve up to ' + F.carveLimit(RUN) + ' more.');
         this.busy = false; this.refreshAll();
+        this.guideAfterDrop(res);
       });
     }
     chamberOver() {
