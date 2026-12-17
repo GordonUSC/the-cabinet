@@ -157,3 +157,40 @@ details p{font-size:16px;margin:10px 0 0}
 }
 @media (max-width:600px){.art{aspect-ratio:4/3}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .hero-in > *,.js .nav a{opacity:1!important;transform:none!important}.pl,#confetti{display:none!important}}
+
+/* One ticket for a visitor's choices across the five stages. */
+.invite-fast{grid-column:1;font:600 12px/1.45 var(--mono);margin:15px 0 20px}
+.invite-fast p{letter-spacing:.09em;text-transform:uppercase;margin-bottom:9px}
+.invite-fast div,.invite-actions,.invite-bar,.invite-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.invite-fast button,.invite-group button,.invite-bar button,#moreWays,.invite-dock{font:600 13px/1.4 var(--mono);color:var(--paper);border:1px solid #938c9e;padding:10px 13px;background:#111015;cursor:pointer;min-height:44px}
+.invite-fast button{border-color:var(--acid);color:var(--acid)}
+.invite-fast small,.invite-note small{display:block;color:#cbc7d4;margin:7px 0;font-size:12px;font-weight:400;letter-spacing:0;text-transform:none}
+.invite-fast button:hover,#moreWays:hover,.invite-bar button:hover{background:var(--acid);color:var(--ink)}
+.invite-dock{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 15px);left:50%;transform:translateX(-50%);z-index:40;color:var(--ink);background:var(--acid);padding:14px 20px;box-shadow:5px 5px 0 #050505;border:2px solid #070707;white-space:nowrap;max-width:95vw}
+.invite-dock:focus-visible{outline-color:var(--pink)}
+.has-invites .foot{padding-bottom:112px}
+.invite-note{margin:auto;background:#101012;color:var(--paper);width:min(570px,94vw);max-height:90vh;max-height:90svh;padding:clamp(17px,4vw,32px);border:2px solid var(--acid);box-shadow:6px 6px 0 var(--pink);overscroll-behavior:contain;overflow:auto}
+.invite-note::backdrop{background:#060507e0}
+.invite-note[open]{display:block}
+.invite-note input,.invite-note textarea{width:100%;font:16px/1.45 var(--serif);color:var(--paper);background:#1c1b21;border:1px solid #8d879c;padding:10px 12px;margin:5px 0 0;border-radius:0;resize:vertical;min-width:0}
+.invite-note input::placeholder,.invite-note textarea::placeholder{color:#bfbacc}
+.invite-note label,.invite-bar,.invite-group b,.invite-to,.invite-help,#replyStatus{font:600 12px/1.55 var(--mono)}
+.invite-note label{display:block;margin-top:17px;text-transform:uppercase;letter-spacing:.09em}
+.invite-note textarea:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
+.invite-bar{color:var(--acid);justify-content:space-between;text-transform:uppercase;border-bottom:1px dashed #817d8d;padding-bottom:12px;letter-spacing:.12em}
+.invite-note h2{font:400 clamp(40px,11vw,70px)/1 var(--display);text-transform:uppercase;margin:17px 0 8px}
+.invite-intro{font-size:17px;line-height:1.4}
+.invite-group{border-left:3px solid var(--tag,var(--acid));padding-left:12px;margin:18px 0}
+.invite-group b{display:block;width:100%;letter-spacing:.08em;text-transform:uppercase}
+.invite-group button{border:0;background:var(--paper);color:var(--ink);text-align:left}
+.invite-group button:hover{background:var(--tag,var(--acid))}
+.invite-note #visitorNote{background:var(--paper);color:var(--ink);white-space:pre-wrap;letter-spacing:normal}
+.invite-to,.invite-help{color:#c8c3d1;overflow-wrap:anywhere;margin:10px 0}
+.invite-actions .btn{font-size:12px;text-align:center;justify-content:center;flex:1 auto}
+.invite-actions .btn[aria-disabled=true]{opacity:.65}
+#replyStatus{color:var(--acid);margin:10px 0;overflow-wrap:anywhere}
+#moreWays{margin-top:14px;width:100%}
+@media(max-width:500px){.invite-dock{font-size:12px;padding:12px 14px}.invite-note{box-shadow:3px 3px var(--pink)}.has-invites .pause{bottom:85px}.nav a span{overflow-wrap:anywhere}.invite-actions .btn{width:100%}}
+@media(min-width:900px){.hero-in>.nav{grid-row:1/6}.hero-in>.invite-fast{grid-column:1;align-self:start}}
+.calm .door.pick h2{animation:none!important}
+
