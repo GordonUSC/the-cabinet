@@ -1,10 +1,10 @@
 {
- "person_made_it": "Built for Foster Birch by name: his own three games (Boss Rush one-finger, his FANGSPEARE world, Whisker Blades), each cabinet with its real one-finger controls in one line.",
- "emcee_who_is_speaking": "The arcade itself, in short poster voice: titles, one line of how to play, and the stamp card.",
- "what_time_of_day_is_this_room": "Golden hour at a city pop poolside arcade: peach and lilac sky, coral sun, the moment before you put a coin in.",
- "did_the_click_pay_me": "Every tap pays: a coin chime and confetti, a color wipe with the controls, the game; coming back stamps the card; three stamps throws a party; the sun changes the palette and plays a chord.",
- "works_for_the_recipient": "One finger throughout: tap to enter, hold the HOLD token to come back (a stray tap mid-game never exits); each game is unloaded on exit to free phone memory; tested 390x844 WebKit and Chromium plus landscape, 0 errors.",
- "taught_me_something": "Each card teaches its game's whole grammar in one line, so you know the move before the game loads.",
- "told_me_the_truth": "Real phone not tested (desktop WebKit and Chromium with touch emulation only); Whisker Blades still opens on its grown-ups notice; sound unlocks on first tap.",
- "weakest": "Whisker Blades is a 60 MB download, so its first load on cellular is slow; next fix is a loading meter in the wipe."
+ "person_made_it": "Built for Foster Birch by name around his three games, each cabinet showing its real one-finger controls; art, motion, music, voice and sound were all made for this room.",
+ "emcee_who_is_speaking": "An arcade announcer (ElevenLabs) welcomes you and calls each cabinet's name as it turns to face you; the poster type carries everything else.",
+ "what_time_of_day_is_this_room": "Golden hour at a city pop poolside arcade: an animated sky with swaying palms (Higgsfield video), city pop on the speakers, cabinets glowing.",
+ "did_the_click_pay_me": "Touch to start lands a voice welcome and music; each swipe turns the 3D turntable one cabinet with a tick and the game's name called out; a tap drops a coin into the slot, presses the big button, and the camera dives into the screen; coming back stamps a hanko on the marquee.",
+ "works_for_the_recipient": "One finger everywhere: swipe, tap, hold to come back; games unload on exit; mute button; no-WebGL phones get the 2D poster version; tested phone WebKit and Chromium plus landscape, 7 of 7 entries and returns, 0 errors, 0 failed requests.",
+ "taught_me_something": "Each game's whole grammar is on screen in one line before it loads, and the announcer names the game so you never wonder what you are about to play.",
+ "told_me_the_truth": "Not yet tried on a real iPhone; WebGL was tested in desktop WebKit and SwiftShader Chromium only; Whisker Blades is a 60 MB first load; the music is generated city pop, not a licensed track.",
+ "weakest": "Cabinets are simple boxes with painted Memphis skins; next pass would model rounded Blender cabinets with real bevels and a CRT curvature shader."
 }
