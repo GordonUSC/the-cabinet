@@ -1,0 +1,10 @@
+{
+ "person_made_it": "Built for Foster Birch by name: his own three games (Boss Rush one-finger, his FANGSPEARE world, Whisker Blades), each cabinet with its real one-finger controls in one line.",
+ "emcee_who_is_speaking": "The arcade itself, in short poster voice: titles, one line of how to play, and the stamp card.",
+ "what_time_of_day_is_this_room": "Golden hour at a city pop poolside arcade: peach and lilac sky, coral sun, the moment before you put a coin in.",
+ "did_the_click_pay_me": "Every tap pays: a coin chime and confetti, a color wipe with the controls, the game; coming back stamps the card; three stamps throws a party; the sun changes the palette and plays a chord.",
+ "works_for_the_recipient": "One finger throughout: tap to enter, hold the HOLD token to come back (a stray tap mid-game never exits); each game is unloaded on exit to free phone memory; tested 390x844 WebKit and Chromium plus landscape, 0 errors.",
+ "taught_me_something": "Each card teaches its game's whole grammar in one line, so you know the move before the game loads.",
+ "told_me_the_truth": "Real phone not tested (desktop WebKit and Chromium with touch emulation only); Whisker Blades still opens on its grown-ups notice; sound unlocks on first tap.",
+ "weakest": "Whisker Blades is a 60 MB download, so its first load on cellular is slow; next fix is a loading meter in the wipe."
+}
