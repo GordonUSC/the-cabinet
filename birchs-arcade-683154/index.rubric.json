@@ -6,5 +6,6 @@
  "works_for_the_recipient": "One finger everywhere: swipe, tap, hold to come back; games unload on exit; mute button; no-WebGL phones get the 2D poster version; tested phone WebKit and Chromium plus landscape, 7 of 7 entries and returns, 0 errors, 0 failed requests.",
  "taught_me_something": "Each game's whole grammar is on screen in one line before it loads, and the announcer names the game so you never wonder what you are about to play.",
  "told_me_the_truth": "Not yet tried on a real iPhone; WebGL was tested in desktop WebKit and SwiftShader Chromium only; Whisker Blades is a 60 MB first load; the music is generated city pop, not a licensed track.",
- "weakest": "Not yet felt on a real iPhone: WebGL, video textures and the 60 MB Whisker Blades load were tested in desktop WebKit and Chromium only."
+ "weakest": "Not yet felt on a real iPhone: WebGL, video textures and the 60 MB Whisker Blades load were tested in desktop WebKit and Chromium only.",
+ "music": "A new wave synth-pop welcome theme plays on the title card and fades as you enter; each cabinet then has its own theme crossfading in as it faces you: future bass (Boss Rush), Foster's own FANGSPEARE score (Fangspeare), orchestral adventure (Whisker Blades). Per Gordon 12/17 09:00-09:02."
 }
