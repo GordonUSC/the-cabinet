@@ -92,9 +92,9 @@ html,body{margin:0;height:100%;background:#f3c6c0;overflow:hidden;font-family:"Z
 var $=function(s){return document.querySelector(s)};
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var GAMES=[
- {g:'boss',title:'Boss Rush',jp:'01 · ドッジボール',how:'Drag to run. Tap to catch. Flick to throw.',url:'/final-boss/unity-onefinger/?controls=one',art:'art/boss.jpg',vid:'media/boss.mp4',body:0xffc93c,trim:0xff5a4e,vo:'audio/vo_boss.mp3'},
- {g:'fang',title:'Fangspeare',jp:'02 · 深海の信号',how:'Your finger is the bow. Hold, then let go.',url:'../fangspeare-signal-onefinger/?v=stakes1',art:'art/fang.jpg',vid:'media/fang.mp4',body:0x2b2f7a,trim:0xb9a6ff,vo:'audio/vo_fang.mp3'},
- {g:'whisk',title:'Whisker Blades',jp:'03 · ネコの剣',how:'Swipe to swing. Slice around rocks.',url:'../whisker-play-1d4276d4/',art:'art/whisk.jpg',vid:'media/whisk.mp4',body:0x7fe3c8,trim:0xff7eb6,vo:'audio/vo_whisk.mp3'}];
+ {g:'boss',title:'Boss Rush',jp:'01 · ドッジボール',how:'Drag to run. Tap to catch. Flick to throw.',url:'/final-boss/unity-onefinger/?controls=one',art:'art/boss.jpg',vid:'media/boss.mp4',body:0xffc93c,trim:0xff5a4e,vo:'audio/vo2_boss.mp3'},
+ {g:'fang',title:'Fangspeare',jp:'02 · 深海の信号',how:'Your finger is the bow. Hold, then let go.',url:'../fangspeare-signal-onefinger/?v=stakes1',art:'art/fang.jpg',vid:'media/fang.mp4',body:0x2b2f7a,trim:0xb9a6ff,vo:'audio/vo2_fang.mp3'},
+ {g:'whisk',title:'Whisker Blades',jp:'03 · ネコの剣',how:'Swipe to swing. Slice around rocks.',url:'../whisker-play-1d4276d4/',art:'art/whisk.jpg',vid:'media/whisk.mp4',body:0x7fe3c8,trim:0xff7eb6,vo:'audio/vo2_whisk.mp3'}];
 
 /* ---------- no WebGL: the classic poster version ---------- */
 var cvs=$('#gl'),renderer;
@@ -109,7 +109,7 @@ drawCard();
 
 /* ---------- sound ---------- */
 var muted=localStorage.getItem('birchsArcade.mute')==='1',ac=null,bufs={},music=null,musicGain=null,musicSrc=null;
-var FILES={coin:'audio/sfx_coin.mp3',dive:'audio/sfx_dive.mp3',stamp:'audio/sfx_stamp.mp3',tick:'audio/sfx_tick.mp3',welcome:'audio/vo_welcome.mp3',boss:'audio/vo_boss.mp3',fang:'audio/vo_fang.mp3',whisk:'audio/vo_whisk.mp3',music:'audio/music.mp3'};
+var FILES={coin:'audio/sfx_coin.mp3',dive:'audio/sfx_dive.mp3',stamp:'audio/sfx_stamp.mp3',tick:'audio/sfx_tick.mp3',welcome:'audio/vo2_welcome.mp3',boss:'audio/vo2_boss.mp3',fang:'audio/vo2_fang.mp3',whisk:'audio/vo2_whisk.mp3',music:'audio/music.mp3'};
 function audio(){if(!ac){var A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A();loadAll();}if(ac.state!=='running')ac.resume();return ac;}
 function loadAll(){Object.keys(FILES).forEach(function(k){fetch(FILES[k]).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){return new Promise(function(res,rej){ac.decodeAudioData(b,res,rej)})}).then(function(d){bufs[k]=d;if(k==='music')startMusic();}).catch(function(){});});}
 function play(k,vol,rate){if(muted||!ac||!bufs[k])return;var s=ac.createBufferSource(),g=ac.createGain();s.buffer=bufs[k];if(rate)s.playbackRate.value=rate;g.gain.value=vol||1;s.connect(g);g.connect(ac.destination);s.start();return s;}
