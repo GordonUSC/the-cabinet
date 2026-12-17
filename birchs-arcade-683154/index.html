@@ -289,7 +289,8 @@ function launch(){if(busy||inGame||!started)return;busy=true;var C=cabs[focus];t
 function enter(C){var f=document.createElement('iframe');f.src=C.G.url;f.allow='autoplay; fullscreen; gamepad; accelerometer; gyroscope';f.title=C.G.title;
  stage.innerHTML='';stage.appendChild(f);stage.classList.add('on');diveT=-1;$('#flash').style.opacity=0;home.classList.add('on');current=C;inGame=true;duck(0,.3);C.vid.pause();$('#bgv').pause();
  history.pushState({g:C.G.g},'');
- setTimeout(function(){wipeTo(false,function(){busy=false;});try{f.focus()}catch(e){}},900);
+ var shown=false,t0=performance.now();function reveal(){if(shown)return;shown=true;wipeTo(false,function(){busy=false;});try{f.focus()}catch(e){}}
+ f.addEventListener('load',function(){setTimeout(reveal,Math.max(700,1500-(performance.now()-t0)));});setTimeout(reveal,9000);
  if(!localStorage.getItem('birchsArcade.tip')){$('#tip').classList.add('on');try{localStorage.setItem('birchsArcade.tip','1')}catch(e){}}}
 function leave(fromPop){if(!inGame||busy)return;busy=true;var C=current;
  $('#wipeT').innerHTML='Birch\'s<br>Arcade<small>Stamp earned</small>';
