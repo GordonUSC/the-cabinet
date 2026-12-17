@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One image for the top 20</title>
+<style>
+  :root{
+    --bg:#0f1115;
+    --ink:#f3ede3;
+    --ink-soft:#a39a8c;
+    --hot:#ff5a3c;
+    --acid:#d4ff3a;
+    --sea:#4ad6c8;
+    --violet:#9b6dff;
+    --rule:#2a2d35;
+    --card:#161922;
+    --sans:-apple-system,BlinkMacSystemFont,"Inter","SF Pro Display",system-ui,sans-serif;
+    --serif:"Iowan Old Style","Georgia",serif;
+    --mono:"SF Mono","Menlo",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh;-webkit-text-size-adjust:100%}
+  body{padding:24px 16px 72px}
+  .wrap{max-width:720px;margin:0 auto}
+
+  .tag{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:12px;
+    display:flex;gap:10px;align-items:center;
+  }
+  .tag .dot{width:6px;height:6px;border-radius:50%;background:var(--hot);display:inline-block;box-shadow:0 0 0 3px rgba(255,90,60,0.15)}
+
+  h1{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:400;
+    font-size:40px;
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    margin-bottom:8px;
+  }
+  h1 em{color:var(--acid);font-style:italic;font-weight:600;font-family:var(--sans);font-size:36px;letter-spacing:-0.02em}
+  .lede{color:var(--ink-soft);font-size:15px;line-height:1.55;max-width:56ch;margin-bottom:28px}
+
+  .q{
+    background:var(--card);
+    border:1px solid var(--rule);
+    border-radius:14px;
+    padding:22px 20px;
+    margin-bottom:18px;
+  }
+  .q .lbl{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--sea);margin-bottom:10px}
+  .q .ask{font-family:var(--serif);font-size:20px;line-height:1.35;font-style:italic}
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:10px;
+    margin-top:14px;
+  }
+  @media (max-width:520px){ .grid{grid-template-columns:1fr} h1{font-size:32px} h1 em{font-size:28px} }
+
+  .opt{
+    background:#1b1f2a;
+    border:1px solid var(--rule);
+    border-radius:12px;
+    padding:14px 14px 16px;
+    cursor:pointer;
+    transition:transform .12s ease, border-color .12s ease, background .12s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .opt:hover{transform:translateY(-1px)}
+  .opt .swatch{height:72px;border-radius:8px;margin-bottom:10px;position:relative;overflow:hidden}
+  .opt .name{font-size:14px;font-weight:600;margin-bottom:4px}
+  .opt .why{font-size:12px;color:var(--ink-soft);line-height:1.4}
+  .opt.sel{border-color:var(--acid);background:#1f2430}
+  .opt.sel::after{
+    content:"picked";
+    position:absolute;top:10px;right:10px;
+    font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;
+    color:#0f1115;background:var(--acid);padding:2px 6px;border-radius:4px;
+  }
+
+  /* swatch art */
+  .s-arcade{
+    background:
+      repeating-linear-gradient(90deg, #ff5a3c 0 8px, #ffb43c 8px 16px, #d4ff3a 16px 24px, #4ad6c8 24px 32px, #9b6dff 32px 40px),
+      #000;
+  }
+  .s-arcade::before{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,0.25) 0 2px, transparent 2px 4px);
+    mix-blend-mode:multiply;
+  }
+  .s-board{
+    background:
+      linear-gradient(135deg, #1a1a1a 0%, #262626 100%),
+      #1a1a1a;
+    position:relative;
+  }
+  .s-board::before{
+    content:"";position:absolute;inset:8px;
+    border:1px solid #c9a24b;border-radius:4px;
+    background:
+      radial-gradient(circle at 25% 50%, rgba(201,162,75,0.6) 0 4px, transparent 5px),
+      radial-gradient(circle at 50% 50%, rgba(255,255,255,0.8) 0 3px, transparent 4px),
+      radial-gradient(circle at 75% 50%, rgba(74,214,200,0.6) 0 4px, transparent 5px);
+  }
+  .s-receipt{
+    background:#f3ede3;
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0 10px, rgba(0,0,0,0.05) 10px 11px);
+    position:relative;
+  }
+  .s-receipt::before{
+    content:"GGP · 2027";
+    position:absolute;top:10px;left:10px;
+    font-family:var(--mono);font-size:10px;color:#2b2420;letter-spacing:0.1em;
+  }
+  .s-receipt::after{
+    content:"";position:absolute;bottom:0;left:0;right:0;height:6px;
+    background:
+      linear-gradient(135deg, transparent 33%, #f3ede3 33% 66%, transparent 66%) 0 0/12px 12px,
+      #0f1115;
+  }
+  .s-polaroid{
+    background:#f3ede3;
+    position:relative;
+    padding:6px 6px 16px;
+  }
+  .s-polaroid::before{
+    content:"";position:absolute;top:6px;left:6px;right:6px;height:48px;
+    background:linear-gradient(135deg, #4ad6c8 0%, #9b6dff 100%);
+    border-radius:2px;
+  }
+  .s-polaroid::after{
+    content:"year one";
+    position:absolute;bottom:2px;right:8px;
+    font-family:var(--serif);font-style:italic;font-size:10px;color:#2b2420;
+  }
+
+  .foot{
+    margin-top:22px;
+    padding:14px 16px;
+    border:1px dashed var(--rule);
+    border-radius:10px;
+    display:flex;gap:12px;align-items:flex-start;
+    background:rgba(212,255,58,0.04);
+  }
+  .foot .k{font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--acid);min-width:52px;padding-top:2px}
+  .foot .v{font-size:13px;color:var(--ink-soft);line-height:1.5}
+
+  .meta{
+    margin-top:24px;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:#4a4e58;
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="tag"><span class="dot"></span> daily council · creative lens · thu 12/17</div>
+
+  <h1>One image<br>for the <em>top 20</em>.</h1>
+
+  <p class="lede">The Xbox pitch landed yesterday. Every pitch after it rides on one image a VP remembers at the meeting after yours. Pick the visual metaphor you want the deck to lead with. The one you tap gets built first.</p>
+
+  <div class="q">
+    <div class="lbl">react to · pick one</div>
+    <div class="ask">Which image carries GGP into the next pitch?</div>
+
+    <div class="grid">
+      <div class="opt" data-k="arcade">
+        <div class="swatch s-arcade"></div>
+        <div class="name">Arcade attract mode</div>
+        <div class="why">Scholars as players stepping up to a lit cabinet. Says: you get to coin up.</div>
+      </div>
+      <div class="opt" data-k="board">
+        <div class="swatch s-board"></div>
+        <div class="name">Open boardroom seat</div>
+        <div class="why">One empty chair, pulled out. Says: the room is ready, we hand them the key.</div>
+      </div>
+      <div class="opt" data-k="receipt">
+        <div class="swatch s-receipt"></div>
+        <div class="name">Itemized receipt</div>
+        <div class="why">Programs, hires, outcomes, line by line. Says: every dollar has a name on it.</div>
+      </div>
+      <div class="opt" data-k="polaroid">
+        <div class="swatch s-polaroid"></div>
+        <div class="name">Year one polaroid</div>
+        <div class="why">One scholar on their first day at work. Says: this is the moment you funded.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="k">why</div>
+    <div class="v">Tap one. Darby will commission the lead image in that language for every forthcoming top 20 deck, with Canva + Higgsfield and QA on delivery. No em dashes, no AI art for young audiences, just type and licensed photos where kids appear.</div>
+  </div>
+
+  <div class="meta">council-2026-12-17 · creative · react, do not start</div>
+</div>
+
+<script>
+  document.querySelectorAll('.opt').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+      el.classList.add('sel');
+    });
+  });
+</script>
+</body>
+</html>
