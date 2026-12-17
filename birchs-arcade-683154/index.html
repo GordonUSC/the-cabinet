@@ -86,6 +86,7 @@ html,body{margin:0;height:100%;background:#f3c6c0;overflow:hidden;font-family:"Z
 <div id="tip">Hold this to come back</div>
 <canvas id="confetti"></canvas>
 <script src="vendor/three.min.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)};
@@ -188,6 +189,28 @@ GAMES.forEach(function(G,i){
  cabs.push({G:G,grp:cab,scr:scr,img:img,vid:v,vt:vt,mt:mt,btn:btn,light:light,hit:[lower,upper,top,scr,mq,deck,btn]});
 });
 
+/* the Blender cabinet: swap the box cabinets for the modeled one when it arrives */
+var inkMat=new THREE.MeshStandardMaterial({color:0x141433,roughness:.6});
+if(THREE.GLTFLoader)new THREE.GLTFLoader().load('media/cabinet.glb',function(gl){
+ cabs.forEach(function(c){var G=c.G,keep=[c.light];
+  c.grp.children.slice().forEach(function(ch){if(keep.indexOf(ch)<0)c.grp.remove(ch);});
+  var m=gl.scene.clone(true),hits=[],bodyM=new THREE.MeshStandardMaterial({map:bodyTex(G),roughness:.45,metalness:.05}),
+   deckM=new THREE.MeshStandardMaterial({color:G.trim,roughness:.4,emissive:G.trim,emissiveIntensity:.2}),sideM=new THREE.MeshStandardMaterial({map:tex(G.art),roughness:.55}),
+   btnM=new THREE.MeshStandardMaterial({color:0xff5a4e,emissive:0xff5a4e,emissiveIntensity:.6,roughness:.25}),coinM=new THREE.MeshBasicMaterial({color:0xffc93c});
+  m.traverse(function(o){if(!o.isMesh)return;var n=o.name.split('.')[0].replace(/_\d+$/,'');hits.push(o);if(/^(SCREEN|MARQUEE|SIDE)/.test(n)&&!o.geometry.userData.flipped){var uv=o.geometry.attributes.uv;for(var q=0;q<uv.count;q++)uv.setY(q,1-uv.getY(q));uv.needsUpdate=true;o.geometry.userData.flipped=true;}
+   if(n==='BODY'){o.material=bodyM;}
+   else if(/^TRIM|BEZEL|RING|COINDOOR|GRILLE/.test(n)){o.material=inkMat;}
+   else if(/^SIDE/.test(n)){o.material=sideM;}
+   else if(n==='SCREEN'){o.material=c.scr.material;c.scr=o;}
+   else if(n==='MARQUEE'){o.material=new THREE.MeshBasicMaterial({map:c.mt,toneMapped:false});}
+   else if(n==='BUTTON'){o.material=btnM;c.btn=o;}
+   else if(n==='DECK'){o.material=deckM;}
+   else if(n==='COIN'){o.material=coinM;}
+   if(n==='BODY'||/^TRIM|DECK/.test(n)){var e=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,35),new THREE.LineBasicMaterial({color:0x141433}));o.add(e);}});
+  var sh=new THREE.Mesh(new THREE.CircleGeometry(1.1,32),new THREE.MeshBasicMaterial({color:0x141433,transparent:true,opacity:.22,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.01;sh.scale.set(1,.75,1);c.grp.add(sh);
+  c.grp.add(m);c.hit=hits;});
+ window.__cabinetModel=true;
+});
 /* floating Memphis solids */
 var floaters=[];(function(){var cols=[0xff5a4e,0xffc93c,0x7fe3c8,0xb9a6ff,0xff7eb6,0x141433,0xffffff];
  var geos=[new THREE.TorusGeometry(.22,.08,12,28),new THREE.ConeGeometry(.2,.4,3),new THREE.OctahedronGeometry(.22),new THREE.CylinderGeometry(.16,.16,.4,20),new THREE.SphereGeometry(.17,18,14),
@@ -243,7 +266,7 @@ if(/[?&]start=1/.test(location.search)){setTimeout(function(){$('#splash').click
 var stage=$('#stage'),wipe=$('#wipe'),home=$('#home'),current=null;
 function launch(){if(busy||inGame||!started)return;busy=true;var C=cabs[focus];target=Math.round(angle/STEP)*STEP;audio();
  play('coin',.9);buzz(18);
- var w=new THREE.Vector3();C.grp.localToWorld(w.set(0,1.35,1.1));coin.position.copy(w).add(new THREE.Vector3(0,.9,.4));coin.rotation.set(Math.PI/2,0,0);coin.visible=true;coin.userData={t0:performance.now(),from:coin.position.clone(),to:C.grp.localToWorld(new THREE.Vector3(0,.82,.6))};
+ var w=new THREE.Vector3();C.grp.localToWorld(w.set(0,1.35,1.1));coin.position.copy(w).add(new THREE.Vector3(0,.9,.4));coin.rotation.set(Math.PI/2,0,0);coin.visible=true;coin.userData={t0:performance.now(),from:coin.position.clone(),to:C.grp.localToWorld(new THREE.Vector3(.11,.8,.6))};
  setTimeout(function(){C.btn.position.y-=.04;C.light.intensity=3;play('dive',.8);duck(.12,.3);
   diveFrom={p:cam.position.clone(),l:look.clone()};diveDir=1;diveT=performance.now();},RM?100:700);
  setTimeout(function(){C.btn.position.y+=.04;},RM?300:900);
@@ -290,7 +313,7 @@ function frame(){requestAnimationFrame(frame);if(inGame&&!busy)return;/* the gam
  var sway=RM?0:Math.sin(t*.35)*.05*Math.min(1,(now-lastInput)/4000);
  camBase.x=0;tmp.copy(camBase);tmp.x+=sway*3;tmp.y+=Math.sin(t*.5)*.04;tmpL.copy(look);
  if(introT>0){var ip=Math.min(1,(now-introT)/1600),ie=ease(ip);tmp.y+=(1-ie)*4.5;tmp.z+=(1-ie)*4;if(ip>=1)introT=-1;}
- if(diveT>0){var dp=Math.min(1,(now-diveT)/850),de=ease(dp);if(diveDir<0)de=1-de;var C=cabs[focus];var sp=C.scr.getWorldPosition(new THREE.Vector3());
+ if(diveT>0){var dp=Math.min(1,(now-diveT)/850),de=ease(dp);if(diveDir<0)de=1-de;var C=cabs[focus];var g=C.scr.geometry;if(!g.boundingSphere)g.computeBoundingSphere();var sp=C.scr.localToWorld(g.boundingSphere.center.clone());
   var near=sp.clone().add(new THREE.Vector3(0,.0,.55));tmp.lerp(near,de);tmpL.lerp(sp,de);cam.fov=(innerHeight>innerWidth?50:38)-de*8;cam.updateProjectionMatrix();
   $('#flash').style.opacity=diveDir>0?Math.max(0,(dp-.7)/.3)*.85:0;if(dp>=1){diveT=-1;if(diveDir<0)$('#flash').style.opacity=0;}}
  cam.position.copy(tmp);cam.lookAt(tmpL);
@@ -303,7 +326,7 @@ function frame(){requestAnimationFrame(frame);if(inGame&&!busy)return;/* the gam
 document.fonts&&document.fonts.load('64px "Dela Gothic One"').then(function(){cabs.forEach(function(c){marqueeCanvas(c.G,!!stamps[c.G.g]);c.mt.needsUpdate=true;});});
 frame();
 document.addEventListener('visibilitychange',function(){if(!ac)return;if(document.hidden)ac.suspend();else if(!inGame)ac.resume();});
-window.__arcade={state:function(){return{started:started,focus:focus,inGame:inGame,busy:busy,stamps:nStamps(),audio:Object.keys(bufs)}}};
+window.__arcade={state:function(){return{model:!!window.__cabinetModel,started:started,focus:focus,inGame:inGame,busy:busy,stamps:nStamps(),audio:Object.keys(bufs)}}};
 })();
 </script>
 </body>
