@@ -287,7 +287,7 @@ function launch(){if(busy||inGame||!started)return;busy=true;var C=cabs[focus];t
  setTimeout(function(){C.btn.position.y+=.04;},RM?300:900);
  setTimeout(function(){$('#wipeT').innerHTML=C.G.title+'<small>'+C.G.how+'</small>';wipeTo(true,function(){enter(C);});},RM?300:1550);}
 function enter(C){var f=document.createElement('iframe');f.src=C.G.url;f.allow='autoplay; fullscreen; gamepad; accelerometer; gyroscope';f.title=C.G.title;
- stage.innerHTML='';stage.appendChild(f);stage.classList.add('on');home.classList.add('on');current=C;inGame=true;duck(0,.3);C.vid.pause();$('#bgv').pause();
+ stage.innerHTML='';stage.appendChild(f);stage.classList.add('on');diveT=-1;$('#flash').style.opacity=0;home.classList.add('on');current=C;inGame=true;duck(0,.3);C.vid.pause();$('#bgv').pause();
  history.pushState({g:C.G.g},'');
  setTimeout(function(){wipeTo(false,function(){busy=false;});try{f.focus()}catch(e){}},900);
  if(!localStorage.getItem('birchsArcade.tip')){$('#tip').classList.add('on');try{localStorage.setItem('birchsArcade.tip','1')}catch(e){}}}
@@ -330,7 +330,7 @@ function frame(){requestAnimationFrame(frame);if(inGame&&!busy)return;/* the gam
  if(introT>0){var ip=Math.min(1,(now-introT)/1600),ie=ease(ip);tmp.y+=(1-ie)*4.5;tmp.z+=(1-ie)*4;if(ip>=1)introT=-1;}
  if(diveT>0){var dp=Math.min(1,(now-diveT)/850),de=ease(dp);if(diveDir<0)de=1-de;var C=cabs[focus];var g=C.scr.geometry;if(!g.boundingSphere)g.computeBoundingSphere();var sp=C.scr.localToWorld(g.boundingSphere.center.clone());
   var near=sp.clone().add(new THREE.Vector3(0,.0,.55));tmp.lerp(near,de);tmpL.lerp(sp,de);cam.fov=(innerHeight>innerWidth?50:38)-de*8;cam.updateProjectionMatrix();
-  $('#flash').style.opacity=diveDir>0?Math.max(0,(dp-.7)/.3)*.85:0;if(dp>=1){diveT=-1;if(diveDir<0)$('#flash').style.opacity=0;}}
+  $('#flash').style.opacity=inGame?0:diveDir>0?Math.max(0,(dp-.7)/.3)*.85:0;if(dp>=1){diveT=-1;if(diveDir<0)$('#flash').style.opacity=0;}}
  cam.position.copy(tmp);cam.lookAt(tmpL);
  // focused cabinet glows and bobs its button
  cabs.forEach(function(c,k){var f=k===focus;c.btn.material.emissiveIntensity=f?.6+.4*Math.sin(t*5):.2;c.grp.position.y=f&&!RM?Math.sin(t*2)*.02:0;});
