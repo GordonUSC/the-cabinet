@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Brickson, A or B</title>
+<style>
+  :root{
+    --paper:#f4ecd9;
+    --paper-dark:#e8dfc7;
+    --ink:#1a1a1a;
+    --ink-soft:#5a564d;
+    --red:#b3301c;
+    --blue:#1f3a68;
+    --rule:#c9bfa4;
+    --mono:"American Typewriter","Courier New","Courier",ui-monospace,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--paper);color:var(--ink);font-family:var(--mono);min-height:100vh;-webkit-text-size-adjust:100%}
+  body{
+    padding:28px 18px 80px;
+    background-image:
+      repeating-linear-gradient(0deg,transparent 0,transparent 23px,rgba(44,38,22,0.06) 23px,rgba(44,38,22,0.06) 24px);
+  }
+  .wrap{max-width:680px;margin:0 auto}
+
+  .header{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding-bottom:12px;border-bottom:1px solid var(--rule);margin-bottom:28px;
+    font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-soft);
+  }
+  .header .stamp{color:var(--red);font-weight:700}
+
+  .kicker{
+    font-size:12px;letter-spacing:0.22em;text-transform:uppercase;
+    color:var(--red);margin-bottom:8px;font-weight:700;
+  }
+  h1{
+    font-size:32px;line-height:1.1;letter-spacing:-0.01em;margin-bottom:10px;
+    font-weight:700;
+  }
+  .sub{
+    color:var(--ink-soft);font-size:14px;line-height:1.5;margin-bottom:24px;
+    max-width:560px;
+  }
+
+  .ask{
+    background:var(--paper-dark);
+    border:1px solid var(--rule);
+    padding:16px 18px;margin-bottom:28px;font-size:13px;line-height:1.55;
+  }
+  .ask strong{color:var(--red)}
+
+  .pair{display:flex;flex-direction:column;gap:18px;margin-bottom:28px}
+  @media(min-width:640px){.pair{flex-direction:row}}
+
+  .option{
+    flex:1;
+    background:var(--paper);
+    border:1px solid var(--rule);
+    padding:20px 18px 18px;
+    position:relative;
+  }
+  .option::before{
+    content:attr(data-label);
+    position:absolute;top:-10px;left:14px;
+    background:var(--paper);
+    padding:0 8px;
+    font-size:12px;letter-spacing:0.18em;font-weight:700;
+    color:var(--red);
+  }
+  .option.b::before{color:var(--blue)}
+
+  .tone{
+    font-size:11px;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--ink-soft);margin-bottom:12px;padding-bottom:8px;
+    border-bottom:1px dashed var(--rule);
+  }
+  .tone strong{color:var(--ink)}
+
+  .body{
+    font-size:14px;line-height:1.65;color:var(--ink);
+    white-space:pre-wrap;
+  }
+  .body p{margin-bottom:8px}
+  .sig{margin-top:14px;color:var(--ink-soft);font-size:13px}
+
+  .pick{
+    display:flex;gap:10px;margin-bottom:28px;
+    padding:14px 16px;background:var(--paper-dark);border:1px solid var(--rule);
+  }
+  .pick .tag{
+    font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--ink-soft);flex:1;
+  }
+  .pick .reply{
+    font-family:var(--mono);font-size:12px;color:var(--red);font-weight:700;
+    letter-spacing:0.1em;
+  }
+
+  .why{
+    border-top:1px solid var(--rule);
+    padding-top:20px;font-size:13px;line-height:1.6;color:var(--ink-soft);
+  }
+  .why h3{
+    font-size:11px;letter-spacing:0.22em;text-transform:uppercase;
+    color:var(--red);margin-bottom:10px;font-weight:700;
+  }
+  .why ul{list-style:none;padding:0}
+  .why li{padding-left:18px;position:relative;margin-bottom:8px}
+  .why li::before{content:"·";position:absolute;left:4px;top:-2px;color:var(--red);font-size:20px;font-weight:700}
+
+  .footer{
+    margin-top:36px;padding-top:18px;border-top:1px solid var(--rule);
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <span>Darby Council · Voice Lens</span>
+    <span class="stamp">Fri 12/18/26</span>
+  </div>
+
+  <div class="kicker">The Brickson Email, Draft A / Draft B</div>
+  <h1>You said yes eleven months ago. Pick a tone, I queue it.</h1>
+  <p class="sub">Brickson Diamond asked you to email him on January 23 at brickson@theblackhouse.org, right after you told him you were Director of Cinematic Ethics. You never did. The January window opens in two weeks. Here are two openers in your voice. Tap A or B.</p>
+
+  <div class="ask">
+    <strong>The ask on the table:</strong> you want to do something collaborative between USC SCA and Blackhouse, and you have a new thread sitting in your coalition note from Nov 30 (Blackhouse + Gold House + Out In Hollywood). The email can open either door.
+  </div>
+
+  <div class="pair">
+
+    <div class="option a" data-label="A">
+      <div class="tone"><strong>Warm · direct</strong> · owns the delay, names the thing</div>
+      <div class="body">Brickson,
+
+Eleven months late on the email you asked for. My apologies.
+
+I am Director of Cinematic Ethics at USC now, teaching across all of SCA, and I keep coming back to your Sundance note. I would like to build something with Blackhouse at the school. Thinking a guest week in my class, a Blackhouse fellow in the mix, a USC screening you program. Open to shape.
+
+Can we grab 30 minutes in January?</div>
+      <div class="sig">Gordon</div>
+    </div>
+
+    <div class="option b" data-label="B">
+      <div class="tone"><strong>Industry · meta</strong> · opens the coalition door</div>
+      <div class="body">Brickson,
+
+Been sitting on your January invitation too long. Starting the year by picking it up.
+
+Here is the bigger idea: Blackhouse, Gold House, Out In Hollywood, three houses that have moved more talent through festivals than anyone in their lanes. Nobody has put them in a room together on purpose. I would host it at USC SCA as Director of Cinematic Ethics.
+
+Worth a conversation? I will come to you.</div>
+      <div class="sig">Gordon</div>
+    </div>
+
+  </div>
+
+  <div class="pick">
+    <span class="tag">To pick · tap A, tap B, or reply A, B, Mix</span>
+    <span class="reply">A / B / MIX</span>
+  </div>
+
+  <div class="why">
+    <h3>Why today</h3>
+    <ul>
+      <li>Brickson's invitation is the oldest unanswered warm yes in your January queue. Opening the year with it closes an eleven-month loop.</li>
+      <li>Both drafts hold your voice rules: no em dashes, American spelling, terse, you sign Gordon.</li>
+      <li>A keeps it one-to-one and names a specific ask. B puts your Cinematic Ethics seat to work and makes the coalition idea the opening move, not a later ask.</li>
+      <li>I will not send either one. Your tap queues it for the 9AM window Monday 12/21 and I will show you the final before it goes.</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    <span>Council · Lens 7 of 10 · Voice</span>
+    <span>Not sent · Awaiting Gordon</span>
+  </div>
+
+</div>
+</body>
+</html>
