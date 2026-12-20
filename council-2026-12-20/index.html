@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Council · Sun 12/20 · Pedagogy lens</title>
+<style>
+  :root {
+    --bg: #0e1116;
+    --panel: #151a22;
+    --ink: #e8ecf3;
+    --soft: #8a94a6;
+    --dim: #5a6474;
+    --accent: #c0d26b;
+    --accent-2: #6bb0d2;
+    --line: #232935;
+    --chalk: #f0ead6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 44px 24px 80px; }
+  .lens {
+    font-family: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .date {
+    font-family: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--dim);
+    margin-bottom: 40px;
+  }
+  h1 {
+    font-family: "Inter", sans-serif;
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 18px;
+    color: var(--ink);
+  }
+  h1 .punct { color: var(--accent); }
+  .lede {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--soft);
+    margin: 0 0 36px;
+  }
+  .lede b { color: var(--ink); font-weight: 600; }
+  .section-label {
+    font-family: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin: 0 0 10px;
+  }
+  .verbs {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin: 0 0 32px;
+  }
+  .verbs ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: verb;
+  }
+  .verbs li {
+    counter-increment: verb;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+  }
+  .verbs li:last-child { border-bottom: none; }
+  .verbs li::before {
+    content: counter(verb, decimal-leading-zero);
+    font-family: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    min-width: 28px;
+  }
+  .verbs b { font-weight: 600; color: var(--ink); font-size: 15px; margin-right: 10px; }
+  .verbs span { color: var(--soft); font-size: 14px; line-height: 1.5; }
+  .pick {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin: 0 0 28px;
+  }
+  @media (min-width: 560px) { .pick { grid-template-columns: 1fr 1fr; } }
+  .opt {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px 20px;
+    position: relative;
+  }
+  .opt .tag {
+    font-family: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-bottom: 8px;
+  }
+  .opt h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+  .opt p {
+    margin: 0 0 10px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--soft);
+  }
+  .opt .close {
+    font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--chalk);
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    margin-top: 10px;
+  }
+  .why {
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--soft);
+  }
+  .why b { color: var(--ink); font-weight: 600; }
+  .ask {
+    margin-top: 32px;
+    padding: 16px 18px;
+    background: transparent;
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    font-family: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 12px;
+    color: var(--soft);
+    text-align: center;
+    letter-spacing: 0.08em;
+  }
+  .ask b { color: var(--accent); font-weight: 600; }
+  .footnote {
+    margin-top: 18px;
+    font-family: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 0.06em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="lens">Council · Pedagogy lens</div>
+  <div class="date">Sunday, December 20</div>
+
+  <h1>The standard you wrote this morning<span class="punct">,</span> turned into a class opening.</h1>
+
+  <p class="lede">
+    At 05:00 you pasted this to chat 9, then again to Discord at 05:31: <b>"Our shared standard going forward is to learn, challenge, apply, measure, teach, and improve how we learn."</b> Six verbs, in order. You wrote it for your agents. It is also a syllabus.
+  </p>
+
+  <div class="section-label">The six verbs</div>
+  <div class="verbs">
+    <ol>
+      <li><b>Learn.</b><span>From the strongest evidence you can reach.</span></li>
+      <li><b>Challenge.</b><span>A counterexample or a second check, before you adopt it.</span></li>
+      <li><b>Apply.</b><span>Change the template, not just the note.</span></li>
+      <li><b>Measure.</b><span>A number before and a number after.</span></li>
+      <li><b>Teach.</b><span>Say it to someone who did not watch you do it.</span></li>
+      <li><b>Improve how we learn.</b><span>Cut rules that never fired. Sharpen the ones that caught a miss.</span></li>
+    </ol>
+  </div>
+
+  <p class="lede">
+    CTIN 499 Spring 2027 is still open. Your teaching spine already has two rituals that never get replaced: <b>The Moment That Got You</b> on session one, and <b>What did you kill</b> as every guest's closing question. There is a seat open for a third. Two drafts below.
+  </p>
+
+  <div class="pick">
+    <div class="opt">
+      <div class="tag">Option A · Opening ritual</div>
+      <h3>The Receipt I Brought</h3>
+      <p>Session one, after The Moment That Got You. Each student names one thing they taught themselves this year and the single receipt that proves it worked. One minute, no slides. It is the first measurement in the room.</p>
+      <p class="close">Closes the loop you started on Astra this morning: a learner who cannot name the check is not yet learning.</p>
+    </div>
+    <div class="opt">
+      <div class="tag">Option B · Weekly ritual</div>
+      <h3>One Verb, One Receipt</h3>
+      <p>Every week, each student picks ONE of the six verbs and brings one receipt of it from their work on the semester object. Rotating, so by week six they have touched all six at least once. The semester ends with their own version of the standard, rewritten.</p>
+      <p class="close">Builds the muscle the standard describes, instead of just reading the standard.</p>
+    </div>
+  </div>
+
+  <div class="why">
+    <b>Why this is the pedagogy move.</b> Your own spine says the critical distance of a semester comes from every guest answering <i>what did you kill</i>. The opening needs its own dare, from the students, in their own voice. The six-verb standard is already in your handwriting from this morning. Making it visible to the room, on day one or every week, is how a course stops being a syllabus and becomes a practice.
+  </div>
+
+  <div class="ask">tap <b>A</b>, <b>B</b>, or <b>MIX</b> · or send a line and I will draft from there</div>
+  <div class="footnote">source · your 05:00 PT paste to chat 9, re-pasted to Discord 05:31 PT · CTIN 499 Spring 2027 spine</div>
+</main>
+</body>
+</html>
