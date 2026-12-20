@@ -289,8 +289,8 @@
       const bestLine = b.depth ? 'Deepest ' + b.depth + '/9   Best drop ' + fmt(b.drop) + '   Wins ' + SAVE.wins : 'Nine chambers under the ice. Carve runes, hit the drop.';
       txt(this, W / 2, 806, bestLine, 18, C.dim, { fontFamily: FM, align: 'center', wordWrap: { width: 660 } }).setOrigin(0.5);
 
-      button(this, W / 2, 878, 520, 86, 'DESCEND', () => { startRun('run'); this.scene.start('play'); }, { size: 36, spacing: 8 });
-      button(this, W / 2, 978, 520, 72, "TONIGHT'S DESCENT", () => { startRun('daily'); this.scene.start('play'); }, { size: 24, spacing: 4, line: HEX.violet });
+      button(this, W / 2, 878, 520, 86, 'DESCEND', () => { if (!SAVE.rulesSeen) { this.scene.start('rules', { from: 'title', next: 'run' }); return; } startRun('run'); this.scene.start('play'); }, { size: 36, spacing: 8 });
+      button(this, W / 2, 978, 520, 72, "TONIGHT'S DESCENT", () => { if (!SAVE.rulesSeen) { this.scene.start('rules', { from: 'title', next: 'daily' }); return; } startRun('daily'); this.scene.start('play'); }, { size: 24, spacing: 4, line: HEX.violet });
       txt(this, W / 2, 1024, 'same seed for everyone tonight: compare runs with Gordon', 16, C.dim).setOrigin(0.5);
 
       const modeBtn = button(this, W / 2 - 132, 1100, 252, 64, '', () => { SAVE.story = !SAVE.story; persist(); paintMode(); }, { size: 19, font: FM, line: HEX.ice });
@@ -307,6 +307,8 @@
       const fgT = txt(this, 24, 24, '', 16, C.teal, { fontFamily: FM, backgroundColor: '#07101cdd', padding: { x: 8, y: 6 } }).setInteractive({ useHandCursor: true });
       const paintFg = () => fgT.setText(ONEF ? 'ONE FINGER: ON' : 'ONE FINGER: OFF').setColor(ONEF ? C.teal : C.dim);
       paintFg(); fgT.on('pointerup', () => { ONEF = !ONEF; SAVE.finger = ONEF; persist(); paintFg(); AU.resume(); AU.tone(ONEF ? 180 : 120, 0.25, 0.2); });
+      const how = txt(this, W / 2, 24, 'HOW TO PLAY', 16, C.gold, { fontFamily: FM, backgroundColor: '#07101cdd', padding: { x: 8, y: 6 } }).setOrigin(0.5, 0).setInteractive({ useHandCursor: true });
+      how.on('pointerup', () => { AU.resume(); this.scene.start('rules', { from: 'title' }); });
       const mute = txt(this, W - 24, 24, AU.muted ? 'SOUND OFF' : 'SOUND ON', 16, C.dim, { fontFamily: FM }).setOrigin(1, 0).setInteractive({ useHandCursor: true });
       mute.on('pointerup', () => { AU.resume(); AU.setMuted(!AU.muted); mute.setText(AU.muted ? 'SOUND OFF' : 'SOUND ON'); });
       txt(this, W / 2, 1250, 'Music: FANGSPEARE. Made for Foster.', 14, '#5f7a86', { fontFamily: FM }).setOrigin(0.5);
@@ -397,6 +399,7 @@
       this.breathB = button(this, 112, 1218, 196, 74, '', () => this.doBreath(), { size: 18, font: FM, line: HEX.ice });
       this.dropB = button(this, W / 2 + 34, 1218, 268, 82, 'DROP', () => this.doDrop(), { size: 34, spacing: 8, fill: 0x0a2a2a });
       this.menuB = button(this, W - 74, 1218, 116, 74, 'CODEX', () => this.openCodex(), { size: 16, font: FM, line: HEX.violet });
+      this.helpB = button(this, 558, 1218, 48, 74, '?', () => this.openRules(), { size: 30, font: FD, line: HEX.gold, color: C.gold });
 
       this.input.on('pointermove', (p) => { if (this.dragging) { this.ghost.setPosition(p.x, p.y - 30); if (Math.hypot(p.x - this.dragFrom.x, p.y - this.dragFrom.y) > 24) this.ghost.setVisible(true); } });
       this.input.on('pointerup', (p) => this.endDrag(p));
@@ -801,6 +804,7 @@
       if (!F.breathe(RUN, CH)) { this.info('No breaths left in this chamber.', C.ember); return; }
       AU.sfx('hum', 0.5, 0.7); this.sel = -1; this.info('A deep breath. New runes in hand.'); this.refreshAll();
     }
+    openRules() { if (this.busy) return; this.scene.pause(); this.scene.launch('rules', { from: 'play' }); }
     openCodex() { if (this.busy) return; this.scene.pause(); this.scene.launch('codex', { from: 'play' }); }
 
     // ======================= ONE FINGER (Gordon 12/16) =======================
@@ -1272,6 +1276,46 @@
     show(c) { this.detailBox.setText(c.t.toUpperCase() + '\n' + c.x); }
   }
 
+  // ======================= HOW TO PLAY (Foster 12/19: "not clear the objective or how it works") =======================
+  function rulesSections() {
+    const one = ONEF;
+    return [
+      ['GOAL', 'Something is waking in each chamber. Drain its DREAD bar to zero before your drops run out: 4 drops, or 5 in a boss chamber. Silence all 9 chambers to win.'],
+      ['EACH TURN', '1. Carve up to 3 of your 6 runes onto the 5 x 5 plate. ' + (one ? 'Flick a rune up, or tap it, then tap a cell.' : 'Tap a rune, then tap a cell.') + ' Tap a fresh carve to take it back.\n2. DROP: ' + (one ? 'hold the plate until the ring fills, then let go (or tap DROP).' : 'tap DROP.') + ' Every rune on the plate fires, left to right, top to bottom.\n3. Runes stay carved, so your plate builds from drop to drop.'],
+      ['SCORING: HIT = BASS x RES', 'BASS is power: Sub +30, Pulse +10 plus 15 for each touching rune.\nRES multiplies it and starts at 1. A rune on a gold sand cell adds +1 Res, Node adds more, Elder doubles it (fire it late). Fill every gold cell for a 60 Hz LOCK: x2 Res.'],
+      ['TROUBLE', 'The Thing freezes cells. You cannot carve on ice, and frozen runes do not fire. A Frost rune stops the freeze for a bar; Ember thaws ice.\nBREATH: ' + (one ? 'swipe down twice on your hand' : 'tap BREATH') + ' to swap the runes left in your hand. 2 per chamber.'],
+      ['WIN OR LOSE', 'Hit zero and it is silenced: pick a new rune or relic and go deeper. Unused drops pay Shards for rerolls. Run out of drops and the run ends (Story Mode lets you walk on).' + (one ? '\nLong press anything to read what it does.' : '')],
+    ];
+  }
+  class Rules extends Phaser.Scene {
+    constructor() { super('rules'); }
+    init(d) { this.from = (d && d.from) || 'title'; this.next = d && d.next; }
+    create() {
+      const g = this.add.graphics(); g.fillStyle(HEX.deep, 0.97); g.fillRect(0, 0, W, H);
+      g.lineStyle(2, HEX.teal, 0.8); g.strokeRect(16, 16, W - 32, H - 32);
+      const cont = this.add.container(0, 0);
+      let y = 40;
+      const head = txt(this, W / 2, y, 'HOW TO PLAY', 36, C.ice, { fontFamily: FD }).setOrigin(0.5, 0).setLetterSpacing(8);
+      cont.add(head); y += head.height + 18;
+      rulesSections().forEach(([h, body]) => {
+        const ht = txt(this, 44, y, h, 16, C.teal, { fontFamily: FM }).setLetterSpacing(3);
+        cont.add(ht); y += ht.height + 6;
+        const bt = txt(this, 44, y, body, 18, C.ink, { wordWrap: { width: W - 88 }, lineSpacing: 4 });
+        cont.add(bt); y += bt.height + 22;
+      });
+      const room = 1120 - 40;
+      if (y - 40 > room) { const k = room / (y - 40); cont.setScale(k); cont.x = (W - W * k) / 2; cont.y = 40 - 40 * k; }
+      const label = this.next ? 'GOT IT. DESCEND' : 'GOT IT';
+      button(this, W / 2, 1196, 420, 84, label, () => {
+        SAVE.rulesSeen = 1; persist();
+        if (this.from === 'play') { this.scene.stop(); this.scene.resume('play'); window.__FS = { scene: 'play', run: RUN, ch: CH, play: this.scene.get('play') }; }
+        else if (this.next) { startRun(this.next); this.scene.start('play'); }
+        else this.scene.start('title');
+      }, { size: 28, spacing: 6, fill: 0x0a2a2a });
+      window.__FS = { scene: 'rules', from: this.from, next: this.next || null };
+    }
+  }
+
   // ======================= start =======================
   function start() {
     AU.boot();
@@ -1279,7 +1323,7 @@
       type: Phaser.AUTO, parent: 'game', width: W, height: H, backgroundColor: '#05080f',
       scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
       render: { antialias: true, roundPixels: false },
-      scene: [Boot, Title, Play, Reward, End, Codex],
+      scene: [Boot, Title, Play, Reward, End, Codex, Rules],
     });
     window.__GAME = game;
     document.addEventListener('visibilitychange', () => { if (AU.ctx) { if (document.hidden) AU.ctx.suspend(); else AU.ctx.resume(); } });
