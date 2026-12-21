@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Council · Mon 12/21 · Relationship-ops</title>
+<style>
+  :root {
+    --paper: #f4ecd8;
+    --paper-dark: #e8dfc4;
+    --ink: #2a2520;
+    --soft: #6b5d4a;
+    --red: #a9332c;
+    --stamp: #8a4a3a;
+    --rule: #c7b998;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #2a241c;
+    color: var(--ink);
+    font-family: "Georgia", "Iowan Old Style", "Palatino", serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background-image:
+      radial-gradient(ellipse at 20% 15%, rgba(255,245,210,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 85%, rgba(255,245,210,0.06) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+  .envelope {
+    max-width: 640px;
+    margin: 32px auto;
+    padding: 48px 44px 56px;
+    background: var(--paper);
+    background-image:
+      repeating-linear-gradient(90deg, transparent 0, transparent 2px, rgba(0,0,0,0.012) 2px, rgba(0,0,0,0.012) 3px),
+      radial-gradient(ellipse at 70% 30%, rgba(0,0,0,0.04), transparent 60%);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.3) inset,
+      0 20px 60px rgba(0,0,0,0.5),
+      0 2px 6px rgba(0,0,0,0.3);
+    position: relative;
+    border-radius: 2px;
+  }
+  .stamp {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    font-family: "Courier New", monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: var(--stamp);
+    border: 1.5px solid var(--stamp);
+    padding: 6px 10px 5px;
+    text-transform: uppercase;
+    transform: rotate(4deg);
+    opacity: 0.75;
+  }
+  .lens {
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 4px;
+  }
+  .date {
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--soft);
+    margin-bottom: 28px;
+  }
+  h1 {
+    font-size: 28px;
+    line-height: 1.2;
+    margin: 0 0 20px;
+    font-weight: normal;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--red);
+  }
+  .lede {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+  .rule {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--rule) 20%, var(--rule) 80%, transparent);
+    margin: 28px 0;
+  }
+  .signal {
+    background: rgba(0,0,0,0.04);
+    border-left: 3px solid var(--red);
+    padding: 14px 16px;
+    margin: 20px 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .signal strong { color: var(--red); }
+  .label {
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 10px;
+  }
+  .draft {
+    background: #fdf9ed;
+    border: 1px solid var(--rule);
+    padding: 20px 22px;
+    margin: 16px 0 28px;
+    font-family: "Iowan Old Style", "Georgia", serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink);
+    position: relative;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .draft::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 24px;
+    right: 24px;
+    height: 6px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.08), transparent);
+  }
+  .draft p { margin: 0 0 12px; }
+  .draft p:last-child { margin-bottom: 0; }
+  .note {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--soft);
+    font-style: italic;
+  }
+  .options {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin: 20px 0 8px;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+  }
+  .option {
+    border: 1px solid var(--rule);
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.3);
+    text-align: center;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+  .option strong { display: block; font-size: 13px; letter-spacing: 0.04em; margin-bottom: 3px; }
+  .why {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--soft);
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--rule);
+  }
+  .why strong { color: var(--ink); font-style: italic; }
+  .footer {
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--soft);
+    text-align: center;
+    margin: 36px auto 0;
+    max-width: 640px;
+    opacity: 0.7;
+  }
+  @media (max-width: 500px) {
+    .envelope { margin: 16px; padding: 36px 24px 44px; }
+    h1 { font-size: 24px; }
+    .options { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="envelope">
+  <div class="stamp">Dec · 21 · 26</div>
+  <div class="lens">Relationship-ops · Lens 2 of 10</div>
+  <div class="date">Monday 12/21/2026 · morning window</div>
+
+  <h1>A dormant tie worth <em>one line</em>.</h1>
+
+  <p class="lede">Anthony Porcello is the fourth-densest festival-talk thread in your Instagram DMs since 2017. Thirty-six messages. He has never crossed into a night together.</p>
+
+  <div class="signal">
+    <strong>Last move on your side:</strong> Nov 15, you said "send it" to a drafted DM. There is no IG send path from here, so it never went. Thirty-six days on.
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="label">Draft · your voice · one line</div>
+  <div class="draft">
+    <p>Porcello. We have been trading festival notes for nine years and never once stood on the same floor. EDC is two weekends in May now, Dusk and Dawn. Which one are you on, and would you rather meet at a stage or in the camp?</p>
+  </div>
+
+  <p class="note">This is the opener that was already queued up five weeks ago. The EDC 2027 fact is verified against press.insomniac.com. No ask, no hustle. A question that assumes the friendship is still there.</p>
+
+  <div class="options">
+    <div class="option"><strong>Send</strong>paste to IG</div>
+    <div class="option"><strong>Edit</strong>say what to change</div>
+    <div class="option"><strong>Skip</strong>not today</div>
+  </div>
+
+  <div class="why">
+    <strong>Why today:</strong> Monday after the heavy GGP-Scholars Sunday. A one-line reconnect to a floor friend is the small lever that keeps a nine-year festival thread from quietly going cold. Dignity. No pressure. Your call.
+  </div>
+</div>
+
+<div class="footer">
+  Council · lens 2 of 10 · relationship-ops · daily loop
+</div>
+</body>
+</html>
