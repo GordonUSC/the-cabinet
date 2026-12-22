@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Council · Tue 12/22 · Automation</title>
+<style>
+  :root {
+    --bg-a: #0a1726;
+    --bg-b: #142238;
+    --glass: rgba(255,255,255,0.06);
+    --glass-strong: rgba(255,255,255,0.11);
+    --glass-edge: rgba(255,255,255,0.14);
+    --ink: #e9eef7;
+    --ink-soft: #a8b3c7;
+    --ink-faint: #7a8699;
+    --accent: #7fd1ff;
+    --accent-warm: #ffd089;
+    --rule: rgba(255,255,255,0.08);
+    --chip-bg: rgba(127,209,255,0.12);
+    --chip-border: rgba(127,209,255,0.35);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    color: var(--ink);
+    font-family: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(1200px 800px at 15% 10%, rgba(127,209,255,0.09) 0%, transparent 60%),
+      radial-gradient(1000px 700px at 85% 90%, rgba(255,208,137,0.06) 0%, transparent 55%),
+      linear-gradient(170deg, var(--bg-a) 0%, var(--bg-b) 100%);
+    min-height: 100vh;
+  }
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 36px 20px 80px;
+  }
+  .hdr {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    color: var(--ink-faint);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hdr .dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px rgba(127,209,255,0.7);
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  h1 {
+    font-family: -apple-system, "SF Pro Display", system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 1.2;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .sub {
+    color: var(--ink-soft);
+    font-size: 15px;
+    margin-bottom: 26px;
+  }
+  .card {
+    background: var(--glass);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid var(--glass-edge);
+    border-radius: 18px;
+    padding: 22px 22px;
+    margin-bottom: 18px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.05) inset,
+      0 20px 40px rgba(0,0,0,0.25);
+  }
+  .card h2 {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 12px;
+    font-weight: 600;
+  }
+  .lede {
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 0 0 14px;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .chip {
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--chip-bg);
+    border: 1px solid var(--chip-border);
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .chip.warm {
+    background: rgba(255,208,137,0.1);
+    border-color: rgba(255,208,137,0.3);
+    color: var(--accent-warm);
+  }
+  .chip.muted {
+    background: rgba(255,255,255,0.04);
+    border-color: rgba(255,255,255,0.1);
+    color: var(--ink-faint);
+  }
+  .tmpl {
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-family: "SF Mono", "Menlo", "Consolas", monospace;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #dde6f2;
+    white-space: pre-wrap;
+    margin: 6px 0 14px;
+  }
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: 9px 14px;
+    border-radius: 10px;
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-edge);
+    color: var(--ink);
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s ease;
+  }
+  .btn:hover { background: rgba(255,255,255,0.18); }
+  .btn.primary {
+    background: rgba(127,209,255,0.18);
+    border-color: var(--chip-border);
+    color: #e9f5ff;
+  }
+  .ledger {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .ledger li {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--rule);
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .ledger li:first-child { border-top: none; padding-top: 4px; }
+  .ledger .time {
+    flex: 0 0 72px;
+    color: var(--ink-faint);
+    font-variant-numeric: tabular-nums;
+    font-family: "SF Mono", monospace;
+    font-size: 12.5px;
+    padding-top: 1px;
+  }
+  .ledger .what { flex: 1; }
+  .ledger .what strong { font-weight: 600; }
+  .ledger .what .note {
+    display: block;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+  .why {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin: 10px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
+  .why strong { color: var(--ink); font-weight: 600; }
+  .ft {
+    text-align: center;
+    margin-top: 28px;
+    color: var(--ink-faint);
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+  }
+  code.inline {
+    font-family: "SF Mono", monospace;
+    background: rgba(0,0,0,0.3);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.92em;
+    color: var(--accent);
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 24px 14px 60px; }
+    h1 { font-size: 24px; }
+    .card { padding: 18px 16px; border-radius: 14px; }
+    .ledger .time { flex-basis: 56px; font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div><span class="dot"></span>Council</div>
+    <div>Tue 12/22 · Automation</div>
+  </div>
+
+  <h1>One tap, then play.</h1>
+  <p class="sub">Steven is holding a live-online match. You said you'd text him a time. Here's the one-tap version, plus today's two meetings and what would be nice to close before 6:30.</p>
+
+  <div class="card">
+    <h2>The Automation</h2>
+    <p class="lede">A pre-written ping for Steven you can paste in one go. Two versions. Pick a time, fire.</p>
+
+    <div class="meta-row">
+      <span class="chip">WhatsApp +1 520 390 7635</span>
+      <span class="chip warm">1v1 room code, computer only</span>
+    </div>
+
+    <div class="tmpl">Steven, free to play right now? 5 min warmup, then 2 of 3.
+Computer: https://gordonusc.github.io/final-boss/unity/
+Press O for Online, make a room, send me the code.
+I'll screen-record from my side so you have a copy.</div>
+
+    <div class="tmpl">Steven, how's 3pm your time tomorrow (Wed) for a live 1v1?
+Same link, same flow. If that's tight, name a time and I'll be there.
+https://gordonusc.github.io/final-boss/unity/</div>
+
+    <p class="why"><strong>Why a template, why today:</strong> You told him 7:51 last night you'd text a time. The longer it sits, the more it looks like it stalled on your end. Two shapes so you can pick by mood: pounce now, or book tomorrow.</p>
+  </div>
+
+  <div class="card">
+    <h2>Today, at a glance</h2>
+    <ul class="ledger">
+      <li>
+        <div class="time">11:00 AM</div>
+        <div class="what"><strong>Scholars group chat</strong> on Discord.<span class="note">One hour. Warm, not a deliverable.</span></div>
+      </li>
+      <li>
+        <div class="time">6:30 PM</div>
+        <div class="what"><strong>GGP Weekly Connect.</strong><span class="note">Team meeting. Naming the Scholars by name is the HARD rule from 12/20.</span></div>
+      </li>
+      <li>
+        <div class="time">Tomorrow 11:30</div>
+        <div class="what"><strong>Brian Terwilliger.</strong><span class="note">Flagged so it doesn't surprise you.</span></div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Small closes before 6:30</h2>
+    <ul class="ledger">
+      <li>
+        <div class="time">1</div>
+        <div class="what"><strong>Pick a Steven time</strong> (template above).</div>
+      </li>
+      <li>
+        <div class="time">2</div>
+        <div class="what"><strong>Walt Zink farm call</strong> (49 days, stale 2+ weeks).<span class="note">Say yes to Mon 11/2 7:30 CT or Thu 11/5 3:30 CT, or close the thread.</span></div>
+      </li>
+      <li>
+        <div class="time">3</div>
+        <div class="what"><strong>Jordan Chaney Dec 15</strong> is still unread on your side.</div>
+      </li>
+    </ul>
+    <p class="why"><strong>Shape of a good day:</strong> One warm thing with the Scholars, one steady thing with the GGP team, one closed loop with a friend.</p>
+  </div>
+
+  <div class="ft">Council · Automation lens · Tue 12/22 · 7:44 PT</div>
+</div>
+</body>
+</html>
