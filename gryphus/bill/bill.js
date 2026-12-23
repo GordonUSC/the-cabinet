@@ -1,3 +1,6 @@
+/* GATES: content waiting on Gordon's go. All false = none of it is fetched or shown.
+   Flip one to true AND deploy bill/gates.js with it. */
+const GATES = { lineup2027: false, saKickoff: false, mayfield: false };
 /* Gryphus 2027, direction B "The Bill". Everything here enhances markup that already reads without script. */
 const startBill = () => {
   'use strict';
@@ -68,6 +71,7 @@ const startBill = () => {
       hint = setTimeout(() => { if (frame && current === keep) $('.status', keep).textContent = 'If the player is unavailable, use Open in Spotify.'; }, 10000);
     }
     acts.forEach(a => a.addEventListener('click', e => { e.preventDefault(); select(a.dataset.artist, true); }));
+    acts.forEach(a => { const n = a.querySelector('.n'), tm = a.querySelector('.t'), d = a.closest('.day'); const day = d && d.querySelector('h3') ? d.querySelector('h3').childNodes[0].textContent.trim() : ''; if (n) a.setAttribute('aria-label', n.textContent + (day ? ', ' + day : '') + (tm ? ' ' + tm.textContent : '')); });
     liner.addEventListener('click', e => {
       if (e.target.closest('.load')) load();
       else if (e.target.closest('.close')) { stop('Player closed.'); $('.load', current)?.focus(); }
@@ -92,12 +96,6 @@ const startBill = () => {
       slot.append(f);
     }
     box.addEventListener('toggle', () => { if (box.open) embed(); else stop(); });
-    $('#gSun').addEventListener('click', e => {
-      e.preventDefault();
-      box.open = true;
-      $('#after-dark').scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth' });
-      setTimeout(() => $('summary', box).focus({ preventScroll: true }), reduced.matches ? 0 : 600);
-    });
     return { stop };
   })();
   document.addEventListener('click', e => { if (e.target.closest('.gm-play')) { room.stop('Player closed for the sound sketch.'); night.stop(); } }, true);
@@ -184,10 +182,14 @@ const startBill = () => {
   const ribbon = $('.ribbon');
   if (ribbon && !reduced.matches) {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'sr'; b.textContent = 'Pause the moving ribbon';
+    b.type = 'button'; b.className = 'btn sr'; b.textContent = 'Pause the moving ribbon';
     b.addEventListener('focus', () => b.classList.remove('sr')); b.addEventListener('blur', () => b.classList.add('sr'));
     b.addEventListener('click', () => { ribbon.classList.toggle('paused'); b.textContent = ribbon.classList.contains('paused') ? 'Play the moving ribbon' : 'Pause the moving ribbon'; });
     ribbon.prepend(b);
   }
 };
-startBill();
+/* gated content goes into the page first, so every listener below binds to it */
+if (Object.values(GATES).some(Boolean)) {
+  const s = document.createElement('script'); s.src = 'bill/gates.js?v=2';
+  s.onload = s.onerror = startBill; document.head.append(s);
+} else startBill();

@@ -13,9 +13,9 @@
 @font-face{font-family:Zilla;src:url(bill/fonts/ZillaSlab-normal-500-latin.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Zilla;src:url(bill/fonts/ZillaSlab-normal-700-latin.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Zilla;src:url(bill/fonts/ZillaSlab-italic-500-latin.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
-:root{--kraft:#d6bf94;--stock:#e6d4ae;--red:#ad311b;--blue:#1f3f8c;--ink:#1d1a16;--night:#132a5e;--muted:#5a4a33;--rule:3px solid var(--ink);--pad:clamp(18px,4vw,64px)}
+:root{--red-text:#8e2410;--kraft:#d6bf94;--stock:#e6d4ae;--red:#ad311b;--blue:#1f3f8c;--ink:#1d1a16;--night:#132a5e;--muted:#5a4a33;--rule:3px solid var(--ink);--pad:clamp(18px,4vw,64px)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
+html{scroll-padding-top:20px}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 main{overflow-x:clip}
 body{margin:0;background:var(--kraft) url(bill/img/kraft.webp) 0 0/640px;color:var(--ink);font:500 18px/1.55 Zilla,"Rockwell",Georgia,serif;-webkit-text-size-adjust:100%}
 h1,h2,h3,p,figure,ol,ul,dl,dd{margin:0}
@@ -23,7 +23,7 @@ ol,ul{padding:0;list-style:none}
 a{color:var(--blue);text-underline-offset:.18em;text-decoration-thickness:2px}
 a:hover{color:var(--red)}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+:focus-visible{outline:3px solid var(--focus,var(--red));outline-offset:3px}.nights,.plan,.closing,.studio,.btn.solid{--focus:#f0b49f}
 img{max-width:100%;display:block}
 .wood{font-family:Wood,"Arial Narrow",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.86;letter-spacing:-.005em;-webkit-mask-image:url(bill/img/wear.png);mask-image:url(bill/img/wear.png);-webkit-mask-size:420px;mask-size:420px}
 .slab{font-family:"Bill Slab",Rockwell,"Rockwell Extra Bold",Georgia,serif;font-weight:400;line-height:1}
@@ -103,7 +103,7 @@ h1.title .l{display:inline-block}
 .act .t{font:700 15px/1 Zilla,serif;min-width:5.6em;letter-spacing:.04em;color:var(--muted)}
 .act .n{font:400 clamp(24px,2.5vw,40px)/1.05 "Bill Slab",Rockwell,serif}
 .days .act{display:grid;grid-template-columns:5.6em minmax(0,1fr);column-gap:14px;align-items:baseline}.act .sl{grid-column:2;font:italic 500 15px/1.35 Zilla,serif;color:var(--muted);margin-top:4px}
-.note p.played{margin-top:12px;font-size:16px;border-top:2px dashed var(--ink);padding-top:10px}.note p.played b{font:400 15px/1 Wood,Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-right:6px}
+.note p.played{margin-top:12px;font-size:16px;border-top:2px dashed var(--ink);padding-top:10px}.note p.played b{font:400 15px/1 Wood,Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8e2410;margin-right:6px}
 .first27{margin-top:22px;border:3px solid var(--blue);padding:14px 16px 12px;transform:rotate(-1deg);max-width:34em}.first27 h3{font:400 clamp(20px,1.8vw,26px)/1 Wood,Impact,sans-serif;letter-spacing:.06em;color:var(--blue);text-transform:uppercase}.first27 ul{list-style:none;margin:8px 0 0;padding:0}.first27 li{padding:6px 0;border-top:1px solid rgba(26,38,80,.25);font-size:16px}.first27 li b{font:400 clamp(20px,1.7vw,26px)/1.1 "Bill Slab",Rockwell,serif;display:block}
 .act:nth-child(even) .n,.day li:nth-child(even) .act .n{color:var(--blue)}
 .act:hover .n,.act[aria-current="true"] .n{color:var(--red)}
@@ -113,7 +113,7 @@ h1.title .l{display:inline-block}
 /* liner notes: every act readable without script; with script one card at a time */
 .liner{margin-top:clamp(36px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0;border-top:3px solid var(--ink)}
 .note{padding:20px 22px 22px 0;border-bottom:2px solid var(--ink)}
-.note .g{font:400 16px/1 Wood,Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.note .g{font:400 16px/1 Wood,Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8e2410}
 .note h3{font:400 clamp(24px,2vw,30px)/1.05 "Bill Slab",Rockwell,serif;margin:8px 0 6px}
 .note .slot{font-size:15px;color:var(--muted)}
 .note p.say{margin-top:10px;font-size:17px}
@@ -185,14 +185,14 @@ h1.title .l{display:inline-block}
 .filters button{border:3px solid var(--ink);background:transparent;padding:8px 14px 6px;font:400 19px/1 Wood,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;min-height:44px}
 .filters button[aria-pressed="true"]{background:var(--ink);color:var(--stock)}
 .no-js .filters{display:none}
-.wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.wall{display:grid;align-items:start;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
 .hb{grid-column:span 4;background:var(--stock);border:3px solid var(--ink);display:flex;flex-direction:column}
 .hb:nth-child(1),.hb:nth-child(6){grid-column:span 8}
-.hb:nth-child(1) .pic,.hb:nth-child(6) .pic{aspect-ratio:2/1}
-.hb .pic{aspect-ratio:4/3;background:var(--kraft) url(bill/img/experiences-print.webp) var(--x) var(--y)/400% 300% no-repeat;border-bottom:3px solid var(--ink);position:relative}
+.wall:not(.filtered) .hb:nth-child(1),.wall:not(.filtered) .hb:nth-child(6){flex-direction:row}.wall:not(.filtered) .hb:nth-child(1) .pic,.wall:not(.filtered) .hb:nth-child(6) .pic{flex:0 0 46%;aspect-ratio:1;border-bottom:0;border-right:3px solid var(--ink)}.wall:not(.filtered) .hb:nth-child(1) .body,.wall:not(.filtered) .hb:nth-child(6) .body{flex:1 1 auto}
+.hb .pic{aspect-ratio:1;background:var(--kraft) var(--img) center/cover no-repeat;border-bottom:3px solid var(--ink);position:relative}
 .hb .num{position:absolute;top:0;left:0;background:var(--ink);color:var(--stock);font:400 22px/1 Wood,Impact,sans-serif;padding:8px 10px 6px}
 .hb .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.hb .mini{font:400 15px/1 Wood,Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.hb .mini{font:400 15px/1 Wood,Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8e2410}
 .hb h3{font-size:clamp(34px,3vw,52px);-webkit-mask-image:none;mask-image:none}
 .hb:nth-child(11){grid-column:1/-1;flex-direction:row}
 .hb:nth-child(11) .pic{flex:0 0 50%;aspect-ratio:auto;min-height:300px;border-bottom:0;border-right:3px solid var(--ink)}
@@ -206,7 +206,7 @@ h1.title .l{display:inline-block}
 .save[aria-pressed="true"]{background:var(--blue);color:var(--stock)}
 .no-js .save{display:none}
 .hb[hidden]{display:none}
-.wall.filtered .hb{grid-column:span 4}.wall.filtered .hb .pic{aspect-ratio:4/3}
+.wall.filtered .hb{grid-column:span 4}.wall.filtered .hb .pic{aspect-ratio:1}
 .expnote{font-size:16px;color:var(--muted);max-width:70ch;margin-top:22px}
 
 /* people */
@@ -221,7 +221,7 @@ h1.title .l{display:inline-block}
 .host p{font-size:16px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
 .invite{margin-top:26px;max-width:44ch;border:3px dashed var(--red);padding:16px 18px}
 .invite p{font-size:18px}
-.invite span{display:block;margin-top:10px;font:400 16px/1 Wood,Impact,sans-serif;letter-spacing:.1em;color:var(--red);text-transform:uppercase}
+.invite span{display:block;margin-top:10px;font:400 16px/1 Wood,Impact,sans-serif;letter-spacing:.1em;color:#8e2410;text-transform:uppercase}
 
 /* the weekend: a ticket stub */
 .weekend{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
@@ -257,7 +257,7 @@ h1.title .l{display:inline-block}
 .plan details a{display:inline-block;margin-top:8px;font-weight:700}
 
 /* gear */
-.gear-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.gear-head{display:block}.gear-head .side{margin-top:14px}
 .gear-head h2{color:var(--blue);mix-blend-mode:multiply}
 .gear-head .side{max-width:28ch;font-size:clamp(19px,1.6vw,22px)}
 .looks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);margin-top:34px}
@@ -282,7 +282,7 @@ h1.title .l{display:inline-block}
 
 /* marks */
 .marks-head h2{color:var(--ink)}
-.marks-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.marks-head{display:block}.marks-head .side{margin-top:14px}
 .marks-head .side{max-width:30ch;font-size:clamp(19px,1.6vw,22px)}
 .marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,26px);margin-top:32px}
 .mark{border:3px solid var(--ink);background:var(--stock);display:flex;flex-direction:column}
@@ -292,7 +292,7 @@ h1.title .l{display:inline-block}
 .mark .pick[aria-pressed="true"]{box-shadow:inset 0 0 0 5px var(--red)}
 .mark .pick[aria-pressed="true"] .lab{color:var(--red)}
 .mark .pick:hover .lab{text-decoration:underline}
-.mark .note2{font:400 13px/1.2 Wood,Impact,sans-serif;letter-spacing:.1em;color:var(--red);text-transform:uppercase}
+.mark .note2{font:400 13px/1.2 Wood,Impact,sans-serif;letter-spacing:.1em;color:#8e2410;text-transform:uppercase}
 .mark .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
 .mark h3{font:400 28px/1 "Bill Slab",Rockwell,serif}
 .mark .tiny{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--muted)}
@@ -350,6 +350,7 @@ footer .fin{font:400 18px/1 Wood,Impact,sans-serif;letter-spacing:.08em}
  .wall{grid-template-columns:1fr 1fr}
  .hb,.hb:nth-child(1),.hb:nth-child(6),.wall.filtered .hb{grid-column:span 1}
  .hb:nth-child(1),.hb:nth-child(6){grid-column:1/-1}
+ .wall:not(.filtered) .hb:nth-child(1),.wall:not(.filtered) .hb:nth-child(6){flex-direction:column}.wall:not(.filtered) .hb:nth-child(1) .pic,.wall:not(.filtered) .hb:nth-child(6) .pic{flex:none;border-right:0;border-bottom:3px solid var(--ink)}
  .hb:nth-child(11){grid-column:1/-1;flex-direction:column}.hb:nth-child(11) .pic{flex:none;aspect-ratio:2/1;min-height:0;border-right:0;border-bottom:3px solid var(--ink)}
  .js .liner .note.on{grid-template-columns:1fr}
  .marks{grid-template-columns:1fr}
@@ -359,7 +360,6 @@ footer .fin{font:400 18px/1 Wood,Impact,sans-serif;letter-spacing:.08em}
 @media (max-width:560px){
  .strap .where:last-child{display:none}
  .wall{grid-template-columns:1fr}
- .hb:nth-child(1) .pic,.hb:nth-child(6) .pic{aspect-ratio:4/3}
  .looks{grid-template-columns:1fr 1fr}
  .worn{grid-template-columns:1fr}
  .facts a{grid-template-columns:1fr;gap:6px}
@@ -372,87 +372,54 @@ footer .fin{font:400 18px/1 Wood,Impact,sans-serif;letter-spacing:.08em}
  .poster{display:flex;flex-direction:column}
  .poster .billrow{order:4}.poster .mood{order:5}
  .print{aspect-ratio:1300/697;max-height:none}
- .print figcaption{font-size:14px;padding:7px 10px 6px;top:0;bottom:auto;max-width:72%}.print figcaption span{font-size:12px}
+ .print{aspect-ratio:auto;display:grid}.print picture{grid-area:1/1}.print picture img{position:static;display:block;width:100%;height:auto}
+ .print figcaption{grid-area:2/1}
+ .print figcaption{position:relative;max-width:none;font-size:14px;padding:9px 12px 8px;border-top:3px solid var(--ink)}.print figcaption span{font-size:13px}
  .call .star{display:none}.call{flex-direction:column;gap:0}
  .wood{-webkit-mask-size:260px;mask-size:260px}
  .gryphus-mood{padding:12px;border-top:3px solid var(--ink);margin-top:18px}.gm-settings{gap:8px}
- .hb:nth-child(11) .pic{aspect-ratio:4/3}
  .snap::before{left:-8px}.snap::after{right:-8px}
  .print img{object-position:50% 100%}
  .billrow .go .btn{flex:1 1 100%;justify-content:center}
  .act .t{min-width:4.6em}.days .act{grid-template-columns:4.6em minmax(0,1fr)}.act .sl{font-size:14px}
 }
-/* Dec 23 pass: headlines no longer collide, cards compact on phones, host tools folded into one drawer */
-.section h2{line-height:1.02;font-size:clamp(48px,6.8vw,112px)}
-.section h2.big{line-height:.86}
-.after h3{line-height:1.02}
-.hb h3,.facts .v{line-height:1}
-.hb details .state{margin:10px 0 4px}
-.closing .yr{line-height:1.02;font-size:clamp(34px,8vw,150px);margin-top:14px}
-.program{margin-top:22px;font-size:clamp(17px,1.4vw,20px);max-width:62ch;border-left:6px solid var(--red);padding:2px 0 2px 14px}
-.program+.filters{margin-top:20px}
-.hb .body>.save{margin-top:auto}
-.worn{margin-top:30px}
-.note .links a,.after .links a,.fact a,.plan details a,.look .links a,.mark a.dl,.billfoot a,.ho-links a{display:inline-flex;align-items:center;min-height:44px}
-.note .links{gap:0 18px;margin-top:6px}.look .links{gap:0}
-.mast .cal{display:inline-flex;align-items:center;min-height:44px}
-.gryphus-mood .gm-mute{min-height:44px}
-.hosts-only{background:var(--blue);color:var(--stock);border-top:8px solid var(--ink)}
-.hosts-only>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 24px;padding:20px var(--pad);min-height:64px;font-size:17px}
-.hosts-only>summary::-webkit-details-marker{display:none}
-.hosts-only>summary b{font:400 24px/1 Wood,Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase}
-.hosts-only>summary::after{content:"+";margin-left:auto;font:400 34px/1 Wood,Impact,sans-serif}
-.hosts-only[open]>summary::after{content:"\2212"}
-.ho{background:var(--kraft);color:var(--ink);padding:34px var(--pad) 44px}
-.ho>h3{font-size:clamp(26px,2.6vw,40px);color:var(--ink);margin:34px 0 0}.ho>h3:first-child{margin-top:0}
-.ho .looks,.ho .marks{margin-top:18px}
-.ho-links{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:22px;font-weight:700}
-@media (max-width:560px){
- .section{padding-top:44px;padding-bottom:44px}
- .hb,.hb:nth-child(6),.hb:nth-child(11){display:grid;grid-template-columns:36% minmax(0,1fr);align-items:stretch}
- .wall .hb[hidden]{display:none}
- .wall{grid-template-columns:minmax(0,1fr)}
- .wall .hb .pic,.wall.filtered .hb .pic,.wall .hb:nth-child(6) .pic,.wall .hb:nth-child(11) .pic{aspect-ratio:auto;min-width:0;min-height:170px;border-bottom:0;border-right:3px solid var(--ink);background-size:680% 300%}
- .hb:nth-child(1){display:flex}.wall .hb:nth-child(1) .pic,.wall.filtered .hb:nth-child(1) .pic{aspect-ratio:16/9;min-height:0;border-right:0;border-bottom:3px solid var(--ink);background-size:400% 300%}
- .hb .body{padding:12px 14px 14px;gap:6px}.hb h3{font-size:32px}.hb .mini{display:none}.hb .body>p:not(.line):not(.state){font-size:16px;line-height:1.4}
- .hb .line{font-size:18px}
- .wall{gap:12px}
- .wall .hb:has(details[open]) .pic,.wall.filtered .hb:has(details[open]) .pic{align-self:start;min-height:0;height:210px;border-bottom:3px solid var(--ink)}
- .gm-volume,.gm-mute{display:none}
- .hosts-only>summary{grid-template-columns:1fr auto}.hosts-only>summary span{grid-row:2}.hosts-only>summary::after{grid-row:1/3;grid-column:2}
- .looks{grid-template-columns:1fr}
- .look{display:grid;grid-template-columns:38% 1fr}.look .ph{aspect-ratio:auto;border-bottom:0;border-right:3px solid var(--ink)}
-}
 @media print{.ribbon,.mood,.filters,.save,#toast{display:none}}
+@media (min-width:1101px){.bill>div:first-child{position:sticky;top:24px}}
+.mood{justify-content:flex-start;margin-top:22px}
+.chips{display:none}
+@media (max-width:1100px){html{scroll-padding-top:84px}.chips{display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;z-index:30;background:var(--kraft);padding:10px var(--pad);border-bottom:var(--rule);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips a{flex:none;font:400 16px/1 Wood,Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--ink);padding:9px 12px 7px;color:var(--ink);text-decoration:none;min-height:44px;display:flex;align-items:center}}
+.totop{text-align:center;margin:28px 0 0}.totop a{font:400 18px/1 Wood,Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.billrow .go .btn.official{border-color:var(--blue);color:var(--blue)}
 </style>
 <script>document.documentElement.classList.replace('no-js','js');</script>
 </head>
 <body>
 <a class="skip" href="#bill">Skip to last year's bill</a>
-<header class="mast">
- <a class="brand" id="gSun" href="#after-dark" aria-label="Gryphus. Find the after-hours surprise"><img src="logos/open-sky-symbol.svg" alt="" width="40" height="40"><b>GRYPHUS</b></a>
+<header class="mast" id="top">
+ <a class="brand" id="gSun" href="#top" aria-label="Gryphus, top of page"><img src="logos/open-sky-symbol.svg" alt="" width="40" height="40"><b>GRYPHUS</b></a>
  <nav aria-label="Main navigation"><a href="#bill">The bill</a><a href="#ranch">The ranch</a><a href="#experiences">The weekend</a><a href="#collections">The gear</a><a href="tickets/">Ticket preview</a><a href="design/?v=4">Design studio ↗</a></nav>
  <a class="cal" href="gryphus-2027.ics" download>APR 30 TO MAY 2, 2027 ↓</a>
 </header>
+<nav class="chips" aria-label="Sections"><a href="#bill">Bill</a><a href="#ranch">Ranch</a><a href="#experiences">Weekend</a><a href="#plan">Plan</a><a href="#collections">Gear</a><a href="tickets/">Tickets</a><a href="https://gryphusmusicfestival.com/" target="_blank" rel="noopener">Official ↗</a></nav>
 <main>
 <section class="poster" aria-labelledby="title">
- <div class="strap"><span class="where">Flat Rock Ranch, Comfort, Texas</span><span class="kick">A little wilder. A lot more together.</span><span class="where">Gryphus 2027</span></div>
+ <div class="strap"><span class="where">Flat Rock Ranch, Comfort, Texas</span><span class="kick">Same trails, new songs.</span><span class="where">Gryphus 2027</span></div>
  <h1 class="title wood" id="title" aria-label="Gryphus"><span class="l" style="--i:0">G</span><span class="l" style="--i:1">R</span><span class="l" style="--i:2">Y</span><span class="l" style="--i:3">P</span><span class="l" style="--i:4">H</span><span class="l" style="--i:5">U</span><span class="l" style="--i:6">S</span></h1>
  <p class="call slab"><span>Ride the hills.</span><span class="star" aria-hidden="true">★</span><span>Hear the music.</span></p>
  <p class="fest">Music + Outdoor Festival</p>
  <figure class="print">
-  <picture><source media="(max-width:560px)" srcset="bill/img/hero2-blue-m.webp" width="1300" height="697"><img class="plate-blue" src="bill/img/hero2-blue.webp" alt="The Flat Rock Ranch skyline in blue ink: the long limestone hill, a live oak and the light pole, with a red sun rising behind the pole, printed on kraft." width="2200" height="826"></picture>
-  <picture><source media="(max-width:560px)" srcset="bill/img/hero2-red-m.webp" width="1300" height="697"><img class="plate-red" src="bill/img/hero2-red.webp" alt="" width="2200" height="826"></picture>
-  <figcaption>Sunrise over Flat Rock Ranch<span>Skyline traced from Gordon's April 2026 photograph. The sun comes from the Gryphus mark.</span></figcaption>
+  <picture><source media="(max-width:560px)" srcset="bill/img/hero3-blue-m.webp" width="1300" height="697"><img class="plate-blue" src="bill/img/hero3-blue.webp" alt="A two-ink poster print of the Flat Rock Ranch skyline: a long limestone hill in blue halftone with a red sun half set behind it, a broad live oak on the near hill, printed on kraft." width="2200" height="826"></picture>
+  <picture><source media="(max-width:560px)" srcset="bill/img/hero3-red-m.webp" width="1300" height="697"><img class="plate-red" src="bill/img/hero3-red.webp" alt="" width="2200" height="826"></picture>
+  <figcaption>Flat Rock Ranch, drawn for the bill<span>The hill line comes from Gordon Bellamy's April 2026 photo of the ranch. The sun comes from the Gryphus mark.</span></figcaption>
  </figure>
- <div class="mood"><div data-gryphus-sound></div></div>
  <div class="billrow">
   <p class="date">APR 30 <em>TO</em> MAY 2<small>2027</small></p>
   <p class="acts">Music <span class="star" aria-hidden="true">★</span> Trails <span class="star" aria-hidden="true">★</span> Camping<br><span class="kick" style="font-family:Zilla,serif;text-transform:none;font-size:clamp(16px,1.3vw,19px);letter-spacing:0">The 2027 lineup is still to come. Last year's bill is below.</span></p>
-  <div class="go"><a class="btn solid" href="#experiences">Find your Gryphus ↘</a><a class="btn" href="gryphus-2027.ics" download>Save the dates ↓</a></div>
+  <div class="go"><a class="btn solid" href="#experiences">Find your Gryphus ↘</a><a class="btn" href="gryphus-2027.ics" download>Save the dates ↓</a><a class="btn official" href="https://gryphusmusicfestival.com/" target="_blank" rel="noopener">Official site ↗</a></div>
  </div>
+ <div class="mood"><div data-gryphus-sound></div></div>
 </section>
-<div class="ribbon" aria-label="Ride, listen, run, camp, taste, explore, belong"><div class="ribbon-track" aria-hidden="true"><ul><li>Ride</li><li>Listen</li><li>Run</li><li>Camp</li><li>Taste</li><li>Explore</li><li>Belong</li></ul><ul><li>Ride</li><li>Listen</li><li>Run</li><li>Camp</li><li>Taste</li><li>Explore</li><li>Belong</li></ul></div></div>
+<div class="ribbon"><p class="sr">Ride, listen, run, camp, taste, explore, belong.</p><div class="ribbon-track" aria-hidden="true"><ul><li>Ride</li><li>Listen</li><li>Run</li><li>Camp</li><li>Taste</li><li>Explore</li><li>Belong</li></ul><ul><li>Ride</li><li>Listen</li><li>Run</li><li>Camp</li><li>Taste</li><li>Explore</li><li>Belong</li></ul></div></div>
 
 <section class="section" id="bill" aria-labelledby="bill-h">
  <div class="bill">
@@ -475,16 +442,16 @@ footer .fin{font:400 18px/1 Wood,Impact,sans-serif;letter-spacing:.08em}
     <li><a class="act" href="#n-redbearded" data-artist="redbearded"><span class="t">11:00 AM</span><span class="n">The Redbearded Strangers</span><span class="sl">Take Me Back To Texas · Desert Air</span></a></li>
     <li><a class="act" href="#n-ratking" data-artist="ratking"><span class="t">2:00 PM</span><span class="n">Rat King Cole</span></a></li>
     <li><a class="act" href="#n-hearttones" data-artist="hearttones"><span class="t">5:30 PM</span><span class="n">Thee Heart Tones</span><span class="sl">Forever And Ever · I’d Rather Go Blind · Sabor A Mi</span></a></li></ol></div>
-   <p class="later">In 2027 the music runs later: sets through the evening, to 10. Whether anything happens after that is not on the poster.</p>
+   <p class="later">In 2027 the music runs later: sets through the evening, to 10. After-hours plans are not set yet.</p>
   </div>
  </div>
- <div class="liner" id="liner" aria-label="Liner notes for the 2026 artists" aria-live="polite">
+ <div class="liner" id="liner" aria-label="Liner notes for the 2026 artists">
   <article class="note" id="n-silas" data-id="silas" data-spotify="2VSAW7OcmNRphkIwRI3zQt"><div><p class="g">American roots</p><h3>Silas Lowe</h3><p class="slot">Friday, April 24, 2026 · 3 PM</p><p class="say">Folk, bluegrass, blues and honky-tonk, held together by a storyteller’s eye. His 2025 album Mirror Behind the Bar makes an inviting first stop.</p><p class="played"><b>Played at the ranch</b> Mirror Behind The Bar, Takin’ You Back To Texas, Other Side Of Houston, Texas City and Innocent Man.</p><p class="links"><a href="https://open.spotify.com/artist/2VSAW7OcmNRphkIwRI3zQt" target="_blank" rel="noopener">Open in Spotify ↗</a><a href="https://silaslowe.com/one-sheet" target="_blank" rel="noopener">Artist story ↗</a></p></div></article>
-  <article class="note" id="n-delvon" data-id="delvon" data-spotify="7owr01EP6gwCYjnfQtPKy8"><div><p class="g">Soul / jazz</p><h3>Delvon Lamarr Organ Trio</h3><p class="slot">Friday, April 24, 2026 · 6 PM + 8 PM</p><p class="say">Organ-led soul and jazz with a deep, easy groove. Two Friday set slots on the 2026 program gave this trio room to stretch.</p><p class="played"><b>Played at the ranch</b> Never Too Much, Can’t Hide Love, a 13 minute Ain’t It Funky Now, Careless Whisper and Gerudo Town.</p><p class="links"><a href="https://open.spotify.com/artist/7owr01EP6gwCYjnfQtPKy8" target="_blank" rel="noopener">Open in Spotify ↗</a><a href="https://www.coleminerecords.com/collections/delvon-lamar-organ-trio" target="_blank" rel="noopener">Label story ↗</a></p></div></article>
-  <article class="note" id="n-peterson" data-id="peterson" data-spotify="6op6sWjJ0fTmCg4bPyDkJs"><div><p class="g">Electric blues / soul</p><h3>The Peterson Brothers</h3><p class="slot">Saturday, April 25, 2026 · 11 AM</p><p class="say">Austin brothers Glenn Jr. and Alex bring guitar and bass into a joyful conversation across blues, soul, funk and jazz. Start with their album Experience.</p><p class="played"><b>Played at the ranch</b> Lose A Good Thing Now, a 16 minute Take Me To The River, I’ll Be Around, Family and Give Me Your Love.</p><p class="links"><a href="https://open.spotify.com/artist/6op6sWjJ0fTmCg4bPyDkJs" target="_blank" rel="noopener">Open in Spotify ↗</a><a href="https://www.petersonbrothersband.com/" target="_blank" rel="noopener">Artist story ↗</a></p></div></article>
-  <article class="note" id="n-cilantro" data-id="cilantro" data-spotify="56eDfGdSjdEvnlZOnwmcow"><div><p class="g">Latin / brass / groove</p><h3>Cilantro Boombox</h3><p class="slot">Saturday, April 25, 2026 · 2 PM</p><p class="say">Austin-made dance music where Latin and Pan-African rhythms meet brass and electronics. Shine is a good doorway into their generous, full-band sound.</p><p class="played"><b>Played at the ranch</b> A nearly 14 minute Living In A Box, Lluvia!, Night Nurse, Last Call and Little Sign.</p><p class="links"><a href="https://open.spotify.com/artist/56eDfGdSjdEvnlZOnwmcow" target="_blank" rel="noopener">Open in Spotify ↗</a><a href="https://www.cilantroboombox.com/music" target="_blank" rel="noopener">Artist story ↗</a></p></div></article>
+  <article class="note" id="n-delvon" data-id="delvon" data-spotify="7owr01EP6gwCYjnfQtPKy8"><div><p class="g">Soul / jazz</p><h3>Delvon Lamarr Organ Trio</h3><p class="slot">Friday, April 24, 2026 · 6 PM + 8 PM</p><p class="say">Organ-led soul and jazz with a deep, easy groove. Two Friday set slots on the 2026 program gave this trio room to stretch.</p><p class="played"><b>Played at the ranch</b> Never Too Much, Can’t Hide Love, Ain’t It Funky Now (13 minutes on the recording), Careless Whisper and Gerudo Town.</p><p class="links"><a href="https://open.spotify.com/artist/7owr01EP6gwCYjnfQtPKy8" target="_blank" rel="noopener">Open in Spotify ↗</a><a href="https://www.coleminerecords.com/collections/delvon-lamar-organ-trio" target="_blank" rel="noopener">Label story ↗</a></p></div></article>
+  <article class="note" id="n-peterson" data-id="peterson" data-spotify="6op6sWjJ0fTmCg4bPyDkJs"><div><p class="g">Electric blues / soul</p><h3>The Peterson Brothers</h3><p class="slot">Saturday, April 25, 2026 · 11 AM</p><p class="say">Austin brothers Glenn Jr. and Alex bring guitar and bass into a joyful conversation across blues, soul, funk and jazz. Start with their album Experience.</p><p class="played"><b>Played at the ranch</b> Lose A Good Thing Now, Take Me To The River (16 minutes on the recording), I’ll Be Around, Family and Give Me Your Love.</p><p class="links"><a href="https://open.spotify.com/artist/6op6sWjJ0fTmCg4bPyDkJs" target="_blank" rel="noopener">Open in Spotify ↗</a><a href="https://www.petersonbrothersband.com/" target="_blank" rel="noopener">Artist story ↗</a></p></div></article>
+  <article class="note" id="n-cilantro" data-id="cilantro" data-spotify="56eDfGdSjdEvnlZOnwmcow"><div><p class="g">Latin / brass / groove</p><h3>Cilantro Boombox</h3><p class="slot">Saturday, April 25, 2026 · 2 PM</p><p class="say">Austin-made dance music where Latin and Pan-African rhythms meet brass and electronics. Shine is a good doorway into their generous, full-band sound.</p><p class="played"><b>Played at the ranch</b> Living In A Box (nearly 14 minutes on the recording), Lluvia!, Night Nurse, Last Call and Little Sign.</p><p class="links"><a href="https://open.spotify.com/artist/56eDfGdSjdEvnlZOnwmcow" target="_blank" rel="noopener">Open in Spotify ↗</a><a href="https://www.cilantroboombox.com/music" target="_blank" rel="noopener">Artist story ↗</a></p></div></article>
   <article class="note" id="n-juanos" data-id="juanos" data-spotify="4ekCib4fVdIfgVt6OiKwXv"><div><p class="g">Indie-regional Mexicano</p><h3>Los Juanos</h3><p class="slot">Saturday, April 25, 2026 · 4:30 PM</p><p class="say">From San Antonio: conjunto, corrido and cumbia norteña opening into dream pop, psychedelia and more. A sound that keeps crossing musical borders.</p><p class="played"><b>Played at the ranch</b> Cien Novias, Minivan, Rosa Pastel, Malditos Labios and Que No Quede Huella.</p><p class="links"><a href="https://open.spotify.com/artist/4ekCib4fVdIfgVt6OiKwXv" target="_blank" rel="noopener">Open in Spotify ↗</a><a href="https://www.losjuanos.com/" target="_blank" rel="noopener">Artist story ↗</a></p></div></article>
-  <article class="note" id="n-ikebe" data-id="ikebe" data-spotify="5ABBZoXY5r0UL1txACjinb"><div><p class="g">Cinematic soul / funk</p><h3>Ikebe Shakedown</h3><p class="slot">Saturday, April 25, 2026 · 7 PM</p><p class="say">Brooklyn instrumental soul with horns out front and an unhurried pocket underneath. Afro-funk, disco and boogaloo give the music its color.</p><p class="played"><b>Played at the ranch</b> Unqualified, Kumasi Walk, Rio Grande, Supermoon and a 13 minute Sakonsa.</p><p class="links"><a href="https://open.spotify.com/artist/5ABBZoXY5r0UL1txACjinb" target="_blank" rel="noopener">Open in Spotify ↗</a><a href="https://www.coleminerecords.com/collections/ikebe-shakedown/products/ikebe-shakedown-ikebe-shakedown" target="_blank" rel="noopener">Label story ↗</a></p></div></article>
+  <article class="note" id="n-ikebe" data-id="ikebe" data-spotify="5ABBZoXY5r0UL1txACjinb"><div><p class="g">Cinematic soul / funk</p><h3>Ikebe Shakedown</h3><p class="slot">Saturday, April 25, 2026 · 7 PM</p><p class="say">Brooklyn instrumental soul with horns out front and an unhurried pocket underneath. Afro-funk, disco and boogaloo give the music its color.</p><p class="played"><b>Played at the ranch</b> Unqualified, Kumasi Walk, Rio Grande, Supermoon and Sakonsa (13 minutes on the recording).</p><p class="links"><a href="https://open.spotify.com/artist/5ABBZoXY5r0UL1txACjinb" target="_blank" rel="noopener">Open in Spotify ↗</a><a href="https://www.coleminerecords.com/collections/ikebe-shakedown/products/ikebe-shakedown-ikebe-shakedown" target="_blank" rel="noopener">Label story ↗</a></p></div></article>
   <article class="note" id="n-redbearded" data-id="redbearded"><div><p class="g">Folk / country</p><h3>The Redbearded Strangers</h3><p class="slot">Sunday, April 26, 2026 · 11 AM</p><p class="say">The folk and country opening slot on Sunday’s 2026 program. This artist belongs in the festival story; a verified streaming link is still to come.</p><p class="played"><b>Played at the ranch</b> Desert Air, Across the Rio Grande Tonight, Take Me Back To Texas, and Just Dropped In with Elsa Krantz singing.</p></div></article>
   <article class="note" id="n-ratking" data-id="ratking" data-spotify="5goiUPtu8tr4dFbgE5tccK"><div><p class="g">Ska / jazz</p><h3>Rat King Cole</h3><p class="slot">Sunday, April 26, 2026 · 2 PM</p><p class="say">San Antonio ska-jazz, with reggae and funk in the mix. The band’s own listening page travels from No One at Home to Year of the Rat.</p><p class="links"><a href="https://open.spotify.com/artist/5goiUPtu8tr4dFbgE5tccK" target="_blank" rel="noopener">Open in Spotify ↗</a><a href="https://theratkingcole.wixsite.com/theratkingcole" target="_blank" rel="noopener">Artist story ↗</a></p></div></article>
   <article class="note" id="n-hearttones" data-id="hearttones" data-spotify="1TSEWPOtBfCelJqufaJvvZ"><div><p class="g">Chicano soul</p><h3>Thee Heart Tones</h3><p class="slot">Sunday, April 26, 2026 · 5:30 PM</p><p class="say">Hawthorne, California soul, with Jazmine Alvarado’s voice at the center. Forever &amp; Ever is a lovely place to begin before wandering through their catalog.</p><p class="played"><b>Played at the ranch</b> Highway Of Love, I’d Rather Go Blind, Sabor A Mi, Peace of Mind and Forever And Ever.</p><p class="links"><a href="https://open.spotify.com/artist/1TSEWPOtBfCelJqufaJvvZ" target="_blank" rel="noopener">Open in Spotify ↗</a><a href="https://bigcrownrecords.com/artists/thee-heart-tones/" target="_blank" rel="noopener">Label story ↗</a></p></div></article>
@@ -508,12 +475,12 @@ footer .fin{font:400 18px/1 Wood,Impact,sans-serif;letter-spacing:.08em}
    </div>
   </details>
  </div>
- <img class="ridge" src="bill/img/ridge-ink.webp" alt="" width="1600" height="225" loading="lazy">
+ <img class="ridge" src="bill/img/ridge-ink3.webp" alt="" width="1800" height="389" loading="lazy">
 </section>
 
 <section class="section" id="ranch" aria-labelledby="ranch-h">
  <div class="ranch">
-  <figure class="snap inview"><img src="assets/arrival-2026.webp" alt="A real April 2026 arrival photograph: two friends at Flat Rock Ranch, with a low green hill, pale ranch road and red shed behind them." width="1350" height="1800" loading="lazy"><figcaption>The place we came together. A real moment at the ranch, <b>April 2026.</b></figcaption></figure>
+  <figure class="snap inview"><img src="assets/arrival-2026.webp" alt="A real April 2026 arrival photograph: two friends at Flat Rock Ranch, with a low green hill, pale ranch road and red shed behind them." width="1350" height="1800" loading="lazy"><figcaption>Arrival day at the ranch, <b>April 2026.</b> A real photo.</figcaption></figure>
   <div>
    <p class="where">Flat Rock Ranch, Comfort, Texas</p>
    <h2 class="wood" id="ranch-h">This is our<br>Hill Country.</h2>
@@ -531,35 +498,34 @@ footer .fin{font:400 18px/1 Wood,Impact,sans-serif;letter-spacing:.08em}
 </section>
 
 <section class="section" id="experiences" aria-labelledby="exp-h">
- <div class="exp-head"><div><p class="kick">One place. Your kind of weekend.</p><h2 class="wood" id="exp-h">Come alive<br>out here.</h2></div><p class="side">Chase a trail. Find a song. Make room for a little wonder.</p></div>
- <p class="program"><b>The plan for 2027.</b> Artists, times, entry and booking details come with the official announcement.</p>
+ <div class="exp-head"><div><p class="kick">Live music, ride, run, camp, taste, explore.</p><h2 class="wood" id="exp-h">Eleven ways<br>to spend a day.</h2></div><p class="side">From Cale's 2027 board. Each card says where the plan stands; save the ones you want.</p></div>
  <div class="filters" role="group" aria-label="Filter the weekend"><button type="button" data-filter="all" aria-pressed="true">Everything</button><button type="button" data-filter="move" aria-pressed="false">Get moving</button><button type="button" data-filter="gather" aria-pressed="false">Come together</button><button type="button" data-filter="slow" aria-pressed="false">Slow down</button></div>
  <div class="wall" id="wall">
-  <article class="hb" data-id="music"><div class="pic" style="--x:0%;--y:0%" role="img" aria-label="Music campaign concept, printed in two inks"><span class="num">01</span></div><div class="body"><p class="mini">Hear the music</p><h3 class="wood">Music</h3><p class="line">Big sound. Wide-open sky.</p><p>A festival-scale show with the production to match the landscape.</p><button class="save" type="button" aria-pressed="false" data-name="Music">Add to my weekend +</button></div></article>
-  <article class="hb" data-id="race"><div class="pic" style="--x:33.333%;--y:0%" role="img" aria-label="MTB race campaign concept, printed in two inks"><span class="num">02</span></div><div class="body"><p class="mini">Chase the climb</p><h3 class="wood">MTB race</h3><p class="line">Find your next gear.</p><p>A little grit. A little friendly competition.</p><button class="save" type="button" aria-pressed="false" data-name="MTB race">Add to my weekend +</button></div></article>
-  <article class="hb" data-id="ride"><div class="pic" style="--x:66.667%;--y:0%" role="img" aria-label="Trail riding campaign concept, printed in two inks"><span class="num">03</span></div><div class="body"><p class="mini">Ride together</p><h3 class="wood">Trail riding</h3><p class="line">Take the long way.</p><p>Limestone singletrack and room to find your rhythm.</p><button class="save" type="button" aria-pressed="false" data-name="Trail riding">Add to my weekend +</button></div></article>
-  <article class="hb" data-id="demos"><div class="pic" style="--x:100%;--y:0%" role="img" aria-label="Bike demos campaign concept, printed in two inks"><span class="num">04</span></div><div class="body"><p class="mini">Try something new</p><h3 class="wood">Bike demos</h3><p class="line">Meet your next ride.</p><p>Get closer to the bikes, the builders, and the details.</p><details><summary>The proposed demo village</summary><ul>
+  <article class="hb" data-id="music"><div class="pic" style="--img:url(bill/img/xp/01.webp)" role="img" aria-label="Music campaign concept, printed in two inks"><span class="num">01</span></div><div class="body"><p class="mini">Hear the music</p><h3 class="wood">Music</h3><p class="line">Big sound. Wide-open sky.</p><p class="state">2027 artists and set times are coming.</p><button class="save" type="button" aria-pressed="false" data-name="Music">Add to my weekend +</button></div></article>
+  <article class="hb" data-id="race"><div class="pic" style="--img:url(bill/img/xp/02.webp)" role="img" aria-label="MTB race campaign concept, printed in two inks"><span class="num">02</span></div><div class="body"><p class="mini">Chase the climb</p><h3 class="wood">MTB race</h3><p class="line">Find your next gear.</p><p>A little grit. A little friendly competition.</p><p class="state">Race categories, entry, routes and timing await the 2027 program.</p><button class="save" type="button" aria-pressed="false" data-name="MTB race">Add to my weekend +</button></div></article>
+  <article class="hb" data-id="ride"><div class="pic" style="--img:url(bill/img/xp/03.webp)" role="img" aria-label="Trail riding campaign concept, printed in two inks"><span class="num">03</span></div><div class="body"><p class="mini">Ride together</p><h3 class="wood">Trail riding</h3><p class="line">Take the long way.</p><p>Limestone singletrack and room to find your rhythm.</p><p class="state">Ranch trails are established; festival access and guided rides are still to be announced.</p><button class="save" type="button" aria-pressed="false" data-name="Trail riding">Add to my weekend +</button></div></article>
+  <article class="hb" data-id="demos"><div class="pic" style="--img:url(bill/img/xp/04.webp)" role="img" aria-label="Bike demos campaign concept, printed in two inks"><span class="num">04</span></div><div class="body"><p class="mini">Try something new</p><h3 class="wood">Bike demos</h3><p class="line">Meet your next ride.</p><p>Get closer to the bikes, the builders, and the details.</p><details><summary>The proposed demo village</summary><ul>
    <li>Check in with photo ID and a waiver signed once for the weekend. Helmet required, forty five to sixty minute slots on the board.</li>
    <li>A pedal swap bench with a mechanic on it, so you ride your own pedals and your own shoes.</li>
    <li>Small, medium and large of every model, with tire pressure set to your weight at handover.</li>
    <li>A marked demo loop of two to three miles: a punchy climb, loose caliche, one rock garden, one fast descent. Signed in a single color so nobody gets lost on a bike they do not own.</li>
    <li>Take a demo bike straight into the skills clinic and learn on the bike you are actually considering.</li>
    <li>Neutral support and a wash station at the return, so the next rider is not handed your dust.</li>
-   <li>Balance bikes and twenty inch wheels for kids, timed with family adventure so parents can watch.</li></ul><p class="state">Cale's 2027 board puts the demo village at 10am. This is the shape being proposed for it; brands, bookings and slot times are still to be confirmed.</p></details><button class="save" type="button" aria-pressed="false" data-name="Bike demos">Add to my weekend +</button></div></article>
-  <article class="hb" data-id="run"><div class="pic" style="--x:0%;--y:50%" role="img" aria-label="Trail running campaign concept, printed in two inks"><span class="num">05</span></div><div class="body"><p class="mini">Run the hills</p><h3 class="wood">Trail running</h3><p class="line">Follow your feet.</p><p>A different way to feel the Hill Country.</p><button class="save" type="button" aria-pressed="false" data-name="Trail running">Add to my weekend +</button></div></article>
-  <article class="hb" data-id="camp"><div class="pic" style="--x:33.333%;--y:50%" role="img" aria-label="Camping campaign concept, printed in two inks"><span class="num">06</span></div><div class="body"><p class="mini">Make yourself at home</p><h3 class="wood">Camping</h3><p class="line">Stay for the stars.</p><p>The kind of night you want to keep a little longer.</p><button class="save" type="button" aria-pressed="false" data-name="Camping">Add to my weekend +</button></div></article>
-  <article class="hb" data-id="taste"><div class="pic" style="--x:66.667%;--y:50%" role="img" aria-label="Food and drink campaign concept, printed in two inks"><span class="num">07</span></div><div class="body"><p class="mini">Pull up a chair</p><h3 class="wood">Food + drink</h3><p class="line">Good food. Better company.</p><p>Something delicious, shared outside.</p><button class="save" type="button" aria-pressed="false" data-name="Food + drink">Add to my weekend +</button></div></article>
-  <article class="hb" data-id="family"><div class="pic" style="--x:100%;--y:50%" role="img" aria-label="Family adventure campaign concept, printed in two inks"><span class="num">08</span></div><div class="body"><p class="mini">Explore together</p><h3 class="wood">Family adventure</h3><p class="line">Make a new favorite memory.</p><p>Space for discovery, small adventures, and time together.</p><button class="save" type="button" aria-pressed="false" data-name="Family adventure">Add to my weekend +</button></div></article>
-  <article class="hb" data-id="skills"><div class="pic" style="--x:0%;--y:100%" role="img" aria-label="Skills clinics campaign concept, printed in two inks"><span class="num">09</span></div><div class="body"><p class="mini">Find your confidence</p><h3 class="wood">Skills clinics</h3><p class="line">Try. Learn. Go again.</p><p>Build confidence with a little encouragement.</p><button class="save" type="button" aria-pressed="false" data-name="Skills clinics">Add to my weekend +</button></div></article>
-  <article class="hb" data-id="expo"><div class="pic" style="--x:33.333%;--y:100%" role="img" aria-label="Outdoor expo campaign concept, printed in two inks"><span class="num">10</span></div><div class="body"><p class="mini">Meet the makers</p><h3 class="wood">Outdoor expo</h3><p class="line">Find your kind of outdoors.</p><p>Meet the people making the gear that gets you out there.</p><button class="save" type="button" aria-pressed="false" data-name="Outdoor expo">Add to my weekend +</button></div></article>
-  <article class="hb" data-id="recover"><div class="pic" style="--x:66.667%;--y:100%" role="img" aria-label="Recovery and wellness campaign concept, printed in two inks"><span class="num">11</span></div><div class="body"><p class="mini">Take a breath</p><h3 class="wood">Recovery + wellness</h3><p class="line">A slower kind of good.</p><p>A little room to stretch, reset, and take it all in.</p><details><summary>The proposed recovery tent</summary><ul>
+   <li>Balance bikes and twenty inch wheels for kids, timed with family adventure so parents can watch.</li></ul></details><p class="state">Cale's 2027 board puts the demo village at 10am. This is the shape being proposed for it; brands, bookings and slot times are still to be confirmed.</p><button class="save" type="button" aria-pressed="false" data-name="Bike demos">Add to my weekend +</button></div></article>
+  <article class="hb" data-id="run"><div class="pic" style="--img:url(bill/img/xp/05.webp)" role="img" aria-label="Trail running campaign concept, printed in two inks"><span class="num">05</span></div><div class="body"><p class="mini">Run the hills</p><h3 class="wood">Trail running</h3><p class="line">Follow your feet.</p><p>A different way to feel the Hill Country.</p><p class="state">Festival running routes, distances and sessions will follow.</p><button class="save" type="button" aria-pressed="false" data-name="Trail running">Add to my weekend +</button></div></article>
+  <article class="hb" data-id="camp"><div class="pic" style="--img:url(bill/img/xp/06.webp)" role="img" aria-label="Camping campaign concept, printed in two inks"><span class="num">06</span></div><div class="body"><p class="mini">Make yourself at home</p><h3 class="wood">Camping</h3><p class="line">Stay for the stars.</p><p>The kind of night you want to keep a little longer.</p><p class="state">Festival camping, facilities and booking terms are coming.</p><button class="save" type="button" aria-pressed="false" data-name="Camping">Add to my weekend +</button></div></article>
+  <article class="hb" data-id="taste"><div class="pic" style="--img:url(bill/img/xp/07.webp)" role="img" aria-label="Food and drink campaign concept, printed in two inks"><span class="num">07</span></div><div class="body"><p class="mini">Pull up a chair</p><h3 class="wood">Food + drink</h3><p class="line">Good food. Better company.</p><p>Something delicious, shared outside.</p><p class="state">2027 vendors and food options will be announced.</p><button class="save" type="button" aria-pressed="false" data-name="Food + drink">Add to my weekend +</button></div></article>
+  <article class="hb" data-id="family"><div class="pic" style="--img:url(bill/img/xp/08.webp)" role="img" aria-label="Family adventure campaign concept, printed in two inks"><span class="num">08</span></div><div class="body"><p class="mini">Explore together</p><h3 class="wood">Family adventure</h3><p class="line">Make a new favorite memory.</p><p>Space for discovery, small adventures, and time together.</p><p class="state">Activities, age guidance and family facilities are being developed.</p><button class="save" type="button" aria-pressed="false" data-name="Family adventure">Add to my weekend +</button></div></article>
+  <article class="hb" data-id="skills"><div class="pic" style="--img:url(bill/img/xp/09.webp)" role="img" aria-label="Skills clinics campaign concept, printed in two inks"><span class="num">09</span></div><div class="body"><p class="mini">Find your confidence</p><h3 class="wood">Skills clinics</h3><p class="line">Try. Learn. Go again.</p><p>Build confidence with a little encouragement.</p><p class="state">Clinics, instructors, skill levels and registration are to be confirmed.</p><button class="save" type="button" aria-pressed="false" data-name="Skills clinics">Add to my weekend +</button></div></article>
+  <article class="hb" data-id="expo"><div class="pic" style="--img:url(bill/img/xp/10.webp)" role="img" aria-label="Outdoor expo campaign concept, printed in two inks"><span class="num">10</span></div><div class="body"><p class="mini">Meet the makers</p><h3 class="wood">Outdoor expo</h3><p class="line">Find your kind of outdoors.</p><p>Meet the people making the gear that gets you out there.</p><p class="state">Exhibitors and the demo village are part of the proposed 2027 experience.</p><button class="save" type="button" aria-pressed="false" data-name="Outdoor expo">Add to my weekend +</button></div></article>
+  <article class="hb" data-id="recover"><div class="pic" style="--img:url(bill/img/xp/11.webp)" role="img" aria-label="Recovery and wellness campaign concept, printed in two inks"><span class="num">11</span></div><div class="body"><p class="mini">Take a breath</p><h3 class="wood">Recovery + wellness</h3><p class="line">A slower kind of good.</p><p>A little room to stretch, reset, and take it all in.</p><details><summary>The proposed recovery tent</summary><ul>
    <li>Shade, mats and hammocks between the live oaks. Somewhere to lie down horizontally is the least expensive thing here and the most used.</li>
    <li>Mobility sessions on the hour, twenty minutes each: hips, lower back, hands and neck, which is what a day of caliche actually costs you.</li>
    <li>Sports massage tables in fifteen minute slots, booked on the sheet at the tent.</li>
    <li>Compression boots on a timer, and an electrolyte station with real salt and ice. Provide water and electrolyte choices; follow the event medical team’s heat plan.</li>
    <li>A quiet tent: low light, no music, chairs. For anyone overstimulated, for a toddler who needs to come down, and for anyone who wants twenty minutes away from a PA.</li>
    <li>Golden hour yoga on the grass, optional, as the light goes.</li>
-   <li>Recovery is not first aid. Medical cover is a separate, staffed, signed location with its own people.</li></ul><p class="state">Cale's 2027 board puts recovery at 4pm, after the heat and before the sets. This is the shape being proposed for it; sessions, practitioners and facilities are still to be confirmed.</p></details><button class="save" type="button" aria-pressed="false" data-name="Recovery + wellness">Add to my weekend +</button></div></article>
+   <li>Recovery is not first aid. Medical cover is a separate, staffed, signed location with its own people.</li></ul></details><p class="state">Cale's 2027 board puts recovery at 4pm, after the heat and before the sets. This is the shape being proposed for it; sessions, practitioners and facilities are still to be confirmed.</p><button class="save" type="button" aria-pressed="false" data-name="Recovery + wellness">Add to my weekend +</button></div></article>
  </div>
  <p class="expnote">Explore Cale’s vision for 2027. Campaign images bring the possibilities to life; the final program, availability and bookings are still to come.</p>
 </section>
@@ -568,7 +534,7 @@ footer .fin{font:400 18px/1 Wood,Impact,sans-serif;letter-spacing:.08em}
  <figure class="snap inview"><img src="assets/cale-and-gordon-2026.webp" alt="Gordon and Cale together at Gryphus in April 2026" width="1350" height="1800" loading="lazy"><figcaption><b>Gordon + Cale.</b> Gryphus, April 2026.</figcaption></figure>
  <div>
   <p class="kick">The best part is who you find.</p>
-  <h2 class="wood" id="people-h">Good people.<br>Wide open<br>possibilities.</h2>
+  <h2 class="wood" id="people-h">The people<br>behind it.</h2>
   <p class="lede">Gryphus is personal. It grows from people bringing their friends, their music, and their love of being outside.</p>
   <div class="hosts">
    <div class="host"><span class="r">01</span><h3>Walt Zink</h3><p>Music curator</p></div>
@@ -607,44 +573,43 @@ footer .fin{font:400 18px/1 Wood,Impact,sans-serif;letter-spacing:.08em}
 </section>
 
 <section class="section" id="collections" aria-labelledby="gear-h">
- <div class="gear-head"><div><p class="kick">Good gear. Better company.</p><h2 class="wood" id="gear-h">Worn<br>out there.</h2></div><p class="side">Trucker hats. Useful bike gear. Posters worth keeping.</p></div>
- <div class="worn" aria-label="Gryphus gear in the wild">
-  <figure><img src="assets/gear-trailhead.webp" alt="Campaign models standing beside mountain bikes wearing Gryphus gear, with frame bags, cycling bottles and helmets" width="1536" height="1024" loading="lazy"><figcaption>ON THE TRAIL / MOSS + CLAY</figcaption></figure>
-  <figure><img src="assets/gear-together.webp" alt="Campaign models sharing a laugh at camp in Gryphus tees and rope-free corduroy trucker hats" width="1536" height="1024" loading="lazy"><figcaption>OFF THE CLOCK / MEADOW + GOLD</figcaption></figure>
-  <p class="fine">Generated campaign concepts with fictional models. Gear, colors and printing are design explorations.</p>
- </div>
-</section>
-
-<section class="section closing" aria-labelledby="close-h">
- <p class="kick">Different pursuits. A stronger community.</p>
- <h2 class="big wood" id="close-h">Gryphus</h2>
- <p class="yr wood">April 30 to May 2, 2027</p>
- <div class="bottom"><p>Music. People. Trails.<br>A brighter tomorrow.</p><a class="btn" href="gryphus-2027.ics">Save the dates ↓</a></div>
-</section>
-</main>
-<details class="hosts-only" id="logos">
- <summary><b>For Cale + Walt</b><span>The design studio: five looks, three marks, vendor kit</span></summary>
- <div class="ho">
-  <h3 class="slab">Five looks, one outdoor soul</h3>
-  <div class="looks">
+ <div class="gear-head"><div><p class="kick">Five looks, one outdoor soul.</p><h2 class="wood" id="gear-h">Take the long<br>way home.</h2></div><p class="side">Trucker hats. Useful bike gear. Posters worth keeping.</p></div>
+ <div class="looks">
   <article class="look" data-look="moss-mineral"><div class="ph"><img src="looks/assets/moss-mineral.webp" alt="Moss and Mineral: corduroy-front mesh-back trucker, bicycle frame bag, cycling bottle, socks and a Gryphus poster." loading="lazy" width="800" height="800"></div><div class="b"><p class="no">01</p><h3>Moss &amp; Mineral</h3><p>Pine corduroy, chalk mesh and a small woven trail badge. Quiet, useful, built around the landscape.</p><div class="sw" aria-hidden="true"><i style="background:#294739"></i><i style="background:#A6B39A"></i><i style="background:#F2EFE2"></i><i style="background:#C49B45"></i><i style="background:#23394C"></i></div><small>Pine, sage, chalk, ochre, navy accent</small><p class="links"><a href="design/?look=moss-mineral#feedback">Choose Moss &amp; Mineral ↗</a><a href="looks/assets/moss-mineral.png">See it full size ↗</a></p></div></article>
   <article class="look" data-look="canyon-current"><div class="ph"><img src="looks/assets/canyon-current.webp" alt="Canyon Current: corduroy-front mesh-back trucker, bicycle frame bag, cycling bottle, socks and a Gryphus poster." loading="lazy" width="800" height="800"></div><div class="b"><p class="no">02</p><h3>Canyon Current</h3><p>Clay corduroy meets sand mesh. A flash of turquoise takes the trail into festival color.</p><div class="sw" aria-hidden="true"><i style="background:#B75E43"></i><i style="background:#EDDCBC"></i><i style="background:#7C3E2F"></i><i style="background:#4C9694"></i><i style="background:#23394C"></i></div><small>Clay, sand, rust, turquoise, navy accent</small><p class="links"><a href="design/?look=canyon-current#feedback">Choose Canyon Current ↗</a><a href="looks/assets/canyon-current.png">See it full size ↗</a></p></div></article>
   <article class="look" data-look="meadow-bloom"><div class="ph"><img src="looks/assets/meadow-bloom.webp" alt="Meadow Bloom: corduroy-front mesh-back trucker, bicycle frame bag, cycling bottle, socks and a Gryphus poster." loading="lazy" width="800" height="800"></div><div class="b"><p class="no">03</p><h3>Meadow Bloom</h3><p>Moss and oat make room for lilac and sun yellow. A playful, expressive outdoor collection.</p><div class="sw" aria-hidden="true"><i style="background:#52684A"></i><i style="background:#B9ADD0"></i><i style="background:#EBCB53"></i><i style="background:#F0EADC"></i><i style="background:#23394C"></i></div><small>Moss, lilac, lemon, oat, navy accent</small><p class="links"><a href="design/?look=meadow-bloom#feedback">Choose Meadow Bloom ↗</a><a href="looks/assets/meadow-bloom.png">See it full size ↗</a></p></div></article>
   <article class="look" data-look="river-signal"><div class="ph"><img src="looks/assets/river-signal.webp" alt="River Signal: corduroy-front mesh-back trucker, bicycle frame bag, cycling bottle, socks and a Gryphus poster." loading="lazy" width="800" height="800"></div><div class="b"><p class="no">04</p><h3>River Signal</h3><p>Teal, reed and limestone with a precise navy edge. A fresh technical take on the weekend.</p><div class="sw" aria-hidden="true"><i style="background:#285C5A"></i><i style="background:#C4A95F"></i><i style="background:#EFE7D6"></i><i style="background:#BC7355"></i><i style="background:#23394C"></i></div><small>Deep teal, reed, limestone, clay, navy accent</small><p class="links"><a href="design/?look=river-signal#feedback">Choose River Signal ↗</a><a href="looks/assets/river-signal.png">See it full size ↗</a></p></div></article>
   <article class="look" data-look="golden-hour"><div class="ph"><img src="looks/assets/golden-hour.webp" alt="Golden Hour: corduroy-front mesh-back trucker, bicycle frame bag, cycling bottle, socks and a Gryphus poster." loading="lazy" width="800" height="800"></div><div class="b"><p class="no">05</p><h3>Golden Hour</h3><p>Sun-washed ochre, canvas and evergreen. Familiar camping colors with a warm soul-record spirit.</p><div class="sw" aria-hidden="true"><i style="background:#C5923D"></i><i style="background:#CB764A"></i><i style="background:#304C3C"></i><i style="background:#F1E4CB"></i><i style="background:#23394C"></i></div><small>Ochre, faded orange, evergreen, canvas, navy accent</small><p class="links"><a href="design/?look=golden-hour#feedback">Choose Golden Hour ↗</a><a href="looks/assets/golden-hour.png">See it full size ↗</a></p></div></article>
  </div>
-  <h3 class="slab">The mark, three ways</h3>
-  <div class="marks">
+ <div class="worn" aria-label="Gryphus gear in the wild">
+  <div class="worn-head"><div><p class="kick">Good gear. Better company.</p><h3 class="wood">Worn out there.</h3></div></div>
+  <figure><img src="assets/gear-trailhead.webp" alt="Campaign models standing beside mountain bikes wearing Gryphus gear, with frame bags, cycling bottles and helmets" width="1536" height="1024" loading="lazy"><figcaption>ON THE TRAIL / MOSS + CLAY</figcaption></figure>
+  <figure><img src="assets/gear-together.webp" alt="Campaign models sharing a laugh at camp in Gryphus tees and rope-free corduroy trucker hats" width="1536" height="1024" loading="lazy"><figcaption>OFF THE CLOCK / MEADOW + GOLD</figcaption></figure>
+  <p class="fine">Generated campaign concepts with fictional models. Gear, colors and printing are design explorations.</p>
+ </div>
+</section>
+
+<section class="section" id="logos" aria-labelledby="marks-h">
+ <div class="marks-head"><div><p class="kick">The mark, refined.</p><h2 class="wood" id="marks-h">Less noise.<br>More Gryphus.</h2></div><p class="side">Keep the bird. Give it room. Three clean vector directions to try.</p></div>
+ <div class="marks">
   <article class="mark"><button type="button" class="pick" data-logo="open-sky" aria-pressed="true"><span class="note2">01 / Recommended starting point</span><img src="logos/open-sky-lockup.svg" alt="Gryphus Open Sky symbol and wordmark" width="600" height="365"><span class="lab">On the masthead now ✓</span></button><div class="b"><h3>Open Sky</h3><p>Open wings, a warm sun and one low horizon. The clearest everyday mark.</p><p class="tiny"><img src="logos/open-sky-mono.svg" alt="Open Sky in one ink" width="58" height="46">Small. One ink. Ready for a supplier proof.</p><a class="dl" href="logos/open-sky-lockup.svg" download>Download vector SVG ↓</a></div></article>
   <article class="mark"><button type="button" class="pick" data-logo="trail-stamp" aria-pressed="false"><span class="note2">02 / Compact + collectible</span><img src="logos/trail-stamp-lockup.svg" alt="Gryphus Trail Stamp symbol and wordmark" width="600" height="365"><span class="lab">Try it on the masthead ↗</span></button><div class="b"><h3>Trail Stamp</h3><p>A compact field badge for a cap, a frame bag or the trailhead.</p><p class="tiny"><img src="logos/trail-stamp-mono.svg" alt="Trail Stamp in one ink" width="58" height="46">Small. One ink. Ready for a supplier proof.</p><a class="dl" href="logos/trail-stamp-lockup.svg" download>Download vector SVG ↓</a></div></article>
   <article class="mark"><button type="button" class="pick" data-logo="heritage-sun" aria-pressed="false"><span class="note2">03 / A connection to the first chapter</span><img src="logos/heritage-sun-lockup.svg" alt="Gryphus Heritage Sun symbol and wordmark" width="600" height="365"><span class="lab">Try it on the masthead ↗</span></button><div class="b"><h3>Heritage Sun</h3><p>The triangle and gold sun from 2026, reduced to a confident silhouette.</p><p class="tiny"><img src="logos/heritage-sun-mono.svg" alt="Heritage Sun in one ink" width="58" height="46">Small. One ink. Ready for a supplier proof.</p><a class="dl" href="logos/heritage-sun-lockup.svg" download>Download vector SVG ↓</a></div></article>
  </div>
  <p class="marks-foot">Explorations for Cale and Walt to select. The 2026 triangle is a heritage symbol, not a depiction of the ranch. Final hat embroidery needs a sew-out at actual size. <a href="design/#feedback">Keep your choice + leave feedback ↗</a></p>
-  <p class="ho-links"><a href="design/?v=4">Compare designs + merchandise ↗</a><a href="style-board/">Refined style board ↗</a><a href="brand-guide/">Designer’s guide + vendor kit ↗</a><a href="partners/">Cale’s partner dossier ↗</a><a href="tickets/">Try the ticket flow ↗</a></p>
- </div>
-</details>
+</section>
+
+<section class="section closing" aria-labelledby="close-h">
+ <p class="kick">Different pursuits. A stronger community.</p>
+ <h2 class="big wood" id="close-h">Gryphus</h2>
+ <p class="yr wood">April 30 to May 2, 2027</p>
+ <div class="bottom"><p>Music. People. Trails.<br>A brighter tomorrow.</p><a class="btn" href="design/">Explore the design directions ↗</a></div>
+</section>
+</main>
+<div class="studio"><b>THE GRYPHUS DESIGN STUDIO</b><a href="design/?v=4">Compare designs + merchandise ↗</a><a href="style-board/">Refined style board ↗</a><a href="brand-guide/">Designer’s guide + vendor kit ↗</a><a href="partners/">Cale’s partner dossier ↗</a><a href="tickets/">Try the ticket flow ↗</a></div>
+<p class="totop"><a href="#top">Back to top ↑</a></p>
 <footer>
- <span class="fin">2027 PREVIEW · MADE FOR CALE + WALT</span>
+ <span class="fin">2027 DESIGN PREVIEW · MADE FOR CALE + WALT</span>
  <details class="credits"><summary>About the imagery + sources</summary>
   <p>The two-ink print at the top is Gordon’s own April 2026 photograph of Flat Rock Ranch, reprinted as a red and blue halftone on kraft. The ranch and people sections show real photographs from Gryphus in April 2026.</p>
   <p>The outdoor experience images are generated campaign art inspired by Cale’s creative board and checked against Flat Rock Ranch’s low Hill Country terrain, printed here in the same two inks. Gear scenes use fictional campaign models. They show an intended atmosphere, not photographs of the venue, booked artists, confirmed activities or actual attendees.</p>
@@ -654,7 +619,6 @@ footer .fin{font:400 18px/1 Wood,Impact,sans-serif;letter-spacing:.08em}
  </details>
 </footer>
 <div id="toast" role="status"></div>
-<script>(()=>{const o=()=>{const t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));const d=t&&t.closest('details');if(d){d.open=true;t.scrollIntoView()}};addEventListener('hashchange',o);o()})();</script>
-<script src="bill/bill.js?v=3" defer></script>
+<script src="bill/bill.js?v=2" defer></script>
 <script src="sound.js?v=3" defer></script>
 </body></html>
