@@ -70,6 +70,8 @@ h1.title .l{display:inline-block}
 .print figcaption{position:absolute;left:0;bottom:0;background:var(--red);color:var(--stock);font:400 clamp(15px,1.3vw,20px)/1 Wood,Impact,sans-serif;letter-spacing:.06em;padding:10px 14px 8px;text-transform:uppercase}
 .print figcaption span{display:block;font:italic 500 13px/1.3 Zilla,serif;letter-spacing:0;text-transform:none;margin-top:4px}
 .mood{display:flex;justify-content:flex-end;margin-top:-1px}
+.realmood{background:var(--stock);border:3px solid var(--ink);padding:14px 16px;max-width:460px;width:100%}.rm-o{font:400 15px/1 Wood,Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--red);margin:0 0 10px}.rm-row{display:flex;flex-wrap:wrap;gap:10px}.rm-play,.rm-next{font-size:20px}.rm-now{margin:10px 0 0;font-size:15px}.rm-slot iframe{display:block;width:100%;height:152px;border:0;border-radius:12px;margin-top:10px}@media (max-width:700px){.realmood{max-width:none}}
+
 /* the original sound sketch, reprinted as a cassette J-card */
 .gryphus-mood{width:min(100%,520px);padding:14px 16px 12px;border:3px solid var(--ink);border-top:0;background:var(--stock);font:500 15px/1.4 Zilla,serif}
 .gm-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:10px}
@@ -417,7 +419,7 @@ footer .fin{font:400 18px/1 Wood,Impact,sans-serif;letter-spacing:.08em}
   <p class="acts">Music <span class="star" aria-hidden="true">★</span> Trails <span class="star" aria-hidden="true">★</span> Camping<br><span class="kick" style="font-family:Zilla,serif;text-transform:none;font-size:clamp(16px,1.3vw,19px);letter-spacing:0">The 2027 lineup is still to come. Last year's bill is below.</span></p>
   <div class="go"><a class="btn solid" href="#experiences">Find your Gryphus ↘</a><a class="btn" href="gryphus-2027.ics" download>Save the dates ↓</a><a class="btn official" href="https://gryphusmusicfestival.com/" target="_blank" rel="noopener">Official site ↗</a></div>
  </div>
- <div class="mood"><div data-gryphus-sound></div></div>
+ <div class="mood"><div class="realmood" data-realmood><p class="rm-o">A little room to slow down</p><div class="rm-row"><a class="btn solid rm-play" href="#bill" data-rm-play>▶ Hear the mood</a><button class="btn rm-next" type="button" data-rm-next hidden>Next artist ↻</button></div><p class="rm-now" role="status" data-rm-now>Real songs by the artists who played Gryphus 2026, on Spotify.</p><div class="rm-slot" data-rm-slot></div></div></div>
 </section>
 <div class="ribbon"><p class="sr">Ride, listen, run, camp, taste, explore, belong.</p><div class="ribbon-track" aria-hidden="true"><ul><li>Ride</li><li>Listen</li><li>Run</li><li>Camp</li><li>Taste</li><li>Explore</li><li>Belong</li></ul><ul><li>Ride</li><li>Listen</li><li>Run</li><li>Camp</li><li>Taste</li><li>Explore</li><li>Belong</li></ul></div></div>
 
@@ -620,5 +622,5 @@ footer .fin{font:400 18px/1 Wood,Impact,sans-serif;letter-spacing:.08em}
 </footer>
 <div id="toast" role="status"></div>
 <script src="bill/bill.js?v=2" defer></script>
-<script src="sound.js?v=3" defer></script>
+
 </body></html>

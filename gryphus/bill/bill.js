@@ -14,12 +14,38 @@ const startBill = () => {
   let toastTimer;
   function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2400); }
 
-  /* one sound at a time: the sound sketch, a listening room player, the after-hours player */
+  /* one sound at a time: the mood player (real 2026 Gryphus artists), a listening room player, the after-hours player */
   function hush(except) {
-    if (except !== 'mood') $$('[data-gryphus-sound]').forEach(el => window.GryphusMood?.mount(el)?.stop?.('stopped'));
+    if (except !== 'mood') mood.stop();
     if (except !== 'room') room.stop();
     if (except !== 'night') night.stop();
   }
+
+
+  /* ---------- hear the mood: only real music by Gryphus 2026 artists, via each artist's official Spotify player ---------- */
+  const mood = (() => {
+    const box = $('[data-realmood]');
+    if (!box) return { stop() {} };
+    const play = $('[data-rm-play]', box), next = $('[data-rm-next]', box), now = $('[data-rm-now]', box), slot = $('[data-rm-slot]', box);
+    const artists = $$('.note[data-spotify]').map(n => ({ id: n.dataset.spotify, name: $('h3', n).textContent.trim() }));
+    let i = artists.length ? Math.floor(Math.random() * artists.length) : 0;
+    function stop() { if (slot.firstChild) { slot.replaceChildren(); next.hidden = true; play.textContent = '\u25B6 Hear the mood'; } }
+    function embed() {
+      const a = artists[i]; if (!a) return;
+      hush('mood');
+      const f = document.createElement('iframe');
+      f.src = 'https://open.spotify.com/embed/artist/' + a.id + '?theme=0';
+      f.title = a.name + ' on Spotify'; f.loading = 'lazy';
+      f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      slot.replaceChildren(f);
+      now.textContent = 'Now: ' + a.name + ', Gryphus 2026. Press play in the player.';
+      next.hidden = false; play.textContent = '\u25A0 Stop';
+    }
+    play.addEventListener('click', e => { e.preventDefault(); if (slot.firstChild) { stop(); now.textContent = 'Stopped.'; } else embed(); });
+    next.addEventListener('click', () => { i = (i + 1) % artists.length; embed(); });
+    return { stop };
+  })();
 
   /* ---------- the listening room ---------- */
   const room = (() => {
