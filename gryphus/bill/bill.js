@@ -1,5 +1,5 @@
 /* Gryphus 2027, direction B "The Bill". Everything here enhances markup that already reads without script. */
-(() => {
+const startBill = () => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -189,4 +189,5 @@
     b.addEventListener('click', () => { ribbon.classList.toggle('paused'); b.textContent = ribbon.classList.contains('paused') ? 'Play the moving ribbon' : 'Pause the moving ribbon'; });
     ribbon.prepend(b);
   }
-})();
+};
+startBill();
