@@ -110,6 +110,7 @@ const startBill = () => {
   /* ---------- the after-hours secret ---------- */
   const night = (() => {
     const box = $('#secret');
+    if (!box) return { stop() {} };
     const slot = $('[data-embed]', box);
     function stop() { if (slot.firstChild) slot.replaceChildren(); }
     function embed() {
@@ -189,7 +190,7 @@ const startBill = () => {
     document.documentElement.dataset.logo = id;
     if (announce) toast($('h3', marks.find(b => b.dataset.logo === id).closest('.mark')).textContent + ' is on the masthead');
   }
-  const startMark = ['open-sky', 'trail-stamp', 'heritage-sun'].find(x => x === param || (!param && x === review.logo)) || 'open-sky';
+  const startMark = marks.length ? (['open-sky', 'trail-stamp', 'heritage-sun'].find(x => x === param || (!param && x === review.logo)) || 'open-sky') : 'open-sky';
   setMark(startMark, false);
   marks.forEach(b => b.addEventListener('click', () => {
     setMark(b.dataset.logo, true);
