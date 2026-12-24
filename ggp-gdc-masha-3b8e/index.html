@@ -202,6 +202,19 @@ footer a{color:var(--dim)}
   </div>
 </section>
 
+<section id="picture">
+  <div class="wrap">
+    <h2 class="reveal">Picture your night</h2>
+    <p class="reveal">A 3D sketch of a Foundry-style warehouse from the back of the floor, with your name on the wall. Tap through doors to the drop.</p>
+    <div class="tabs reveal" role="group" aria-label="Lighting" id="ptabs"><button data-p="doors" aria-pressed="true">Doors</button><button data-p="drop" aria-pressed="false">The drop</button></div>
+    <figure class="reveal" style="margin:0;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:#0b0716">
+      <img id="pimg-doors" src="img/crowd_doors.jpg" alt="Sketch of a dark warehouse crowd facing a stage with MASHA lit on the back wall" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s">
+      <img id="pimg-drop" src="img/crowd_drop.jpg" alt="The same room with pink, violet, gold and cyan beams sweeping over the crowd" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s">
+    </figure>
+    <p class="note">An artist's sketch made in Blender, not a photo of the room.</p>
+  </div>
+</section>
+
 <section id="set">
   <div class="wrap">
     <h2 class="reveal">Your set: what's set, what's next</h2>
@@ -265,6 +278,8 @@ const vt=$('#vtabs'),vs=$('#vstop');
 vt.innerHTML=V.map(([n],i)=>`<button data-v="${i}" aria-pressed="${i===0}">${n}</button>`).join('');
 const vshow=i=>{vs.innerHTML=`<h3>${V[i][0]}</h3><p>${V[i][1]}</p>`;vt.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==i))};
 vt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)vshow(+b.dataset.v)});vshow(0);
+// picture toggle
+const pt=$('#ptabs');pt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.p;pt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#pimg-drop').style.opacity=k==='drop'?1:0;});
 }
 </script>
 </body>
