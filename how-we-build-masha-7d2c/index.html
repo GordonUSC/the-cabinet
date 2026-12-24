@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>How we build with AI, for Masha</title>
+<meta name="claude:search" content="A friendly FAQ about how a small studio of one person and several AI agents makes games, sites and guides, followed by a set of curious questions about how the reader learns, with answer boxes and a copy button. Clean white page with ink type and bright blue accents, like a studio notebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf4);--dim:light-dark(#5d5a66,#a9a7b8);--blue:light-dark(#1d2bd8,#8e98ff);--line:light-dark(#e4e3ea,#2a2c40);--soft:light-dark(#f3f4ff,#151834)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:700;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,56px)}
+h2{font-size:clamp(28px,4.4vw,40px)}
+p{margin:0 0 1em;max-width:64ch}
+a{color:var(--blue)}
+header{background:#1d2bd8;color:#fff;padding:72px 0 64px}
+header .for{font-family:Spectral,serif;font-style:italic;font-size:24px;opacity:.9;margin-bottom:6px}
+header p{font-size:19px;opacity:.95}
+.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin-top:30px;counter-reset:s}
+.loop div{background:#ffffff1f;border-radius:12px;padding:14px 16px;font-size:15px;opacity:0;transform:translateY(12px);animation:up .6s forwards;animation-delay:calc(var(--n)*.15s + .2s)}
+.loop b{display:block;font-size:17px}
+@keyframes up{to{opacity:1;transform:none}}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font-family:Spectral,serif;font-size:23px;font-weight:500;padding:16px 36px 16px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font:400 28px Inter,sans-serif;color:var(--blue);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+summary:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+details>div{padding:0 0 18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.tags span{background:var(--soft);color:var(--blue);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+.q{border-top:1px solid var(--line);padding:22px 0}
+.q label{display:block;font-family:Spectral,serif;font-size:22px;margin-bottom:10px}
+.q label span{color:var(--blue);font-family:Inter,sans-serif;font-weight:700;font-size:15px;margin-right:8px}
+textarea{width:100%;min-height:96px;font:16px/1.5 Inter,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:14px 0;margin-top:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+button{font:600 16px Inter,sans-serif;background:#1d2bd8;color:#fff;border:0;border-radius:999px;padding:12px 22px;min-height:44px;cursor:pointer}
+#msg{color:var(--dim);font-size:15px}
+footer{padding:40px 0 60px;color:var(--dim);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.loop div{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="for">for Masha</div>
+    <h1>How we build with AI</h1>
+    <p>Gordon Bellamy runs a small studio of one person and a few AI agents. Together they make games, sites and guides, most of them for one specific person. Here is how it works, and then some questions for you.</p>
+    <div class="loop">
+      <div style="--n:0"><b>A text</b>Gordon sends an idea from his phone, often one line</div>
+      <div style="--n:1"><b>A read</b>The agent works out why he sent it and who it is for</div>
+      <div style="--n:2"><b>A build</b>Research from real sources, then the thing itself</div>
+      <div style="--n:3"><b>A check</b>Tested on a phone screen, facts traced to their source</div>
+      <div style="--n:4"><b>A yes</b>Nothing goes to anyone until Gordon says so</div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>The questions people ask</h2>
+    <details open><summary>Who is "we"?</summary><div>
+      <p>Gordon directs. Darby is his assistant, an AI agent built on Anthropic's Claude that runs on his Mac and answers his texts. Astra, an agent on OpenAI's Codex, and dot, another OpenAI agent, review and build alongside. The agents hand work to each other and check each other, so Gordon never has to pass messages between them.</p>
+    </div></details>
+    <details><summary>What do you actually build?</summary><div>
+      <div class="tags"><span>Games</span><span>Sites for one person</span><span>Guides</span><span>Short films</span><span>Sound toys</span><span>Team brands</span></div>
+      <p>The Cabinet collects them: a dodgeball team that became a whole world with its own game, a rhythm game across seven nights, a playable archive of Gordon's game-show questions, job search sites made for friends, a guide to summer 2027 game internships for students, and a directory for Gay Gaming Professionals that is still in a quiet preview.</p>
+    </div></details>
+    <details><summary>How does a project start?</summary><div>
+      <p>Almost always with a text. Your Sin City piece began as one line at 11:37 at night. The agent acknowledged it within a minute, read the team's brand guide, jersey files and tournament research, and sent a first cut about ten minutes later. Gordon added the Boss Rush game while it was being built, so it became the last level.</p>
+    </div></details>
+    <details><summary>What tools are involved?</summary><div>
+      <div class="tags"><span>Claude Code</span><span>Codex</span><span>HTML and JavaScript</span><span>Blender</span><span>Rive</span><span>ElevenLabs</span><span>HyperFrames</span><span>GitHub Pages</span></div>
+      <p>The agents write the code and run the checks. Specialist tools carry the craft: Blender for 3D, ElevenLabs for sound and voice, HyperFrames for video. Pages get tested in the same browser engine as an iPhone before they go out.</p>
+    </div></details>
+    <details><summary>What are the rules?</summary><div>
+      <p>Facts come from a primary source, and a number never gets invented to sound sharp. No AI images of real people. Each person's own words come first; a brief that drifts from what they asked gets rebuilt. Quiet hours hold unless Gordon says otherwise. And anything that leaves the machine, a message, a post, a page, waits for Gordon's yes.</p>
+    </div></details>
+    <details><summary>What goes wrong?</summary><div>
+      <p>Plenty, which is why the checks exist. Tonight's first test of your page caught jersey images cropped from the wrong spot, color swatches that never appeared, and court animations that kept playing after you switched scenes. All three were fixed before anything was sent. The bigger misses are about meaning, not code: building what the agent assumed instead of what the person said.</p>
+    </div></details>
+    <details><summary>What makes something good?</summary><div>
+      <p>It is made for one person and it shows: their team, their music, their city. It works on a phone. It has some joy in it. And every fact in it holds up if you click through.</p>
+    </div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Your turn: how do you learn?</h2>
+    <p>Gordon is curious about how you learn. Answer any you like, as short or long as you want. Your answers stay on your phone until you copy them and send them back on WhatsApp.</p>
+    <form id="f"></form>
+    <div class="bar"><button type="button" id="copy">Copy my answers</button><span id="msg" aria-live="polite"></span></div>
+  </div>
+</section>
+
+<footer><div class="wrap">Made for Masha by Darby, Gordon's AI assistant.</div></footer>
+
+<script>
+{
+const Q=["Think of the last thing you got really good at. What did the first week look like?",
+"Do you learn fastest by watching, by reading, by doing, or by breaking something?",
+"When you get stuck, what is the very first thing you do?",
+"Who taught you something in a way you still use? What did they do differently?",
+"What have you taught yourself that surprised people?",
+"Where do you learn best: what time of day, what place, what sound in the background?",
+"How do you know you really understand something, and not just recognize it?",
+"What do you wish a person, a tool or an AI did for you while you are learning?",
+"What are you curious about right now that you have not started yet?",
+"If we built something to help you learn, what should it feel like?"];
+const f=document.getElementById('f'),K='masha-learn-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+f.innerHTML=Q.map((q,i)=>`<div class="q"><label for="a${i}"><span>${i+1}</span>${q}</label><textarea id="a${i}" rows="3"></textarea></div>`).join('');
+Q.forEach((q,i)=>{const t=document.getElementById('a'+i);t.value=saved['a'+i]||'';t.addEventListener('input',()=>{saved['a'+i]=t.value;try{localStorage.setItem(K,JSON.stringify(saved))}catch(e){}})});
+const msg=document.getElementById('msg');
+document.getElementById('copy').addEventListener('click',async()=>{
+ const out=Q.map((q,i)=>{const a=document.getElementById('a'+i).value.trim();return a?`${i+1}. ${q}\n${a}`:''}).filter(Boolean).join('\n\n');
+ if(!out){msg.textContent='Answer at least one question first.';return}
+ try{await navigator.clipboard.writeText(out);msg.textContent='Copied. Paste it into WhatsApp.'}catch(e){msg.textContent='Copy was blocked. Press and hold in a box to copy instead.'}
+});
+}
+</script>
+</body>
+</html>
