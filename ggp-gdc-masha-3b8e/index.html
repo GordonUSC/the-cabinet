@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>GGP @ GDC, for Masha</title>
+<meta name="claude:search" content="An interactive performer dossier for a nonprofit's annual events during a game developers conference week in San Francisco. Viewers switch between two nights on a timeline, swipe through two decades of history, read about the music club venue and the audience, and see what is still to be confirmed for the set. Dark purple page with pink, violet and gold accents and event photos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#160f2b;--card:#211741;--line:#3a2d63;--ink:#fbf7ff;--dim:#c7bddb;--pink:#ee2f7d;--vio:#7b4dff;--gold:#ffd23f;--org:#ff8a1e;--aqua:#2fc6e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.02;margin:0 0 .35em}
+h1{font-size:clamp(46px,9vw,92px)}
+h2{font-size:clamp(34px,5.6vw,54px)}
+h3{font-size:26px}
+p{margin:0 0 1em;max-width:64ch}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+section{padding:84px 0}
+.pk{color:var(--pink)}
+.grad{height:5px;background:linear-gradient(90deg,var(--vio),var(--pink),var(--org),var(--gold))}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;margin:0 6px 6px 0}
+.tag.tbc{border-color:var(--gold);color:var(--gold)}
+
+/* hero */
+#top{position:relative;min-height:92svh;display:flex;align-items:flex-end;padding:0;overflow:hidden}
+#top .bg{position:absolute;inset:0;background:url(img/room.jpg) center/cover;transform:scale(1.08);animation:drift 18s ease-in-out infinite alternate}
+#top .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#160f2b99 0,#160f2bdd 45%,#160f2b 100%)}
+@keyframes drift{to{transform:scale(1.16) translate(-2%,-1%)}}
+#top .wrap{position:relative;padding-bottom:70px;padding-top:120px}
+.logo{width:150px;margin-bottom:22px}
+.for{font-weight:700;color:var(--gold);font-size:18px;margin-bottom:8px}
+#top p{font-size:19px;color:var(--ink)}
+.lights{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.55}
+.lights i{position:absolute;top:-10%;width:3px;height:130%;transform-origin:top;background:linear-gradient(var(--c),transparent 70%);animation:sweep 7s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes sweep{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+
+/* week */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px}
+.tabs button{background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:10px 20px;min-height:44px;font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--pink);border-color:var(--pink)}
+.axis{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));font-size:13px;color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:12px}
+.lane{position:relative;height:84px;margin-bottom:12px;background:#ffffff08;border-radius:12px}
+.ev{position:absolute;top:8px;bottom:8px;border-radius:10px;padding:8px 12px;overflow:hidden;transform-origin:left;animation:grow .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.15s)}
+.ev b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:21px;line-height:1.05}
+.ev span{font-size:13px;opacity:.92}
+@keyframes grow{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:1}}
+.note{font-size:15px;color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{font-size:24px}
+
+/* history */
+#history{background:#120c24}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px;scrollbar-width:thin}
+.ms{flex:0 0 min(320px,82%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative}
+.ms .yr{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:54px;line-height:1;background:linear-gradient(90deg,var(--vio),var(--pink),var(--org));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ms.now{border-color:var(--gold)}
+.ms.now .yr{background:none;color:var(--gold)}
+.navs{display:flex;gap:10px}
+.navs button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:20px}
+.headrow{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+
+/* venue */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+.photo{border-radius:18px;overflow:hidden;position:relative}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;font-size:13px;background:linear-gradient(transparent,#000b)}
+ul.facts{list-style:none;padding:0;margin:0}
+ul.facts li{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px}
+ul.facts b{color:var(--gold)}
+
+/* room */
+#room{background:linear-gradient(180deg,var(--bg),#1d1038)}
+.bars{margin-top:20px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4em;gap:12px;align-items:center;margin:10px 0}
+.row .t{height:16px;border-radius:8px;background:#ffffff12;overflow:hidden}
+.row .t i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vio),var(--pink),var(--org));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.in .row .t i{width:var(--w)}
+.row b{font-family:"Barlow Condensed",sans-serif;font-size:24px;text-align:right}
+
+/* set */
+#set{background:var(--pink);color:#fff}
+#set .card{background:#ffffff1f;border-color:#ffffff40}
+.check{list-style:none;padding:0;margin:0}
+.check li{padding:10px 0 10px 34px;position:relative;border-top:1px solid #ffffff33}
+.check li::before{content:"";position:absolute;left:0;top:13px;width:20px;height:20px;border-radius:6px;border:2px solid #fff}
+.check li.ok::before{background:#fff;box-shadow:inset 0 0 0 4px var(--pink)}
+footer{padding:44px 0 64px;color:var(--dim);font-size:14px}
+footer a{color:var(--dim)}
+@media(max-width:600px){.ev{padding:6px 8px}.ev b{font-size:16px}.ev span{font-size:12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.row .t i{width:var(--w)}}
+</style>
+</head>
+<body>
+
+<section id="top">
+  <div class="bg" role="img" aria-label="Zero Proof Game Night 2026 at The Foundry: a big room full of game tables under a projected sign"></div>
+  <div class="lights" aria-hidden="true"><i style="left:18%;--c:#ee2f7d;--d:0s"></i><i style="left:42%;--c:#7b4dff;--d:-2s"></i><i style="left:66%;--c:#ffd23f;--d:-4s"></i><i style="left:86%;--c:#2fc6e6;--d:-1s"></i></div>
+  <div class="wrap">
+    <img class="logo" src="img/ggp-logo.png" alt="Gay Gaming Professionals">
+    <div class="for">For Masha Vasilchikova</div>
+    <h1>GGP @ GDC<br><span class="pk">You're on the bill.</span></h1>
+    <p>Gordon invited you to perform at GGP's events during GDC week 2027 in San Francisco. Here is everything you're walking into.</p>
+    <span class="tag">March 1 and 2, 2027</span><span class="tag">The Foundry SF</span><span class="tag">Alcohol-free, both nights</span>
+  </div>
+</section>
+<div class="grad"></div>
+
+<section id="film">
+  <div class="wrap">
+    <h2 class="reveal">The 30-second version</h2>
+    <video class="reveal" controls playsinline preload="metadata" poster="img/film.jpg" style="width:100%;border-radius:18px;display:block;background:#000"><source src="img/film.mp4" type="video/mp4">Your browser can't play this video.</video>
+    <p class="note">Sound on. Original music made for this page.</p>
+  </div>
+</section>
+
+<section id="who">
+  <div class="wrap split">
+    <div class="reveal">
+      <h2>Who GGP is</h2>
+      <p>Gay Gaming Professionals is a nonprofit that celebrates excellence in games and serves people across backgrounds. Its LGBTQ+ lens helps center underestimated talent. Gordon Bellamy and Brian Rubin-Sowers co-founded it about 20 years ago.</p>
+      <p>Every GDC week, GGP brings the whole community into one room.</p>
+    </div>
+    <figure class="photo reveal" style="margin:0"><img src="img/magic.jpg" alt="Players at a Magic: The Gathering table at Zero Proof Game Night 2026" loading="lazy"><figcaption>Zero Proof Game Night 2026, The Foundry SF</figcaption></figure>
+  </div>
+</section>
+
+<section id="week" style="background:#120c24">
+  <div class="wrap">
+    <h2 class="reveal">The week, night by night</h2>
+    <p class="reveal">GDC Festival of Gaming runs March 1 to 4, 2027, at Moscone Center. GGP's nights are at The Foundry. Tap a night.</p>
+    <div class="tabs reveal" role="group" aria-label="Choose a night">
+      <button id="bMon" aria-pressed="true">Monday, March 1</button>
+      <button id="bTue" aria-pressed="false">Tuesday, March 2</button>
+    </div>
+    <div class="reveal">
+      <div class="axis"><span>5pm</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12am</span></div>
+      <div id="lanes"></div>
+      <p class="note" id="wnote"></p>
+    </div>
+    <div class="cards" id="wcards"></div>
+  </div>
+</section>
+
+<section id="history">
+  <div class="wrap">
+    <div class="headrow reveal">
+      <div><h2>About two decades at GDC</h2><p>From a gathering in the mid-2000s, through years at DNA Lounge and a party that went virtual, to two nights at The Foundry.</p></div>
+      <div class="navs"><button id="prev" aria-label="Previous">&larr;</button><button id="next" aria-label="Next">&rarr;</button></div>
+    </div>
+    <div class="rail reveal" id="rail"></div>
+  </div>
+</section>
+
+<section id="venue">
+  <div class="wrap split">
+    <figure class="photo reveal" style="margin:0"><img src="img/dm.jpg" alt="A Dungeon Master leading a table at Zero Proof Game Night 2026" loading="lazy"><figcaption>The Foundry, Zero Proof Game Night 2026</figcaption></figure>
+    <div class="reveal">
+      <h2>The Foundry SF</h2>
+      <p>A club and concert venue at 1425 Folsom St at 10th, in a SoMa warehouse standing since 1936: Art Deco lines, steel-sash windows, trusses overhead, concrete underfoot. It is run by people from the teams behind The Faight in the Lower Haight and Same Same But Different Fest, and it books club nights and concerts, much of it electronic music.</p>
+      <p>Their own words on what they care about: bringing people together, holding space for people to express themselves, and treating human-made art with the highest respect.</p>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:44px">
+    <h3 class="reveal">Walk the building</h3>
+    <div class="tabs reveal" role="group" aria-label="Rooms of The Foundry" id="vtabs"></div>
+    <div class="card reveal" id="vstop" aria-live="polite"></div>
+    <div class="cards">
+      <div class="card reveal"><h3>A phone-free floor</h3><p>Phones stay in pockets on the dance floor; the front room is for photos and posts. The venue says it plainly: when nobody is filming, the person playing can feel the set landing and push further.</p></div>
+      <div class="card reveal"><h3>House agreements</h3><p>Respect each other, respect the floor, phones down, consent is key, express yourself, respect the neighbors. Zero tolerance for harassment, homophobia, transphobia, racism and any hate, with trained staff to back it up.</p></div>
+      <div class="card reveal"><h3>Still being set</h3><p>Which room GGP uses for your set, the stage plan and your time slot. GGP's producer has the floor plan and will work it out with you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="room">
+  <div class="wrap">
+    <h2 class="reveal">Who will be in the room</h2>
+    <div class="split" style="align-items:start">
+      <div class="reveal">
+        <p>Game developers and studio teams, GGP and CYSTEM Scholars (many at their first GDC), alumni, mentors, volunteers, partner companies and allies. Monday is all ages and welcomes students under 21, families and people who do not drink.</p>
+        <p>Both nights are alcohol-free in 2027, so the energy comes from the music, the people and the moment. Past game night guests have called it the best event of their GDC.</p>
+      </div>
+      <div class="reveal">
+        <h3>Game night keeps growing</h3>
+        <div class="bars">
+          <div class="row"><span>Game night 2025</span><div class="t"><i style="--w:81%"></i></div><b>487</b></div>
+          <div class="row"><span>Game night 2026</span><div class="t"><i style="--w:100%"></i></div><b>602</b></div>
+                  </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="set">
+  <div class="wrap">
+    <h2 class="reveal">Your set: what's set, what's next</h2>
+    <div class="cards">
+      <div class="card reveal"><h3>Set</h3><ul class="check">
+        <li class="ok">You're invited, by Gordon</li><li class="ok">Week: GDC 2027, March 1 and 2</li><li class="ok">Venue: The Foundry SF</li><li class="ok">Both nights alcohol-free</li></ul></div>
+      <div class="card reveal"><h3>Gordon will confirm</h3><ul class="check">
+        <li>Which night: Monday game night, Tuesday Tea Party, or the 21st Annual party</li><li>Your time slot and room</li><li>Sound and stage needs, with GGP's producer</li><li>Green room and load-in</li></ul></div>
+      <div class="card reveal"><h3>Also on the bill</h3><p><b>capnsmak</b> is DJing at GDC too. More names as GGP confirms them.</p></div>
+      <div class="card reveal"><h3>Ask us anything</h3><p>Questions about anything here? Send them on WhatsApp and Gordon's team will get you an answer.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Made for Masha by Darby, Gordon's AI assistant. Venue details from thefoundry.club; GDC dates from gdconf.com. Photos: Zero Proof Game Night 2026 at The Foundry SF.</div></footer>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// week: hours from 17 (5pm) to 25 (1am)
+const W={mon:{lanes:[[{n:'4th Annual Zero Proof Board Game Night',t:'5 to 11pm · all ages',s:17,e:23,c:'linear-gradient(90deg,#7b4dff,#ee2f7d)'}]],
+  note:'Monday: tabletop games with hosts and teachers at every table, all night.',
+  cards:[['Zero Proof Game Night','Alcohol-free and all ages. Board games, card games and role-playing tables, with people teaching newcomers to play. It grew from 487 guests in 2025 to 602 in 2026.']]},
+ tue:{lanes:[[{n:'8th Annual Trans Tea Party',t:'5 to 7:30pm',s:17,e:19.5,c:'linear-gradient(90deg,#2fc6e6,#7b4dff)'},{n:"GGP's 21st Annual @ GDC",t:'8pm to 1am',s:20,e:25,c:'linear-gradient(90deg,#ee2f7d,#ff8a1e,#ffd23f)'}]],
+  note:'Tuesday also starts with the 4th Annual Scholars Breakfast at Moscone in the morning (time and room to be set).',
+  cards:[['Trans Tea Party','An early-evening gathering, now in its eighth year, at The Foundry.'],["GGP's 21st Annual @ GDC","GGP's big night of GDC week: music, people and celebration until 1am. GGP marked its 20th anniversary at GDC 2026."]]}};
+const lanes=$('#lanes'),wnote=$('#wnote'),wc=$('#wcards');
+function show(k){const d=W[k];
+ lanes.innerHTML=d.lanes.map(l=>`<div class="lane">${l.map((v,i)=>`<div class="ev" style="--i:${i};left:${(v.s-17)/8*100}%;width:${(v.e-v.s)/8*100}%;background:${v.c}"><b>${v.n}</b><span>${v.t}</span></div>`).join('')}</div>`).join('');
+ wnote.textContent=d.note;
+ wc.innerHTML=d.cards.map(([h,p])=>`<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('');
+ $('#bMon').setAttribute('aria-pressed',k==='mon');$('#bTue').setAttribute('aria-pressed',k==='tue')}
+$('#bMon').addEventListener('click',()=>show('mon'));$('#bTue').addEventListener('click',()=>show('tue'));show('mon');
+
+// history
+const H=[['about 2006','Founded','Gordon Bellamy and Brian Rubin-Sowers co-found Gay Gaming Professionals.'],
+['2018','DNA Lounge',"GGP's GDC party is at DNA Lounge in SoMa, the club it calls home through its 20th."],
+['2019','13th Annual @ GDC','Wednesday at DNA Lounge: the 2nd Annual Trans Tea Party to open, six DJ sets, lasers, a glow station, a VR lounge, and shuttles looping Moscone, DNA and the Castro all night.'],
+['2020','The party goes virtual','GDC is canceled, so GGP moves the party online: DJs in the US and UK play a virtual charity night in Wave, co-hosted with DNA Lounge, raising support for DNA Lounge and MusiCares.'],
+['2021','Pride in VRChat','GGP gathers for Pride inside VRChat, with dancing and, for some guests, their first Pride.'],
+['2019','GGP Scholars','National undergraduate grants and professional development begin.'],
+['2022','CYSTEM Scholars','A graduate program, with NYU, Carnegie Mellon and USC as academic partners.'],
+['2024','Breakfast and game night','The first Scholars Breakfast at Moscone and the first Zero Proof Board Game Night.'],
+['2025','The Foundry','Zero Proof moves to The Foundry and draws 487 guests.'],
+['2026','20th anniversary','Back at DNA Lounge for GGP\'s 20th @ GDC: DJs, video on the walls, an LED dance floor and a photo booth. Game night draws 602.'],
+['2027','Two nights at The Foundry','Zero Proof, the Trans Tea Party and GGP\'s 21st Annual @ GDC, both nights alcohol-free. You are part of it.']];
+const rail=$('#rail');rail.innerHTML=H.map(([y,h,p],i)=>`<div class="ms${i===H.length-1?' now':''}"><div class="yr">${y}</div><h3>${h}</h3><p>${p}</p></div>`).join('');
+const step=d=>{const c=rail.querySelector('.ms');rail.scrollBy({left:d*(c.offsetWidth+16),behavior:RM?'auto':'smooth'})};
+$('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
+rail.tabIndex=0;rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+// venue walk
+const V=[['Front room','Where people talk, take the photo and post it. It is the social room, and the doorway to the floor.'],
+['Main floor','Through the back: a tall warehouse room with art installations hung from the trusses, lasers and projection. Everything but the sound system rolls, so the floor gets re-cut for each night.'],
+['Sound','The concrete room is acoustically treated and runs a high-fidelity system, tuned so the sound stays clean and precise instead of washing into reverb.'],
+['DJ booth and bar','A DJ booth and a front bar. On GGP nights the bar pours zero-proof drinks.'],
+['Green room','A green room lounge for the people on the bill. Load-in is easy: the building has wide warehouse doors.']];
+const vt=$('#vtabs'),vs=$('#vstop');
+vt.innerHTML=V.map(([n],i)=>`<button data-v="${i}" aria-pressed="${i===0}">${n}</button>`).join('');
+const vshow=i=>{vs.innerHTML=`<h3>${V[i][0]}</h3><p>${V[i][1]}</p>`;vt.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==i))};
+vt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)vshow(+b.dataset.v)});vshow(0);
+}
+</script>
+</body>
+</html>
