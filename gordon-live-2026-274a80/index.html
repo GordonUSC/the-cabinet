@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gordon live 2026</title>
+<meta name="claude:search" content="A year-in-shows page: every concert, DJ set, festival and stage show from 2026 as a wall of colorful ticket stubs by month, with a festival-poster lineup of every artist, counts for the year, and filters by kind of show. Illustrated hero of a night crowd under lasers and confetti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#16081f;--deep:#0d0414;--ink:#fbf3ff;--muted:#cdb7da;--pink:#ff3fa4;--cyan:#38e1ff;--gold:#ffc93c;--lime:#b6f35c;--violet:#a98bff;--orange:#ff8a3d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;margin:0;letter-spacing:.5px}
+.hero{position:relative;min-height:min(78vh,720px);display:flex;align-items:flex-end;background:#16081f url(hero.webp) center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,8,31,0) 30%,rgba(22,8,31,.75) 70%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%}
+h1{font-size:clamp(40px,8vw,96px);text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.lede{font-size:clamp(17px,2vw,20px);max-width:60ch;color:#f3e6fb;margin:10px 0 18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;max-width:900px}
+.stat{background:rgba(13,4,20,.72);border-radius:16px;padding:12px 16px;backdrop-filter:blur(2px)}
+.stat b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(30px,4.6vw,46px);line-height:1}
+.stat span{font-size:14px;color:var(--muted)}
+.lineup{background:var(--deep);text-align:center}
+.lineup h2{font-size:clamp(26px,4vw,40px);color:var(--gold);margin-bottom:18px}
+.names{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:1.15}
+.names span{font-size:clamp(20px,3.4vw,38px)}
+.names span.h{font-size:clamp(28px,5.4vw,60px)}
+.names span:nth-child(5n+1){color:var(--pink)}.names span:nth-child(5n+2){color:var(--cyan)}.names span:nth-child(5n+3){color:var(--gold)}.names span:nth-child(5n+4){color:var(--lime)}.names span:nth-child(5n){color:var(--violet)}
+.names i{font-style:normal;color:#5d3f70;font-size:24px;align-self:center}
+.bar{position:sticky;top:0;z-index:5;background:rgba(22,8,31,.94);border-bottom:1px solid #2f1840}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:10px}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:8px 16px;font-weight:600;background:#2a1338;color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:#16081f}
+button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+button i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.months{display:grid;gap:34px}
+.month h3{font-size:clamp(24px,3vw,32px);color:var(--muted);margin-bottom:12px;display:flex;gap:12px;align-items:baseline}
+.month h3 small{font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:#9a80ab}
+.stubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.stub{position:relative;display:grid;grid-template-columns:78px minmax(0,1fr);background:#fbf3ff;color:#1b0c25;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.stub .d{background:var(--c);color:#16081f;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 4px;border-right:3px dashed rgba(22,8,31,.35);text-align:center}
+.stub .d b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1}
+.stub .d span{font-family:'Space Mono',monospace;font-size:13px}
+.stub .b{padding:12px 14px}
+.stub h4{margin:0;font-size:19px;line-height:1.2;font-weight:800}
+.stub p{margin:3px 0 0;font-size:14px;color:#4b3657}
+.stub .k{display:inline-block;margin-top:7px;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--c);color:#16081f}
+.stub .w{font-size:13px;color:#6b5577;margin-left:6px}
+.stub.u{opacity:.78}
+.stub.u .k::after{content:" · unconfirmed"}
+.foot{background:var(--deep);color:var(--muted);font-size:14px}
+.foot ul{margin:8px 0 0;padding-left:18px}
+@media(max-width:560px){.stub{grid-template-columns:64px minmax(0,1fr)}.stub .d b{font-size:28px}}
+@media(prefers-reduced-motion:no-preference){.stub{transition:transform .15s}.stub:hover{transform:translateY(-3px) rotate(-.4deg)}}
+
+.reel{background:linear-gradient(135deg,#2a0f3b,#0d0414)}
+.reelwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:28px;align-items:center}
+.reel h2{font-size:clamp(28px,4vw,46px);color:var(--cyan)}
+.reel p{color:var(--muted);max-width:44ch}
+.reel video{width:100%;aspect-ratio:9/16;border-radius:22px;background:#000;box-shadow:0 20px 60px rgba(255,63,164,.25)}
+@media(max-width:700px){.reelwrap{grid-template-columns:1fr}.reel video{max-width:340px;justify-self:center}}
+.stub .ph{grid-column:1/-1;aspect-ratio:4/3;width:100%;object-fit:cover;display:block;border-bottom:3px dashed rgba(22,8,31,.25)}
+.stub.hasph{grid-template-rows:auto 1fr}
+.beams{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.beams i{position:absolute;bottom:-10%;left:50%;width:6px;height:140%;transform-origin:bottom center;background:linear-gradient(to top,rgba(255,255,255,.5),transparent 80%);filter:blur(2px);opacity:.5}
+@media(prefers-reduced-motion:no-preference){.beams i{animation:sweep 6s ease-in-out infinite alternate}.beams i:nth-child(2){animation-delay:-2s;background:linear-gradient(to top,rgba(56,225,255,.6),transparent 80%)}.beams i:nth-child(3){animation-delay:-4s;background:linear-gradient(to top,rgba(255,63,164,.6),transparent 80%)}
+@keyframes sweep{from{transform:rotate(-38deg)}to{transform:rotate(38deg)}}
+.stub{opacity:0;transform:translateY(24px)}.stub.in{opacity:1;transform:none;transition:opacity .5s,transform .5s}}
+.stat b{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header class="hero band"><div class="beams" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap">
+<h1 id="ttl">Gordon, live in 2026</h1>
+<p class="lede" id="lede"></p>
+<div class="stats" id="stats"></div>
+</div></header>
+
+<section class="band reel"><div class="wrap reelwrap">
+<div class="reeltxt"><h2>The 30-second recap</h2><p>Gordon's own photos and videos from the year, cut to a fresh house track. Built for Instagram, vertical.</p></div>
+<video src="reel.mp4" controls playsinline preload="metadata" poster="reel_poster.jpg"></video>
+</div></section>
+<section class="band lineup"><div class="wrap">
+<h2>The 2026 lineup</h2>
+<div class="names" id="names"></div>
+</div></section>
+
+<nav class="bar" aria-label="Filter shows"><div class="wrap" id="filters"></div></nav>
+
+<main class="band"><div class="wrap months" id="months"></div></main>
+
+<footer class="band foot"><div class="wrap">
+<p>28 nights of live music in 2026. Thank you for dancing with me. Gordon</p>
+</div></footer>
+
+<script>
+{
+const D={"lede": "28 nights out, from New Edition at the Forum in January to Stevie Wonder, front row, in December. Festivals in three states, a first opera, and Alison Wonderland four times.", "stats": [["28", "nights out"], ["8", "festivals"], ["22", "artists"], ["22", "venues"], ["5", "states"], ["4x", "Alison Wonderland"]], "lineup": ["Stevie Wonder", "Alison Wonderland", "John Summit", "Marshmello", "Tiësto", "New Edition", "Boyz II Men", "Toni Braxton", "Chris Lake", "Teddy Pain", "Zeds Dead", "Dog Blood", "RL Grime", "Two Friends", "ISOxo", "Knock2", "Sidepiece", "Shallou", "Wink", "Peekaboo", "Erika Ishii", "Drake Dewar", "La Bohème"], "headliners": ["Stevie Wonder", "New Edition", "Alison Wonderland", "John Summit", "Marshmello", "Tiësto", "Zeds Dead"], "kinds": {"festival": {"name": "Festival", "color": "#ff3fa4"}, "concert": {"name": "Concert", "color": "#38e1ff"}, "dj": {"name": "DJ night", "color": "#ffc93c"}, "stage": {"name": "Stage", "color": "#b6f35c"}}, "shows": [{"date": "2026-01-31", "artist": "New Edition", "event": "With Boyz II Men and Toni Braxton", "venue": "Kia Forum, Inglewood", "kind": "concert", "sure": true}, {"date": "2026-03-11", "artist": "GGP 20!!", "event": "DJs SATAS, SNDSMTH, Richard Lemarchand, Dr. DAVE and CAPNSMAK", "venue": "DNA Lounge, San Francisco", "kind": "dj", "sure": false}, {"date": "2026-05-08", "artist": "Peekaboo", "event": "", "venue": "Exchange LA", "kind": "dj", "sure": false}, {"date": "2026-06-20", "artist": "Chris Lake", "event": "Drake's birthday", "venue": "LA State Historic Park", "kind": "dj", "sure": true, "with": "Drake, Mel, Mason and the Shambhala crew"}, {"date": "2026-09-18", "artist": "Erika Ishii", "event": "Katie and Erika Throw the Perfect Back to School Party", "venue": "Elysian Theater, Los Angeles", "kind": "stage", "sure": true}, {"date": "2026-09-27", "artist": "BOOF presents MCMLXXXV", "event": "Folsom weekend, the day after Portola", "venue": "The Foundry, San Francisco", "kind": "dj", "sure": true, "with": "Brennan"}, {"date": "2026-02-27", "artist": "Alison Wonderland", "event": "Tour opening night, with Wink opening", "venue": "SOMA, San Diego", "kind": "concert", "sure": true}, {"date": "2026-03-01", "artist": "Shallou", "event": "A corporate GDC event, March", "venue": "San Francisco", "kind": "dj", "sure": false, "dl": "?"}, {"date": "2026-03-27", "artist": "Beyond Wonderland, Day 1", "event": "Caught Sidepiece from the Alison VIP", "venue": "Southern California", "kind": "festival", "sure": true}, {"date": "2026-04-24", "artist": "Gryphus Music Festival", "event": "Three days, Apr 24 to 26, with lifelong friends", "venue": "Flat Rock Ranch, Comfort, Texas", "kind": "festival", "sure": true}, {"date": "2026-05-17", "artist": "EDC Las Vegas, Day 3", "event": "Alison Wonderland at Cosmic Meadow, midnight", "venue": "Las Vegas Motor Speedway", "kind": "festival", "sure": true, "with": "Mason, Bailey, Drake, Matt, David and Trent"}, {"date": "2026-05-25", "artist": "Shallou", "event": "Memorial Day pool party", "venue": "LEVEL 8, Los Angeles", "kind": "dj", "sure": false}, {"date": "2026-05-30", "artist": "Drake Dewar", "event": "His first public DJ set, at his own wedding", "venue": "Drake and Mel's wedding", "kind": "dj", "sure": false, "with": "the Wolfpack"}, {"date": "2026-06-25", "artist": "Niteharts Afters", "event": "Right below Quinn on the rail", "venue": "Venue not recorded", "kind": "dj", "sure": true, "with": "Quinn"}, {"date": "2026-06-26", "artist": "La Bohème", "event": "First opera", "venue": "North Shore Center for the Performing Arts, Skokie, Illinois", "kind": "stage", "sure": true}, {"date": "2026-07-17", "artist": "Tiësto", "event": "Main stage, New York night", "venue": "Under the K Bridge Park, Brooklyn", "kind": "dj", "sure": false}, {"date": "2026-08-02", "artist": "HARD Summer, Day 2", "event": "", "venue": "Hollywood Park, Inglewood", "kind": "festival", "sure": true, "with": "Mason and Bailey"}, {"date": "2026-09-12", "artist": "DNBNL Block Party", "event": "Brownies and Lemonade 5th anniversary", "venue": "The Compound, Commerce", "kind": "festival", "sure": false}, {"date": "2026-09-26", "artist": "Portola, Saturday", "event": "Stayed till Dog Blood (Skrillex and Boys Noize)", "venue": "Pier 80, San Francisco", "kind": "festival", "sure": true, "with": "Brennan"}, {"date": "2026-10-03", "artist": "Zeds Dead", "event": "Journey Of A Lifetime", "venue": "Grand Park, Los Angeles", "kind": "festival", "sure": true}, {"date": "2026-10-09", "artist": "Niteharts", "event": "All three days, Oct 9 to 11. RL Grime b2b ISOKNOCK (ISOxo and Knock2), then Alison Wonderland", "venue": "Snapdragon Stadium, San Diego", "kind": "festival", "sure": true, "with": "Brennan"}, {"date": "2026-10-23", "artist": "Two Friends", "event": "Bailey's birthday", "venue": "Hollywood Palladium", "kind": "dj", "sure": true, "with": "Joe, Mason and Bailey"}, {"date": "2026-10-24", "artist": "Marshmello and Alison Wonderland", "event": "Pokémon Night Out, up front facing Alison", "venue": "Intuit Dome, Inglewood", "kind": "concert", "sure": true, "with": "Brennan"}, {"date": "2026-11-07", "artist": "Spread Your Wings", "event": "Palm Springs Pride weekend", "venue": "The Eagle, Cathedral City", "kind": "dj", "sure": true}, {"date": "2026-11-14", "artist": "Teddy Pain", "event": "T-Pain's DJ persona, TwitchCon after party with DJ yBundyy", "venue": "Casa Octavio, San Diego", "kind": "dj", "sure": true}, {"date": "2026-11-15", "artist": "Niteharts", "event": "Back in San Diego, the night after TwitchCon", "venue": "Downtown San Diego", "kind": "dj", "sure": true}, {"date": "2026-12-12", "artist": "John Summit", "event": "Ctrl Escape Tour, on the floor", "venue": "LA Memorial Coliseum", "kind": "concert", "sure": true, "with": "Mason"}, {"date": "2026-12-19", "artist": "Stevie Wonder", "event": "Songs in the Key of Life at 50, front row", "venue": "Intuit Dome, Inglewood", "kind": "concert", "sure": true}], "method": "", "notes": []};
+const $=i=>document.getElementById(i);
+const IM=["2026-01-31", "2026-02-27", "2026-03-11", "2026-03-27", "2026-04-24", "2026-05-17", "2026-06-20", "2026-07-17", "2026-09-12", "2026-09-18", "2026-09-27", "2026-10-03", "2026-10-09", "2026-10-24", "2026-11-07", "2026-12-19"];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K=D.kinds, S=D.shows.slice().sort((a,b)=>a.date.localeCompare(b.date));
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const dt=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+let f='all';
+$('lede').textContent=D.lede;
+$('stats').innerHTML=D.stats.map(s=>`<div class="stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('');
+$('names').innerHTML=D.lineup.map((n,i)=>(i?'<i>·</i>':'')+`<span class="${D.headliners.includes(n)?'h':''}">${esc(n)}</span>`).join('');
+
+
+let draw=function(){
+ $('filters').innerHTML=[['all','Everything','#fbf3ff'],...Object.entries(K).map(([k,v])=>[k,v.name,v.color])].filter(([k])=>k==='all'||S.some(s=>s.kind===k)).map(([k,n,c])=>`<button data-f="${k}" aria-pressed="${f===k}"><i style="background:${c}"></i>${esc(n)}</button>`).join('');
+ const list=S.filter(s=>f==='all'||s.kind===f);
+ const by={};list.forEach(s=>{const m=+s.date.slice(5,7)-1;(by[m]=by[m]||[]).push(s)});
+ $('months').innerHTML=Object.keys(by).map(Number).sort((a,b)=>a-b).map(m=>`<section class="month"><h3>${MON[m]} <small>${by[m].length} ${by[m].length>1?'shows':'show'}</small></h3><div class="stubs">${by[m].map(s=>{const d=dt(s.date);const ph=IM.includes(s.date)?`<img class="ph" src="img/${s.date}.webp" alt="Gordon's photo from ${esc(s.artist)}" loading="lazy">`:'';return `<article class="stub ${s.sure?'':'u'} ${ph?'hasph':''}" style="--c:${K[s.kind]?.color||'#ccc'}">${ph}<div class="d"><span>${s.dl?'day':DOW[d.getDay()]}</span><b>${s.dl||d.getDate()}</b><span>${MON[m].slice(0,3)}</span></div><div class="b"><h4>${esc(s.artist)}</h4>${s.event?`<p>${esc(s.event)}</p>`:''}<p>${esc(s.venue)}</p><span class="k">${esc(K[s.kind]?.name||s.kind)}</span>${s.with?`<span class="w">with ${esc(s.with)}</span>`:''}</div></article>`}).join('')}</div></section>`).join('')||'<p>No shows of this kind.</p>';
+}
+function reveal(){const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -5% 0px'}):null;document.querySelectorAll('.stub').forEach(s=>io?io.observe(s):s.classList.add('in'))}
+const _d=draw;draw=function(){_d();reveal()};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('.stat b').forEach(b=>{const m=b.textContent.match(/^(\d+)(.*)$/);if(!m)return;const n=+m[1],sfx=m[2];let t0=null;const step=ts=>{t0??=ts;const k=Math.min(1,(ts-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+sfx;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(b){f=b.dataset.f;draw()}});
+draw();
+}
+</script>
+</body>
+</html>
